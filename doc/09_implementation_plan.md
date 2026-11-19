@@ -63,3 +63,45 @@
 - T24 共通の初期状態と記録を3方式で再生：設定・根拠・差分・重み推移を出力できる。
 - T25 有効根拠なし／過去根拠ありを区別し、根拠失効・上書き・二重採用時の更新を検証する。
 
+
+## 進捗記録（2026-11-17 実装セッション）
+詳細と確認手順は [plan.md](plan.md)。
+
+| 項目 | 状態 | 確認 |
+|---|---|---|
+| 段階1 SceneState入出力（ベンチ移動の範囲） | 実装中 | Python: 保存・ディスク復元を単体テスト済。Unity: GameObject→SceneDto→Python→反映を batchmode スモークで確認。Play モード未確認 |
+| 段階2 Python接続・モック指示・プレビュー採否 | Python 確認済／Unity PlayMode テスト確認済（PlazaApp 経由、ゴースト表示含む）／手動クリック・IMGUI操作は未確認 | 採用だけが版を進める（テスト済） |
+| T05 却下 | Python 単体で確認済 | 確定配置・重み・版が不変 |
+| T07 二重採用 | Python 単体・Unity スモークで確認済 | duplicate=true、r1 のまま |
+| T08 古い版 | Python 単体で確認済 | stale_revision、状態保持 |
+| T02 対象不明 | Python 単体で確認済（mock-rule-v0 の範囲） | clarification_required |
+| T12 実行不能 | 移動のみ Python 単体で確認済 | 重なり・敷地外で infeasible、状態保持 |
+| その他 T01, T03, T04, T06, T09〜T25 | 未実装 | — |
+
+採用した暫定値: 「少し」=1.0m、指定なし=2.0m、右=+x/奥=+z（`python-backend/config/default_config.json`, config_version `mvp-2026-11-17-v1`）。HTTP は標準ライブラリ実装（依存追加なしのため。差し替え可能）。
+
+## 進捗記録（2026-11-19 明示的選好学習）
+詳細・確認手順は [plan.md](plan.md) の「2026-11-19 セッション2」。Python=単体・結合テスト、Unity=PlayModeテスト（PlazaApp経由・実サーバ）。手動GUI操作は全項目未確認。
+
+| ID | 状態 | 確認 |
+|---|---|---|
+| T01 指定ベンチを木へ | 実装済 | Python 確認済／Unity PlayMode 確認済 |
+| T09 根拠なし局所操作 | 実装済 | Python 確認済（根拠なし・関係不一致とも更新なし） |
+| T12 全候補実行不能 | 実装済 | Python 確認済 |
+| T13 同じ曖昧要求・異なる重み | 実装済 | Python ranker 単体で3通りの選択を確認 |
+| T14 明示指示と高効用の競合 | 実装済 | Python 確認済 |
+| T15 特徴数を増やしたregistry | 実装済 | Python 確認済 |
+| T16 API失敗／不正JSON | adapter実装済（未接続） | Python 偽transportで確認済。実API未確認 |
+| T18 好み単独 | 実装済 | Python・Unity 確認済 |
+| T19 関連編集採用で1回更新 | 実装済 | Python・Unity 確認済 |
+| T20 配置への評価 | 実装済 | Python 確認済（同episodeのみ・却下で失効） |
+| T21 訂正の反復 | 一部 | episode内訂正で学習1回を Python 確認。異episodeの反復判定は未実装（ログ保存のみ） |
+| T22 好みと逆方向 | 実装済 | Python 確認済（direction_guard） |
+| T23 Unity 実機の一連の流れ | 一部 | PlayMode で自然言語(モック)→提案→採否→重み→後続提案を確認。手動GUI・実LLMは未確認 |
+| T24 3方式の再生 | 実装済 | Python 確認済（replayと影の学習器が一致）、CLI あり |
+| T25 根拠の失効・置換・二重採用 | 実装済 | Python 確認済 |
+| R05 6特徴 | 一部 | 2特徴のみ（feature_set_version `partial-shade-central-v1`）。6特徴完成ではない |
+| T03, T04, T06(修正欄UI), T10, T11(全物体削除操作), T17 | 未実装 | — |
+
+### 2026-11-19 手動確認の指摘への対応
+関連性判定を要求関係の対応表のみに修正（scope問わず）、approach の参照物を種類別名で解決・表記揺れ補正・エラー分類を追加、Unity で使用中／比較専用の重みを分離表示。Python 68/68、Unity PlayMode 6/6（指摘3件の回帰テストを含む）。手動GUI確認は未実施。詳細と再確認手順は plan.md「セッション3」。
