@@ -97,7 +97,9 @@ class Issue2ExplicitRelatedness(unittest.TestCase):
                 self.assertEqual(h.weights("explicit_retained_delta")["shade_proximity"], 0.0)
 
     def test_c2_placement_evaluation_then_unrelated_move_no_update(self):
-        h = self.h()
+        from plaza_backend.config import BACKEND_ROOT, load_config
+        h = Harness(self.tmp.name + "/v9", "explicit_retained_delta",
+                    cfg=load_config(BACKEND_ROOT / "config" / "frozen" / "config_v9_2026-11-25.json"))   # 旧保持規則
         h.say("この配置は木から遠すぎる")
         a = h.accept(h.say("少し左へ動かして", ["bench-001"]))     # 同episode・木陰Δ>0
         self.assertFalse(a["learning_audit"]["updated"])

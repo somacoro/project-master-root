@@ -1,0 +1,632 @@
+{
+ "title": "対話確認C の実行マニフェスト（開発用、優劣の結論に使わない）",
+ "generated_by": "analysis/run_manifest.py",
+ "completed": 16,
+ "excluded": 1,
+ "expected_grid": "P1・P2・P4・P5 × 4条件 = 16",
+ "grid_complete": true,
+ "same_config_except_budget_and_run_id": true,
+ "settings": {
+  "source": "recorded（各 session の config_snapshot.json）",
+  "config_version": "mvp-2026-11-25-v10+evaluation_sol",
+  "feature_set_version": "partial-shade-central-v1",
+  "correction_version": "committed_reference_v2",
+  "learner": {
+   "eta": 0.3,
+   "norm_cap": 1.0,
+   "connection_version": "user_relations_v2",
+   "temporary_version": "exclude_episode_v1",
+   "temporary_scope_version": "clause_v2",
+   "retention_version": "scope_v3",
+   "direct_state": {
+    "alpha": 0.3,
+    "note": "η と同じ値を流用（探索しない）。発言の極性を提案へ反映する固定の目安で、真の重要度の推定ではない。"
+   }
+  },
+  "planner": {
+   "candidate_limit": 64,
+   "seed": 42,
+   "change_cost_weight": 0.1,
+   "hold_eps_m": 0.05
+  },
+  "roles": {
+   "interpreter": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 2000
+   },
+   "history_selector": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 2000
+   },
+   "persona_user": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "max_completion_tokens": 2500
+   }
+  },
+  "budget_usd_total_by_run": {
+   "dev-C-scope3-sol-1": 7.649748000000007,
+   "dev-C-scope3-sol-2": 7.627414000000001,
+   "dev-C-scope3-sol-3": 7.676386
+  }
+ },
+ "prompts": {
+  "interpreter": {
+   "version": "interp-prompt-v4",
+   "sha256": "5b5065b1e6056dbc81a4ff9c21176b3d1f50a187057741ea528a497dfe15fbbf",
+   "source": "inferred",
+   "basis": "対話 run には本文のハッシュを保存していない。直前の dev-v4-1 の記録（recorded）と現在のコードのハッシュが一致するため、同じ本文と推測"
+  },
+  "history_selector": {
+   "version": "hist-select-v1",
+   "source": "recorded（版名のみ。本文のハッシュは無い）"
+  },
+  "persona": {
+   "version": "persona-prompt-v1",
+   "source": "recorded（sol-2・sol-3 の meta。sol-1 は meta が無く inferred）"
+  }
+ },
+ "communication_handling": [
+  {
+   "version": "net-v1",
+   "runs": [
+    "dev-C-scope3-sol-1"
+   ],
+   "behavior": "解釈・履歴選択は例外を受けて失敗応答。利用者役の通信例外（OSError）は受けずランナーが終了",
+   "source": "log（run_log.md）と、当時の traceback の行（persona.py act → llm_client.chat）。当時のコードの写しは無い（inferred）"
+  },
+  {
+   "version": "net-v2",
+   "runs": [
+    "dev-C-scope3-sol-2",
+    "dev-C-scope3-sol-3"
+   ],
+   "behavior": "利用者役の OSError を stop_reason=network として記録し、残りを止める",
+   "source": "log（run_log.md）。現在のコードと同じ版名は inferred"
+  }
+ ],
+ "scope_of_change": "net-v1→v2 は失敗時の扱いだけ。プロンプト・設定・規則・候補生成は config の比較で同一（予算値と run_id を除く）",
+ "aborted_start": {
+  "what": "2回目の起動の1度目はシェルの変数展開の誤りで引数エラー（開始前に終了）",
+  "api_calls": 0,
+  "source": "log・ledger（該当時刻の呼び出しなし）"
+ },
+ "cost": {
+  "source": "ledger（公式単価の推定。実請求ではない）",
+  "completed_usd": 0.923526,
+  "excluded_usd": 0.14564,
+  "reserved_unknown_usd": 0.109814
+ },
+ "reconstructed_meta_for_sol_1": {
+  "recorded": {
+   "sessions": 7,
+   "dialogs_csv_rows": 6,
+   "config": "config_snapshot.json（7セッション同一）"
+  },
+  "log": {
+   "command": "persona_experiment.py --profile evaluation_sol --prompt-version interp-prompt-v4 --personas P2_open_center,P4_shade_temporary,P1_shade_reader,P5_implicit_shade --layouts L3_two_trees --conditions（4条件） --trials 1 --max-turns 10 --approve-cost-usd 1.45 --block-min-usd 0.45"
+  },
+  "inferred": {
+   "personas_version": "personas-v1（ファイルは変更していない）",
+   "max_turns": "10（コマンドより）"
+  },
+  "unknown": [
+   "終了時点で未開始だったブロックの記録（meta の not_run）は書かれていない"
+  ]
+ },
+ "dialogs": [
+  {
+   "dialog_id": "P2_open_center/L3_two_trees/explicit_state@explicit_direct_state/t0",
+   "run": "dev-C-scope3-sol-1",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:16:26.588211+00:00",
+   "last_event": "2026-11-25T09:16:45.059707+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 2,
+    "interpretation_completed": 2,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "task_state_updated_by_evidence": 1,
+    "candidates_generated": 2,
+    "proposal_presented": 2,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 7,
+   "api_errors": [],
+   "cost_usd": 0.03102,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P2_open_center/L3_two_trees/explicit_state@explicit_retained_delta/t0",
+   "run": "dev-C-scope3-sol-1",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:16:02.921825+00:00",
+   "last_event": "2026-11-25T09:16:23.399456+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 2,
+    "interpretation_completed": 2,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "task_state_updated_by_evidence": 1,
+    "candidates_generated": 2,
+    "proposal_presented": 2,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 7,
+   "api_errors": [],
+   "cost_usd": 0.03252,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P2_open_center/L3_two_trees/history_llm/t0",
+   "run": "dev-C-scope3-sol-1",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:15:37.199472+00:00",
+   "last_event": "2026-11-25T09:16:00.269309+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 2,
+    "interpretation_completed": 2,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "candidates_generated": 2,
+    "proposal_presented": 2,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 9,
+   "api_errors": [],
+   "cost_usd": 0.046108,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P2_open_center/L3_two_trees/no_preference/t0",
+   "run": "dev-C-scope3-sol-1",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:15:04.161712+00:00",
+   "last_event": "2026-11-25T09:15:34.735681+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 4,
+    "interpretation_completed": 4,
+    "episode_opened": 2,
+    "evidence_recorded": 3,
+    "state_updated_by_evidence": 3,
+    "task_state_updated_by_evidence": 1,
+    "candidates_generated": 4,
+    "proposal_presented": 4,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 11,
+   "api_errors": [],
+   "cost_usd": 0.057636,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P4_shade_temporary/L3_two_trees/explicit_state@explicit_retained_delta/t0",
+   "run": "dev-C-scope3-sol-1",
+   "status": "途中終了（比較から除外）",
+   "in_comparison": false,
+   "in_transcripts_jsonl": false,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:17:55.363443+00:00",
+   "last_event": "2026-11-25T09:19:44.185979+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 4,
+    "interpretation_completed": 3,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "episode_marked_temporary": 1,
+    "candidates_generated": 2,
+    "proposal_presented": 2,
+    "feedback_received": 1,
+    "episode_closed": 1,
+    "scene_committed": 1,
+    "learning_updated": 1,
+    "failure": 1
+   },
+   "api_calls": 12,
+   "api_errors": [
+    {
+     "ts": "2026-11-25T09:18:27.152360+00:00",
+     "role": "interpreter",
+     "error": "TimeoutError('The read operation timed out')",
+     "reserved_usd": 0.025358
+    },
+    {
+     "ts": "2026-11-25T09:19:27.479497+00:00",
+     "role": "interpreter",
+     "error": "RemoteDisconnected('Remote end closed connection without response')",
+     "reserved_usd": 0.025358
+    },
+    {
+     "ts": "2026-11-25T09:19:42.960263+00:00",
+     "role": "interpreter",
+     "error": "URLError(gaierror(8, 'nodename nor servname provided, or not known'))",
+     "reserved_usd": 0.025358
+    },
+    {
+     "ts": "2026-11-25T09:19:44.194711+00:00",
+     "role": "persona_user",
+     "error": "URLError(gaierror(8, 'nodename nor servname provided, or not known'))",
+     "reserved_usd": 0.03374
+    }
+   ],
+   "cost_usd": 0.035826,
+   "reserved_usd": 0.109814,
+   "excluded_reason": "通信断（読み取りタイムアウト→切断→名前解決失敗）。利用者役の呼び出しで例外を受けられずランナーが終了。内容・成績による除外ではない",
+   "rerun_as": {
+    "run": "dev-C-scope3-sol-2",
+    "dialog_id": "P4_shade_temporary/L3_two_trees/explicit_state@explicit_retained_delta/t0",
+    "attempts": 1,
+    "rule": "技術的失敗のみ、途中の内容を見ずに1回だけやり直し"
+   },
+   "note": "この対話の手番の記録は transcripts.jsonl に無い（対話の終了時に書く仕様だったため）。events.jsonl には残る"
+  },
+  {
+   "dialog_id": "P4_shade_temporary/L3_two_trees/history_llm/t0",
+   "run": "dev-C-scope3-sol-1",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:17:22.579728+00:00",
+   "last_event": "2026-11-25T09:17:51.948075+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 3,
+    "interpretation_completed": 3,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "episode_marked_temporary": 1,
+    "candidates_generated": 2,
+    "proposal_presented": 2,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 11,
+   "api_errors": [],
+   "cost_usd": 0.056754,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P4_shade_temporary/L3_two_trees/no_preference/t0",
+   "run": "dev-C-scope3-sol-1",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:16:47.794785+00:00",
+   "last_event": "2026-11-25T09:17:19.618179+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 4,
+    "interpretation_completed": 4,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "episode_marked_temporary": 1,
+    "candidates_generated": 3,
+    "proposal_presented": 3,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 11,
+   "api_errors": [],
+   "cost_usd": 0.057988,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P4_shade_temporary/L3_two_trees/explicit_state@explicit_direct_state/t0",
+   "run": "dev-C-scope3-sol-2",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:22:48.209533+00:00",
+   "last_event": "2026-11-25T09:23:14.907675+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 3,
+    "interpretation_completed": 3,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "episode_marked_temporary": 1,
+    "candidates_generated": 2,
+    "proposal_presented": 2,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 9,
+   "api_errors": [],
+   "cost_usd": 0.042186,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P4_shade_temporary/L3_two_trees/explicit_state@explicit_retained_delta/t0",
+   "run": "dev-C-scope3-sol-2",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:22:12.541191+00:00",
+   "last_event": "2026-11-25T09:22:44.901288+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 4,
+    "interpretation_completed": 4,
+    "episode_opened": 2,
+    "evidence_recorded": 2,
+    "state_updated_by_evidence": 2,
+    "episode_marked_temporary": 1,
+    "candidates_generated": 3,
+    "proposal_presented": 3,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2,
+    "task_state_updated_by_evidence": 1
+   },
+   "api_calls": 11,
+   "api_errors": [],
+   "cost_usd": 0.056384,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P1_shade_reader/L3_two_trees/explicit_state@explicit_direct_state/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:25:05.520599+00:00",
+   "last_event": "2026-11-25T09:26:02.745251+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 7,
+    "interpretation_completed": 7,
+    "episode_opened": 2,
+    "evidence_recorded": 3,
+    "state_updated_by_evidence": 3,
+    "candidates_generated": 7,
+    "proposal_presented": 7,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 17,
+   "api_errors": [],
+   "cost_usd": 0.113312,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P1_shade_reader/L3_two_trees/explicit_state@explicit_retained_delta/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:24:16.421662+00:00",
+   "last_event": "2026-11-25T09:25:02.550076+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 6,
+    "interpretation_completed": 6,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "candidates_generated": 6,
+    "proposal_presented": 6,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 15,
+   "api_errors": [],
+   "cost_usd": 0.09206,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P1_shade_reader/L3_two_trees/history_llm/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:23:48.513814+00:00",
+   "last_event": "2026-11-25T09:24:13.785141+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 2,
+    "interpretation_completed": 2,
+    "episode_opened": 2,
+    "evidence_recorded": 1,
+    "state_updated_by_evidence": 1,
+    "candidates_generated": 2,
+    "proposal_presented": 2,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 9,
+   "api_errors": [],
+   "cost_usd": 0.050716,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P1_shade_reader/L3_two_trees/no_preference/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:23:18.128598+00:00",
+   "last_event": "2026-11-25T09:23:44.236207+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 3,
+    "interpretation_completed": 3,
+    "episode_opened": 2,
+    "evidence_recorded": 2,
+    "state_updated_by_evidence": 2,
+    "candidates_generated": 3,
+    "proposal_presented": 3,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 9,
+   "api_errors": [],
+   "cost_usd": 0.045368,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P5_implicit_shade/L3_two_trees/explicit_state@explicit_direct_state/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:27:44.950631+00:00",
+   "last_event": "2026-11-25T09:28:18.036396+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 4,
+    "interpretation_completed": 4,
+    "episode_opened": 2,
+    "candidates_generated": 4,
+    "proposal_presented": 4,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 11,
+   "api_errors": [],
+   "cost_usd": 0.058768,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P5_implicit_shade/L3_two_trees/explicit_state@explicit_retained_delta/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:27:12.017930+00:00",
+   "last_event": "2026-11-25T09:27:41.956214+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 4,
+    "interpretation_completed": 4,
+    "episode_opened": 2,
+    "candidates_generated": 4,
+    "proposal_presented": 4,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 11,
+   "api_errors": [],
+   "cost_usd": 0.05576,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P5_implicit_shade/L3_two_trees/history_llm/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:26:38.110520+00:00",
+   "last_event": "2026-11-25T09:27:09.332152+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 3,
+    "interpretation_completed": 3,
+    "episode_opened": 2,
+    "candidates_generated": 3,
+    "proposal_presented": 3,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 12,
+   "api_errors": [],
+   "cost_usd": 0.070374,
+   "reserved_usd": 0
+  },
+  {
+   "dialog_id": "P5_implicit_shade/L3_two_trees/no_preference/t0",
+   "run": "dev-C-scope3-sol-3",
+   "status": "完了",
+   "in_comparison": true,
+   "in_transcripts_jsonl": true,
+   "config_hash_without_budget": "06595bad051230c9",
+   "started": "2026-11-25T09:26:05.921336+00:00",
+   "last_event": "2026-11-25T09:26:35.233740+00:00",
+   "events": {
+    "session_started": 1,
+    "utterance_received": 4,
+    "interpretation_completed": 4,
+    "episode_opened": 2,
+    "candidates_generated": 4,
+    "proposal_presented": 4,
+    "feedback_received": 2,
+    "episode_closed": 2,
+    "scene_committed": 2,
+    "learning_updated": 2
+   },
+   "api_calls": 11,
+   "api_errors": [],
+   "cost_usd": 0.056572,
+   "reserved_usd": 0
+  }
+ ]
+}

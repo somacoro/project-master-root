@@ -1,0 +1,46 @@
+{
+  "run_id": "eval-nl-evaluation",
+  "split": "evaluation",
+  "track": "nl",
+  "repeats": 1,
+  "profile": "evaluation_sol",
+  "mock_history": false,
+  "trials": 20,
+  "config_version": "mvp-2026-11-21-v7+evaluation_sol",
+  "models": {
+    "interpreter": "gpt-6.2-sol",
+    "history_selector": "gpt-6.2-sol",
+    "persona_user": "gpt-6.2-sol"
+  },
+  "prompt_versions": {
+    "interpreter": "interp-prompt-v2",
+    "history_selector": "hist-select-v1"
+  },
+  "generation": {
+    "interpreter": {
+      "reasoning_effort": "low",
+      "max_completion_tokens": 2000
+    },
+    "history_selector": {
+      "reasoning_effort": "low",
+      "max_completion_tokens": 2000
+    },
+    "persona_user": {
+      "reasoning_effort": "low",
+      "max_completion_tokens": 2500
+    }
+  },
+  "observation_note": "履歴LLMへは観察可能な対話（利用者発話・中立の提案説明・採否）と候補の特徴値・移動量・木までの距離。画像なし。",
+  "api": {
+    "calls": 96,
+    "errors": 0,
+    "cost_usd": 0.425672,
+    "by_role": {
+      "interpreter": 0.253118,
+      "history_selector": 0.172554
+    },
+    "prompt_tokens": 172041,
+    "completion_tokens": 8159
+  },
+  "command": "analysis/b_llm_comparison.py --profile evaluation_sol --split evaluation --track nl --repeats 1 --profiles shade,avoid_shade,center --scenarios S_rel,S_corr,S_change --run-id eval-nl-evaluation"
+}

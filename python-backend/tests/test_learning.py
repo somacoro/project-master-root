@@ -138,7 +138,7 @@ class PlannerTest(unittest.TestCase):
         self.assertLessEqual(dist(best, "bench-001", "tree-001"), dist(self.s, "bench-001", "tree-001") - 1.0 + 1e-6)
         for oid in ("tree-001", "bench-002", "stall-001"):
             self.assertEqual(obj(best, oid), obj(self.s, oid))
-        self.assertLessEqual(stats["generated"], CFG["planner"]["candidate_limit"])
+        self.assertLessEqual(stats["feasible"], CFG["planner"]["candidate_limit"])     # v12 の generated は調べた位置の数
         # 重み0では最小変更（直線的に1m）
         self.assertAlmostEqual(ranked[0]["moved_m"], 1.0, places=6)
 
@@ -224,6 +224,14 @@ class SessionLearningTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def use_v9(self):
+        """旧保持規則（配置評価を一般の重みへ学習）を凍結 v9 で確認する。scope_v3 は tests/test_scope_v3.py。"""
+        from plaza_backend.config import BACKEND_ROOT, load_config
+        cfg = load_config(BACKEND_ROOT / "config" / "frozen" / "config_v9_2026-11-25.json")
+        self.svc = SessionService(cfg, self.tmp.name + "/v9")
+        self.sid = self.svc.create_session(json.loads(EXAMPLE.read_text(encoding="utf-8")),
+                                           learner_id="explicit_retained_delta")["session_id"]
+
     def rev(self):
         return self.svc.state(self.sid)["scene"]["scene_revision"]
 
@@ -303,6 +311,7 @@ class SessionLearningTest(unittest.TestCase):
         self.assertEqual(a["learning_audit"]["used_evidence_ids"], ["ev001"])
 
     def test_t20_placement_evaluation_scope(self):
+        self.use_v9()
         r0 = self.say("この配置は木から遠すぎる")
         self.assertEqual(r0["status"], "knowledge_recorded")
         self.assertTrue(self.zero())
@@ -323,6 +332,7 @@ class SessionLearningTest(unittest.TestCase):
         self.assertFalse(a["learning_audit"]["updated"])
 
     def test_unsupported_feature_evidence_is_kept_not_used(self):
+        self.use_v9()
         r = self.say("この配置は露店が多すぎる")
         self.assertEqual(r["status"], "knowledge_recorded")
         a = self.fb(self.say("このベンチを動かして", ["bench-001"]))
@@ -378,6 +388,7 @@ class SessionLearningTest(unittest.TestCase):
         self.assertEqual(none["weights_used"]["shade_proximity"], 0)
 
     def test_placement_evaluation_needs_related_operation(self):
+        self.use_v9()
         # 修正前は「同episodeなら関連」としていたため、行き先未指定の移動でも中央余白を学習していた
         self.say("この配置は中央が狭い")
         a = self.fb(self.say("このベンチを動かして", ["bench-001"]))

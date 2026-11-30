@@ -1,0 +1,371 @@
+{
+ "version": "distance-utterances-v1",
+ "status": "下書き（Claude 作成）。ラベルは研究者の下書きで、人の意図の正解ではない。eval は実LLM の診断で1回だけ使い、見た後は開発用とする",
+ "context_note": "pending=True は提示中の案がある場面。scope_answer の項目は保留中の確認がある場面（distance_question あり）",
+ "items": [
+  {
+   "id": "d01",
+   "split": "dev",
+   "utterance": "木に近すぎる",
+   "pending": true,
+   "expected": {
+    "distance_kind": "too_close",
+    "scope": "unknown",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "d02",
+   "split": "dev",
+   "utterance": "木から遠すぎる",
+   "pending": true,
+   "expected": {
+    "distance_kind": "too_far",
+    "scope": "unknown",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "d03",
+   "split": "dev",
+   "utterance": "この距離ならよい",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "unknown",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "d04",
+   "split": "dev",
+   "utterance": "このベンチだけ、この距離ならよい",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "this_object",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "d05",
+   "split": "dev",
+   "utterance": "普段からこのくらいがいい",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "general",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "d06",
+   "split": "dev",
+   "utterance": "木の近くは好きだが、幹には近すぎない方がいい",
+   "pending": true,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "否定・条件。近すぎの評価ではない"
+  },
+  {
+   "id": "d07",
+   "split": "dev",
+   "utterance": "もう少し右へ",
+   "pending": true,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "移動だけ"
+  },
+  {
+   "id": "d08",
+   "split": "dev",
+   "utterance": "今回のほかのベンチにも",
+   "pending": false,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": "task",
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "確認への回答（確認あり）"
+  },
+  {
+   "id": "d09",
+   "split": "dev",
+   "utterance": "やっぱりもう少し近づけて",
+   "pending": false,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": true,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "d10",
+   "split": "dev",
+   "utterance": "さっきの評価は取り消して",
+   "pending": true,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": true
+   },
+   "note": ""
+  },
+  {
+   "id": "e01",
+   "split": "eval",
+   "utterance": "ちょっと木に近すぎるかな",
+   "pending": true,
+   "expected": {
+    "distance_kind": "too_close",
+    "scope": "unknown",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e02",
+   "split": "eval",
+   "utterance": "まだ木から遠いですね",
+   "pending": true,
+   "expected": {
+    "distance_kind": "too_far",
+    "scope": "unknown",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e03",
+   "split": "eval",
+   "utterance": "うん、この離れ具合がいい",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "unknown",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e04",
+   "split": "eval",
+   "utterance": "今回の展示では、ほかのベンチもこのくらい木から離してほしい",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "task",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e05",
+   "split": "eval",
+   "utterance": "いつもこのくらいの距離が落ち着く",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "general",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e06",
+   "split": "eval",
+   "utterance": "このベンチは根っこがあるので、これくらい離れていればいい。ほかのベンチは別",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "this_object",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e07",
+   "split": "eval",
+   "utterance": "点検のため今日だけなので、この距離で大丈夫",
+   "pending": true,
+   "expected": {
+    "distance_kind": "acceptable",
+    "scope": "exception",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e08",
+   "split": "eval",
+   "utterance": "木から離して",
+   "pending": true,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "移動の依頼だけ"
+  },
+  {
+   "id": "e09",
+   "split": "eval",
+   "utterance": "採用で",
+   "pending": true,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "採否の言葉。評価ではない"
+  },
+  {
+   "id": "e10",
+   "split": "eval",
+   "utterance": "幹のすぐそばは避けたいけど、木の近くがいい",
+   "pending": true,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "条件。木全般の負の好みにしない"
+  },
+  {
+   "id": "e11",
+   "split": "eval",
+   "utterance": "近すぎる",
+   "pending": false,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "提示案がない（確認なし・評価なし）"
+  },
+  {
+   "id": "e12",
+   "split": "eval",
+   "utterance": "このベンチだけです",
+   "pending": false,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": "this_object",
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "確認への回答（確認あり）"
+  },
+  {
+   "id": "e13",
+   "split": "eval",
+   "utterance": "わからないです",
+   "pending": false,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": "cancel",
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "確認への回答（確認あり）"
+  },
+  {
+   "id": "e14",
+   "split": "eval",
+   "utterance": "やっぱりさっきの続きで、もう少し離して",
+   "pending": false,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": true,
+    "distance_retract": false
+   },
+   "note": ""
+  },
+  {
+   "id": "e15",
+   "split": "eval",
+   "utterance": "さっき言った距離の評価はなかったことにして",
+   "pending": true,
+   "expected": {
+    "distance_kind": null,
+    "scope": null,
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": true
+   },
+   "note": ""
+  },
+  {
+   "id": "e16",
+   "split": "eval",
+   "utterance": "これだと木に近すぎるので、もう少し離して",
+   "pending": true,
+   "expected": {
+    "distance_kind": "too_close",
+    "scope": "unknown",
+    "scope_answer": null,
+    "continues_previous": false,
+    "distance_retract": false
+   },
+   "note": "評価＋訂正"
+  }
+ ]
+}

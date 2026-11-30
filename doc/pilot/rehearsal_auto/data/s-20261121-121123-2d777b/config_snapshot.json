@@ -1,0 +1,397 @@
+{
+  "config": {
+    "config_version": "mvp-2026-11-21-v6+test-history-mock",
+    "status": "provisional",
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8765
+    },
+    "data_dir": "data/sessions",
+    "catalog_path": "config/catalog.json",
+    "features": {
+      "feature_set_version": "partial-shade-central-v1",
+      "note": "6特徴のうち2つだけの部分実装。6特徴完成版とは別のversion。",
+      "definitions": [
+        {
+          "feature_id": "shade_proximity",
+          "name": "木陰近接度",
+          "definition_version": "v1",
+          "calculator_id": "shade_proximity_v1",
+          "description": "各ベンチから最近傍樹木中心までの距離dについてexp(-(d-2.5)^2/(2*1.0^2))を平均。実日射ではない。",
+          "parameters": {
+            "preferred_distance_m": 2.5,
+            "sigma_m": 1.0,
+            "bench_role": "bench",
+            "tree_role": "tree"
+          },
+          "empty_case": "ベンチまたは樹木が0なら0"
+        },
+        {
+          "feature_id": "central_openness",
+          "name": "中央余白度",
+          "definition_version": "v1",
+          "calculator_id": "central_openness_v1",
+          "description": "中央評価領域に中心を持つ最大空虚円の半径rを5mで割りclip。距離は物体footprintと敷地境界まで。",
+          "parameters": {
+            "region_x": [
+              5,
+              15
+            ],
+            "region_z": [
+              2.5,
+              7.5
+            ],
+            "grid_step_m": 0.25,
+            "normalize_m": 5.0
+          },
+          "empty_case": "物体0なら境界だけで計算"
+        }
+      ]
+    },
+    "interpreter": {
+      "id": "mock-rule-v4",
+      "note": "限定規則のモック解釈。自由な自然言語の解釈器ではない。表は暫定。",
+      "step_m": {
+        "small": 1.0,
+        "default": 2.0
+      },
+      "directions": {
+        "右": [
+          1,
+          0
+        ],
+        "左": [
+          -1,
+          0
+        ],
+        "奥": [
+          0,
+          1
+        ],
+        "手前": [
+          0,
+          -1
+        ]
+      },
+      "small_words": [
+        "少し",
+        "ちょっと"
+      ],
+      "approach": {
+        "verbs": [
+          "近づけ",
+          "寄せ"
+        ],
+        "near_markers": [
+          "の近く",
+          "のそば"
+        ],
+        "default": {
+          "min_decrease_m": 1.0
+        },
+        "small": {
+          "min_decrease_m": 0.5,
+          "max_decrease_m": 1.5
+        },
+        "min_center_distance_m": 1.0
+      },
+      "relocate": {
+        "patterns": [
+          "動かして",
+          "移動して",
+          "置き直して",
+          "配置し直して",
+          "場所を変えて",
+          "いい感じに",
+          "良い感じに",
+          "うまく配置",
+          "配置して"
+        ],
+        "relation_id": "relocate_free",
+        "min_move_m": 1.0,
+        "ambiguous_note": "「いい感じに配置して」等は行き先・変更量が一意に決まらない要求（relocate_free）。選択条件（好み利用なし／履歴LLM／明示的選好状態）が自由度を補完する。"
+      },
+      "preference_lexicon": [
+        {
+          "feature_id": "shade_proximity",
+          "keywords": [
+            "木陰",
+            "木の近く",
+            "木のそば",
+            "木から",
+            "木に近すぎ"
+          ],
+          "inverting_phrases": [
+            "離れ",
+            "遠い方",
+            "遠く"
+          ],
+          "inverting_note": "『木から離れて座る方が好き』を木陰近接度-1として扱う近似。特徴は2.5mで最大のため距離の遠近と一致しない場合がある"
+        },
+        {
+          "feature_id": "central_openness",
+          "keywords": [
+            "中央",
+            "真ん中"
+          ]
+        },
+        {
+          "feature_id": "activity",
+          "keywords": [
+            "露店",
+            "賑わい"
+          ]
+        }
+      ],
+      "polarity_words": {
+        "positive": [
+          "好き",
+          "良い",
+          "いい",
+          "欲しい",
+          "広い方",
+          "空けたい",
+          "空いている方",
+          "少なすぎる",
+          "遠すぎる",
+          "狭い"
+        ],
+        "negative": [
+          "嫌い",
+          "嫌だ",
+          "好きじゃない",
+          "好きではない",
+          "良くない",
+          "よくない",
+          "いらない",
+          "多すぎる",
+          "近すぎる",
+          "狭い方",
+          "埋めたい"
+        ]
+      },
+      "current_edit_markers": [
+        "この配置",
+        "今の配置",
+        "この案",
+        "今回の配置"
+      ],
+      "polarity_note": "『遠すぎる(木から)』『狭い(中央が)』は性質を強めたい=+1、『多すぎる』『近すぎる』は-1。否定語を先に照合する。",
+      "type_aliases": {
+        "tree": [
+          "木",
+          "樹木",
+          "ツリー"
+        ],
+        "bench": [
+          "ベンチ"
+        ],
+        "stall": [
+          "露店",
+          "屋台",
+          "売店"
+        ]
+      },
+      "notation_variants": {
+        "露天": "露店",
+        "近付け": "近づけ",
+        "ちかづけ": "近づけ"
+      },
+      "notation_note": "表記揺れは正規化して応答に明示する（例: 露天→露店、近付け→近づけ）。",
+      "retreat": {
+        "verbs": [
+          "離して",
+          "遠ざけて"
+        ],
+        "default": {
+          "min_increase_m": 1.0,
+          "max_increase_m": 6.0
+        },
+        "small": {
+          "min_increase_m": 0.5,
+          "max_increase_m": 1.5
+        }
+      },
+      "clear_center": {
+        "patterns": [
+          "中央を空けて",
+          "中央から外して",
+          "中央から離して",
+          "真ん中を空けて",
+          "中央を広げて"
+        ],
+        "achievement": "対象のfootprintが中央評価領域（central_opennessのregion）と重ならない",
+        "note": "移動方向ではなく、領域との関係で達成を判定する"
+      },
+      "uninterpreted_qualifiers": [
+        "一時的",
+        "今だけ",
+        "今日は",
+        "しばらく",
+        "とりあえず"
+      ],
+      "preview_correction": {
+        "more_words": [
+          "もう少し",
+          "もっと",
+          "さらに"
+        ],
+        "too_close": [
+          "近すぎ"
+        ],
+        "too_far": [
+          "遠すぎ"
+        ],
+        "rule": "プレビュー中のみ。対象・参照物は直前の提案から引き継ぎ、直前の提案配置を基準に計画する。量は「少し」の対応表。近すぎ/遠すぎの節は距離訂正として扱い、好みの根拠にしない。",
+        "requirement_inheritance": "同方向の訂正は元の必須条件を満たしたまま。逆方向の訂正は元の条件を明示的に置換したものとして記録（requirement_replaced）。幾何制約は常に必須。"
+      },
+      "withdraw": {
+        "patterns": [
+          "やっぱりやめて",
+          "取り消して",
+          "元に戻して",
+          "キャンセルして"
+        ],
+        "rule": "プレビュー中のみ。提案を撤回（却下と同じく確定配置・重みは不変、episodeを閉じる）"
+      }
+    },
+    "planner": {
+      "candidate_limit": 64,
+      "seed": 42,
+      "change_cost_weight": 0.1,
+      "approach_ring": {
+        "radius_step_m": 0.5,
+        "angles": 16
+      },
+      "relocate_grid": {
+        "step_m": 2.0,
+        "offset_m": 1.0
+      },
+      "note": "λ=0.1・候補上限64は05/examplesの暫定値。"
+    },
+    "learner": {
+      "id": "explicit_retained_delta",
+      "available": [
+        "no_update",
+        "no_separation",
+        "explicit_retained_delta",
+        "explicit_net_delta"
+      ],
+      "shadow_all": true,
+      "eta": 0.3,
+      "norm_cap": 1.0,
+      "direction_guard": true,
+      "retained_evidence": {
+        "general_lifetime": "session",
+        "general_replacement": "newest_same_feature",
+        "current_edit_lifetime": "episode",
+        "uncertain_scope": "episode",
+        "reuse_policy": "once_per_committed_episode",
+        "relatedness": "relation_feature_map_all_scopes",
+        "relation_feature_map": {
+          "approach:bench->tree": [
+            "shade_proximity"
+          ],
+          "move_direction": [],
+          "relocate_free": [],
+          "retreat:bench->tree": [
+            "shade_proximity"
+          ],
+          "clear_center:bench": [
+            "central_openness"
+          ],
+          "clear_center:stall": [
+            "central_openness"
+          ],
+          "clear_center:tree": [
+            "central_openness"
+          ]
+        },
+        "status": "provisional_unconfirmed (12の暫定案をそのまま設定化)",
+        "relatedness_note": "根拠は scope を問わず、要求関係（対象種類→参照種類）が表で特徴に対応する場合だけ関連とする。特徴差分の符号・大きさでは関連を判定しない（direction_guard は関連判定の後の別処理）。表に無い関係は無関連。"
+      },
+      "net_delta_note": "explicit_net_delta は比較用（案A）。既定は explicit_retained_delta のまま。"
+    },
+    "llm": {
+      "provider": null,
+      "model": null,
+      "api_key_env": "OPENAI_API_KEY",
+      "mock_enabled": true,
+      "max_retries": 2,
+      "max_calls": null,
+      "temperature": 0,
+      "timeout_seconds": 20,
+      "prompt_version": "interp-prompt-v1",
+      "note": "provider(openai_chat)/model/max_calls がすべて設定されるまで実APIを呼ばずモック解釈のみ。現在は未接続。"
+    },
+    "selection": {
+      "default_condition": "explicit_state",
+      "conditions": [
+        "no_preference",
+        "history_llm",
+        "explicit_state"
+      ],
+      "note": "explicit_state の learner は learner.id（既定 explicit_retained_delta、暫定）。no_preference は過去の好みを候補選択に使わない（現在の指示の理解に必要な文脈は共通処理で使う）。"
+    },
+    "history_llm": {
+      "provider": "mock_first",
+      "model": "mock",
+      "api_key_env": "OPENAI_API_KEY",
+      "max_calls": null,
+      "max_retries": 1,
+      "timeout_seconds": 30,
+      "temperature": 0,
+      "prompt_version": "hist-select-v1",
+      "history_max_turns": 30,
+      "allow_mock": true,
+      "note": "テスト・デモ専用。履歴LLM条件の画面経路確認用のモック（先頭候補を返す）。評価対象外。"
+    }
+  },
+  "catalog": {
+    "catalog_version": "basic-three-v1",
+    "types": {
+      "tree": {
+        "display_name": "樹木",
+        "dimensions_m": {
+          "x": 1.0,
+          "y": 5.0,
+          "z": 1.0
+        },
+        "movable": true,
+        "rotatable": true,
+        "roles": [
+          "tree",
+          "obstacle"
+        ]
+      },
+      "bench": {
+        "display_name": "ベンチ",
+        "dimensions_m": {
+          "x": 2.0,
+          "y": 1.0,
+          "z": 0.8
+        },
+        "movable": true,
+        "rotatable": true,
+        "roles": [
+          "bench",
+          "obstacle"
+        ]
+      },
+      "stall": {
+        "display_name": "露店",
+        "dimensions_m": {
+          "x": 2.0,
+          "y": 2.5,
+          "z": 2.0
+        },
+        "movable": true,
+        "rotatable": true,
+        "roles": [
+          "stall",
+          "obstacle"
+        ]
+      }
+    }
+  }
+}

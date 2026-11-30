@@ -1,5 +1,21 @@
 # システム構成（暫定実装案）
 
+## 距離選好研究への追加境界（2026-11-28 計画。2026-12-01 時点で `plaza_backend/distance_pref.py`・`distance_lang.py`・session の distance_* 条件として実装）
+
+[13](13_distance_preference_handoff_2026-11-28.md)を現在の引き継ぎとする。既存の候補生成・幾何検査・プレビュー・通信復旧を再利用し、新方式を別IDで追加する。
+
+| 境界 | 新たな責務 |
+|---|---|
+| LanguageInterpreter | 明示的距離評価、評価した案、対象・参照、範囲・例外を構造化。距離・更新式・座標を推測しない |
+| EvidenceStore / RequestFamilyTracker | 提示案と根拠の対応、同じ未達要求の系列、撤回・置換・失効を保持 |
+| DistancePreferenceEstimator | 有効な証拠から受容領域の不確実性を再構成。旧weights更新とは別の差し替え境界 |
+| ApplicabilityResolver | 今回の対象・課題・一般・例外を判定し、候補ごとに使える証拠を選ぶ |
+| ScopeQuestionManager | 保留質問と根拠、回答、無回答・取消・期限を管理 |
+| CandidateRanker | 共通候補へ距離評価と変更コストを適用。必須指示・幾何は学習した好みより優先 |
+| ResearchLogger / ExperimentRunner | 推定・適用範囲・候補被覆・確認負担を記録し、評価専用の真値を編集処理へ渡さない |
+
+責務の境界案であり、クラス数・ファイル名を固定するものではない。更新は `有効な証拠 + 設定 → 推定 + 監査` として再生可能にし、オンラインと復元を一致させる。[距離選好仕様](research/distance_preference_spec_2026-11-28.md)を参照する。
+
 ## モジュール
 | モジュール | 責務 |
 |---|---|

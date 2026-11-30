@@ -4,10 +4,11 @@ import os
 
 load_dotenv(override=True)
 
-print("API KEY exists:", bool(os.environ.get("OPENAI_API_KEY")))
+
 client = OpenAI(
     api_key=os.environ["OPENAI_API_KEY"]
 )
+print("API KEY exists:", bool(os.environ.get("OPENAI_API_KEY")))
 
 response = client.chat.completions.create(
     model="gpt-6-luna",

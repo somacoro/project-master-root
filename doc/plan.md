@@ -1,4 +1,17 @@
-# 実装方針とチェックリスト（2026-11-17 セッション）
+# 実装方針とチェックリスト
+
+## 最新の再開点（2026-11-28）
+
+利用者は、訂正系列から得た距離の受容証拠を対象・課題範囲と結び付け、後続提案への適合と誤転用の抑制を検証する方針を承認した。入口は[13](13_distance_preference_handoff_2026-11-28.md)、詳細は[新仕様](research/distance_preference_spec_2026-11-28.md)と[新評価計画](research/distance_preference_eval_2026-11-28.md)。**今回は文書更新のみ。新方式は未実装・未検証。**
+
+- 完了済みの出発点: 旧D1構造化120試行・自然言語30試行・D2の60対話、v12のUnity手動1〜19。新方式の結果ではない。
+- 次: 旧コード・結果の再現経路を保持 → 提示案への距離証拠と要求系列 → 適用範囲・撤回と再構成 → 固定・数理比較 → 自然言語・Unity接続 → 独立評価の準備。
+- 第一案を主軸、第三案を基盤とする。第二案の候補影響による質問、理由のない反復操作だけの学習、6特徴・全操作は同時に完成させない。
+- 普通の採用は距離受容ではない。新方式は未採用案への明示的距離評価も証拠にできる。旧「採用時だけ更新」を新方式へ流用しない。
+- 新しいAPI予算は未承認。閉じた残額を流用せず、`PLAZA_API_DISABLED=1`で実装・無料検証を進める。実通信前に具体的な規模・見積り・上限をまとめる。
+- 人の比較実験への移行は、非人間実験の結果と事前の判定に基づいて判断する。人の実験資料の準備だけで完了とはしない。
+
+以下は各日付時点の実装・実験の履歴。旧「今回」「次回」「未実装」「未実行」は、その日付の記録として読む。
 
 ## 今回の目標
 Unity と Python で「シーン取得 → モックの構造化移動指示 → プレビュー → 採用／却下 → 確定状態の保存」を一巡させる。対象はベンチ1個の移動。LLM接続・選好学習・6特徴は今回の範囲外。
@@ -237,3 +250,175 @@ Unity で「木陰が好き」→記録のみ → 関連するベンチ移動を
 5. 指摘2(c): Play し直し、明示のみで開始 →「木陰が好き」→ 中央のベンチ選択 →「少し左へ動かして」→採用。特徴値で木陰近接度が増えていても、使用中の重みは0、「ev001 shade_proximity → unrelated: 要求関係 move_direction の対応特徴は [なし]…」。灰色の比較専用「分離なし」だけが動く。「少し右へ」でも同じ。
 6. 指摘3: Play し直し、「学習なし」で開始 →「木陰が好き」→ 中央のベンチ「このベンチを木へ近づけて」→採用。上段「このセッションの学習方式: 学習なし」、使用中の重みは0、比較専用（灰色）の2方式だけ更新。右上のベンチを選び「このベンチを動かして」→ ゴーストは左へ2m（13,7）。「使用重み=no_update」表示。
 7. 指摘1: 中央のベンチを選び「露天へ近づけて」→ 露店へ近づく案と「表記揺れを補正: 露天→露店」。「噴水へ近づけて」→［未対応の参照物］。「持ち上げて」→［未対応の操作］。選択を外して（空所をクリック）「露店へ近づけて」→［対象を特定できない］。露店を選んで「ベンチへ近づけて」→ 露店がベンチへ近づく案。
+
+---
+
+# 2026-11-19 セッション4: 学習方式の評価と限界の整理
+
+## 実装
+- 解釈器 `mock-rule-v3`（config `mvp-2026-11-19-v4`）
+  - 「〜から離して／遠ざけて」= `retreat:<対象>-><参照>`（中心距離を1.0〜6.0m増やす。少し=0.5〜1.5m）。`retreat:bench->tree` ↔ 木陰近接度。
+  - 「木から離れて座る方が好き」等: 好みの語句に反転語（離れ／遠い方／遠く）があれば極性を反転（木陰近接度 −1）。**近似**: 特徴は2.5mで最大で、距離の遠近と一致しない。
+  - 「一時的」「今日は」「今だけ」「しばらく」「とりあえず」は**未解釈**として応答・画面に明示（処理は通常どおり）。
+  - 「中央を空けて／中央から外して／中央から離して」= `clear_center:<種類>` ↔ 中央余白度。**達成判定は対象footprintが中央評価領域（x[5,15]×z[2.5,7.5]）と重ならないこと**。移動方向や特徴値では判定しない。既に領域外なら `already_satisfied`。
+- 学習入力に対象の最寄り樹木までの距離（採用前後）を記録。
+- 比較ランナー `python3 -m plaza_backend.experiment` → `doc/experiments/learner_comparison/`（CSV・SVG・README）。
+
+## 確認
+- Python: **78/78 OK**（追加 `tests/test_retreat_center.py` 10件: 好み変更の極性、離す操作の距離条件、guard on で一時的離脱を除外、明言後の離す操作で減少、未解釈語の明示、中央を空けての領域判定・既に達成・関連学習・方向だけでは無関連、ランナー出力と主要な判定）
+- Unity PlayMode（実サーバ v4、複製プロジェクト）: **6/6 Passed**、Editor スモーク PASS。新しい操作（離す・中央を空けて）の Unity 上の手動確認・PlayMode テストは**未実施**（Python 側のみ確認）。
+
+## 比較結果と方式の限界
+[experiments/learner_comparison/README.md](experiments/learner_comparison/README.md) を参照。要点:
+- 明示のみは、好みなしの局所編集・付随変化で誤学習しない一方、関連編集が無いと保存した好みを学習できない（S3, S8）。
+- 「一時的に離す」と「黙って好みが変わった」は同じ記録になり、どの方式も区別できない。区別できるのは利用者が好みの変更を明言した場合だけ。「一時的」という語は未解釈。
+- 好み変更を明言しても、1回の反対操作は以前の加算を打ち消すだけで、重みは負にならない（Δfが対称なため）。
+- 木陰近接度は2.5mで最大のため、近い配置（1.5m）では離すと増え、近づけると減る。guard off はこの場合に根拠と逆向きの誤学習をする。guard on は除外するが、その場合は学習しない。
+- 理想ラベルは人手の仮定。後続提案（B）・人の評価は含まない。
+
+## 再現手順
+```
+cd python-backend
+python3 -m unittest discover -s tests -t .
+python3 -m plaza_backend.experiment          # doc/experiments/learner_comparison を再生成
+```
+Unity での確認（サーバ再起動が必要。8765 の既存プロセスは旧コード）:
+1. `python3 run_server.py` を起動し直し、`curl -s localhost:8765/health` で `mock-rule-v3` を確認。
+2. 明示のみで開始 →「木陰が好き」→ 中央のベンチ「このベンチを木へ近づけて」採用 →「このベンチを木から離して」採用 → 研究者パネルで ev001 が `excluded_by_direction_guard`、使用中の重みは維持。
+3. 続けて「やっぱり木から離れて座る方が好き」→ ev002（木陰 −）active、ev001 superseded → もう一度「このベンチを木から離して」採用 → ev002 used、重み減少。
+4. 新しいセッションで「中央の余白が好き」→ 中央のベンチ「このベンチで中央を空けて」採用 → 中央余白度の重みが増加、ev001 used（要求関係 clear_center:bench）。
+5. 「今日は一時的に木から離して」→ 状態欄に「未解釈の語」。
+
+## 次に行う作業
+- 上記 Unity 手順の手動確認と、離す・中央を空けての PlayMode テスト追加。
+- 「一時的」等の扱い（記録のみ／学習除外）の仕様を利用者と決める。
+- 好み変更の明言時に重みをどう扱うか（打ち消しのみで良いか、明言自体で置換するか）を決める。
+- 木陰近接度の非単調性に対し、関係（距離）と特徴を分けた学習対象の検討。
+- B評価（学習した重みでの後続提案）を同じシナリオで追加。
+
+
+---
+
+# 2026-11-21 研究設計の整理（方式は変更なし）
+- 研究設計メモ: [research_design_memo_2026-11-21.md](research_design_memo_2026-11-21.md)（問題の再現、学習対象の整理、対策案の比較と推奨、関連研究、指導教員への確認事項）
+- 再現データ: [research/repro_2026-11-21/](research/repro_2026-11-21/)（`cd python-backend && python3 analysis/repro_learning_issues.py` で再生成。分析専用スクリプトで方式は変更しない）
+- 要点: direction_guard による往復での重み増幅（R1: 同じ配置へ戻る3往復で w が4倍）と、一時的要求との非区別（R2）、2.5m最大の特徴による「近づけても Δf=0」「近すぎからの戻しで重み増加」（R3）を再現。重要度と望ましい距離の混同は一部再現、利用者の意図は未観測。
+- 推奨（承認前）: 案A（関連episodeの Δf を根拠ごとに符号付き累積し、guard を正味に適用）。望ましい距離の推定（案B）は限界・将来課題。学習対象を変える実装は承認後に行う。
+- 既存の方式・設定・実験結果（experiments/learner_comparison）は変更していない。
+
+
+---
+
+# 2026-11-21 案A（explicit_net_delta）の実装と比較（暫定研究計画として進行）
+- 仕様と事前登録（実装・比較の前に記述）: [research/net_delta_spec_and_prereg_2026-11-21.md](research/net_delta_spec_and_prereg_2026-11-21.md)
+- 比較結果: [experiments/net_delta_comparison/README.md](experiments/net_delta_comparison/README.md)
+- 研究設計メモ（事実／仮説／確認事項を区別、関連研究3本の本文確認）: [research_design_memo_2026-11-21.md](research_design_memo_2026-11-21.md)
+
+## 実装
+- `python-backend/plaza_backend/learners.py`: `ExplicitNetDelta`（`explicit_net_delta`）。学習器共通の入口 `step(weights, inp, state)` を追加（状態を持たない既存方式は state を素通し。既存の更新式は不変）。
+- `session.py`: 学習器の状態を preference_state に保存。`replay` は状態つきで再生。
+- config `mvp-2026-11-21-v5`: `available` に explicit_net_delta を追加（既定 id は explicit_retained_delta のまま）。比較用の影の学習器としても常に計算される。
+- Unity: 学習方式の選択に「明示・正味(案A)」を追加、例文に「このベンチを木から離して」。
+- 分析: `python-backend/analysis/compare_net_delta.py`（事前登録の判定を自動計算）。
+
+## 確認
+- Python 89/89、Unity PlayMode 7/7（案Aの往復デモ: 使用中 0.0837、比較専用の既定 0.1674）、Editor スモーク PASS。
+- 事前登録: P1・P2・N1・N2・N3 PASS、N4 FAIL（一時的離脱を含む1往復で案Aが学習なしと同じ後続提案になる5件）。基準は変更していない。
+
+## 解決した問題 / 残った問題
+- 解決（この記録・設定で確認）: 同じ配置へ戻る往復による重みの増幅。
+- 残った問題: 一時的離脱と好み変化の区別、近すぎる位置からの訂正（望ましい距離）、好み変更時に旧根拠の寄与が残ること、木陰近接度の非単調性。往復の過大計上は今回の条件では後続提案を変えなかった。
+- 未決（教授相談事項）: 案Bの扱い、利用者実験、新規性の範囲、主方式をどれにするか。
+
+## Unity での確認手順（手動、未実施）
+1. `cd python-backend && python3 run_server.py`（8765 の旧プロセスは停止してから。`curl -s localhost:8765/health` で `mvp-2026-11-21-v5`）。
+2. Play →「次に開始するセッションの学習方式」で「明示・正味(案A)」→ セッション開始。
+3. 中央のベンチを選択 →「木陰が好き」→「このベンチを木へ近づけて」採用 →「このベンチを木から離して」採用 →「このベンチを木へ近づけて」採用。
+4. 研究者パネル: 使用中の重み（木陰近接度）は1回目の採用後と同じ +0.0837、灰色の比較専用「明示のみ」は +0.1674。直近の学習に `accumulated: S=…` が表示される。
+
+
+---
+
+# 2026-11-21 研究目的の検証に向けた一巡（段階1〜6）
+実験計画・各段階の記録: [experiment_plan_2026-11-21.md](experiment_plan_2026-11-21.md)（このファイルが段階ごとの再開点）
+
+| 段階 | 状態 | 記録 |
+|---|---|---|
+| 1 現在地と範囲 | 完了 | 実験範囲＝2特徴・移動のみ。初期仕様（6特徴・回転/追加/削除）との差を明記 |
+| 2 自然言語編集と訂正 | 完了 | プレビュー基準の訂正、撤回、混合発話の区別、曖昧配置要求（mock-rule-v4, config v6） |
+| 3 3条件の共通候補比較 | 完了（履歴LLMは偽transport・モックのみ） | selectors.py、candidate_set_id、失敗系 |
+| 4 自動比較 | 完了（履歴LLM not_run） | [experiments/b_comparison](experiments/b_comparison/README.md)、事前登録 [research/b_comparison_prereg_2026-11-21.md](research/b_comparison_prereg_2026-11-21.md) |
+| 5 Unity 一巡 | 完了（自動）・手動未 | 条件選択、リセット、利用者モード、PlayMode 9/9 |
+| 6 予備実験の準備 | 準備完了・未実施 | [pilot/README.md](pilot/README.md) |
+
+## Unity 起動・デモ手順（手動確認は未実施）
+1. 8765 の既存サーバ（11/21 08:14 起動、config v4 の旧コード）を停止し、`cd python-backend && python3 run_server.py`。`curl -s localhost:8765/health` で `mvp-2026-11-21-v6`。
+   - 履歴LLMの画面経路だけ確認する場合: `python3 run_server.py --config config/test_history_mock.json`（先頭候補を返すモック。評価に使わない）。
+2. Editor で PlazaMVP を Play。研究者モードで条件（好み利用なし／履歴LLM／明示的選好状態）を選び「初期配置に戻して新規セッション開始」。
+3. 「木陰が好き」→ 中央のベンチを選択「このベンチを木へ近づけて」→ 採用 → 右上のベンチを選択「このベンチをいい感じに配置して」→ プレビュー →「もう少し木から離して」→「やっぱりやめて」または採用。
+4. 条件を変えて 2〜3 を繰り返し、提案の違いを確認。研究者パネル: 使用中（明示的選好状態のみ）と比較専用の重み、根拠の判定と理由、候補集合ID。
+5. 利用者モード: チェックを入れて開始すると研究者情報・条件名が隠れる。課題IDに T1〜T3 を入れると課題の配置とカードが表示される。
+
+
+---
+
+# 2026-11-21 人を必要としない比較実験（数理的模擬利用者・ペルソナLLM）
+段階記録・再開点: [experiment_plan_llm_sim_2026-11-21.md](experiment_plan_llm_sim_2026-11-21.md)
+
+| 段階 | 状態 | 主な結果 |
+|---|---|---|
+| 1 実API設定・費用管理 | 完了 | 3役割共通の台帳、呼び出し前の最悪値判定、.env は load_dotenv、temperature=0 は不可 |
+| 2 実LLM解釈 | 完了 | gold test 20/22（Sol）。Unity からの接続確認（Luna）成功。共通処理の不具合3件を修正 |
+| 3 履歴LLMの接続 | 完了 | 共通候補集合から3条件が選ぶ。失敗系テスト |
+| 4 数理的模擬利用者 | 完了 | [experiments/b_llm_comparison](experiments/b_llm_comparison/)。明示 vs 好みなし のみ基準を満たす。履歴LLMは平均最良だが負け25% |
+| 5 ペルソナ利用者 | 完了 | 分離・漏洩防止・停止条件のテスト7件 |
+| 6 ペルソナ対話比較 | 完了（1セル1試行） | [experiments/persona_dialogue](experiments/persona_dialogue/README.md)。履歴LLMが両条件を基準で改善、明示は好みなしと同程度 |
+| 7 整理 | 完了 | 再現手順 [unity_reproduction_2026-11-21.md](unity_reproduction_2026-11-21.md)、pilot 更新 |
+推定費用 $5.35 / 上限 8ドル。Python 128/128、Unity PlayMode 9成功・1スキップ（実LLMテストは別実行で成功）。
+
+---
+
+# 2026-11-25 選好状態が形成されない原因の切り分けと改善（APIなし）
+- 入口: [research/state_formation/README.md](research/state_formation/README.md)、仕様 [research/state_formation_spec_2026-11-25.md](research/state_formation_spec_2026-11-25.md)、次の計画 [research/eval_v2/plan_2026-11-25.md](research/eval_v2/plan_2026-11-25.md)
+- 再開点: (1) ラベル案の人手確認 → (2) 承認後に `analysis/interp_dev_replay.py --run`（抽出の診断、約 $0.3）→ (3) 少数対話 → (4) 未見データで再比較。
+- 実APIを止めて作業する: `export PLAZA_API_DISABLED=1`。テストは `python3 -m unittest discover -s tests`（`python-backend/test.py` は実APIに1回問い合わせるスクリプトでテストではない）。
+
+## 2026-11-25 抽出診断A（実行済み）
+Python 191/191（`python3 -m unittest discover -s tests -p "test_*.py"`）。診断A 86/86、$0.328。再開点: 境界例 [research/state_formation/boundary_examples_v1.md](research/state_formation/boundary_examples_v1.md) の確認 → B の承認（[research/eval_v2/plan_B_2026-11-25.md](research/eval_v2/plan_B_2026-11-25.md)）。
+
+## 2026-11-25 抽出と保持範囲の改善（scope_v3）
+Python 227/227、Unity PlayMode 9成功・1スキップ（実LLM）。実API $1.74（許可 $2.00）。結果 [research/scope_v3/README.md](research/scope_v3/README.md)、D の準備状況 [research/eval_v2/plan_D_2026-11-25.md](research/eval_v2/plan_D_2026-11-25.md)。再開点: 境界例の人手確認 → 例外 episode の候補選択の決定 → D の予算。
+
+## 2026-11-26 本比較D の前の確認（APIなし）
+Python 228/228、Unity PlayMode 12成功・1スキップ（実LLM）、手順の発話 28/28。入口 [research/pre_D/README.md](research/pre_D/README.md)、決定待ち [research/pre_D/decisions_needed.md](research/pre_D/decisions_needed.md)、手動確認 [unity_manual_check_2026-11-26.md](unity_manual_check_2026-11-26.md)、D計画 [research/eval_v2/plan_D_final_2026-11-26.md](research/eval_v2/plan_D_final_2026-11-26.md)、実行マニフェスト [experiments/persona_dialogue/dev-C-manifest.md](experiments/persona_dialogue/dev-C-manifest.md)。
+
+## 2026-11-26 v12（決定1=B, 2=A, 3=B, 4=A）
+実装・無料検証・凍結まで。API 未使用。結果: research/scope_v4/README.md。次: 利用者の予算承認 → D1 → D2。
+
+## 2026-11-26 v12 Unity手動確認の再試験結果
+
+利用者から、Error Pauseを解除して再試験し、[Unity手動確認](unity_manual_check_2026-11-26.md) の1〜19すべてOKと報告された。通常操作14項目と通信断5項目を、利用者申告による確認済みとして記録。補足の `Curl error 52`、`state unknown`、`trial aborted: recover_failed` は故障注入時のログの種類と整合し、ログが残っていること自体を不合格とはしない。初回の記録・再試験の申告・補足ログは手順書に保持した。
+
+コード・設定の変更、API利用、追加テストは行っていない。v12での実LLM確認、本比較Dの追加予算承認、D2のペルソナ本文確認は未完了のまま。次は予算承認後、凍結を照合してD1へ進む。
+
+## 2026-11-26 本比較D1 構造化（実API、凍結 v12-bab1e4a13708）
+120試行・履歴LLM 240回を完了（失敗0、$2.1024、許可 $3.00）。結果 [experiments/D/D1-structured-1/README.md](experiments/D/D1-structured-1/README.md)。直接・履歴LLM は「なし」より gap が小さく、差分はほとんど効かなかった。直接と履歴の差は S_corr と P3型の影響が大きい。D1 の結果から方式の優位は主張しない。予算の承認は閉じた（budget_D.json）。次: D1自然言語・D2 の予算承認、ペルソナ本文の確認。
+
+## 2026-11-26 D1自然言語・抽出評価・D2 試行0（実API）
+D1自然言語 30/30（$0.69）、抽出 gold 33 のうち下書きラベルと28一致（$0.15）、D2 60/60対話（$3.23、技術的失敗0）。Q6 の目的文だけを直し D2 用の凍結 v12D2-590d1f42d533 で実行（旧凍結は保持）。全体の整理と人の実験への提案: [research/D_results_2026-11-26.md](research/D_results_2026-11-26.md)。D2 では一般的な好みの記録が60対話で1件で、効いたのは課題方針と配置評価の経路だった。予算 7.00 のうち 4.11 を使用、残りは使わない。D2 の2回目・調整は未承認。
+
+## 2026-11-28 距離選好研究への引き継ぎを更新
+
+CLAUDE.mdとdocの入口・目的・要件・構成・契約・学習・対話・評価・進捗・決定記録を新方針へ接続した。新たな詳細は13、距離選好仕様、評価計画。旧資料は履歴・比較仕様として残し、採用時更新の旧規則と新しい明示評価による証拠更新を区別した。
+
+この作業ではバックエンド・Unity・設定・旧実験・凍結・予算を変更していない。新方式の実装、関連テスト、無料比較、実API評価はまだ行っていない。Claude Codeへの現在の指示は[11](11_claude_code_start.md)を使用する。
+
+## 2026-11-28 distance_evidence_v1（実装と無料の検証。実APIは未承認・未実行）
+段階0〜5を実施。結果の入口 [research/distance_v1/README.md](research/distance_v1/README.md)。未見の数理比較（2,200系列、事前登録・凍結 dist-math-7983eff07e65）で H1（S−F 受容率 +0.39）と H2（不適切な場面で S−P +0.25、適切な場面で同等）を支持、H3（系列の区別、S−R 0.00）は不支持。範囲が伝わらない場面では S は持ち越さず、当てはまる証拠がない場面では固定区間 F の方が合うことがある。構造化・模擬利用者の結果であり、実LLM・ペルソナ・人での検証は未完了。次: ペルソナ本文と発話ラベルの人手確認 → [実API計画](research/distance_v1/api_plan_2026-11-28.md)（1試行 $9.50／2試行 $18.00 の上限案）の承認。
+
+## 2026-12-01 v1.1 と実API本評価の準備（API なし）
+統合修正（v1.1）、ペルソナ評価ランナーの完成（偽の通信で確認、未承認では拒否）、数理結果の補足と交差依存の感度分析、新しい独立の数理評価（seed 505）、固定用の実API計画（[research/distance_v1/api_plan_2026-12-01.md](research/distance_v1/api_plan_2026-12-01.md)、上限案 1試行 $10.50／2試行 $19.50、未承認）。次: ペルソナ本文・課題文・発話ラベルの人手確認と予算の承認 → 凍結記録 → C0。
+
+## 2026-12-02 実API前の評価手順の固定（API なし）
+今回（段階1）: 課題2の開始配置を確認（seed 101、旧手順は開始が区間内 35〜36/40 で転用の効果と交絡）し、全条件共通の初期配置から始める手順へ改訂。最初の委任要求の固定、試行の採用規則・未実行の扱い、S 対 N の暫定基準・H／M との比較、R3 の整合、C0 検査と C1 の重大誤りを実装・文書化（[research/distance_v1/api_plan_2026-12-02.md](research/distance_v1/api_plan_2026-12-02.md)、上限案 2試行 $20.00／1試行 $11.00、未承認）。偽の通信の 72 対話で全経路を確認（評価対象外）。
+未完了: 段階2（承認後の実LLM・ペルソナ評価と改善・再評価）、段階3＝研究全体の到達目標（人による比較実験）。次: 人の確認（ペルソナ v1.2・評価ラベル v1.2・発話ラベル・同定規則・基準値と試行数）→ 予算の承認 → 凍結 → C0。

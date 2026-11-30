@@ -114,7 +114,7 @@ namespace Plaza.Tests
             app.ProposeStructured(-4, 0);   // x=5 は木(4.5〜5.5)と重なる
             yield return WaitIdle(app);
             Assert.AreEqual("infeasible", app.LastErrorCode);
-            StringAssert.Contains("実行不能", app.StatusText);
+            StringAssert.Contains("条件を満たす案なし", app.StatusText);
             Assert.AreEqual(2, app.CommittedRevision);
             Assert.AreEqual(0, app.GhostCount);
 

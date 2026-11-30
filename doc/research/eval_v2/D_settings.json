@@ -1,0 +1,67 @@
+{
+ "version": "D-settings-v1",
+ "config": "config/frozen/config_v12_2026-11-26.json",
+ "profile": "evaluation_sol",
+ "prompt_version": "interp-prompt-v4",
+ "D1": {
+  "layouts": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6"
+  ],
+  "history_repeats": 2,
+  "nl_layouts": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "history_repeats_nl": 1,
+  "nl_cells": [
+   "shade/S_rel",
+   "shade/S_only",
+   "shade/S_temp",
+   "shade/S_policy",
+   "shade/S_eval",
+   "center/S_rel",
+   "center/S_policy",
+   "center/S_eval",
+   "avoid_shade/S_rel",
+   "avoid_shade/S_change"
+  ]
+ },
+ "D2": {
+  "personas": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q5",
+   "Q6"
+  ],
+  "layouts": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "conditions": [
+   "no_preference",
+   "history_llm",
+   "explicit_state@explicit_retained_delta",
+   "explicit_state@explicit_direct_state"
+  ],
+  "default_learner": "explicit_retained_delta",
+  "max_turns": 10,
+  "block_min_usd": 0.45
+ },
+ "human_checks": {
+  "required_for": [
+   "D2"
+  ],
+  "items": [
+   "personas_v2.json の本文（利用者役に渡す文）"
+  ],
+  "not_required": "境界例・開発ラベルの人手確認は、正解率を言う場合だけ必要（D の開始条件ではない）"
+ }
+}

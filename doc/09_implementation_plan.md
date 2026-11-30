@@ -1,6 +1,21 @@
 # 実装計画と完了条件
 
-更新基準日2026-11-17。利用者申告は全未実装、修論まで残り約1か月（正式締切未確認）。1週間後の2026-11-24をUnity動作と初期比較の報告目標とする。旧10月日程は失効。既存資産を確認し、12の7日計画を優先する。日程は見積もりであり完成保証ではない。
+現在の引き継ぎは[13](13_distance_preference_handoff_2026-11-28.md)。2026-11-28に利用者が距離の受容証拠・適用範囲・要求系列を扱う研究を承認した。新方式は未実装・未検証。直近は実装・無料検証・独立した非人間実験での評価を優先し、人の比較実験への移行は結果から判断する。
+
+以下の初週計画は2026-11-17時点の履歴（当時の申告は全未実装、11/24を報告目標としていた）。当時の日程・状態を現在へ転記せず、6特徴・全操作完成を新研究の着手条件にしない。後段の実装進捗も各日付時点の記録として残す。
+
+## 新距離方式の進捗（2026-11-28）
+
+| 段階 | 状態 | 完了の根拠 |
+|---|---|---|
+| 0 旧結果保存・説明補足 | 未着手 | 旧コードの再現経路、重複集計の別版修正 |
+| 1 距離証拠・要求系列・撤回可能な推定 | 未実装 | 提示案との対応、不確実性、再構成のテスト |
+| 2 適用範囲・確認・候補選択 | 未実装 | 同じ距離でも理由により転用が異なる |
+| 3 固定・数理比較 | 未実行 | 表現改善と範囲・系列の寄与を分離した結果 |
+| 4 自然言語・Unity・ペルソナ経路 | 新方式は未実装 | 確認への回答を含む一連の動作・ログ、手動と自動を区別 |
+| 5 独立評価準備・実API評価 | 未実行・予算未承認 | 評価用データ・数値基準・見積りを固定し、承認範囲で実行 |
+
+下記T05/T06/T18等の「重み不変／採用時1回更新」は旧差分方式。新方式では確定配置・scene_revisionの保持と、明示的距離評価による証拠・推定の更新を分ける。採用だけから距離受容を作らず、同じ要求系列・再送で証拠を水増ししない。[新仕様](research/distance_preference_spec_2026-11-28.md)と[評価計画](research/distance_preference_eval_2026-11-28.md)を参照。
 
 ## 初期版全体の実装段階（7日での全項目完成を保証しない）
 | 段階 | 作業 | 完了条件 |
@@ -105,3 +120,56 @@
 
 ### 2026-11-19 手動確認の指摘への対応
 関連性判定を要求関係の対応表のみに修正（scope問わず）、approach の参照物を種類別名で解決・表記揺れ補正・エラー分類を追加、Unity で使用中／比較専用の重みを分離表示。Python 68/68、Unity PlayMode 6/6（指摘3件の回帰テストを含む）。手動GUI確認は未実施。詳細と再確認手順は plan.md「セッション3」。
+
+### 2026-11-19 学習方式の比較
+T24 拡張: 3配置×9シナリオの共通記録を4方式（guard off は別設定）へ再生し CSV・図を出力（doc/experiments/learner_comparison）。T22 を配置差・非単調性込みで確認。離す操作、好み変更の明言、中央を空けて（Python のみ確認、Unity 手動・PlayMode 未確認）。Python 78/78、Unity PlayMode 6/6。
+
+### 2026-11-21 案A（比較用新方式）
+explicit_net_delta を比較用に追加（既定は不変）。事前登録した判定で P1/P2/N1/N2/N3 PASS、N4 FAIL。Python 89/89、Unity PlayMode 7/7。詳細は plan.md・experiments/net_delta_comparison。
+
+### 2026-11-21 研究目的の検証に向けた一巡
+段階1〜6（experiment_plan_2026-11-21.md）。プレビュー基準の訂正・撤回（T06 の修正の流れを発話で実装）、3条件の共通候補比較、B比較の事前登録と実行（明示的選好状態 vs 好み利用なし。履歴LLMは未実行）、Unity の条件選択・利用者モード、予備実験の準備一式。Python 110/110、Unity PlayMode 9/9。T23 は自動確認のみ（手動・実API未）。反復学習（問いAの一部）は未実装。
+
+### 2026-11-21 人を必要としない比較実験
+実API（gpt-6-luna 接続確認、gpt-6.2-sol 本評価）、費用台帳、実LLM解釈の gold 評価、履歴LLM条件の実行、数理的模擬利用者とペルソナLLM対話による3条件比較。問いBの模擬比較は一巡。問いAの反復方式は未実装（A全体は未検証）。詳細 experiment_plan_llm_sim_2026-11-21.md。
+
+### 2026-11-25 選好状態の形成
+セッション全記録の永続化、分離した指標、復元による段階分析、訂正・接続 v2、一時的要求の除外、explicit_direct_state、固定シナリオ F1〜F16。Python 167/167、Unity PlayMode 9成功・1スキップ（実LLM。成功に数えない）。実API・人手の確認は未実施。
+
+### 2026-11-25 抽出診断A
+実API（Sol）で86発話を1回ずつ解釈し、全記録を保存。未出力 8/15・検証破棄 0・余分 0（下書きラベルとの対応）。Python 191/191。Unity は今回再実行していない（C# の変更なし）。
+
+### 2026-11-25 保持範囲 scope_v3
+general／task_policy の分離、操作の例外、撤回・課題リセット（POST /sessions/{id}/task/reset）、interp-prompt-v3/v4、16対話の開発用確認。固定シナリオ・数理・未見発話・対話を別に報告。反復学習（問いA）は未実装のまま。
+
+### 2026-11-26 本比較D の前の確認
+実行マニフェスト、要件と v10 の照合、例外操作の分析、P1/P5 の整理、Unity の課題終了 UI と不具合修正、D の計画。人手の確認は未実施。
+
+## 2026-11-26 v12 の実装状況
+scope_v4・量 v2・ID 参照・通信断の復旧／中止・ボタン状態の確認・D のランナーと凍結を実装。自動確認の結果は research/scope_v4/README.md。未確認: 人の手動操作、実LLM での v12（API を使っていない）。
+
+### 2026-11-26 v12 手動再試験（利用者申告）
+Error Pauseを解除して再実施し、unity_manual_check_2026-11-26.md の1〜19すべてOKと利用者から報告された。通常操作・訂正・課題終了・利用者モードと、通信断時の状態不明・復旧・中止・新規開始を本手順の範囲で手動確認済みとする。初回の再確認待ちはこの再試験の申告で更新。詳細とConsoleの補足は同手順書の末尾に保存。実LLMでのv12・Dの実行・追加予算・D2ペルソナ本文の確認は、この手動確認とは別。
+
+### 2026-11-26 D1 構造化の実行
+凍結コードの変更なし。新規の補助: analysis/d_connectivity.py（開発用の疎通）・d1_trace.py（再生による記録の補完、37,200値一致）・d1_report.py（実行前に固定した集計）・d1_posthoc.py（事後の記述）。D1自然言語・D2・抽出評価は未実行。
+
+### 2026-11-26 D1自然言語・D2 の実行
+凍結コードの変更なし。新規の補助: analysis/d_recorder.py（記録層 v2。通信の本文・失敗・一時セッションを保存、認証ヘッダーは保存しない）、d_recorder_check.py（記録の有無で出力一致をモックで確認）、d_connectivity_nl.py、d_extraction.py、d1_nl_compare.py、d2_report.py、freeze_D2.py。tests/test_d_recorder.py を追加。ペルソナ Q6 の purpose を利用者の指示で1か所修正（freeze_v12_D2.json に記録）。
+
+### 2026-11-28 距離選好研究への文書更新
+CLAUDE.md、13、新仕様・評価計画と関連章を更新。第一案を主軸、第三案を基盤、第二案を後続とした。今回の作業は文書更新のみであり、新方式の実装・実験・API利用は行っていない。旧v12／v12D2の凍結・結果・予算は変更しない。
+
+### 2026-11-28 distance_evidence_v1（段階0〜5、API なし）
+- 段階0: 旧版 v12D2 のソースを `archive/v12D2-590d1f42d533/` に保存（凍結42ファイルのハッシュ一致、そこで旧テスト287件成功）。D2 集計の重複を別版 `d2_report_v2.py` で修正（`report_v2/`、他の表は同一）。旧Dの説明の補足 `research/D_results_supplement_2026-11-28.md`。
+- 段階1・2: `plaza_backend/distance_pref.py`（証拠・系列・範囲・確認・撤回・推定・層）、session への組み込み（選択条件 distance_S/P/R/F、比較用の記録）、config v13。
+- 段階3: 固定シナリオ `research/distance_v1/fixed_scenarios.md`、数理比較 `analysis/dist_sim.py`・`dist_report.py`（開発 sim-dev-1・2、未見 sim-unseen-1）。
+- 段階4: `plaza_backend/distance_lang.py`（規則 dist-rule-v1・実LLM v5 の検証）、interp-prompt-v5、条件 M（`selectors.ContextMemorySelector`、ctx-mem-v1）、Unity の距離ボタン・範囲の確認・研究者表示（PlazaDistanceTest）、距離のペルソナ下書きとランナー（`analysis/dist_persona.py`、オフライン確認のみ）。
+- 段階5: 実API計画 `research/distance_v1/api_plan_2026-11-28.md`（未承認）。
+- テスト: Python 320件成功、Unity PlayMode 21件成功・1件スキップ（実LLM、成功に数えない）。Unity は利用者が起動中のサーバ（8765/8766）と衝突しないよう 8785/8786 で実行。OS のマウス・日本語入力は未確認（手動確認 `unity_manual_check_distance_2026-11-28.md`）。
+- 未実行: 実LLM での解釈・ペルソナ対話（API 未承認）。研究目的の検証は未完了。
+
+### 2026-12-01 distance_evidence_v1.1（統合修正・計測準備、API なし）
+v1 のソースを `archive/v13-distance-v1-2026-11-28/` に保存。v1.1: 系列の事前判定、確認済み範囲の継承、確認の照合と計数、参照木 ID の優先（`tests/test_distance_v11.py`）。ペルソナ評価ランナー dist-persona-v2・解釈の診断ランナー・偽の通信（`tests/test_dist_persona_runner.py`）。数理の感度分析（`analysis/dist_sensitivity.py`）。Python 337 件、Unity PlayMode 21 成功・1 スキップ（実LLM）。
+### 2026-12-02 評価手順 v3（API なし）
+v14・dist-persona-v2 のソースを `archive/v14-dist-v1.1-2026-12-01/` に保存（337 件成功）。`SessionService.restore_layout`（評価手順専用、学習を変えない）、提案の距離監査に使った証拠の選択時点の写し（`used_snapshot`、選択には影響しない）。ランナー dist-persona-v3、指標 `analysis/dist_persona_metrics.py`、集計 dist-persona-report-v2、C0 検査 `analysis/dist_c0_check.py`、C1 dist-interp-diag-v2、課題2の開始配置の確認 `analysis/dist_task2_check.py`。ペルソナ v1.2・評価ラベル v1.2。テスト `tests/test_dist_persona_v3.py`、`tests/test_dist_persona_runner.py` を更新。

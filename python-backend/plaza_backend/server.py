@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import SCHEMA_VERSION
 from .scene import SceneError
+from .selectors import SelectorError
 
 ROUTES = [
     ("GET", re.compile(r"^/health$"), "health"),
@@ -13,9 +14,24 @@ ROUTES = [
     ("GET", re.compile(r"^/sessions/([\w\-]+)/state$"), "state"),
     ("POST", re.compile(r"^/sessions/([\w\-]+)/proposals$"), "propose"),
     ("POST", re.compile(r"^/sessions/([\w\-]+)/feedback$"), "feedback"),
+    ("POST", re.compile(r"^/sessions/([\w\-]+)/task/reset$"), "task_reset"),
+    ("POST", re.compile(r"^/sessions/([\w\-]+)/abort$"), "abort"),
+    ("GET", re.compile(r"^/pilot/tasks/([\w\-]+)$"), "pilot_task"),
 ]
 
-ERROR_STATUS = {"session_not_found": 404, "session_exists": 409, "schema_invalid": 400}
+ERROR_STATUS = {"not_found": 404, "session_not_found": 404, "session_exists": 409, "schema_invalid": 400}
+
+
+def pilot_task(task_id):
+    """予備実験の課題（初期配置の差分と課題カード）。評価用の好みは返さない。"""
+    from .config import BACKEND_ROOT
+    tasks = json.loads((BACKEND_ROOT / "pilot" / "tasks.json").read_text(encoding="utf-8"))
+    t = tasks["tasks"].get(task_id)
+    if t is None:
+        raise SceneError("not_found", f"unknown task {task_id}")
+    return {"status": "ok", "task_id": task_id, "title": t["title"], "card_lines": t["card"],
+            "phrase_examples": tasks["phrase_examples"], "version": tasks["version"],
+            "positions": [{"object_id": k, "x": v[0], "z": v[1]} for k, v in t["layout"].items()]}
 
 
 def make_handler(service):
@@ -44,9 +60,17 @@ def make_handler(service):
                     res = {"status": "ok", "schema_version": SCHEMA_VERSION, "versions": service._versions()}
                 elif name == "create":
                     res = service.create_session(body.get("scene") or {}, body.get("session_id"), body.get("request_id"),
-                                                 body.get("learner_id") or None)
+                                                 body.get("learner_id") or None, body.get("selection_condition") or None,
+                                                 body.get("meta") or None)
                 elif name == "state":
                     res = service.state(match.group(1))
+                elif name == "pilot_task":
+                    res = pilot_task(match.group(1))
+                elif name == "task_reset":
+                    res = service.reset_task(match.group(1), body.get("request_id"), body.get("reason") or "task_reset")
+                elif name == "abort":
+                    res = service.abort(match.group(1), body.get("request_id"), body.get("reason") or "technical_failure",
+                                        body.get("detail"))
                 elif name == "propose":
                     res = service.propose(match.group(1), body)
                 else:
@@ -54,6 +78,8 @@ def make_handler(service):
                 self._send(200, res)
             except json.JSONDecodeError as e:
                 self._send(400, {"status": "failed", "error": {"code": "schema_invalid", "message": str(e)}})
+            except SelectorError as e:
+                self._send(409, {"status": "failed", "error": {"code": e.code, "message": str(e)}})
             except SceneError as e:
                 self._send(ERROR_STATUS.get(e.code, 400), {"status": "failed", "error": {"code": e.code, "message": str(e)}})
             except Exception as e:  # 確定状態は各処理内でのみ更新されるため、例外時は保持される

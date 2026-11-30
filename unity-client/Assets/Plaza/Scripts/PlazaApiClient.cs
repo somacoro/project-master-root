@@ -10,7 +10,7 @@ namespace Plaza
     public class PlazaApiClient
     {
         public string baseUrl;
-        public int timeoutSeconds = 10;
+        public int timeoutSeconds = 90;   // 実LLMの再試行中に画面だけ先に諦めると、サーバの提示中の案とずれるため長めにする
 
         public PlazaApiClient(string baseUrl) { this.baseUrl = baseUrl.TrimEnd('/'); }
 

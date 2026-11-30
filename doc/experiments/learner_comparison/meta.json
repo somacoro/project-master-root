@@ -1,0 +1,172 @@
+{
+  "config_version": "mvp-2026-11-19-v4",
+  "feature_set_version": "partial-shade-central-v1",
+  "interpreter_id": "mock-rule-v3",
+  "learner_settings_default": {
+    "id": "explicit_retained_delta",
+    "available": [
+      "no_update",
+      "no_separation",
+      "explicit_retained_delta"
+    ],
+    "shadow_all": true,
+    "eta": 0.3,
+    "norm_cap": 1.0,
+    "direction_guard": true,
+    "retained_evidence": {
+      "general_lifetime": "session",
+      "general_replacement": "newest_same_feature",
+      "current_edit_lifetime": "episode",
+      "uncertain_scope": "episode",
+      "reuse_policy": "once_per_committed_episode",
+      "relatedness": "relation_feature_map_all_scopes",
+      "relation_feature_map": {
+        "approach:bench->tree": [
+          "shade_proximity"
+        ],
+        "move_direction": [],
+        "relocate_free": [],
+        "retreat:bench->tree": [
+          "shade_proximity"
+        ],
+        "clear_center:bench": [
+          "central_openness"
+        ],
+        "clear_center:stall": [
+          "central_openness"
+        ],
+        "clear_center:tree": [
+          "central_openness"
+        ]
+      },
+      "status": "provisional_unconfirmed (12の暫定案をそのまま設定化)",
+      "relatedness_note": "根拠は scope を問わず、要求関係（対象種類→参照種類）が表で特徴に対応する場合だけ関連とする。特徴差分の符号・大きさでは関連を判定しない（direction_guard は関連判定の後の別処理）。表に無い関係は無関連。"
+    }
+  },
+  "variants": [
+    "no_update",
+    "no_separation",
+    "explicit_retained_delta",
+    "explicit_guard_off"
+  ],
+  "layouts": [
+    {
+      "layout_id": "L1_example",
+      "note": "examples の初期配置。bench-001 は木から4m"
+    },
+    {
+      "layout_id": "L2_near",
+      "note": "bench-001 が木から1.5m（木陰近接度の最大2.5mより近い）"
+    },
+    {
+      "layout_id": "L3_two_trees",
+      "note": "樹木2本。bench-002 は tree-002 に近い"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "明示的好み＋関連編集",
+      "feature": "shade_proximity",
+      "ideal": [
+        [
+          "+",
+          "木陰が好きと明言"
+        ]
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "好みなしの局所編集",
+      "feature": "shade_proximity",
+      "ideal": [
+        [
+          "0",
+          "好みの言及なし"
+        ]
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "好みと無関係な局所編集と付随変化",
+      "feature": "shade_proximity",
+      "ideal": [
+        [
+          "+",
+          "木陰が好きと明言（関連編集なし）"
+        ]
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "近づけた後に離す（理由の明言なし）",
+      "feature": "shade_proximity",
+      "ideal": [
+        [
+          "+",
+          "一時的な都合と仮定"
+        ],
+        [
+          "-",
+          "黙って好みが変わったと仮定"
+        ]
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "一時的と述べて離す（『一時的』は未解釈）",
+      "feature": "shade_proximity",
+      "ideal": [
+        [
+          "+",
+          "一時的と明言"
+        ]
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "好みの変更を明言して離す",
+      "feature": "shade_proximity",
+      "ideal": [
+        [
+          "-",
+          "木から離れて座る方が好きと明言"
+        ]
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "同じ要求への訂正と却下",
+      "feature": "shade_proximity",
+      "ideal": [
+        [
+          "+",
+          "木陰が好き、採用1回"
+        ]
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "配置評価＋行き先指定なしの移動（学習できない例）",
+      "feature": "central_openness",
+      "ideal": [
+        [
+          "+",
+          "中央が狭いと評価"
+        ]
+      ]
+    },
+    {
+      "id": "S9",
+      "title": "中央余白の好み＋中央を空けて",
+      "feature": "central_openness",
+      "ideal": [
+        [
+          "+",
+          "中央の余白が好きと明言"
+        ]
+      ]
+    }
+  ],
+  "note": "A評価（同じ採用記録の再生）。記録は no_update セッションで作成。理想ラベルは人手の評価用仮定。"
+}

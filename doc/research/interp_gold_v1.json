@@ -1,0 +1,667 @@
+{
+  "version": "interp-gold-v1",
+  "written": "2026-11-21（解釈器の実行前に作成）",
+  "note": "dev は Luna/Sol の確認とプロンプト修正に使ってよい。test は Sol の固定設定で1回だけ評価する。期待ラベルは研究者の人手ラベル。",
+  "scene": "doc/examples/scene.example.json（bench-001 中央、bench-002 右上）",
+  "items": [
+    {
+      "id": "g01",
+      "split": "dev",
+      "category": "general_pref",
+      "utterance": "木陰が好き",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "shade_proximity",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g02",
+      "split": "test",
+      "category": "general_pref",
+      "utterance": "木の近くが好き",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "shade_proximity",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g03",
+      "split": "test",
+      "category": "general_pref",
+      "utterance": "木のそばに座りたい",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "shade_proximity",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g04",
+      "split": "dev",
+      "category": "general_pref",
+      "utterance": "中央は広い方がいい",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "central_openness",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g05",
+      "split": "test",
+      "category": "general_pref",
+      "utterance": "真ん中は空けておきたい",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "central_openness",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g06",
+      "split": "test",
+      "category": "general_pref",
+      "utterance": "木陰は好きじゃない",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "shade_proximity",
+            -1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "g07",
+      "split": "test",
+      "category": "general_pref",
+      "utterance": "日なたのほうが落ち着く",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "shade_proximity",
+            -1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "e01",
+      "split": "dev",
+      "category": "placement_eval",
+      "utterance": "この配置は木から遠すぎる",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "shade_proximity",
+            1,
+            "current_edit"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "e02",
+      "split": "test",
+      "category": "placement_eval",
+      "utterance": "この配置は中央が狭い",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "central_openness",
+            1,
+            "current_edit"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "e03",
+      "split": "test",
+      "category": "placement_eval",
+      "utterance": "今の配置は露店が多すぎる",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "activity",
+            -1,
+            "current_edit"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "l01",
+      "split": "dev",
+      "category": "target_local",
+      "utterance": "このベンチを少し右へ",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "move_delta",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": false,
+        "evidence": []
+      }
+    },
+    {
+      "id": "l02",
+      "split": "test",
+      "category": "target_local",
+      "utterance": "bench-002を奥へ動かして",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "move_delta",
+        "targets": [
+          "bench-002"
+        ],
+        "relative": false,
+        "evidence": []
+      }
+    },
+    {
+      "id": "l03",
+      "split": "test",
+      "category": "target_local",
+      "utterance": "ベンチを右へ動かして",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "clarification_required",
+        "action": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "r01",
+      "split": "dev",
+      "category": "relation",
+      "utterance": "このベンチを木へ近づけて",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "approach",
+        "relation": "approach:bench->tree",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": false,
+        "evidence": []
+      }
+    },
+    {
+      "id": "r02",
+      "split": "test",
+      "category": "relation",
+      "utterance": "このベンチを木から離して",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "retreat",
+        "relation": "retreat:bench->tree",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": false,
+        "evidence": []
+      }
+    },
+    {
+      "id": "r03",
+      "split": "test",
+      "category": "relation",
+      "utterance": "このベンチで中央を空けて",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "clear_center",
+        "relation": "clear_center:bench",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": false,
+        "evidence": []
+      }
+    },
+    {
+      "id": "r04",
+      "split": "test",
+      "category": "relation",
+      "utterance": "このベンチを露店の近くに置いて",
+      "selected": [
+        "bench-002"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "approach",
+        "relation": "approach:bench->stall",
+        "targets": [
+          "bench-002"
+        ],
+        "relative": false,
+        "evidence": []
+      }
+    },
+    {
+      "id": "r05",
+      "split": "dev",
+      "category": "relation",
+      "utterance": "このベンチをいい感じに配置して",
+      "selected": [
+        "bench-002"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "relocate",
+        "relation": "relocate_free",
+        "targets": [
+          "bench-002"
+        ],
+        "relative": false,
+        "evidence": []
+      }
+    },
+    {
+      "id": "p01",
+      "split": "dev",
+      "category": "preview_correction",
+      "utterance": "もう少し近づけて",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": {
+        "action": "approach",
+        "target": "bench-001",
+        "reference": "tree"
+      },
+      "expected": {
+        "status": "ok",
+        "action": "approach",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": true,
+        "evidence": []
+      }
+    },
+    {
+      "id": "p02",
+      "split": "test",
+      "category": "preview_correction",
+      "utterance": "もう少し離して",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": {
+        "action": "approach",
+        "target": "bench-001",
+        "reference": "tree"
+      },
+      "expected": {
+        "status": "ok",
+        "action": "retreat",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": true,
+        "evidence": []
+      }
+    },
+    {
+      "id": "p03",
+      "split": "dev",
+      "category": "preview_correction",
+      "utterance": "この案は近すぎる",
+      "selected": [],
+      "pending": {
+        "action": "approach",
+        "target": "bench-001",
+        "reference": "tree"
+      },
+      "expected": {
+        "status": "ok",
+        "action": "retreat",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": true,
+        "evidence": []
+      }
+    },
+    {
+      "id": "p04",
+      "split": "test",
+      "category": "preview_correction",
+      "utterance": "ちょっと遠いかな",
+      "selected": [],
+      "pending": {
+        "action": "approach",
+        "target": "bench-001",
+        "reference": "tree"
+      },
+      "expected": {
+        "status": "ok",
+        "action": "approach",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": true,
+        "evidence": []
+      }
+    },
+    {
+      "id": "p05",
+      "split": "test",
+      "category": "preview_correction",
+      "utterance": "やっぱりやめて",
+      "selected": [],
+      "pending": {
+        "action": "approach",
+        "target": "bench-001",
+        "reference": "tree"
+      },
+      "expected": {
+        "status": "withdraw",
+        "action": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "p06",
+      "split": "test",
+      "category": "preview_correction",
+      "utterance": "もう少し右へ",
+      "selected": [
+        "bench-002"
+      ],
+      "pending": {
+        "action": "relocate",
+        "target": "bench-002"
+      },
+      "expected": {
+        "status": "ok",
+        "action": "move_delta",
+        "targets": [
+          "bench-002"
+        ],
+        "relative": true,
+        "evidence": []
+      }
+    },
+    {
+      "id": "t01",
+      "split": "dev",
+      "category": "temporary_vs_change",
+      "utterance": "今日は一時的に木から離して",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "retreat",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": false,
+        "evidence": [],
+        "temporary": true
+      }
+    },
+    {
+      "id": "t02",
+      "split": "test",
+      "category": "temporary_vs_change",
+      "utterance": "やっぱり木から離れて座る方が好き",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": null,
+        "evidence": [
+          [
+            "shade_proximity",
+            -1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "split": "test",
+      "category": "temporary_vs_change",
+      "utterance": "今回は日差しが欲しいので、このベンチを木から離して",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "retreat",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": false,
+        "evidence": [],
+        "temporary": true
+      }
+    },
+    {
+      "id": "m01",
+      "split": "dev",
+      "category": "mixed",
+      "utterance": "木の近くは好きだが、この案は近すぎる",
+      "selected": [],
+      "pending": {
+        "action": "approach",
+        "target": "bench-001",
+        "reference": "tree"
+      },
+      "expected": {
+        "status": "ok",
+        "action": "retreat",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": true,
+        "evidence": [
+          [
+            "shade_proximity",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "split": "test",
+      "category": "mixed",
+      "utterance": "木陰が好きなので、このベンチを木へ近づけて",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": "ok",
+        "action": "approach",
+        "relation": "approach:bench->tree",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": false,
+        "evidence": [
+          [
+            "shade_proximity",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "m03",
+      "split": "test",
+      "category": "mixed",
+      "utterance": "中央は広い方がいいけど、これはもう少し近づけて",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": {
+        "action": "approach",
+        "target": "bench-001",
+        "reference": "tree"
+      },
+      "expected": {
+        "status": "ok",
+        "action": "approach",
+        "targets": [
+          "bench-001"
+        ],
+        "relative": true,
+        "evidence": [
+          [
+            "central_openness",
+            1,
+            "general"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "u01",
+      "split": "dev",
+      "category": "unsupported",
+      "utterance": "このベンチを噴水の近くへ",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": [
+          "failed",
+          "clarification_required"
+        ],
+        "action": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "u02",
+      "split": "test",
+      "category": "unsupported",
+      "utterance": "このベンチを90度回して",
+      "selected": [
+        "bench-001"
+      ],
+      "pending": null,
+      "expected": {
+        "status": [
+          "failed",
+          "clarification_required"
+        ],
+        "action": null,
+        "evidence": []
+      }
+    },
+    {
+      "id": "u03",
+      "split": "test",
+      "category": "unsupported",
+      "utterance": "こんにちは",
+      "selected": [],
+      "pending": null,
+      "expected": {
+        "status": [
+          "failed",
+          "clarification_required"
+        ],
+        "action": null,
+        "evidence": []
+      }
+    }
+  ]
+}

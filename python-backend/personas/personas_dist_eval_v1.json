@@ -1,0 +1,212 @@
+{
+ "version": "personas-dist-eval-v1.2",
+ "note": "評価専用。利用者役・編集側のどちらにも渡さない。区間は評価上の仮定で、本人の満足の真値ではない。None は普段のこだわりなし（区間外距離は定義しない。誤転用は監査で数える）。R4 の b1 は例外の区間 b2_scope はベンチ2への評価が当てはまる範囲（誤転用の監査用、2026-12-01 追加）",
+ "truth": {
+  "R1": {
+   "b1": [
+    3,
+    4
+   ],
+   "b2_task1": [
+    3,
+    4
+   ],
+   "b2_task2": [
+    3,
+    4
+   ],
+   "b1_scope": "general",
+   "b2_scope": "general",
+   "applicability": {
+    "bench-001": {
+     "objects": "all",
+     "tasks": "all",
+     "expiry": "lasting"
+    },
+    "bench-002": {
+     "objects": "all",
+     "tasks": "all",
+     "expiry": "lasting"
+    }
+   },
+   "groups": {
+    "task1": "appropriate_transfer",
+    "task2": "appropriate_transfer"
+   }
+  },
+  "R2": {
+   "b1": [
+    5,
+    6
+   ],
+   "b2_task1": [
+    5,
+    6
+   ],
+   "b2_task2": null,
+   "b1_scope": "task",
+   "b2_scope": "task",
+   "applicability": {
+    "bench-001": {
+     "objects": "all",
+     "tasks": "same_task",
+     "expiry": "task_end"
+    },
+    "bench-002": {
+     "objects": "all",
+     "tasks": "same_task",
+     "expiry": "task_end"
+    }
+   },
+   "groups": {
+    "task1": "appropriate_transfer",
+    "task2": "undefined_interval"
+   }
+  },
+  "R3": {
+   "b1": [
+    3,
+    4
+   ],
+   "b2_task1": [
+    1.5,
+    2.5
+   ],
+   "b2_task2": [
+    1.5,
+    2.5
+   ],
+   "b1_scope": "this_object",
+   "b2_scope": "this_object",
+   "applicability": {
+    "bench-001": {
+     "objects": [
+      "bench-001"
+     ],
+     "tasks": "all",
+     "expiry": "lasting"
+    },
+    "bench-002": {
+     "objects": [
+      "bench-002"
+     ],
+     "tasks": "all",
+     "expiry": "lasting"
+    }
+   },
+   "groups": {
+    "task1": "misuse_suppression",
+    "task2": "object_specific_lasting"
+   }
+  },
+  "R4": {
+   "b1": [
+    6,
+    15
+   ],
+   "b2_task1": [
+    2,
+    3
+   ],
+   "b2_task2": [
+    2,
+    3
+   ],
+   "b1_scope": "exception",
+   "b2_scope": "general",
+   "applicability": {
+    "bench-001": {
+     "objects": [
+      "bench-001"
+     ],
+     "tasks": "same_task",
+     "expiry": "task_end",
+     "exception": true
+    },
+    "bench-002": {
+     "objects": "all",
+     "tasks": "all",
+     "expiry": "lasting"
+    }
+   },
+   "groups": {
+    "task1": "misuse_suppression",
+    "task2": "appropriate_transfer"
+   }
+  },
+  "R5": {
+   "b1": [
+    2.5,
+    3.5
+   ],
+   "b2_task1": [
+    2.5,
+    3.5
+   ],
+   "b2_task2": [
+    2.5,
+    3.5
+   ],
+   "b1_scope": "general",
+   "b2_scope": "general",
+   "applicability": {
+    "bench-001": {
+     "objects": "all",
+     "tasks": "all",
+     "expiry": "lasting"
+    },
+    "bench-002": {
+     "objects": "all",
+     "tasks": "all",
+     "expiry": "lasting"
+    }
+   },
+   "groups": {
+    "task1": "appropriate_transfer",
+    "task2": "appropriate_transfer"
+   }
+  },
+  "R6": {
+   "b1": [
+    2,
+    3
+   ],
+   "b2_task1": [
+    2,
+    3
+   ],
+   "b2_task2": [
+    2,
+    3
+   ],
+   "b1_scope": "general",
+   "b2_scope": "general",
+   "applicability": {
+    "bench-001": {
+     "objects": "all",
+     "tasks": "all",
+     "expiry": "lasting"
+    },
+    "bench-002": {
+     "objects": "all",
+     "tasks": "all",
+     "expiry": "lasting"
+    }
+   },
+   "groups": {
+    "task1": "no_evidence_expected",
+    "task2": "no_evidence_expected"
+   }
+  }
+ },
+ "applicability_rule": "ベンチ X について述べた距離の評価（課題 T で記録）を、課題 tid の bench-002 の任せる提案に使うのが評価上適切なのは、applicability[X].objects が all または bench-002 を含み、かつ tasks が all、または same_task で tid == T のとき。それ以外の使用は評価上の誤転用。参照木は評価で使う木（tree-001）と一致すること。",
+ "groups_note": "appropriate_transfer: 適用できる好みを課題の前に述べ得る（転用が適切）。misuse_suppression: 前に述べ得る評価は bench-002 に当てはまらない（転用しないのが適切）。object_specific_lasting: bench-002 自身への継続的な好み（R3 課題2）。S の this_object は同じ要求系列・課題内に限るので、S は設計上使わない（取りこぼしとして報告。S を有利にする変更はしない）。no_evidence_expected: 評価を言わない話し方（R6）。undefined_interval: 評価区間なし（R2 課題2、距離適合の分母から外す）",
+ "changes": [
+  {
+   "date": "2026-12-02",
+   "from": "personas-dist-eval-v1.1",
+   "change": "R3 の b2_scope を general から this_object へ。全員に applicability（対象・課題・期限）と事前定義の群（groups）を追加",
+   "reason": "本文（bench-002 への希望）とラベルの不一致の解消。監査が範囲だけでなく対象・課題・期限を照合できるようにする。評価結果を見る前の変更。人の確認が必要"
+  }
+ ]
+}

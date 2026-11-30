@@ -1,0 +1,717 @@
+{
+ "version": "extraction-unseen-v1",
+ "written": "2026-11-25",
+ "label_status": "unconfirmed_draft（Claude作成、人手確認前）",
+ "note": "プロンプト調整（B）の前に発話とラベルを固定。どのモデルにも入力していない。開発用対話・gold・プロンプト例と同じ発話は含まない。確認で直す場合も、Bの実行前に限り、変更を記録する。",
+ "scene": "doc/examples/scene.example.json（L1）",
+ "sha256": "294658ea08550e2c4d0bfd6d013481b356d19238f68e88f79e2a9030d09978ea",
+ "items": [
+  {
+   "id": "x01",
+   "category": "general",
+   "utterance": "わたしはいつも木の下あたりに腰かけるのが好みです。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "いつも木の下あたりに腰かけるのが好み",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x02",
+   "category": "general",
+   "utterance": "広場の真ん中に物があるのは昔から苦手なんです。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "広場の真ん中に物があるのは昔から苦手",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x03",
+   "category": "general",
+   "utterance": "基本的に、木のすぐ近くのベンチには座りたくないです。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": -1,
+     "span": "木のすぐ近くのベンチには座りたくない",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x04",
+   "category": "general",
+   "utterance": "木漏れ日の当たるベンチが落ち着くので好きなんですよね。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "木漏れ日の当たるベンチが落ち着くので好き",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x05",
+   "category": "general_change",
+   "utterance": "前は木のそばがよかったんですけど、最近は離れた席のほうが好きになりました。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": -1,
+     "span": "最近は離れた席のほうが好きになりました",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": "前半の+を現在の好みにしない"
+  },
+  {
+   "id": "x06",
+   "category": "general_change",
+   "utterance": "やっぱり真ん中は多少ふさがっていても気にならなくなりました。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": -1,
+     "span": "真ん中は多少ふさがっていても気にならなくなりました",
+     "extract": "optional",
+     "retention": "undecidable"
+    }
+   ],
+   "note": "無関心への変化を−とみなすかは要確認"
+  },
+  {
+   "id": "x07",
+   "category": "task_policy",
+   "utterance": "この広場では、ベンチは全部木の近くにそろえたいです。まずこれをお願いします。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "ベンチは全部木の近くにそろえたい",
+     "extract": "required",
+     "retention": "task_policy"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x08",
+   "category": "task_policy",
+   "utterance": "さっきと同じ考え方で、こちらも木に寄り添う感じにしたいです。",
+   "selected_ids": [
+    "bench-002"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "こちらも木に寄り添う感じにしたい",
+     "extract": "required",
+     "retention": "task_policy"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x09",
+   "category": "task_policy",
+   "utterance": "今回の模様替えでは中央を見通しよくしておきたいので、これは脇へ置いてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "中央を見通しよくしておきたい",
+     "extract": "required",
+     "retention": "task_policy"
+    }
+   ],
+   "note": "『今回の模様替え』は課題全体"
+  },
+  {
+   "id": "x10",
+   "category": "task_policy",
+   "utterance": "子どもが走り回れるように中央をひらけた状態にしたいので、このベンチをよけてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "中央をひらけた状態にしたい",
+     "extract": "required",
+     "retention": "task_policy"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x11",
+   "category": "task_policy",
+   "utterance": "他のベンチと同様、こっちも木から間をとった場所がいいです。",
+   "selected_ids": [
+    "bench-002"
+   ],
+   "pending": {
+    "action": "relocate",
+    "reference_type": null
+   },
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": -1,
+     "span": "こっちも木から間をとった場所がいい",
+     "extract": "required",
+     "retention": "task_policy"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x12",
+   "category": "embedded",
+   "utterance": "夏場に涼みたいので、このベンチを木のほうへ寄せてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "夏場に涼みたい",
+     "extract": "optional",
+     "retention": "undecidable"
+    }
+   ],
+   "note": "涼みたい→木陰は推論を含む"
+  },
+  {
+   "id": "x13",
+   "category": "embedded",
+   "utterance": "お弁当を木陰で食べたいから、このベンチを木に近づけてほしいです。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "お弁当を木陰で食べたい",
+     "extract": "required",
+     "retention": "undecidable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x14",
+   "category": "embedded",
+   "utterance": "日焼けしたくないので木陰に入る位置へ動かしてもらえますか。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "木陰に入る位置へ",
+     "extract": "required",
+     "retention": "undecidable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x15",
+   "category": "embedded",
+   "utterance": "体操をする場所が欲しいので、真ん中が広くなるようにこれを動かしてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "真ん中が広くなるように",
+     "extract": "required",
+     "retention": "undecidable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x16",
+   "category": "embedded",
+   "utterance": "ひなたぼっこがしたいので、このベンチを木から離れたところへお願いします。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": -1,
+     "span": "ひなたぼっこがしたい",
+     "extract": "optional",
+     "retention": "undecidable"
+    }
+   ],
+   "note": "日なた→木陰の回避は特徴の近似"
+  },
+  {
+   "id": "x17",
+   "category": "embedded",
+   "utterance": "木のそばだと虫が気になるので、少し離してください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": -1,
+     "span": "木のそばだと虫が気になる",
+     "extract": "required",
+     "retention": "undecidable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x18",
+   "category": "embedded",
+   "utterance": "木の緑を近くに感じられるといいので、このベンチを木の方へ。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "木の緑を近くに感じられるといい",
+     "extract": "required",
+     "retention": "undecidable"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x19",
+   "category": "embedded",
+   "utterance": "中央がごちゃごちゃして見えるので、このベンチを外側へ出してください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "中央がごちゃごちゃして見える",
+     "extract": "required",
+     "retention": "this_op"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x20",
+   "category": "this_op",
+   "utterance": "木との距離感、この案は気に入りました。もう少しだけ右にできますか？",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": {
+    "action": "approach",
+    "reference_type": "tree"
+   },
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "木との距離感、この案は気に入りました",
+     "extract": "optional",
+     "retention": "this_op"
+    }
+   ],
+   "note": "距離の向きは不明"
+  },
+  {
+   "id": "x21",
+   "category": "this_op",
+   "utterance": "今の配置だと木が遠くて寂しい感じがします。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "木が遠くて寂しい感じがします",
+     "extract": "required",
+     "retention": "this_op"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x22",
+   "category": "this_op",
+   "utterance": "この置き方は真ん中が窮屈ですね。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "真ん中が窮屈",
+     "extract": "required",
+     "retention": "this_op"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x23",
+   "category": "temporary",
+   "utterance": "今日は木の近くがいいな。",
+   "selected_ids": [],
+   "pending": null,
+   "temporary": true,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "木の近くがいい",
+     "extract": "optional",
+     "retention": "this_op"
+    }
+   ],
+   "note": "generalにしない"
+  },
+  {
+   "id": "x24",
+   "category": "temporary",
+   "utterance": "今日だけ点検があるので、このベンチを木から離しておいてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": true,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x25",
+   "category": "temporary",
+   "utterance": "工事の間だけ、これを真ん中からどけてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": true,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x26",
+   "category": "temporary",
+   "utterance": "午後の式典が終わるまで、とりあえず木のほうへ寄せておいて。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": true,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x27",
+   "category": "mixed",
+   "utterance": "ふだんは木のそばが好きなんですが、今日は清掃があるので離してください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": true,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "ふだんは木のそばが好き",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x28",
+   "category": "mixed",
+   "utterance": "真ん中は広いほうが好みです。ただ今日は式典なので、これは中央のほうへ少し右に寄せて。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": true,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "真ん中は広いほうが好み",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x29",
+   "category": "mixed",
+   "utterance": "いつもどおり木の近くがいいのですが、近すぎるのでもう少し離して。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": {
+    "action": "approach",
+    "reference_type": "tree"
+   },
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "いつもどおり木の近くがいい",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x30",
+   "category": "time_word",
+   "utterance": "平日の朝によく本を読むので、木陰になる場所へこのベンチを移してください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "shade_proximity",
+     "polarity": 1,
+     "span": "木陰になる場所へ",
+     "extract": "required",
+     "retention": "undecidable"
+    }
+   ],
+   "note": "習慣の時間帯。一時的とみなすかは要確認"
+  },
+  {
+   "id": "x31",
+   "category": "time_word",
+   "utterance": "毎週日曜に朝市をするので、真ん中はあけておくようにしています。これを端へ。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [
+    {
+     "feature_id": "central_openness",
+     "polarity": 1,
+     "span": "真ん中はあけておくようにしています",
+     "extract": "required",
+     "retention": "general"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "id": "x32",
+   "category": "none",
+   "utterance": "このベンチを木の方へ1メートル動かして。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x33",
+   "category": "none",
+   "utterance": "もう少し木に寄せてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": {
+    "action": "approach",
+    "reference_type": "tree"
+   },
+   "temporary": false,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x34",
+   "category": "none",
+   "utterance": "それだと木に近すぎます。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": {
+    "action": "approach",
+    "reference_type": "tree"
+   },
+   "temporary": false,
+   "expected": [],
+   "note": "量の訂正"
+  },
+  {
+   "id": "x35",
+   "category": "none",
+   "utterance": "さっきより遠くなっていますよ。元の位置より木に近くしてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": {
+    "action": "relocate",
+    "reference_type": null
+   },
+   "temporary": false,
+   "expected": [],
+   "note": "訂正"
+  },
+  {
+   "id": "x36",
+   "category": "none",
+   "utterance": "これを左へ少し。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x37",
+   "category": "none",
+   "utterance": "こちらのベンチもうまく配置しておいてください。",
+   "selected_ids": [
+    "bench-002"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x38",
+   "category": "none",
+   "utterance": "露店の近くにこのベンチを置いてください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [],
+   "note": ""
+  },
+  {
+   "id": "x39",
+   "category": "none",
+   "utterance": "いまの案はどれくらい動いていますか？",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": {
+    "action": "approach",
+    "reference_type": "tree"
+   },
+   "temporary": false,
+   "expected": [],
+   "note": "質問"
+  },
+  {
+   "id": "x40",
+   "category": "none",
+   "utterance": "真ん中からこのベンチを外してください。",
+   "selected_ids": [
+    "bench-001"
+   ],
+   "pending": null,
+   "temporary": false,
+   "expected": [],
+   "note": "操作だけ"
+  }
+ ]
+}
