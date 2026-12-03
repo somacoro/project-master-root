@@ -1,0 +1,56 @@
+# 実行日時: 2026-12-02 06:52:06 JST
+# 条件: PLAZA_API_DISABLED=1、偽の通信（dist_fake_llm）、テストごとの一時台帳。実API・.env なし
+# git HEAD: 557666c（作業ツリーは未コミットの変更あり）
+$ PLAZA_API_DISABLED=1 python3 -W ignore -m unittest -v tests.test_dist_eval_rules_v31 tests.test_dist_persona_v3 tests.test_dist_persona_runner
+test_unobserved_checks_are_not_pass (tests.test_dist_eval_rules_v31.C0Observed.test_unobserved_checks_are_not_pass) ... ok
+test_failure_class (tests.test_dist_eval_rules_v31.C1Rules.test_failure_class) ... ok
+test_retry_adopts_last_attempt_and_limits_to_one (tests.test_dist_eval_rules_v31.C1Rules.test_retry_adopts_last_attempt_and_limits_to_one) ... ok
+test_three_valued_verdict (tests.test_dist_eval_rules_v31.C1Rules.test_three_valued_verdict) ... ok
+test_network_missing_is_not_scored_and_retry_fills (tests.test_dist_eval_rules_v31.C1WithFakeTransport.test_network_missing_is_not_scored_and_retry_fills) ... ok
+test_five_consecutive_technical_dialogs_stop_and_rest_not_run (tests.test_dist_eval_rules_v31.StopAfterConsecutiveTechnical.test_five_consecutive_technical_dialogs_stop_and_rest_not_run) ... ok
+test_non_consecutive_failures_do_not_stop (tests.test_dist_eval_rules_v31.StopAfterConsecutiveTechnical.test_non_consecutive_failures_do_not_stop) ... ok
+test_final_attempt_tasks_are_kept_and_not_combined (tests.test_dist_eval_rules_v31.TaskLevelScoring.test_final_attempt_tasks_are_kept_and_not_combined) ... ok
+test_rule_violation_and_semantic_misuse_are_separate (tests.test_dist_eval_rules_v31.TaskLevelScoring.test_rule_violation_and_semantic_misuse_are_separate) ... ok
+test_types (tests.test_dist_persona_v3.C1Critical.test_types) ... ok
+test_classify (tests.test_dist_persona_v3.FirstDelegation.test_classify) ... ok
+test_first_request_is_fixed_and_not_replaced_by_later_success (tests.test_dist_persona_v3.FirstDelegation.test_first_request_is_fixed_and_not_replaced_by_later_success) ... ok
+test_target_by_text (tests.test_dist_persona_v3.FirstDelegation.test_target_by_text) ... ok
+test_groups_cover_schedule (tests.test_dist_persona_v3.R3Consistency.test_groups_cover_schedule) ... ok
+test_text_labels_and_applicability_agree (tests.test_dist_persona_v3.R3Consistency.test_text_labels_and_applicability_agree) ... ok
+test_adoption_not_run_and_incomplete (tests.test_dist_persona_v3.ReportRules.test_adoption_not_run_and_incomplete) ... ok
+test_threshold_counts (tests.test_dist_persona_v3.ReportRules.test_threshold_counts) ... ok
+test_restore_keeps_learning_state_and_logs_before_after (tests.test_dist_persona_v3.RestoreLayout.test_restore_keeps_learning_state_and_logs_before_after) ... ok
+test_restore_refused_while_proposal_pending (tests.test_dist_persona_v3.RestoreLayout.test_restore_refused_while_proposal_pending) ... ok
+test_full_path_records_and_separates_behavior_from_audit (tests.test_dist_persona_runner.Diag.test_full_path_records_and_separates_behavior_from_audit) ... ok
+test_interp_diag_runs_with_fake_and_refuses_unapproved (tests.test_dist_persona_runner.Diag.test_interp_diag_runs_with_fake_and_refuses_unapproved) ... ok
+test_network_failure_is_technical_and_recorded (tests.test_dist_persona_runner.Diag.test_network_failure_is_technical_and_recorded) ... ok
+test_refuses_without_approval_freeze_or_human_check (tests.test_dist_persona_runner.Diag.test_refuses_without_approval_freeze_or_human_check) ... ok
+test_resume_skips_done_and_reruns_interrupted (tests.test_dist_persona_runner.Diag.test_resume_skips_done_and_reruns_interrupted) ... ok
+test_retry_technical_once_and_adopt_last (tests.test_dist_persona_runner.Diag.test_retry_technical_once_and_adopt_last) ... ok
+test_full_path_records_and_separates_behavior_from_audit (tests.test_dist_persona_runner.Runner.test_full_path_records_and_separates_behavior_from_audit) ... ok
+test_network_failure_is_technical_and_recorded (tests.test_dist_persona_runner.Runner.test_network_failure_is_technical_and_recorded) ... ok
+test_refuses_without_approval_freeze_or_human_check (tests.test_dist_persona_runner.Runner.test_refuses_without_approval_freeze_or_human_check) ... ok
+test_resume_skips_done_and_reruns_interrupted (tests.test_dist_persona_runner.Runner.test_resume_skips_done_and_reruns_interrupted) ... ok
+test_retry_technical_once_and_adopt_last (tests.test_dist_persona_runner.Runner.test_retry_technical_once_and_adopt_last) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.807s
+
+OK
+
+$ PLAZA_API_DISABLED=1 python3 -W ignore -m unittest discover -s tests   （要約のみ）
+Ran 358 tests in 49.151s
+OK
+# 実台帳の行数（変化なしの確認）:     2590
+
+# 追加（人実験の集計スクリプトのテストを足した後）: 2026-12-02 07:15:52 JST
+$ PLAZA_API_DISABLED=1 python3 -W ignore -m unittest discover -s tests   （要約のみ）
+Ran 359 tests in 47.530s
+OK
+# 実台帳の行数:     2590
+
+== 2026-12-02 夜（C2 途中停止の後、無料の回帰確認）
+PLAZA_API_DISABLED=1 python -m unittest discover -s tests -t .  → Ran 362 tests, OK
+（追加: tests/test_dist_c2_extra_diag.py 2 件。tests/test_dist_persona_runner.py は未承認の写しを使う形に修正済み）
+実台帳は不変: $24.670228、4,000 件（テストは一時台帳 PLAZA_API_LEDGER を使う）
+凍結 distP-037c9f06d749 の照合: 一致（analysis/dist_c2_extra_diag.py・テストは凍結対象外）

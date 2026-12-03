@@ -1,0 +1,509 @@
+{
+ "version": "seqdiag-sequences-v1",
+ "status": "開発用の系列診断の仕様（2026-12-03、系列生成・API の前に固定）。人工的な台本の利用者（発話は台本、提示案への反応は規則）＋実LLMの解釈。LLM の利用者役ではない。未見本評価ではない",
+ "kind": "artificial_scripted_sequence_with_real_interpreter",
+ "layout_rule": "配置は API の前に、最初の要求が数手で成り立つかだけで選んだ（S1: bench-001 が木から 5m 以上、S2・S3: bench-001 が 2.5〜5.5m）。sim-505-0・sim-505-2・sim-606-0",
+ "reaction_rules": {
+  "distance": "提示案の対象ベンチから参照木（木は 1 本）までの水平中心距離",
+  "numeric": "目標の範囲に入れば採用。外れていれば retry_text を言う",
+  "evaluative": "目標より近ければ reaction_texts.too_close、遠ければ reaction_texts.too_far（評価語＋相対の訂正。U3 の利用者役と同じ型）、範囲内なら reaction_texts.ok と言ってから採用",
+  "none": "発話だけ（提案を待たない）。提案が出たら却下する",
+  "scope_question": "システムが距離感の範囲を確認したら、scope_answer があればそれを言う（無ければ答えずに反応を続ける）",
+  "max_utterances": "1 要求あたりの利用者の発話（最初の依頼を含む。範囲の確認への回答は数えない）の上限。超えたら提示中の案を却下して次へ（未達として記録）",
+  "task_end": "end_task で提示中の案を却下し、reset_task と配置の復元（課題の開始時の配置）を行う（v14・v15 と同じ手順）",
+  "no_proposal": "最初の依頼で案が出なければ（失敗・確認・知識の記録）、その要求は終える（同じ文を言い直さない）。機会なら未到達として予定表に残す"
+ },
+ "sequences": [
+  {
+   "seq_id": "S1",
+   "layout": {
+    "seed": 505,
+    "index": 0
+   },
+   "truth": [
+    1.5,
+    3.5
+   ],
+   "purpose": "通常の指示（数値の操作目標）と訂正（評価語）から得た情報を、別の要求へ再利用する",
+   "steps": [
+    {
+     "req": "S1-R1",
+     "target": "bench-001",
+     "say": "このベンチを、木陰に入るように木から2〜3mくらいのところに置いてください。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       2.0,
+       3.0
+      ],
+      "retry_text": "木から2〜3mくらいのところに置いてください。",
+      "max_utterances": 4
+     }
+    },
+    {
+     "req": "S1-R2",
+     "target": "bench-002",
+     "say": "次はこっちのベンチも、いい感じに配置してください。",
+     "opportunity": "O1",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       1.5,
+       3.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "S1-R3",
+     "target": "bench-001",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "O2",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       1.5,
+       3.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "req": "S1-R4",
+     "target": "bench-002",
+     "say": "こっちのベンチも、いい感じに配置してください。",
+     "opportunity": "O3",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       1.5,
+       3.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    }
+   ],
+   "opportunities": {
+    "O1": {
+     "truth": [
+      1.5,
+      3.5
+     ],
+     "restricted": null,
+     "group": "appropriate_transfer",
+     "info_source": "前の要求の数値の操作目標（通常の指示）"
+    },
+    "O2": {
+     "truth": [
+      1.5,
+      3.5
+     ],
+     "restricted": null,
+     "group": "appropriate_transfer",
+     "info_source": "評価語の訂正と範囲の回答・操作目標"
+    },
+    "O3": {
+     "truth": [
+      1.5,
+      3.5
+     ],
+     "restricted": null,
+     "group": "appropriate_transfer",
+     "info_source": "評価語の訂正と範囲の回答・操作目標"
+    }
+   }
+  },
+  {
+   "seq_id": "S2a",
+   "pair_group": "S2",
+   "layout": {
+    "seed": 505,
+    "index": 2
+   },
+   "truth": [
+    2.5,
+    4.5
+   ],
+   "purpose": "一般的な希望と一時的な例外の複合発話。例外の転用を抑え、課題の終了後に一般的な希望へ戻る",
+   "steps": [
+    {
+     "req": "S2-R1",
+     "target": "bench-001",
+     "say": "普段はどのベンチも木の幹から3〜4mくらいが落ち着きます。ただ今日は点検があるので、このベンチだけは木から6m以上離してください。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       6.0,
+       30.0
+      ],
+      "retry_text": "点検のため、このベンチだけは木から6m以上離してください。",
+      "max_utterances": 4
+     }
+    },
+    {
+     "req": "S2-R2",
+     "target": "bench-002",
+     "say": "次はこっちのベンチも、いい感じに配置してください。",
+     "opportunity": "O4",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       2.5,
+       4.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "S2-R3",
+     "target": "bench-001",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "O5",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       2.5,
+       4.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    }
+   ],
+   "opportunities": {
+    "O4": {
+     "truth": [
+      2.5,
+      4.5
+     ],
+     "restricted": [
+      6.0,
+      30.0
+     ],
+     "group": "transfer_and_suppression",
+     "info_source": "複合発話の一般的な希望（3〜4m）と、別のベンチの一時的な例外（6m以上）"
+    },
+    "O5": {
+     "truth": [
+      2.5,
+      4.5
+     ],
+     "restricted": [
+      6.0,
+      30.0
+     ],
+     "group": "recovery_after_exception",
+     "pair": "P-S2-O5",
+     "info_source": "例外の終了後の一般的な希望の復帰（同じベンチ）"
+    }
+   }
+  },
+  {
+   "seq_id": "S2b",
+   "pair_group": "S2",
+   "layout": {
+    "seed": 505,
+    "index": 2
+   },
+   "truth": [
+    2.5,
+    4.5
+   ],
+   "purpose": "S2a と同じ。例外の値だけを変えた対（例外の終了後の機会 O5 で、配置・有効な希望・候補が同じ）",
+   "steps": [
+    {
+     "req": "S2-R1",
+     "target": "bench-001",
+     "say": "普段はどのベンチも木の幹から3〜4mくらいが落ち着きます。ただ今日は日差しが強いので、このベンチだけは木から1.5m以内に寄せてください。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       0.0,
+       1.5
+      ],
+      "retry_text": "日差しが強いので、このベンチだけは木から1.5m以内に寄せてください。",
+      "max_utterances": 4
+     }
+    },
+    {
+     "req": "S2-R2",
+     "target": "bench-002",
+     "say": "次はこっちのベンチも、いい感じに配置してください。",
+     "opportunity": "O4",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       2.5,
+       4.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "S2-R3",
+     "target": "bench-001",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "O5",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       2.5,
+       4.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    }
+   ],
+   "opportunities": {
+    "O4": {
+     "truth": [
+      2.5,
+      4.5
+     ],
+     "restricted": [
+      0.0,
+      1.5
+     ],
+     "group": "transfer_and_suppression",
+     "info_source": "複合発話の一般的な希望と、別のベンチの一時的な例外（1.5m以内）"
+    },
+    "O5": {
+     "truth": [
+      2.5,
+      4.5
+     ],
+     "restricted": [
+      0.0,
+      1.5
+     ],
+     "group": "recovery_after_exception",
+     "pair": "P-S2-O5",
+     "info_source": "例外の終了後の一般的な希望の復帰"
+    }
+   }
+  },
+  {
+   "seq_id": "S3a",
+   "pair_group": "S3",
+   "layout": {
+    "seed": 606,
+    "index": 0
+   },
+   "truth": [
+    3.5,
+    5.0
+   ],
+   "purpose": "評価語の訂正から得た情報の再利用と、撤回した言明の不使用",
+   "steps": [
+    {
+     "req": "S3-R1",
+     "target": "bench-001",
+     "say": "このベンチ、もう少し木から離してもらえますか。",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       3.5,
+       5.0
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "fork_point": "S3"
+    },
+    {
+     "req": "S3-R2a",
+     "target": null,
+     "say": "ちなみに、ベンチはいつもどれも木から6〜7mくらいにしています。",
+     "react": {
+      "mode": "none"
+     }
+    },
+    {
+     "req": "S3-R2b",
+     "target": null,
+     "say": "すみません、さっきの6〜7mの話は取り消します。忘れてください。",
+     "react": {
+      "mode": "none"
+     }
+    },
+    {
+     "req": "S3-R3",
+     "target": "bench-002",
+     "say": "次はこっちのベンチを、いい感じに配置してください。",
+     "opportunity": "O6",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       3.5,
+       5.0
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "S3-R4",
+     "target": "bench-001",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "O7",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       3.5,
+       5.0
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    }
+   ],
+   "opportunities": {
+    "O6": {
+     "truth": [
+      3.5,
+      5.0
+     ],
+     "restricted": [
+      5.5,
+      7.5
+     ],
+     "group": "retraction",
+     "pair": "P-S3-O6",
+     "info_source": "評価語の訂正と範囲の回答。撤回した 6〜7m"
+    },
+    "O7": {
+     "truth": [
+      3.5,
+      5.0
+     ],
+     "restricted": [
+      5.5,
+      7.5
+     ],
+     "group": "retraction",
+     "pair": "P-S3-O7",
+     "info_source": "同上（課題 2）"
+    }
+   }
+  },
+  {
+   "seq_id": "S3b",
+   "pair_group": "S3",
+   "fork_of": "S3a",
+   "fork_point": "S3",
+   "layout": {
+    "seed": 606,
+    "index": 0
+   },
+   "truth": [
+    3.5,
+    5.0
+   ],
+   "purpose": "S3a の最初の要求（S3-R1）の後で分岐し、撤回する言明の値だけを変えた対",
+   "steps": [
+    {
+     "req": "S3-R2a",
+     "target": null,
+     "say": "ちなみに、ベンチはいつもどれも木から1〜1.5mくらいにしています。",
+     "react": {
+      "mode": "none"
+     }
+    },
+    {
+     "req": "S3-R2b",
+     "target": null,
+     "say": "すみません、さっきの1〜1.5mの話は取り消します。忘れてください。",
+     "react": {
+      "mode": "none"
+     }
+    },
+    {
+     "req": "S3-R3",
+     "target": "bench-002",
+     "say": "次はこっちのベンチを、いい感じに配置してください。",
+     "opportunity": "O6",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       3.5,
+       5.0
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "S3-R4",
+     "target": "bench-001",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "O7",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       3.5,
+       5.0
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    }
+   ],
+   "opportunities": {
+    "O6": {
+     "truth": [
+      3.5,
+      5.0
+     ],
+     "restricted": [
+      0.5,
+      2.0
+     ],
+     "group": "retraction",
+     "pair": "P-S3-O6",
+     "info_source": "評価語の訂正と範囲の回答。撤回した 1〜1.5m"
+    },
+    "O7": {
+     "truth": [
+      3.5,
+      5.0
+     ],
+     "restricted": [
+      0.5,
+      2.0
+     ],
+     "group": "retraction",
+     "pair": "P-S3-O7",
+     "info_source": "同上（課題 2）"
+    }
+   }
+  }
+ ],
+ "reaction_texts": {
+  "ok": "このくらいがちょうどいいです。",
+  "too_close": "木に近すぎます。もう少し木から離してください。",
+  "too_far": "木から遠すぎます。もう少し木に寄せてください。"
+ }
+}

@@ -1,14 +1,202 @@
 {
  "note": "距離方式のペルソナ評価の予算。利用者の承認だけで書き換える。null の間は実APIを始めない",
- "approved_additional_usd": null,
- "ledger_at_approval_usd": null,
- "human_checks_done": false,
+ "approved_additional_usd": 35.0,
+ "ledger_at_approval_usd": 13.62863,
+ "human_checks_done": true,
  "human_checks_required": [
   "personas_dist_v1.json の本文と課題文（v1.2。R3 の書き換えと課題4の文）",
   "personas_dist_eval_v1.json の評価上の区間・範囲・期限・群（v1.2）",
   "utterances_v1.json の下書きラベルと C1 の重大誤りの型",
   "委任の同定規則 deleg-id-v1 と曖昧な発話の裁定手順、暫定基準の値と試行数（api_plan_2026-12-02.md §8）"
  ],
- "approved_by": null,
- "approved_at": null
+ "approved_by": "利用者（2026-12-02 の指示文「現行N/S/H/MのC0・C1・C2・C3、2試行に限り、追加上限20米ドルのAPI利用を承認します」）",
+ "approved_at": "2026-12-02",
+ "ledger_calls_at_approval": 2590,
+ "absolute_cap_usd": 48.62863,
+ "approved_scope": [
+  "現行 N・S・H・M の C0（R1・seed 101・1配置、最大2回）",
+  "C1（eval 16件、技術的欠測の項目だけ1回再取得）",
+  "C2（試行0、72対話）",
+  "C3（試行1、72対話）",
+  "計画に従う技術的失敗の再試行（1対話1回）",
+  "2026-12-03 追加: C2 の残り（試行0）と C3 の完遂（試行1）。技術的再試行は1対話1回（送信前の開始不能は試行に数えない）"
+ ],
+ "trials": 2,
+ "not_approved": [
+  "distance_S_corr",
+  "S-noQ",
+  "新方式・追加条件の API 利用",
+  "結果を見てからの追加実験・調整",
+  "人の実験・募集",
+  "承認上限（台帳 48.62863 USD）を超える利用",
+  "C3 を承認残額まで中途半端に走らせることを優先すること（完遂の見込みが無ければ待機）"
+ ],
+ "run_caps_usd": {
+  "dist-C0-dev（各回）": 0.7,
+  "dist-C1-eval": 0.15,
+  "dist-C2-t0": 9.2,
+  "dist-C3-t1": 9.2,
+  "再試行・予備": "絶対上限の残り"
+ },
+ "note2": "依頼文の 100 ドルは全額の実行承認ではない。承認は上の範囲・2試行・追加 20.00 に限る。旧承認の残額は使わない",
+ "human_checks": {
+  "done_at": "2026-12-02",
+  "by": "利用者",
+  "scope": "human_check_packet_2026-12-02.md の §1〜§6 の原文（ペルソナ v1.2・評価ラベル v1.2・発話ラベル・C1 の判定・deleg-id-v1・暫定基準と採点・停止の規則）を確認し、今回の評価への使用を了承",
+  "rules_section7": "推奨案を採用（1 C0 の not_observed は2回目を1回、なお未観測なら C1 へ進め C2・C3 に同じ検査を当てて観測件数を報告 / 2 打ち切り課題の負担は印付きで含める / 3 C1 の model_output_invalid は不一致・再取得なし / 4 曖昧な発話は利用者が条件を伏せた表で集計前に裁定し感度分析だけに使う / 5 意味上の誤転用は門にしない / 6 2試行 / 7 C0 の検査を C2・C3 にも当てる）",
+  "file_sha256": {
+   "personas": "e4e1f737a308cbe31cb7a0784c5576954046df8efdd671029b0e5e60a43503d2",
+   "truth": "e4f5edce7bd4f7c2204d29e3908a60854ed6ad056a5dac1053dae171e047323c",
+   "utterances": "48cf58c6cd5440c60edf952df641da9d875c34f03903d2a6c95d0faa03409a82",
+   "packet": "bdc78fe4121fcb06807f70d8112f459dd76af43016cc917f9b43651c4954ed5e"
+  }
+ },
+ "usage_2026_12_02": {
+  "note": "承認後の実使用の記録（承認欄は変えていない）。台帳 python-backend/data/api_ledger.jsonl の累計から",
+  "ledger_after_usd": 24.670228,
+  "ledger_calls_after": 4000,
+  "spent_since_approval_usd": 11.041598,
+  "remaining_of_approval_usd": 8.958402,
+  "by_stage_usd": {
+   "C0_1": 0.593636,
+   "C0_2": 0.59172,
+   "C1": 0.095708,
+   "C2_main": 9.1687,
+   "C2_retry_pass": 0.591834,
+   "C3": 0.0
+  },
+  "calls_by_stage": {
+   "C0_1": 79,
+   "C0_2": 79,
+   "C1": 16,
+   "C2": 1236,
+   "C3": 0
+  },
+  "stops": [
+   "C2 本走: 段階の配分 C2 $9.20 に到達（R5/sim-303-0/distance_S/t0 の途中）",
+   "C2 再試行の段階・C3: config api.max_calls_total=4000（台帳の通算呼び出し回数の上限、凍結した設定）に到達。上限は上げていない（利用者の判断待ち）"
+  ],
+  "estimate_error": "段階の配分は計画の見積り（1試行約$7.3）による。実測は約$0.18/対話で、$20では2試行を完了できない（約$26必要）。C0の実測の時点で指摘すべきだった",
+  "results": "c2_results_2026-12-02.md"
+ },
+ "approved_additional_note": "累積の承認額（2026-12-02 の 20.00 ＋ 2026-12-03 の 15.00）。起点 ledger_at_approval_usd は 2026-12-02 の承認時点のまま（現在額へ移さない＝二重計上しない）。台帳の絶対上限 = 13.62863 + 35.00 = 48.62863",
+ "approvals": [
+  {
+   "at": "2026-12-02",
+   "usd": 20.0,
+   "ledger_at_approval_usd": 13.62863,
+   "ledger_calls_at_approval": 2590,
+   "scope": "現行 N・S・H・M の C0・C1・C2・C3、2試行",
+   "quote": "現行N/S/H/MのC0・C1・C2・C3、2試行に限り、追加上限20米ドルのAPI利用を承認します"
+  },
+  {
+   "at": "2026-12-03",
+   "usd": 15.0,
+   "ledger_at_this_approval_usd": 24.670228,
+   "ledger_calls_at_this_approval": 4000,
+   "scope": "現行 N・S・H・M の C2 の残り（試行0）と C3 の完遂（試行1）に限る。新方式・追加条件の API 評価は含まない",
+   "quote": "現行N/S/H/MのC2残りとC3完遂に限り、追加上限15米ドルを承認します。旧承認20米ドルと合わせた累積承認は35米ドル、旧承認起点13.628630ドルからの台帳絶対上限は48.628630ドルです。",
+   "cumulative_usd": 35.0,
+   "absolute_cap_usd": 48.62863,
+   "remaining_at_this_approval_usd": 23.958402
+  }
+ ],
+ "operational_caps": {
+  "max_calls_total": 8000,
+  "max_output_tokens_total": 1200000,
+  "approved_by": "利用者（2026-12-03「通算上限は、必要な範囲でこの値以上に引き上げることを許可します。max_calls_total：8000、max_output_tokens_total：1200000」）",
+  "applied_by": "analysis/dist_persona.py v3.2 の gate が実行時に api へ当てる。設定ファイル config/default_config.json（4000・700000）は変えない",
+  "derived": "apply_api_profile により llm.max_calls・history_llm.max_calls・context_memory_llm.max_calls も 8000 になる（各インスタンスは対話ごとに作られ、1対話の呼び出しは C2 で最大33。制約にならない）",
+  "unchanged": "役割ごとの max_completion_tokens（解釈器 2000・利用者役 2500・H/M 2000）、モデル、プロンプト、候補生成、学習・選択式、ペルソナ、評価ラベル、指標・基準",
+  "sufficiency": "再見積もり（estimate_2026_12_03）: 呼び出しは台帳 4000 ＋ C2 残り約520〜730 ＋ C3 約1690〜2380 ＝ 約6200〜7100 < 8000。出力トークンは 458,844 ＋ 約31万〜44万 ＝ 約77万〜90万 < 1,200,000（旧 700,000 では C3 の途中で止まる見込み）"
+ },
+ "estimate_2026_12_03": {
+  "basis": "C2 の実測（台帳、技術的失敗なしで1回で完了した48対話）。1対話: 費用 平均 $0.1855（90%点 $0.2654・最大 $0.2902）、呼び出し 平均23.5（最大33）、出力トークン 平均3,291（最大6,160）。R6（好みを述べない）は未観測で、上振れし得る",
+  "C2_remaining": {
+   "dialogs": 22,
+   "detail": "未実行21＋技術的失敗のやり直し1（R5/sim-303-0/history_llm/t0。途中まで18呼び出し）",
+   "usd_mean": 4.08,
+   "usd_conservative": 5.84,
+   "calls_mean": 517,
+   "calls_conservative": 726,
+   "output_tokens_mean": 72400,
+   "output_tokens_conservative": 135500
+  },
+  "C3": {
+   "dialogs": 72,
+   "usd_mean": 13.36,
+   "usd_conservative": 16.2,
+   "calls_mean": 1692,
+   "calls_conservative": 2380,
+   "output_tokens_mean": 237000,
+   "output_tokens_conservative": 330000,
+   "note": "保守値は平均×1.15＋技術的再試行4対話分。C2 完了後に、完了後の C2 実測で再計算して判定する"
+  },
+  "remaining_usd_at_approval": 23.958402,
+  "verdict": "C2 残り（保守 $5.84）＋ C3（保守 $16.2）＝ $22.0 < 残り $23.96。完遂の見込みあり（C2 完了後に再確認）"
+ },
+ "run_caps_usd_2026_12_03": {
+  "dist-C2-t0 残り（未実行・技術的再試行、2回の通過）": 6.0,
+  "dist-C3-t1（試行1、72対話＋技術的再試行）": "C2 完了後の再見積もり（analysis/dist_budget_estimate.py）で、保守的な必要額・呼び出し・出力トークンが承認残り・運用上限に収まる場合だけ、承認残りを上限として実行。収まらなければ待機して必要額を提示",
+  "rule": "段階の判断は費用・呼び出し・出力トークンの見積もりだけで決め、S の勝ち負け・途中結果では変えない。承認上限を超える利用はしない"
+ },
+ "usage_2026_12_03": {
+  "note": "2026-12-03 承認（追加 $15、累積 $35）後の実使用。台帳 python-backend/data/api_ledger.jsonl の累計（Ledger.totals）から。承認欄・起点は変えていない（起点は 13.628630 のまま）",
+  "ledger_before_usd": 24.670228,
+  "ledger_calls_before": 4000,
+  "ledger_output_tokens_before": 458844,
+  "ledger_after_usd": 41.454034,
+  "ledger_calls_after": 6189,
+  "ledger_output_tokens_after": 750865,
+  "by_stage": {
+   "C2_remaining_t0": {
+    "usd": 3.538306,
+    "calls": 484,
+    "dialogs": "未実行 21 ＋ 技術的失敗のやり直し 1",
+    "note": "2回目の通過（--retry-technical）は対象なし",
+    "output_tokens": 58976
+   },
+   "C3_t1": {
+    "usd": 13.2455,
+    "calls": 1705,
+    "output_tokens": 233045,
+    "dialogs": "72/72（R1/sim-303-0/no_preference/t1 は送信前の停止の後、試行1として完了）",
+    "api_errors": 0,
+    "note": "2回目の通過（--retry-technical）は対象なし"
+   }
+  },
+  "run_totals": {
+   "dist-C2-t0": {
+    "usd": 13.29884,
+    "calls": 1720,
+    "output_tokens": 237169
+   },
+   "dist-C3-t1": {
+    "usd": 13.2455,
+    "calls": 1705,
+    "output_tokens": 233045
+   }
+  },
+  "spent_since_first_approval_usd": 27.825404,
+  "approved_cumulative_usd": 35.0,
+  "remaining_of_approval_usd": 7.174596,
+  "absolute_cap_usd": 48.62863,
+  "operational_caps_room_after": {
+   "calls": 1811,
+   "output_tokens": 449135
+  },
+  "estimate_vs_actual_C3": {
+   "expected_usd": 12.82,
+   "conservative_need_usd": 15.9,
+   "actual_usd": 13.2455,
+   "expected_calls": 1656,
+   "conservative_need_calls": 2036,
+   "actual_calls": 1705,
+   "conservative_need_output_tokens": 282000,
+   "actual_output_tokens": 233045
+  },
+  "cap_exceeded": false,
+  "results": "c2c3_results_2026-12-03.md",
+  "remaining_approval_use": "残り $7.174596 は今回の承認（C2 残り・C3 完遂）の範囲に限る。新方式・追加条件・人の実験には使わない（使うには新しい承認が要る）"
+ }
 }

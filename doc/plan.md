@@ -1,5 +1,7 @@
 # 実装方針とチェックリスト
 
+> **2026-12-02 の状態**: 現在の研究目的・期限・実装状況・確定／暫定／未決は [14](14_current_status_2026-12-02.md) を優先する。以下の日付付きの記述は当時の記録。 2026-12-02 後半の再開点は末尾。
+
 ## 最新の再開点（2026-11-28）
 
 利用者は、訂正系列から得た距離の受容証拠を対象・課題範囲と結び付け、後続提案への適合と誤転用の抑制を検証する方針を承認した。入口は[13](13_distance_preference_handoff_2026-11-28.md)、詳細は[新仕様](research/distance_preference_spec_2026-11-28.md)と[新評価計画](research/distance_preference_eval_2026-11-28.md)。**今回は文書更新のみ。新方式は未実装・未検証。**
@@ -422,3 +424,21 @@ CLAUDE.mdとdocの入口・目的・要件・構成・契約・学習・対話�
 ## 2026-12-02 実API前の評価手順の固定（API なし）
 今回（段階1）: 課題2の開始配置を確認（seed 101、旧手順は開始が区間内 35〜36/40 で転用の効果と交絡）し、全条件共通の初期配置から始める手順へ改訂。最初の委任要求の固定、試行の採用規則・未実行の扱い、S 対 N の暫定基準・H／M との比較、R3 の整合、C0 検査と C1 の重大誤りを実装・文書化（[research/distance_v1/api_plan_2026-12-02.md](research/distance_v1/api_plan_2026-12-02.md)、上限案 2試行 $20.00／1試行 $11.00、未承認）。偽の通信の 72 対話で全経路を確認（評価対象外）。
 未完了: 段階2（承認後の実LLM・ペルソナ評価と改善・再評価）、段階3＝研究全体の到達目標（人による比較実験）。次: 人の確認（ペルソナ v1.2・評価ラベル v1.2・発話ラベル・同定規則・基準値と試行数）→ 予算の承認 → 凍結 → C0。
+
+## 再開点（2026-12-02 後半）
+- 正本は [14](14_current_status_2026-12-02.md)。予算は未承認、人の確認は未完了。承認と確認がそろったら [api_plan_2026-12-02.md](research/distance_v1/api_plan_2026-12-02.md) §10 のコマンドで C0→C1→C2（→C3）を行う。確認対象は [human_check_packet_2026-12-02.md](research/distance_v1/human_check_packet_2026-12-02.md)。
+- 今回の実装:
+  - dist-persona-v3.1（5 対話連続の技術的失敗で停止）
+  - dist-interp-diag-v3（欠測と出力失敗の区別、3値の判定）
+  - dist-persona-report-v3（課題単位の採点、誤転用の2種）
+  - dist-c0-check-v2（観測件数）
+  - failure_diag.py（旧ログの診断）
+  - make_check_packet.py
+  - human_study_summary.py（人実験のログ集計、偽の記録で動作確認）
+- 回帰確認: Python 全 358 件成功（[eval-rules-v31-check](research/distance_v1/eval-rules-v31-check/regression_log.txt)）。
+- 次:
+  - 承認後の C0〜C3。
+  - C2 の記録で next_change §2 の門を判定する。
+  - 12/8 報告（[presentations](presentations/2026-12-08_progress.md)）。
+  - 執筆（[thesis_draft](thesis_draft/README.md)）。
+  - 人実験 v2 の手続き（[human_study_v2](human_study_v2/README.md)）。

@@ -1,6 +1,22 @@
 # Unity都市広場編集システム 開発資料
 
-更新日: 2026-11-28。距離の受容証拠・適用範囲・訂正系列を扱う研究への引き継ぎを追加。以下の旧日付の計画・実装状況は履歴として扱う。
+更新日: 2026-12-02。**現在の状態・優先作業・確定／暫定／未決の正本は [14](14_current_status_2026-12-02.md)**。2026-11-28 に距離の受容証拠・適用範囲・訂正系列を扱う研究への引き継ぎを追加した。以下の旧日付の計画・実装状況は履歴として扱う。
+
+- 中心目的（2026-12-02）: 利用者の通常の指示・訂正から選好を学び、LLM による後続の配置判断を改善する。質問あり・なしは手段。
+- 期限: 12/8 スライド報告、12/26 論文一次提出、1/15 頃最終提出。
+- 新方式 v1.1 は実装済み。固定シナリオ・数理（H1・H2 支持、H3 不支持）を確認。12/2夜にC0・C1を実施し、C2は50/72対話で途中停止、C3未実行・判定なし。人での評価は未実施。
+- 2026-12-02 夜: [現行 N・S・H・M の実LLM 評価の結果と失敗診断（C2 途中停止・C3 未実行・判定なし）](research/distance_v1/c2_results_2026-12-02.md)
+- 2026-12-03: [C2 の完了と C3（現行 N/S/H/M）](research/distance_v1/c2c3_results_2026-12-03.md)。[凍結の追補（運用上限・再開・集計の修正）](research/distance_v1/freeze_addendum_2026-12-03.md)。[固定履歴での改善分析（開発用）](research/distance_v1/dev_stated_range_v1/README.md)。[次版の中心比較の設計（同日改訂）](research/next_version_design_2026-12-03.md)
+- 2026-12-03 夜: [次版 v15-dev の実装と無料確認（実API 未実行）](research/nextver_v15/README.md)。[開発診断・未見本評価の計画と費用](research/nextver_v15/plan_2026-12-03.md)。[人が確認する本文・ラベル・未決事項](research/nextver_v15/human_check_v15.md)
+- 2026-12-03 深夜: [v15 の実API 開発診断の結果（28 事例、B が A を下回った・開発データ）](research/nextver_v15/dev_diag_results_2026-12-03.md)。[API の前の仕様レビュー（エージェント）](research/nextver_v15/agent_review_dev_diag_2026-12-03.md)
+- 2026-12-03 深夜（続き）: [状態の提示だけを変える比較（A＝B0＝B1、42/50）](research/nextver_v15/presentation_compare_results_2026-12-03.md)。[開発仮説 H-scope-1（普段→どのベンチも、未採用）](research/nextver_v15/hypothesis_lasting_scope.md)
+- 2026-12-03 深夜（続き 2）: [独立予備評価の事前の固定](research/nextver_v15/prelim_eval_plan_2026-12-03.md)・[結果（A 50/78・B 45/78、改善・誤転用の抑制とも支持されない）](research/nextver_v15/prelim_eval_results_2026-12-03.md)
+- 2026-12-03 朝: [ゲート＋限定履歴制御の系列診断の計画](research/nextver_v15/seqdiag_v1/plan_seqdiag_2026-12-03.md)・[保存ログの棚卸しと保証付き介入の診断](research/nextver_v15/seqdiag_v1/inventory_2026-12-03.md)・[結果（A・B15・G・GH とも 22/22 の天井、行動の差は 1 機会）](research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md)
+- 2026-12-04: [2 トラックの追加診断（共通の R 修正・保証付き介入の訂正、トラック1 例示情報＝判定できず API なし、トラック2 短版／負荷版＝4 条件とも 22/22）](research/nextver_v15/seqdiag_v2/README.md)
+- 2026-12-02 関連研究: [近年の主要会議を中心とした候補選定と概要・選出理由・今後の活用案](research/related_work_candidates_2026-12-02.md)（主候補7本、評価設計3本、発展候補5本、12/8の紹介構成案）
+- 関連研究の詳細: [論文一覧・比較と28本の論文別メモ](research/related_work/README.md)、[添付対話の正誤確認と研究方針の判断](research/related_work/conversation_review.md)。2026-12-03に添付から11本を追加し、構造化の新規性、ペルソナ評価、主導権と主観評価の注意を整理。
+- 12/8の準備一式: [構成・研究要約・出典・図表](presentations/2026-12-08/README.md)。旧草稿は履歴として残す。
+- 2026-12-02 の資料: [旧ログの失敗診断](research/failure_diagnosis_2026-12-02/README.md)、[次の一変更の提案](research/next_change_2026-12-02.md)、[承認前の一括確認資料](research/distance_v1/human_check_packet_2026-12-02.md)、[論文の下書き](thesis_draft/README.md)、[人実験 v2 の準備](human_study_v2/README.md)、[12/8 報告の草稿](presentations/2026-12-08_progress.md)
 
 ## 目的
 自然言語で都市広場を編集し、利用者の好みを学んで後続の曖昧な指示への提案に反映する。設計、実装状況、実験結果を区別して記録する。仕様の存在や動作テストの成功を、有効性の実証と同一視しない。

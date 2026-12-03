@@ -65,8 +65,11 @@ class Runner(unittest.TestCase):
         with self.assertRaises(SystemExit) as e:          # --fake なのに偽の通信が無い（実通信へ落ちない）
             R.main(["--run-id", "y", "--fake", "--out-root", str(self.t), "--budget", self.budget(), "--freeze", str(self.freeze), "--approve-cost-usd", "1"])
         self.assertIn("偽の transport", str(e.exception))
-        with self.assertRaises(SystemExit) as e:          # 既定の予算ファイル（未承認）では実APIを始めない
-            R.main(["--run-id", "z", "--out-root", str(self.t), "--freeze", str(self.freeze), "--approve-cost-usd", "1"])
+        # 未承認の予算ファイルでは、--fake なしでも実APIを始めない（2026-12-02: 既定の予算ファイルは承認済みになったので、
+        # 既定のファイルを読まずに未承認の写しで確かめる。承認後に既定のファイルでこのテストが実通信へ進むことを防ぐ）
+        with self.assertRaises(SystemExit) as e:
+            R.main(["--run-id", "z", "--out-root", str(self.t), "--budget", self.budget(approved=None), "--freeze", str(self.freeze),
+                    "--approve-cost-usd", "1"])
         self.assertIn("未承認", str(e.exception))
 
     def test_full_path_records_and_separates_behavior_from_audit(self):
@@ -112,12 +115,12 @@ class Runner(unittest.TestCase):
 
     def test_retry_technical_once_and_adopt_last(self):
         self.run_("--conditions", "distance_S", fake=Fake(fail_persona_call=2))
-        self.run_("--conditions", "distance_S", "--resume", "--retry-technical")
+        self.run_("--conditions", "distance_S", "--resume", "--retry-technical", "--trial-start", "0", "--trials", "1")
         rows = self.rows()
         self.assertEqual([r["attempt"] for r in rows], ["0", "1"])
         self.assertTrue(rows[1]["session_id"].endswith("__r1"))
         self.assertEqual(rows[1]["technical_failure"], "0")
-        self.run_("--conditions", "distance_S", "--resume", "--retry-technical")      # 技術的失敗でなければやり直さない
+        self.run_("--conditions", "distance_S", "--resume", "--retry-technical", "--trial-start", "0", "--trials", "1")   # 技術的失敗でなければやり直さない
         self.assertEqual(len(self.rows()), 2)
         import dist_persona_report as REP
         rep = REP.main([str(self.t / "x")])
@@ -125,11 +128,12 @@ class Runner(unittest.TestCase):
         self.assertTrue(rep["complete"])
 
     def test_resume_skips_done_and_reruns_interrupted(self):
-        self.run_("--conditions", "no_preference")
+        # v3.2: 再開は同じ予定（分母）でだけ行う。初回に全予定を作り、--only で no_preference だけを実行する
+        self.run_("--conditions", "no_preference,distance_S", "--only", "R1/sim-303-0/no_preference/t0")
         out = self.t / "x"
         with open(out / "progress.jsonl", "a", encoding="utf-8") as f:     # 途中で止まった対話を作る
             f.write(json.dumps({"dialog_id": "R1/sim-303-0/distance_S/t0", "status": "started"}) + "\n")
-        self.run_("--conditions", "no_preference,distance_S", "--resume")
+        self.run_("--conditions", "no_preference,distance_S", "--resume", "--trial-start", "0", "--trials", "1")
         rows = self.rows()
         self.assertEqual([r["condition"] for r in rows], ["no_preference", "distance_S"])     # 完了済みは繰り返さない
         self.assertTrue(rows[1]["session_id"].endswith("__r1"))

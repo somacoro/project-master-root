@@ -1,0 +1,372 @@
+{
+ "version": "budget-nextver-v1",
+ "status": "開発診断のみ承認（2026-12-03 夜、新規上限 5 米ドル）。未見本評価・追加条件は未承認／2026-12-03: ゲート＋限定履歴制御の 4 条件系列診断に新規上限 5 米ドル（approvals.gate_seqdiag）",
+ "note": "次版の承認の記録。analysis/nextver_fixed_history.py の門（2026-12-03 夜に分離）は、開発診断では approvals.dev_diagnosis・reviews.dev_diagnosis_agent_spec_review・凍結の一致を読む。human_checks（人の意図ラベルの確認）は未見本評価の門に使い、開発診断には使わない",
+ "not_usable": "doc/research/distance_v1/budget_dist.json の承認の残り $7.174596 は現行 N/S/H/M の C2・C3 専用。次版には使わない。budget_dist.json の承認欄・human_checks_done は変更せず、次版の確認済みの印としても使わない",
+ "ledger_now_2026_12_03": {
+  "usd": 41.454034,
+  "calls": 6189,
+  "output_tokens": 750865
+ },
+ "approvals": {
+  "dev_diagnosis": {
+   "approved_usd": 5.0,
+   "ledger_at_approval_usd": 41.454034,
+   "ledger_calls_at_approval": 6189,
+   "ledger_output_tokens_at_approval": 750865,
+   "absolute_cap_usd": 46.454034,
+   "max_calls_total": 8000,
+   "max_output_tokens_total": 1200000,
+   "scope": "v15 開発診断: 既存 dev_cases_v1.json の 28 事例の状態再構成（解釈器 v6）と、A・B・D の固定履歴診断（2 回）。疎通・再試行の費用を含む",
+   "not_included": "未見本評価、追加条件の API、新しいペルソナの実API評価、旧 C2・C3 の残額（budget_dist.json、変更しない）",
+   "unchanged": "モデル・生成設定・1 回の出力上限（役割 interpreter・ab_selector とも 2000）",
+   "approved_by": "利用者（2026-12-03 の指示）",
+   "approved_at": "2026-12-03",
+   "quote": "今後のAPI判断は任せるという利用者の意向に基づき、今回はv15開発診断に新規上限5米ドルを設定して進めてください。対象は既存28事例の状態再構成とA/B/Dの固定履歴診断です。疎通・再試行の費用も、この5ドルに含めます。",
+   "caps_quote": "通算上限は8000呼び出し・1200000出力トークンを採用し",
+   "rule": "新しい枠の開始時点の台帳（41.454034）＋5 ドルを絶対上限とする。再実行のたびに起点を動かさない"
+  },
+  "presentation_compare": {
+   "approved_usd": 3.0,
+   "ledger_at_approval_usd": 44.7652,
+   "ledger_calls_at_approval": 6512,
+   "ledger_output_tokens_at_approval": 811771,
+   "absolute_cap_usd": 47.7652,
+   "max_calls_total": 8000,
+   "max_output_tokens_total": 1200000,
+   "scope": "状態の提示だけを変える開発比較: 既存 28 事例（dev_cases_v1.json）の保存済みの入力・状態で、A／B0／B1 × 2 回（168 呼び出し＋再試行）。解釈器・D の呼び出しは無し",
+   "not_included": "未見本評価、ペルソナの実対話、範囲の一般化の変更、旧枠の残額（開発診断の $1.688834・旧 C2・C3 の $7.174596）",
+   "unchanged": "モデル・生成設定・1 回の出力上限（ab_selector 2000）",
+   "approved_by": "利用者（2026-12-03 深夜の指示）",
+   "approved_at": "2026-12-03",
+   "quote": "今回のAPI判断は任せるという意向に基づき、この開発比較に新規上限3米ドルを設定してください。記録済み台帳が変わっていなければ、起点44.765200ドル、今回の絶対上限47.765200ドルです。",
+   "ledger_checked": "開始直前に実台帳を確認: $44.765200・6,512 呼び出し・811,771 出力トークン（記録済みの値から変わっていない）",
+   "rule": "起点 44.765200 ＋ 3 ＝ 絶対上限 47.765200。再開のたびに起点を動かさない"
+  },
+  "independent_prelim": {
+   "approved_usd": 15.0,
+   "ledger_at_approval_usd": 47.008048,
+   "ledger_calls_at_approval": 6691,
+   "ledger_output_tokens_at_approval": 843923,
+   "absolute_cap_usd": 62.008048,
+   "max_calls_total": 10000,
+   "max_output_tokens_total": 1500000,
+   "scope": "独立予備評価: 新しい 8 利用者役 × 未見の配置 3（seed 404）で、N による固定履歴の作成 24 対話（解釈器 v6 で、その選択時点までの観測から状態を形成）と、同じ履歴・候補での A／B 各 2 回（sel-ab-v3＋B0）。疎通・再試行を含む",
+   "not_included": "D の再実行、M の追加、A／B の分岐対話の本比較、旧 28 事例での v2／v3 の追加比較、旧枠の残額",
+   "unchanged": "モデル・生成設定・1 回の出力上限（interpreter・ab_selector 2000、persona_user 2500）",
+   "approved_by": "利用者（2026-12-03 深夜の指示）",
+   "approved_at": "2026-12-03",
+   "quote": "API判断は任せるという利用者の意向に基づき、今回の独立予備評価に新規上限15米ドルを設定してください。",
+   "caps_quote": "通算上限は10000呼び出し・1500000出力トークンとし",
+   "ledger_checked": "開始の直前に実台帳を確認: $47.008048・6,691 呼び出し・843,923 出力トークン（記録済みの値から変わっていない）",
+   "rule": "起点 47.008048 ＋ 15 ＝ 絶対上限 62.008048。再開のたびに起点を動かさない",
+   "estimate": {
+    "history_creation_usd": 5.455,
+    "ab_selection_usd": 2.034,
+    "expected_usd": 7.489,
+    "reserve_retry_unknown_billing_usd": 1.304,
+    "conservative_usd": 11.04,
+    "calls_expected": 768,
+    "output_tokens_expected": 120956,
+    "basis": "C2・C3 の N の 36 対話（利用者役 13.5・解釈器 10.5 呼び出し／対話）、解釈器 v6 の 1 呼び出し $0.00969（開発診断）、選択 $0.01059（提示の比較の A・B0）。予備は期待値の 10% ＋ 最悪値の 15 呼び出し分"
+   }
+  },
+  "gate_seqdiag": {
+   "approved_usd": 5.0,
+   "ledger_at_approval_usd": 53.590922,
+   "ledger_calls_at_approval": 7386,
+   "ledger_output_tokens_at_approval": 945302,
+   "absolute_cap_usd": 58.590922,
+   "max_calls_total": 10000,
+   "max_output_tokens_total": 1500000,
+   "scope": "ゲート＋限定履歴制御の小規模 4 条件系列診断（開発用）: 必要最小限の系列履歴作成（台本の利用者＋解釈器 v6 の実API）、状態形成、固定した系列上での A/B15/G/GH の候補選択（各 2 回）、疎通・再試行・課金不明失敗の予備計上",
+   "not_included": "例示接地の 5 ドル案（未送信・不採用。重複計上しない）、未見本評価、分岐する対話の本比較、人の実験、旧枠の残額（開発診断 $1.688834・提示の比較 $0.757152・独立予備評価 $8.417126・旧 C2/C3 $7.174596）",
+   "unchanged": "モデル・生成設定・1 回の出力上限（interpreter・ab_selector 2000）",
+   "approved_by": "利用者（2026-12-03 の指示）",
+   "approved_at": "2026-12-03",
+   "quote": "今回の指示で、新規上限5米ドルを、ゲート＋限定履歴制御の小規模4条件系列診断に設定します。",
+   "caps_quote": "通算10000呼び出し・1500000出力トークンの範囲で行い、各役割への適用も確認します。",
+   "ledger_checked": "開始の直前に実台帳を確認: $53.590922・7,386 呼び出し・945,302 出力トークン（記録済みの値から変わっていない）",
+   "rule": "起点 53.590922 ＋ 5 ＝ 絶対上限 58.590922。再開のたびに起点を動かさない",
+   "estimate": {
+    "selection_expected_usd": 0.992,
+    "selection_conservative_usd": 1.646,
+    "history_expected_usd": 0.638,
+    "history_conservative_usd": 1.268,
+    "expected_usd": 1.63,
+    "conservative_usd": 2.914,
+    "selection_calls": 88,
+    "interpreter_calls_upper_bound": 88,
+    "basis": "選択: 提示の比較（nv15-present-1）の実測の入力トークン比・出力平均、偽の系列の実際の本文の大きさ。解釈: 独立予備評価の履歴（nv15-prelim-hist-1）の解釈器 206 呼び出しの平均 $0.00967・最大 $0.0131"
+   }
+  },
+  "tracks_2026_12_04": {
+   "approved_usd_total": 7.0,
+   "ledger_at_approval_usd": 55.181044,
+   "ledger_calls_at_approval": 7539,
+   "ledger_output_tokens_at_approval": 965873,
+   "absolute_cap_usd": 62.181044,
+   "max_calls_total": 10000,
+   "max_output_tokens_total": 1500000,
+   "tracks": {
+    "track1": {
+     "approved_usd": 3.0,
+     "run_prefix": "nv15-track1",
+     "scope": "観測例示情報を追加する価値の診断。A／GH／GH＋例示 × 最大 12 機会 × 2 回（情報増分と判定可能性がある場合だけ）"
+    },
+    "track2": {
+     "approved_usd": 4.0,
+     "run_prefix": "nv15-track2",
+     "scope": "R 修正後の GH と A を、短版／中立な負荷版の選択入力で比較。11 機会 × 4 条件 × 2 回（88 呼び出し）＋再送"
+    }
+   },
+   "not_included": "未送信だった 3 ドル案（実行・承認済みとして重ねない）、100 ドルの依頼額（承認額ではない）、旧枠の残額（開発診断・提示の比較・独立予備評価・系列診断 v1・旧 C2/C3）、新しい解釈器・履歴生成の API（今回 0 件）、生成利用者役",
+   "unchanged": "モデル・生成設定・共通の選択プロンプト・1 回の出力上限（ab_selector 2000）。再試行は 1 セル最大 1 回、トラックごとの追加の再送は最大 4 回",
+   "approved_by": "利用者（2026-12-04 の指示）",
+   "approved_at": "2026-12-04",
+   "quote": "トラック1：最大3米ドル ・トラック2：最大4米ドル ・合計：最大7米ドル",
+   "ledger_checked": "開始の前に実台帳を確認: $55.181044・7,539 呼び出し・965,873 出力トークン（指示の値と一致）",
+   "rule": "起点 55.181044 ＋ 7 ＝ 絶対上限 62.181044。トラックごとの使用額は run_id の接頭辞で別に追跡し、トラックの上限を超えない。再開のたびに起点を動かさない"
+  }
+ },
+ "approval_template": {
+  "dev_diagnosis": {
+   "approved_usd": null,
+   "ledger_at_approval_usd": null,
+   "max_calls_total": null,
+   "max_output_tokens_total": null,
+   "scope": "次版 v15-dev の固定履歴の開発診断（dev_cases_v1.json の 28 事例 × A・B・D × 2 回、状態の再構成の解釈器の呼び出しを含む）",
+   "approved_by": null,
+   "approved_at": null,
+   "quote": null
+  }
+ },
+ "proposals": {
+  "dev_diagnosis": {
+   "cap_usd": 5.0,
+   "expected_usd": 3.25,
+   "conservative_usd": 4.54,
+   "calls_expected": 321,
+   "output_tokens_expected": 51400,
+   "max_calls_total_proposal": 6600,
+   "max_output_tokens_total_proposal": 830000,
+   "basis": "estimate_2026-12-03.json（C2・C3 の台帳の実測単価、v6・sel-ab-v1 の実際の本文の大きさ）"
+  },
+  "unseen_evaluation": {
+   "cap_usd_two_trials": 47,
+   "expected_usd_two_trials": 33.2,
+   "conservative_usd_two_trials": 46.4,
+   "cap_usd_one_trial": 32,
+   "expected_usd_one_trial": 22.6,
+   "calls_expected_two_trials": 3434,
+   "note": "対話評価のランナー（次版用）が未実装。開発診断の結果で改善を判断し、別版で凍結した後にだけ実行する。試行数は結果を見る前に固定する"
+  }
+ },
+ "human_checks": {
+  "dev_diagnosis_done": false,
+  "required_dev_diagnosis": [
+   "解釈器 interp-prompt-v6 の追加規則の本文（lang.STATED_RULE_V6）",
+   "候補選択 sel-ab-v1 のプロンプト（selector.SYSTEM_PROMPT_AB）と B の状態の項目・注記（stated.NOTES_FOR_SELECTOR）",
+   "意味の対応表（stated.USAGE）と適用の規則（stated.applicability）",
+   "開発診断の 28 事例のカテゴリと、事例ごとの人のラベル（applicable_info_in_history・correct_scope）"
+  ],
+  "unseen_evaluation_done": false,
+  "required_unseen_evaluation": [
+   "新しいペルソナ草案 personas_dist_eval_v2_draft.json の本文・真の区間・範囲・群",
+   "発話の型の制約の検査",
+   "未見の配置（seed）",
+   "判断基準・試行数（結果を見る前に固定）"
+  ],
+  "note": "2026-12-03 夜: 門を分けた。開発診断は reviews.dev_diagnosis_agent_spec_review と承認で通す。human_checks は変更しない（人の確認は未実施）"
+ },
+ "reviews": {
+  "dev_diagnosis_agent_spec_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-03",
+   "doc": "agent_review_dev_diag_2026-12-03.md",
+   "scope": "規則・プロンプト（interp-prompt-v6・sel-ab-v2）・データの流れ・門・記録・集計",
+   "basis": "利用者の指示により、エージェントによる仕様レビューの開発診断と、人が意図ラベルを確認した評価を分けた。28 事例の意図ラベルは未確認のまま（正解ラベルとして扱わない）"
+  },
+  "presentation_compare_agent_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-03",
+   "scope": "共通プロンプト sel-ab-v3、B0 の reading_guide（sel-ab-v2 の説明の移動）、B1 の提示（presentation.py state-presentation-v1）、比較の手順",
+   "basis": "B1 は保存済みの b-state-v1 だけから作り、新しい事実・正解を足さないことをテストで確認した（数値・原文の抜き出し・発言の数）。保存の扱いは欄・理由・原文から読み取った範囲による固定の規則。表現は API の結果を見る前に凍結（freeze_present_v1.json）し、実行中に変えない。28 事例の意図ラベルは未確認のまま"
+  },
+  "independent_prelim_agent_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-03",
+   "scope": "利用者役の草案 draft-2（本文・真の区間・範囲・群・発話の型）、評価の経路（v3＋B0）、機会の同定・採点（dist_persona_metrics の deleg-id-v1・区間・誤転用の代理・B の内部監査）、門・凍結・途中保存",
+   "basis": "エージェントによる仕様・真値・採点のレビューで、人による意図ラベルの確認ではない。草案の不整合（範囲の言い方が利用者役のプロンプトに入っていない等）だけを直し、真の区間・群・難しさは変えていない。human_checks は false のまま",
+   "unconfirmed": "利用者役の発話が意図どおりの型になるか（自動検査で数える）、真の区間と群の妥当性（人の確認前）、採点の規則の妥当性"
+  },
+  "gate_seqdiag_agent_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-03",
+   "basis": "仕様（sequences_v1.json・plan_seqdiag_2026-12-03.md）・V/R の規則（gate.py）・制御の対応範囲（history_control.py）・採点（nextver_seqdiag.score・report）を読み、偽の通信で全経路（履歴 5 系列・機会 11・選択 88 セル・集計・再開）が通ることと、テスト 414 件 OK を確認した",
+   "checked": [
+    "真の区間・制限付きの帯は台本の発話の意味から決め、概数は ±0.5m（独立予備評価と同じ慣行）",
+    "対（P-S2-O5・P-S3-O6・P-S3-O7）は配置・有効な希望・候補が同じになる作り方（課題 2 の配置の復元、分岐の保存状態）",
+    "R は利用者の明示（撤回・言い直し・例外・対象限定・課題限定）だけで、unknown・操作目標・システムの失効を R にしていない",
+    "GH の入力で配置・候補・現在要求・参照木・生成設定・システムプロンプトが A と同じ（選択の前に機会ごとに検査し、違えば止める）"
+   ],
+   "not_checked_by_human": "人の意図ラベル・真値の確認は未実施。human_checks は変えない（false のまま）",
+   "status": "エージェントがレビューした開発診断の門。人の確認の門ではない"
+  },
+  "track1_agent_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-04",
+   "basis": "独立予備評価の 24 対話の例示候補 39 発話を、固定した参照・意味・範囲の規則で整理した（analysis/nextver_track1.py、seqdiag_v2/track1/）。後続の機会で適用できる例示は 1（P1/sim-404-2 課題2）で、そこでは保存された A が 2/2 区間内のため、主指標の改善余地が無い。範囲不明 4・課題限定 2 は規則で適用しない",
+   "decision": "API の開始条件（情報増分・判定可能性・改善余地）を満たす機会が 0 のため、トラック1 は API を開始しない（使用 $0）",
+   "not_checked_by_human": "人の確認は行っていない。human_checks は変えない"
+  },
+  "track2_agent_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-04",
+   "basis": "R 修正（gate-vr-v2）の無料の回帰（関連テスト 49 件 OK）、系列診断 v1 の保存した解釈の再生（65/65、取りこぼし 0、機会の入力・状態が元と一致）、負荷版の入力の検査（11/11: 短版の全手番が A・GH の最終本文に順に残る、80 手番以内、正準状態・V/R・現在要求・候補が手番の付替え以外で不変、中立文の禁止語 0、A の追加 +9,083 推定トークン）、偽の通信での全経路（88/88、再開で再課金なし）",
+   "not_checked_by_human": "人の確認は行っていない。human_checks は変えない",
+   "status": "エージェントがレビューした開発診断の門。人の確認の門ではない"
+  }
+ },
+ "usage_dev_diagnosis": {
+  "run_id": "nv15-dev-diag-1",
+  "freeze_id": "nv15dev-a7e01ee3c440",
+  "out": "dev-diag-1/",
+  "cells": "168/168 完了（A・B・D 各 56、技術的失敗 0）",
+  "calls": 323,
+  "by_purpose": {
+   "interpret_state_extraction": {
+    "calls": 153,
+    "usd": 1.482604
+   },
+   "ab_select": {
+    "calls": 170,
+    "usd": 1.828562,
+    "retries_http_503": 2
+   }
+  },
+  "cost_usd": 3.311166,
+  "output_tokens": 60906,
+  "pilot": {
+   "cases": 4,
+   "cells": 24,
+   "calls": 47,
+   "usd": 0.504154,
+   "note": "疎通（pilot_cases_v1.json）。予定セルの一部として再利用し、再実行していない"
+  },
+  "ledger_after_usd": 44.7652,
+  "ledger_calls_after": 6512,
+  "ledger_output_tokens_after": 811771,
+  "absolute_cap_usd": 46.454034,
+  "remaining_in_frame_usd": 1.688834,
+  "cap_exceeded": false,
+  "note": "残りの $1.688834 は今回の枠（28 事例の状態再構成と A・B・D の固定履歴診断）に限る。次の一変更の確認・未見本評価には使っていない"
+ },
+ "usage_presentation_compare": {
+  "run_id": "nv15-present-1",
+  "freeze_id": "nv15pres-2fbbf0d17e45",
+  "out": "present-cmp-1/",
+  "cells": "168/168（A・B0・B1 各 56）。通信失敗の 4 セルは技術的失敗として同じ設定で 1 回やり直して完了",
+  "calls": 179,
+  "api_errors": 11,
+  "cost_usd": 2.242848,
+  "of_which_reserved_for_billing_unknown_usd": 0.36556,
+  "output_tokens": 32152,
+  "by_condition_usd": {
+   "A": 0.53101,
+   "B0": 0.655318,
+   "B1": 0.69096
+  },
+  "ledger_after_usd": 47.008048,
+  "ledger_calls_after": 6691,
+  "ledger_output_tokens_after": 843923,
+  "absolute_cap_usd": 47.7652,
+  "remaining_in_frame_usd": 0.757152,
+  "cap_exceeded": false,
+  "note": "残り $0.757152 はこの枠（28 事例の A・B0・B1 の比較）に限る。追加条件・未見本評価には使っていない"
+ },
+ "usage_independent_prelim": {
+  "freeze_id": "nv15prelim-5aab943637c4",
+  "opportunities_sha256": "803071dad648a7856d6c8d1b4ebf1b4292e8d87224d215fd5769e8d7848dba8e",
+  "history_creation": {
+   "run_id": "nv15-prelim-hist-1",
+   "dialogs": "24/24（技術的失敗 0。疎通 1 対話を含む）",
+   "calls": 507,
+   "usd": 4.641684,
+   "output_tokens": 90624
+  },
+  "ab_selection": {
+   "run_id": "nv15-prelim-ab-1",
+   "api_cells": "188/188（到達 47 機会 × A・B × 2）",
+   "calls": 188,
+   "usd": 1.94119,
+   "output_tokens": 10755,
+   "errors": 0
+  },
+  "total_usd": 6.582874,
+  "total_calls": 695,
+  "ledger_after_usd": 53.590922,
+  "ledger_calls_after": 7386,
+  "ledger_output_tokens_after": 945302,
+  "absolute_cap_usd": 62.008048,
+  "remaining_in_frame_usd": 8.417126,
+  "cap_exceeded": false,
+  "note": "残りは今回の枠（独立予備評価）に限る。追加の試行・分岐対話・M には使っていない"
+ },
+ "usage_gate_seqdiag": {
+  "runs": {
+   "nv15-seqdiag-hist-1": {
+    "calls": 65,
+    "usd": 0.58745,
+    "role": "interpreter",
+    "failed_calls": 0,
+    "note": "最初の試行（base の Python で python-dotenv が無く、全系列の最初の解釈が API の前に失敗。課金 0・台帳の行 0）は記録に残し、--retry-technical で同じ予定を 1 回だけやり直した（新しいセッション ID __r1）"
+   },
+   "nv15-seqdiag-sel-1": {
+    "calls": 88,
+    "usd": 1.002672,
+    "role": "ab_selector",
+    "failed_calls": 0
+   }
+  },
+  "total_calls": 153,
+  "total_usd": 1.590122,
+  "ledger_after": {
+   "usd": 55.181044,
+   "calls": 7539,
+   "output_tokens": 965873
+  },
+  "absolute_cap_usd": 58.590922,
+  "remaining_in_frame_usd": 3.40988,
+  "remaining_note": "この枠（gate_seqdiag）の残り $3.40988 は、この系列診断専用。ほかの実験に流用しない",
+  "caps_applied": "通算 10,000 呼び出し・1,500,000 出力トークン。interpreter・history_llm・context_memory_llm・ab_selector の max_calls はすべて 10,000（runs.jsonl の derived_max_calls）"
+ },
+ "usage_tracks_2026_12_04": {
+  "track1": {
+   "calls": 0,
+   "usd": 0.0,
+   "decision": "API の開始条件を満たす機会 0 のため開始しない",
+   "remaining_usd": 3.0
+  },
+  "track2": {
+   "run_id": "nv15-track2-sel-1",
+   "calls": 88,
+   "usd": 1.654104,
+   "failed_calls": 0,
+   "retries": 0,
+   "resends": 0,
+   "remaining_usd": 2.345896,
+   "interpreter_or_history_generation_calls": 0
+  },
+  "total_usd": 1.654104,
+  "ledger_after": {
+   "usd": 56.835148,
+   "calls": 7627,
+   "output_tokens": 970573
+  },
+  "fixed_start_usd": 55.181044,
+  "absolute_cap_usd": 62.181044,
+  "remaining_note": "トラック1 の $3・トラック2 の $2.345896 は、それぞれの対象専用。ほかに流用しない",
+  "caps_applied": "通算 10,000 呼び出し・1,500,000 出力トークン。役割ごとの max_calls はすべて 10,000（runs.jsonl の derived_max_calls）。1 セル最大 1 回の再試行"
+ }
+}

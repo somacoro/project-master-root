@@ -1,0 +1,559 @@
+{
+  "config": {
+    "config_version": "mvp-2026-12-01-v14+evaluation_sol",
+    "status": "provisional",
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8765
+    },
+    "data_dir": "data/sessions",
+    "catalog_path": "config/catalog.json",
+    "features": {
+      "feature_set_version": "partial-shade-central-v1",
+      "note": "6特徴のうち2つだけの部分実装。6特徴完成版とは別のversion。",
+      "definitions": [
+        {
+          "feature_id": "shade_proximity",
+          "name": "木陰近接度",
+          "definition_version": "v1",
+          "calculator_id": "shade_proximity_v1",
+          "description": "各ベンチから最近傍樹木中心までの距離dについてexp(-(d-2.5)^2/(2*1.0^2))を平均。実日射ではない。",
+          "parameters": {
+            "preferred_distance_m": 2.5,
+            "sigma_m": 1.0,
+            "bench_role": "bench",
+            "tree_role": "tree"
+          },
+          "empty_case": "ベンチまたは樹木が0なら0"
+        },
+        {
+          "feature_id": "central_openness",
+          "name": "中央余白度",
+          "definition_version": "v1",
+          "calculator_id": "central_openness_v1",
+          "description": "中央評価領域に中心を持つ最大空虚円の半径rを5mで割りclip。距離は物体footprintと敷地境界まで。",
+          "parameters": {
+            "region_x": [
+              5,
+              15
+            ],
+            "region_z": [
+              2.5,
+              7.5
+            ],
+            "grid_step_m": 0.25,
+            "normalize_m": 5.0
+          },
+          "empty_case": "物体0なら境界だけで計算"
+        }
+      ]
+    },
+    "interpreter": {
+      "id": "mock-rule-v6",
+      "note": "限定規則のモック解釈。自由な自然言語の解釈器ではない。表は暫定。",
+      "step_m": {
+        "small": 1.0,
+        "default": 2.0
+      },
+      "directions": {
+        "右": [
+          1,
+          0
+        ],
+        "左": [
+          -1,
+          0
+        ],
+        "奥": [
+          0,
+          1
+        ],
+        "手前": [
+          0,
+          -1
+        ]
+      },
+      "small_words": [
+        "少し",
+        "ちょっと"
+      ],
+      "approach": {
+        "verbs": [
+          "近づけ",
+          "寄せ"
+        ],
+        "near_markers": [
+          "の近く",
+          "のそば"
+        ],
+        "default": {
+          "min_decrease_m": 1.0
+        },
+        "small": {
+          "min_decrease_m": 0.5,
+          "max_decrease_m": 1.5,
+          "max_displacement_m": 1.5
+        },
+        "min_center_distance_m": 1.0
+      },
+      "relocate": {
+        "patterns": [
+          "動かして",
+          "移動して",
+          "置き直して",
+          "配置し直して",
+          "場所を変えて",
+          "いい感じに",
+          "良い感じに",
+          "うまく配置",
+          "配置して"
+        ],
+        "relation_id": "relocate_free",
+        "min_move_m": 1.0,
+        "ambiguous_note": "「いい感じに配置して」等は行き先・変更量が一意に決まらない要求（relocate_free）。選択条件（好み利用なし／履歴LLM／明示的選好状態）が自由度を補完する。"
+      },
+      "preference_lexicon": [
+        {
+          "feature_id": "shade_proximity",
+          "keywords": [
+            "木陰",
+            "木の近く",
+            "木のそば",
+            "木から",
+            "木に近すぎ"
+          ],
+          "inverting_phrases": [
+            "離れ",
+            "遠い方",
+            "遠く"
+          ],
+          "inverting_note": "『木から離れて座る方が好き』を木陰近接度-1として扱う近似。特徴は2.5mで最大のため距離の遠近と一致しない場合がある"
+        },
+        {
+          "feature_id": "central_openness",
+          "keywords": [
+            "中央",
+            "真ん中"
+          ]
+        },
+        {
+          "feature_id": "activity",
+          "keywords": [
+            "露店",
+            "賑わい"
+          ]
+        }
+      ],
+      "polarity_words": {
+        "positive": [
+          "好き",
+          "良い",
+          "いい",
+          "欲しい",
+          "広い方",
+          "空けたい",
+          "空いている方",
+          "少なすぎる",
+          "遠すぎる",
+          "狭い",
+          "空けておきたい"
+        ],
+        "negative": [
+          "嫌い",
+          "嫌だ",
+          "好きじゃない",
+          "好きではない",
+          "良くない",
+          "よくない",
+          "いらない",
+          "多すぎる",
+          "近すぎる",
+          "狭い方",
+          "埋めたい"
+        ]
+      },
+      "current_edit_markers": [
+        "この配置",
+        "今の配置",
+        "この案",
+        "今回の配置"
+      ],
+      "polarity_note": "『遠すぎる(木から)』『狭い(中央が)』は性質を強めたい=+1、『多すぎる』『近すぎる』は-1。否定語を先に照合する。",
+      "type_aliases": {
+        "tree": [
+          "木",
+          "樹木",
+          "ツリー"
+        ],
+        "bench": [
+          "ベンチ"
+        ],
+        "stall": [
+          "露店",
+          "屋台",
+          "売店"
+        ]
+      },
+      "notation_variants": {
+        "露天": "露店",
+        "近付け": "近づけ",
+        "ちかづけ": "近づけ"
+      },
+      "notation_note": "表記揺れは正規化して応答に明示する（例: 露天→露店、近付け→近づけ）。",
+      "retreat": {
+        "verbs": [
+          "離して",
+          "遠ざけて"
+        ],
+        "default": {
+          "min_increase_m": 1.0,
+          "max_increase_m": 6.0
+        },
+        "small": {
+          "min_increase_m": 0.5,
+          "max_increase_m": 1.5,
+          "max_displacement_m": 1.5
+        }
+      },
+      "clear_center": {
+        "patterns": [
+          "中央を空けて",
+          "中央から外して",
+          "中央から離して",
+          "真ん中を空けて",
+          "中央を広げて"
+        ],
+        "achievement": "対象のfootprintが中央評価領域（central_opennessのregion）と重ならない",
+        "note": "移動方向ではなく、領域との関係で達成を判定する"
+      },
+      "uninterpreted_qualifiers": [
+        "一時的",
+        "今だけ",
+        "今日は",
+        "しばらく",
+        "とりあえず"
+      ],
+      "preview_correction": {
+        "more_words": [
+          "もう少し",
+          "もっと",
+          "さらに"
+        ],
+        "too_close": [
+          "近すぎ"
+        ],
+        "too_far": [
+          "遠すぎ"
+        ],
+        "rule": "プレビュー中のみ。対象・参照物は直前の提案から引き継ぎ、直前の提案配置を基準に計画する。量は「少し」の対応表。近すぎ/遠すぎの節は距離訂正として扱い、好みの根拠にしない。",
+        "requirement_inheritance": "同方向の訂正は元の必須条件を満たしたまま。逆方向の訂正は元の条件を明示的に置換したものとして記録（requirement_replaced）。幾何制約は常に必須。"
+      },
+      "withdraw": {
+        "patterns": [
+          "やっぱりやめて",
+          "取り消して",
+          "元に戻して",
+          "キャンセルして"
+        ],
+        "rule": "プレビュー中のみ。提案を撤回（却下と同じく確定配置・重みは不変、episodeを閉じる）"
+      },
+      "temporary_markers": [
+        "一時的",
+        "今だけ",
+        "今日は",
+        "今日だけ",
+        "今回は",
+        "今回だけ",
+        "しばらく",
+        "とりあえず",
+        "の間だけ"
+      ],
+      "temporary_note": "標識を含む発話の episode は temporary。採用しても学習しない（temporary_version）。標識のない一時的事情は検出できない。",
+      "habitual_markers": [
+        "ふだん",
+        "普段",
+        "いつも",
+        "基本的に",
+        "もともと",
+        "日ごろ",
+        "日頃",
+        "常に"
+      ],
+      "task_policy_markers": [
+        "この課題では",
+        "この広場では",
+        "今回の配置では",
+        "今回の計画では",
+        "イベントのため",
+        "イベントを開く",
+        "イベント用"
+      ],
+      "retract_patterns": [
+        "空けなくていい",
+        "こだわらなくていい",
+        "気にしなくていい",
+        "方針はやめ",
+        "方針を取り消"
+      ],
+      "reference_rule": "nearest_type_or_named_id_v1",
+      "amount_note": "量は planner.amount_version の規則で判定する。「少し」は距離の変化に加え、移動量も 1.5m 以内（2026-11-26 利用者の決定3、暫定）。種類指定はいちばん近い物体、ID 指定はその物体。"
+    },
+    "planner": {
+      "candidate_limit": 64,
+      "seed": 42,
+      "change_cost_weight": 0.1,
+      "approach_ring": {
+        "radius_step_m": 0.5,
+        "angles": 16
+      },
+      "relocate_grid": {
+        "step_m": 2.0,
+        "offset_m": 1.0
+      },
+      "note": "λ=0.1・候補上限64は05/examplesの暫定値。",
+      "hold_eps_m": 0.05,
+      "amount_version": "nearest_reference_v2",
+      "amount_note": "近づける・離すの量を、説明と同じ距離で判定（種類指定＝いちばん近い物体、ID 指定＝その物体）。候補は条件で絞ってから上限へ間引く。v10 は操作前にいちばん近い参照物1つへの距離。"
+    },
+    "learner": {
+      "id": "explicit_retained_delta",
+      "available": [
+        "no_update",
+        "no_separation",
+        "explicit_retained_delta",
+        "explicit_net_delta",
+        "explicit_direct_state"
+      ],
+      "shadow_all": true,
+      "eta": 0.3,
+      "norm_cap": 1.0,
+      "direction_guard": true,
+      "retained_evidence": {
+        "general_lifetime": "session",
+        "general_replacement": "newest_same_feature",
+        "current_edit_lifetime": "episode",
+        "uncertain_scope": "episode",
+        "reuse_policy": "once_per_committed_episode",
+        "relatedness": "relation_feature_map_all_scopes",
+        "relation_feature_map": {
+          "approach:bench->tree": [
+            "shade_proximity"
+          ],
+          "move_direction": [],
+          "relocate_free": [],
+          "retreat:bench->tree": [
+            "shade_proximity"
+          ],
+          "clear_center:bench": [
+            "central_openness"
+          ],
+          "clear_center:stall": [
+            "central_openness"
+          ],
+          "clear_center:tree": [
+            "central_openness"
+          ]
+        },
+        "status": "provisional_unconfirmed (12の暫定案をそのまま設定化)",
+        "relatedness_note": "根拠は scope を問わず、要求関係（対象種類→参照種類）が表で特徴に対応する場合だけ関連とする。特徴差分の符号・大きさでは関連を判定しない（direction_guard は関連判定の後の別処理）。表に無い関係は無関連。"
+      },
+      "net_delta_note": "explicit_net_delta は比較用（案A）。既定は explicit_retained_delta のまま。",
+      "connection_version": "user_relations_v2",
+      "temporary_version": "exclude_episode_v1",
+      "direct_state": {
+        "alpha": 0.3,
+        "note": "η と同じ値を流用（探索しない）。発言の極性を提案へ反映する固定の目安で、真の重要度の推定ではない。"
+      },
+      "temporary_scope_version": "clause_v2",
+      "retention_version": "scope_v4",
+      "retention_note": "general / task_policy / current_edit / uncertain を分ける。current_edit は関連する編集の採用後、同じ課題内だけ別の状態で使う（doc/research/scope_v4/spec_2026-11-26.md、利用者の決定1〜4、暫定）。v10 は scope_v3。"
+    },
+    "llm": {
+      "provider": "openai_chat",
+      "model": "gpt-6.2-sol",
+      "api_key_env": "OPENAI_API_KEY",
+      "mock_enabled": true,
+      "max_retries": 2,
+      "max_calls": 8000,
+      "temperature": 0,
+      "timeout_seconds": 20,
+      "prompt_version": "interp-prompt-v5",
+      "note": "既定は無効（モック解釈）。api_profiles を適用したときだけ openai_chat を有効にする。",
+      "note_v14": "既定は v2 のまま（旧テスト・旧経路の互換）。距離のペルソナ評価のランナー（analysis/dist_persona.py）は interp-prompt-v5 を明示して使う"
+    },
+    "selection": {
+      "default_condition": "explicit_state",
+      "conditions": [
+        "no_preference",
+        "history_llm",
+        "explicit_state",
+        "distance_S",
+        "distance_P",
+        "distance_R",
+        "distance_F",
+        "context_memory_llm"
+      ],
+      "note": "explicit_state の learner は learner.id（既定 explicit_retained_delta、暫定）。no_preference は過去の好みを候補選択に使わない（現在の指示の理解に必要な文脈は共通処理で使う）。",
+      "note_v13": "distance_S/P/R/F は distance_evidence_v1（config.distance_pref）。旧条件の動作は v12 と同じ"
+    },
+    "history_llm": {
+      "provider": "openai_chat",
+      "model": "gpt-6.2-sol",
+      "api_key_env": "OPENAI_API_KEY",
+      "max_calls": 8000,
+      "max_retries": 1,
+      "timeout_seconds": 30,
+      "temperature": 0,
+      "prompt_version": "hist-select-v1",
+      "history_max_turns": 80,
+      "allow_mock": true,
+      "note": "provider=openai_chat・model・max_calls がそろうまで実APIを呼ばない。mock_first は接続確認専用（評価対象外）。",
+      "note_v14": "v14: 2つの課題の観察可能なやり取り全体（課題1・課題終了の知らせ・確認と回答を含む）が入るよう 80（D2 の 1 対話は最大約 40 項目）"
+    },
+    "api": {
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "api_key_env": "OPENAI_API_KEY",
+      "env_loading": "python-dotenv load_dotenv(override=True)（~/.env）",
+      "ledger_path": "data/api_ledger.jsonl",
+      "phase": "evaluation",
+      "budget_usd_total": 30.67022799999993,
+      "phase_caps_usd": {
+        "connectivity": 1.0
+      },
+      "max_calls_total": 8000,
+      "max_output_tokens_total": 1200000,
+      "bytes_per_token_estimate": 2.5,
+      "pricing_per_1m": {
+        "gpt-6-luna": {
+          "input": 0.1,
+          "output": 0.5
+        },
+        "gpt-6.2-sol": {
+          "input": 2.0,
+          "output": 10.0
+        }
+      },
+      "pricing_source": "https://developers.openai.com/api/docs/pricing および各モデルページ（2026-11-21 確認、Standard・短文脈≤272K）",
+      "cost_note": "推定費用は公式単価による概算。推論トークンは completion_tokens に含めて出力単価で計上、キャッシュ割引は考慮しない（保守的）。呼び出し前に最悪値（推定入力＋出力上限）で判定。",
+      "profile": "evaluation_sol",
+      "run_id": "dist-C2-t0"
+    },
+    "roles": {
+      "interpreter": {
+        "model": "gpt-6.2-sol",
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "low",
+        "json_mode": true,
+        "timeout_seconds": 60
+      },
+      "history_selector": {
+        "model": "gpt-6.2-sol",
+        "max_completion_tokens": 2000,
+        "reasoning_effort": "low",
+        "json_mode": true,
+        "timeout_seconds": 60
+      },
+      "persona_user": {
+        "model": "gpt-6.2-sol",
+        "max_completion_tokens": 2500,
+        "reasoning_effort": "low",
+        "json_mode": true,
+        "timeout_seconds": 60
+      }
+    },
+    "api_profiles": {
+      "connectivity_luna": {
+        "model": "gpt-6-luna",
+        "phase": "connectivity",
+        "note": "接続・応答形式の確認用。評価データに混ぜない"
+      },
+      "connectivity_sol": {
+        "model": "gpt-6.2-sol",
+        "phase": "connectivity",
+        "note": "評価設定を固定する前の少数確認"
+      },
+      "evaluation_sol": {
+        "model": "gpt-6.2-sol",
+        "phase": "evaluation",
+        "note": "本評価。全役割・全条件で同じモデルと生成設定"
+      }
+    },
+    "interaction": {
+      "correction_version": "committed_reference_v2",
+      "note": "訂正の基準と説明の規則（doc/research/state_formation_spec_2026-11-25.md §4）。preview_base_v1 は config/frozen/config_v7_2026-11-21.json。暫定。"
+    },
+    "distance_pref": {
+      "version": "distance_evidence_v1.1",
+      "d_min_m": 0.0,
+      "d_max_m": 15.0,
+      "grid_m": 0.25,
+      "cost_scale_m": 1.0,
+      "alpha_per_scale": 0.1,
+      "fixed_interval_m": [
+        2.0,
+        4.0
+      ],
+      "ask_scope_when_unknown": true,
+      "max_questions_per_evidence": 1,
+      "reference_policy": "fixed_id",
+      "note": "暫定値（doc/10 2026-11-28・2026-12-01）。v1.1: 系列の事前判定、確認済み範囲の同じ系列での継承、確認は対象・参照木・系列が一致する時だけまとめる、明示された参照木IDの優先。fixed_interval_m は条件 F 専用（開発データの中央値）",
+      "max_questions_per_family": 1
+    },
+    "context_memory_llm": {
+      "provider": "openai_chat",
+      "model": "gpt-6.2-sol",
+      "max_calls": 8000,
+      "max_retries": 1,
+      "allow_mock": false,
+      "version": "ctx-mem-v1",
+      "note": "条件 M（文脈付きメモリLLM、本環境向けの比較方式で先行研究の再現ではない）。api_profiles 適用時に有効。mock は評価対象外"
+    }
+  },
+  "catalog": {
+    "catalog_version": "basic-three-v1",
+    "types": {
+      "tree": {
+        "display_name": "樹木",
+        "dimensions_m": {
+          "x": 1.0,
+          "y": 5.0,
+          "z": 1.0
+        },
+        "movable": true,
+        "rotatable": true,
+        "roles": [
+          "tree",
+          "obstacle"
+        ]
+      },
+      "bench": {
+        "display_name": "ベンチ",
+        "dimensions_m": {
+          "x": 2.0,
+          "y": 1.0,
+          "z": 0.8
+        },
+        "movable": true,
+        "rotatable": true,
+        "roles": [
+          "bench",
+          "obstacle"
+        ]
+      },
+      "stall": {
+        "display_name": "露店",
+        "dimensions_m": {
+          "x": 2.0,
+          "y": 2.5,
+          "z": 2.0
+        },
+        "movable": true,
+        "rotatable": true,
+        "roles": [
+          "stall",
+          "obstacle"
+        ]
+      }
+    }
+  }
+}

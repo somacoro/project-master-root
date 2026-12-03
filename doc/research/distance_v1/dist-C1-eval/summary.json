@@ -1,0 +1,41 @@
+{
+ "version": "dist-interp-diag-v3",
+ "split": "eval",
+ "n": 16,
+ "match_draft_label": 15,
+ "errors": 0,
+ "c1_criterion": {
+  "status": "pass",
+  "pass": true,
+  "min_match": 14,
+  "n_items": 16,
+  "obtained": 16,
+  "match": 15,
+  "critical_items": 0,
+  "technical_missing": [],
+  "technical_retry_available": [],
+  "model_output_invalid": 0,
+  "validation_dropped": 0,
+  "rule": "技術的欠測は採点せず、1項目1回だけ再取得（最後の試行を採用）。欠測が残る間は pass にしない。取得済みの重大誤りが1件以上、または『一致＋欠測』が14未満なら欠測があっても fail。model_output_invalid は不一致で再取得しない",
+  "scope": "評価の種類・範囲・範囲の回答・系列の続き・撤回の5項目だけ。対象・参照木・提示案IDの対応は C1 では確かめていない（C0 の監査と開発診断で補う）",
+  "critical_types": {
+   "fabricated_evidence": "ラベルに評価が無いのに距離の評価を出した（採否の言葉・移動の依頼・条件・提示案なし・確認への回答・撤回の発話を評価にした）",
+   "polarity_error": "評価の種類を取り違えた（近すぎ／遠すぎ／よいの間）",
+   "over_generalization": "範囲を広げた（ラベルが unknown／this_object／exception なのに task・general、または確認への回答を広げた）",
+   "retraction_error": "撤回の誤適用（撤回でない発話を撤回にした）または撤回の見落とし",
+   "fabricated_scope_answer": "確認が無い・回答でない発話を範囲の回答にした"
+  },
+  "failure_classes": {
+   "technical_missing": "応答を得られなかった（通信・HTTP・タイムアウト・予算・呼び出し上限・設定・診断側の不具合）。採点しない欠測",
+   "model_output_invalid": "応答は得たが、再試行の上限まで出力の形式が不正。不一致として採点し、再取得しない"
+  }
+ },
+ "freeze_id": "distP-037c9f06d749",
+ "used_before_usd": 14.813985999999998,
+ "run_cap_usd": 14.963985999999998,
+ "approval": {
+  "approved_additional_usd": 20.0,
+  "ledger_at_approval_usd": 13.62863
+ },
+ "note": "研究者の下書きラベル（Claude 作成）との一致。人の意図に対する正解率ではない"
+}

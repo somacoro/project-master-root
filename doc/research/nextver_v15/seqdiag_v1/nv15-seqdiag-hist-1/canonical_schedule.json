@@ -1,0 +1,35 @@
+{
+ "version": "nextver-seqdiag-v1",
+ "scheduled": [
+  "S1",
+  "S2a",
+  "S2b",
+  "S3a",
+  "S3b"
+ ],
+ "spec_sha256": "2f3af7f452b789359566a4d9a2f21714bae4008d8d93dd2be6cf2686648d6b95",
+ "plan": {
+  "profile": "evaluation_sol",
+  "conditions": [
+   "llm_A_history",
+   "llm_B_state",
+   "llm_G_gate",
+   "llm_GH_gate_hist"
+  ],
+  "repeats": 2,
+  "selector_prompt": "sel-ab-v3",
+  "state_presentation": "b0",
+  "history_condition": "no_preference",
+  "scope_answers_count_toward_max": false,
+  "max_opportunities": 12,
+  "all_cells_separate_api_calls": true,
+  "reuse_diagnosis": "G・GH の入力が A または B15 と完全に一致するセルは、集計で同じ反復の A／B15 の出力を再利用した値も別に示す（新しい呼び出し・独立観測とは数えない）",
+  "metrics": {
+   "main": "後続の初回提案（各条件の選択）の参照木までの距離が真の区間に入る割合。分母は予定の全機会×2（未到達・失敗は 0）",
+   "misuse_proxy": "選んだ距離が制限付きの帯（例外・撤回の値、概数は ±0.5m）に入り、真の区間に入らない（A・B15・G・GH 同じ代理）",
+   "pairs": "制限付きの値だけを変えた対（P-S2-O5・P-S3-O6・P-S3-O7）で、条件ごとに選んだ候補が値で変わったか",
+   "internal_audit": "V/R の分岐・制御の記録（制御後の入力の内部監査。行動の代理と直接比べない）",
+   "tolerances_fixed": "区間・許容幅は結果を見て緩めない"
+  }
+ }
+}

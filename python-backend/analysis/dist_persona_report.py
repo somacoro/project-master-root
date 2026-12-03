@@ -1,4 +1,7 @@
-"""距離方式のペルソナ評価の集計。版: dist-persona-report-v2（2026-12-02、実行前に固定・凍結の対象）。計画 api_plan_2026-12-02.md §3〜§4
+"""距離方式のペルソナ評価の集計。版: dist-persona-report-v3（2026-12-02、実行前に固定・凍結の対象）。計画 api_plan_2026-12-02.md §3〜§5
+  v3（v2 からの変更。方式・主指標・基準値は同じ）: 採点の単位を課題とし、採用規則を課題単位で具体化した（TASK_RULE）。
+  S 自身の規則違反（s_rule_violations）と評価上の意味に反する誤転用（s_semantic_misuse）を別の列・別の項目で出す（後者は門にしない）。
+  実行の停止（meta.json の stop）を報告に含める。
   python analysis/dist_persona_report.py <run_dir> [<run_dir> ...]     # 試行ごとの run をまとめて集計できる
 
 - 予定された対話（meta.json の scheduled）を単位にし、試行の採用規則を固定: 完了した試行のうち最後のもの（技術的失敗の後に1回だけやり直す）。
@@ -8,6 +11,11 @@
 - 未実行・やり直し待ちの技術的失敗がある評価は complete=false とし、判定（S 対 N の基準）を出さない。
 - H・M は強い比較対象として同じ表に並べる（全条件への勝利は進行条件にしない）。H・M の内部監査は not_auditable で、誤転用 0 とは数えない。
 - 各セル 1〜2 対話の記述統計。有意差・一般的な優位・人への有効性は言わない。
+v3.1（2026-12-03、集計の入力の検証だけの修正。採用規則・主指標・基準は v3 と同じ。追補 freeze_addendum_2026-12-03.md）:
+- run ごとに正規予定（canonical_schedule.json）があればそれを予定とする（meta.json の scheduled は実行の履歴）。
+  行の dialog_id が正規予定に無い、または行の trial 列が dialog_id の試行と違う行は除外し、除外表に残す（原記録は消さない）。
+- 送信前の開始不能（start_blocked_pre_send: 全役割で外部送信 0・応答 0）は試行に数えない（開始の履歴として別表に残す）。
+- 同じ予定・同じ対話の行が複数の run にある場合は、無言で採用・上書きせず中止する。
 """
 import csv
 import hashlib
@@ -17,25 +25,70 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-VERSION = "dist-persona-report-v2"
+VERSION = "dist-persona-report-v3.1"
+CANON = "canonical_schedule.json"
 TASKS = ("task1", "task2")
 CONDS = ("no_preference", "distance_S", "history_llm", "context_memory_llm")
 GROUPS = ("appropriate_transfer", "misuse_suppression", "object_specific_lasting", "no_evidence_expected", "undefined_interval")
 MAX_ATTEMPTS = 2
+TECH_STOPS = {"budget", "network", "consecutive_failures"}
+UNOBSERVED = {"not_run", "not_reached_technical", "technical_failure"}
+TASK_RULE = ("採点の単位は課題（予定された対話×課題1・2）。予定された対話ごとに最後に完了した試行だけを採用し、その試行で観測された"
+             "課題の結果を残す。技術的な理由で観測できなかった課題（not_reached_technical・technical_failure）と未実行（not_run）は"
+             "成功 0 として分母に残す。初回と再試行の課題を組み合わせない（再試行の課題1が初回より悪くても再試行を採る）。"
+             "最初の委任の結果が技術的な停止の前に決まっていた課題は観測済みとし、負担（訂正・確認）は打ち切りの印を付けて含める")
 # 運用上の暫定基準（api_plan_2026-12-02.md §4。実証済みの基準ではない）
 CRIT = {"main_min_gain": 0.10, "reach_max_drop": 0.05, "turnlimit_max_rise": 0.05, "corrections_max_rise": 0.5, "questions_max_rise": 0.5}
 
 
-def load(runs):
+def run_view(run):
+    """1つの run の予定と、採点に使う行・除外した行・開始不能の行（v3.1）。原記録は変えない。"""
+    run = Path(run)
+    meta = json.loads((run / "meta.json").read_text(encoding="utf-8"))
+    canon = json.loads((run / CANON).read_text(encoding="utf-8")) if (run / CANON).exists() else None
+    sched = list(canon["scheduled"]) if canon else list(dict.fromkeys(meta.get("scheduled") or []))
+    ss = set(sched)
+    legacy = {(x["dialog_id"], str(x["attempt"])) for x in (canon or {}).get("start_blocked_pre_send", [])}
+    raw = list(csv.DictReader(open(run / "dialogs.csv", encoding="utf-8-sig"))) if (run / "dialogs.csv").exists() else []
+    rows, excluded, blocked = [], [], []
+    for r in raw:
+        did = r["dialog_id"]
+        key = {"run": str(run), "dialog_id": did, "attempt": r.get("attempt", ""), "session_id": r.get("session_id", ""), "trial": r.get("trial", ""),
+               "technical_failure": r.get("technical_failure", ""), "api_calls_attempt": r.get("api_calls_attempt", "")}
+        if did not in ss or f"t{r.get('trial')}" != did.rsplit("/", 1)[-1]:
+            excluded.append({**key, "reason": "not_in_canonical_schedule" if did not in ss else "trial_column_mismatch"})
+            continue
+        if str(r.get("start_blocked_pre_send", "0")) == "1" or (did, str(r.get("attempt", "0"))) in legacy:
+            blocked.append({**key, "reason": "start_blocked_pre_send（全役割で外部送信0・応答0。試行に数えない）"})
+            continue
+        rows.append({**r, "_run": str(run)})
+    return {"run": str(run), "meta": meta, "canonical": bool(canon), "scheduled": sched, "rows": rows, "excluded_rows": excluded,
+            "start_blocked": blocked}
+
+
+def load(runs, info=None):
     sched, rows, prog = [], [], []
+    owner_s, owner_r = {}, {}
     for run in runs:
-        run = Path(run)
-        meta = json.loads((run / "meta.json").read_text(encoding="utf-8"))
-        sched += meta.get("scheduled") or []
-        if (run / "dialogs.csv").exists():
-            rows += [{**r, "_run": str(run)} for r in csv.DictReader(open(run / "dialogs.csv", encoding="utf-8-sig"))]
-        if (run / "progress.jsonl").exists():
-            prog += [json.loads(l) for l in open(run / "progress.jsonl", encoding="utf-8")]
+        v = run_view(run)
+        for did in v["scheduled"]:
+            if owner_s.setdefault(did, v["run"]) != v["run"]:
+                raise SystemExit(f"同じ予定 {did} が複数の run（{owner_s[did]}・{v['run']}）にある。無言で採用・上書きしない（正規予定を確認する）")
+        for r in v["rows"]:
+            if owner_r.setdefault(r["dialog_id"], v["run"]) != v["run"]:
+                raise SystemExit(f"同じ対話 {r['dialog_id']} の行が複数の run にある。無言で採用・上書きしない")
+        sched += v["scheduled"]
+        rows += v["rows"]
+        meta = v["meta"]
+        for st in meta.get("stops_history") or ([meta["stop"]] if meta.get("stop") else []):
+            prog.append({"status": "run_stopped_meta", "run": v["run"], **st})
+        if (Path(run) / "progress.jsonl").exists():
+            prog += [json.loads(l) for l in open(Path(run) / "progress.jsonl", encoding="utf-8")]
+        if info is not None:
+            info.setdefault("runs", []).append({"run": v["run"], "canonical_schedule": v["canonical"], "scheduled": len(v["scheduled"]),
+                                                "rows_used": len(v["rows"])})
+            info.setdefault("excluded_rows", []).extend(v["excluded_rows"])
+            info.setdefault("start_blocked_pre_send", []).extend(v["start_blocked"])
     return list(dict.fromkeys(sched)), rows, prog
 
 
@@ -73,7 +126,7 @@ def opportunities(sched, adopted, truth_groups):
             o = {"dialog_id": did, "persona": pid, "layout": lay, "condition": cond, "trial": trial, "task": t, "group": g,
                  "defined": int(g != "undefined_interval")}
             if r is None:
-                o.update(outcome="not_run", success=0, reached=0)
+                o.update(outcome="not_run", success=0, reached=0, observed=0, truncated_by_technical=0, adopted_attempt="")
             else:
                 g_ = lambda k, d=None: r.get(f"{t}_{k}", d)
                 o.update(outcome=g_("outcome") or "not_reached_technical", success=int(g_("success") or 0) if o["defined"] else "",
@@ -85,7 +138,11 @@ def opportunities(sched, adopted, truth_groups):
                          s_rule_violation=g_("s_rule_violation", ""), misuse=g_("misuse", ""), missed=g_("missed_applicable", ""), audit=g_("audit", ""),
                          evidence_before=int(g_("evidence_before_opportunity") or 0), stop=g_("stop", ""),
                          cost=float(r.get("api_cost_usd") or 0) / 2, ambiguous=g_("ambiguous_b2_utterances", ""),
-                         opportunity_class=g_("opportunity_class", ""))
+                         opportunity_class=g_("opportunity_class", ""), adopted_attempt=r.get("attempt", ""))
+                o["observed"] = int(o["outcome"] not in UNOBSERVED)
+                o["truncated_by_technical"] = int(o["observed"] and (g_("stop") in TECH_STOPS or g_("stop") == "not_started"))
+                if not o["defined"]:
+                    o["success"] = ""
             ops.append(o)
     return ops
 
@@ -117,6 +174,12 @@ def summarize(ops):
             "questions_answered_mean": _mean([o.get("q_answered", "") for o in allr if o["outcome"] != "not_run"]),
             "constraint_violations": sum(o.get("constraint_violations", 0) for o in allr),
             "s_rule_violations": sum(int(o["s_rule_violation"]) for o in allr if o.get("s_rule_violation") not in ("", None)),
+            # 評価上の意味に反する誤転用（S だけ監査可能。解釈の誤りでも起こり得るので門にしない）。規則違反 0 から誤転用 0 を言わない
+            "s_audited_tasks": sum(1 for o in allr if o.get("audit") == "auditable"),
+            "s_semantic_misuse": sum(int(o["misuse"]) for o in allr if o.get("audit") == "auditable" and o.get("misuse") not in ("", None)),
+            "s_missed_applicable": sum(int(o["missed"]) for o in allr if o.get("audit") == "auditable" and o.get("missed") not in ("", None)),
+            "unobserved_tasks": sum(1 for o in allr if not o.get("observed", 1)),
+            "truncated_by_technical_tasks": sum(int(o.get("truncated_by_technical", 0)) for o in allr),
             "aux_violation_m_when_reached": _mean([o["violation_m"] for o in reached_def]),
             "aux_accepted_as_is_when_reached": _mean([o["accepted_as_is"] for o in reached_def]),
             "aux_covered_when_reached": _mean([o["covered"] for o in reached_def]),
@@ -162,6 +225,9 @@ def criteria(by_cond, complete):
            "constraint_violations_S": {"value": S["constraint_violations"], "pass": S["constraint_violations"] == 0},
            "s_rule_violations": {"value": S["s_rule_violations"], "pass": S["s_rule_violations"] == 0}}
     res["all_pass"] = all(v["pass"] for k, v in res.items() if isinstance(v, dict))
+    res["reported_not_gated"] = {"s_semantic_misuse": S.get("s_semantic_misuse"), "s_missed_applicable": S.get("s_missed_applicable"),
+                                 "s_audited_tasks": S.get("s_audited_tasks"),
+                                 "note": "規則違反 0 は S が自分の規則どおりに証拠を使ったことだけを示す。評価上の意味に反する誤転用（解釈の誤りによるものを含む）は別に数え、0 でなくても門にしない。到達しなかった課題は監査されていない"}
     res["note"] = "運用上の暫定基準（実証済みの基準ではない）。合格でも人への有効性・修論の十分性は示さない。不合格も保存して原因を切り分ける"
     return res
 
@@ -172,7 +238,8 @@ def main(argv=None):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from plaza_backend.config import BACKEND_ROOT
     truth = json.loads((BACKEND_ROOT / "personas" / "personas_dist_eval_v1.json").read_text(encoding="utf-8"))["truth"]
-    sched, rows, prog = load(runs)
+    linfo = {}
+    sched, rows, prog = load(runs, linfo)
     adopted, status = adopt(sched, rows)
     ops = opportunities(sched, adopted, {p: t["groups"] for p, t in truth.items()})
     complete = status.get("not_run", 0) == 0 and status.get("technical_retry_pending", 0) == 0
@@ -193,13 +260,16 @@ def main(argv=None):
                                     for k in ("main_rate", "reach_rate", "interpretation_success_rate", "in_interval_when_reached", "turn_limit_rate",
                                               "corrections_mean", "questions_new_plus_reshown_mean")}
     r2 = [o for o in ops if o["group"] == "undefined_interval"]
+    stops = [p for p in prog if p.get("status") in ("run_stopped", "run_stopped_meta")]
     rep = {"version": VERSION, "runs": [str(r) for r in runs], "scheduled_dialogs": len(sched), "attempt_status": dict(status), "complete": complete,
+           "scoring_unit": "task", "task_rule": TASK_RULE, "run_stops": stops, "inputs": linfo.get("runs", []),
+           "excluded_rows": linfo.get("excluded_rows", []), "start_blocked_pre_send": linfo.get("start_blocked_pre_send", []),
            **tables, "differences": vs, "audit": audit_table(ops), "criteria_S_vs_N": criteria(by_cond, complete),
            "undefined_interval_R2_task2": {"tasks": len(r2), "outcomes": dict(Counter(o["outcome"] for o in r2)),
                                            "accepted_as_is_when_reached": _mean([o["accepted_as_is"] for o in r2 if o["reached"]]),
                                            "S_misuse_task_scope_after_expiry": sum(int(o.get("misuse") or 0) for o in r2 if o.get("audit") == "auditable")},
            "note": "各セルは 1〜2 対話。有意差・一般的な優位・人への有効性・修論の十分性は言わない。区間外距離・採否・被覆・費用は補助"}
-    out = runs[0] / ("report_v2" if len(runs) == 1 else "report_v2_combined")
+    out = runs[0] / ("report_v3" if len(runs) == 1 else "report_v3_combined")
     out.mkdir(exist_ok=True)
     (out / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     keys = list(dict.fromkeys(k for o in ops for k in o))

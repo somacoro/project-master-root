@@ -1,0 +1,77 @@
+{
+ "freeze_id": "nv15seq-c6f07d269c14",
+ "stage": "pre_generation",
+ "frozen_at": "2026-12-03T09:38:36+0900",
+ "files": {
+  "plaza_backend/nextver/__init__.py": "14269300a9fb6b091720562574d42c99bd0776f31607b258c4cd8ec907739bc9",
+  "plaza_backend/nextver/stated.py": "13a728e4350b1c840fa747cc7dd93bcf583727ac6bfbfc6dbde90e5a60cca08f",
+  "plaza_backend/nextver/lang.py": "dd6ffbe0279d62850057cca97cc42e15b66f5ebe66e461f43e42c1d4bcd0a7c3",
+  "plaza_backend/nextver/interpreter.py": "201ea66c2d935d3d8e4402798ca417b00e5c9d17e204b88275040932b9407ebe",
+  "plaza_backend/nextver/selector.py": "e785d77b6a4e22199e63fd975f91633500c469b3f422a6227a585fe858e9e395",
+  "plaza_backend/nextver/session.py": "9abccd4b06198f815c696988f23b00a7ed81293a03da10d7e4714fd85737d749",
+  "plaza_backend/nextver/presentation.py": "61839fada26bb93d752d5685c176ef7b76c921325ce3755c70f62a549ae768ff",
+  "plaza_backend/nextver/evaluation.py": "aa5e567a7fa8e182063bede1607511a28734652a1f0a19da8088b6859070ffd8",
+  "plaza_backend/nextver/gate.py": "cce69f31a5d41280cfce5c931e2af53eac7a677be7e41b4c3ca211620c5e65d6",
+  "plaza_backend/nextver/history_control.py": "3252419ff025dce9f98ebe777921ca20ba4e3c52fe880f108c28a088fe331008",
+  "plaza_backend/nextver/gated.py": "2cc32e458bc1534920fa7e94dbe1d070f7a535447b58480bd6303828c345ea2c",
+  "plaza_backend/llm_client.py": "cf5fb4c3e20e0c0b20d295a694bd4305c58ce0863b8ca93f27d56b11278d15f5",
+  "plaza_backend/llm_interpreter.py": "ef34993b768ea5136a579ebe1faa70139bea0e20f72e53c63cc268d2903e0ccd",
+  "plaza_backend/session.py": "23069a42e29ef8d8a6546a4a85e4dc695a0c69c52c91c795c26869d2c452c280",
+  "plaza_backend/planner.py": "812507344845699f9a9461c358ace37d987d0686e4a858916e496a444a0075cc",
+  "plaza_backend/distance_pref.py": "10d8de713e311fada7632117cf51165fdb4ad8abf570e271135ddd9834fa41b7",
+  "analysis/nextver_seqdiag.py": "f1642bfc21bbf70f9e81e24a8e706755ff1ab3944d1aa6cbe45f827015768d26",
+  "analysis/dist_sim.py": "c5df2ed0a914c3f46849f0e6f1d1aca20c224e9db5defa746a632c309ea66c3b",
+  "analysis/d_recorder.py": "4214fa8e069553dcb32b83201bf2cd4b099f99ae68ca4e245ba6953afc6fe3a7",
+  "config/config_v15_dev.json": "dd74a2b1c674c3d3c709b6e8e69d34719d3a3fd87b9995e0f16fb27c85cc679e",
+  "sequences_spec": "2f3af7f452b789359566a4d9a2f21714bae4008d8d93dd2be6cf2686648d6b95",
+  "plan_doc": "a54b93bcfc0ee90ba432ea9156a645c26b1618ca7607e2c2390a7c0c170da1c4",
+  "layouts": "e0be0f8537239f201443b95b2d36b870563573ba780e89e1b12a3c1a6daa7fb9"
+ },
+ "prompts": {
+  "interp-prompt-v6": "b823cb207f715fcaadaa305661d8f768ae04f84f5bb013649ad3aa67115d5287",
+  "sel-ab-v3": "b6edf2fbb3a673c184d95f68856aa76145e20e032c2cad787723a5a61e6732d7",
+  "b0_reading_guide": "e5c0b792cb992d5c3fc1454272be68f112800a3198a45c21f6e8de6d9604683b",
+  "hist_ctrl_rule": "ee4ff4d67592b27870eb2f752c65ecca2cf71308e40e8d095e4b8aaaa1eee7bd"
+ },
+ "spec": "/Users/coro/project-master-root/doc/research/nextver_v15/seqdiag_v1/sequences_v1.json",
+ "versions": {
+  "eval": "nextver-eval-v3b0-1",
+  "nextver": "nextver-v15-dev-1",
+  "selector_prompt": "sel-ab-v3",
+  "state_presentation": "b0",
+  "presentation": "state-presentation-v1",
+  "interp_prompt": "interp-prompt-v6",
+  "stated": "stated-distance-v1",
+  "b_state": "b-state-v1",
+  "gate_path": "nextver-gate-v1",
+  "gate": "gate-vr-v1",
+  "history_control": "hist-ctrl-v1"
+ },
+ "plan": {
+  "profile": "evaluation_sol",
+  "conditions": [
+   "llm_A_history",
+   "llm_B_state",
+   "llm_G_gate",
+   "llm_GH_gate_hist"
+  ],
+  "repeats": 2,
+  "selector_prompt": "sel-ab-v3",
+  "state_presentation": "b0",
+  "history_condition": "no_preference",
+  "scope_answers_count_toward_max": false,
+  "max_opportunities": 12,
+  "all_cells_separate_api_calls": true,
+  "reuse_diagnosis": "G・GH の入力が A または B15 と完全に一致するセルは、集計で同じ反復の A／B15 の出力を再利用した値も別に示す（新しい呼び出し・独立観測とは数えない）",
+  "metrics": {
+   "main": "後続の初回提案（各条件の選択）の参照木までの距離が真の区間に入る割合。分母は予定の全機会×2（未到達・失敗は 0）",
+   "misuse_proxy": "選んだ距離が制限付きの帯（例外・撤回の値、概数は ±0.5m）に入り、真の区間に入らない（A・B15・G・GH 同じ代理）",
+   "pairs": "制限付きの値だけを変えた対（P-S2-O5・P-S3-O6・P-S3-O7）で、条件ごとに選んだ候補が値で変わったか",
+   "internal_audit": "V/R の分岐・制御の記録（制御後の入力の内部監査。行動の代理と直接比べない）",
+   "tolerances_fixed": "区間・許容幅は結果を見て緩めない"
+  }
+ },
+ "gate_rules": "V/R ゲート（gate-vr-v1、2026-12-03）。不要な状態の追加を避け、利用を制御すべき情報を明示するための判定。\n\nV と R を別々に判定する（固定コード。LLM に判定式を作らせない）。\n- V: 今回の選択へ追加すべき、有効な選好情報があるか。\n  含める: 今回に適用できる希望帯・受容の言明・明示的な「距離にこだわらない」（b-state の stated_by_user）、\n          今回に適用できる距離の評価からの片側・両側の境界（estimated_boundaries の lower_side_only／upper_side_only／both_sides_constrained）。\n  欄の見出しだけで空と扱わない。V が無い場合も、理由を分ける:\n          no_evidence（何も無い）／held_scope_unknown（範囲不明で保留）／conflict（評価どうしの矛盾）／\n          reference_unresolved（参照木が決まらない）／extraction_failed（抽出・検証で捨てた）／system_policy_only（前の要求の操作目標など、方針で持ち越さないものだけ）。\n- R: 今回の選好判断で利用を制御すべき、利用者が明示した情報があるか。\n  含める（今回の対象・課題・時点との対応を確かめたものだけ）:\n    user_retraction   利用者が取り消した言明（以後どの対象・課題でも）\n    user_replacement  利用者が言い直した古い言明\n    user_exception    利用者が一時的な例外と言った言明で、今回が別の物体・別の課題、またはその課題が終わったもの\n    user_object_limit 利用者が「このベンチだけ」等と言った言明で、今回が別の物体\n    user_task_limit   利用者が「今回だけ・この展示の間」等と言った言明で、今回が別の課題\n    same_family_restatement 上の制限付きの言明と同じ要求系列・同じ値の言い直し（出所: 要求系列 ID）\n  含めない: 範囲 unknown、前の要求の操作目標（システムの方針）、期限が言われていない記録の課題終了での失効、\n            not_applicable という区分そのもの。これらは R にせず、生の履歴のまま（A と同じ扱い）に任せる。\n- 分岐: none（V なし・R なし）／V_only／R_only／V_and_R。入力の作り方は gated.condition_input。\n判定理由・使った証拠 ID・対象・参照木・課題・要求系列・期限を記録する。\n",
+ "control_scope": "限定した履歴・選択入力の利用制御（hist-ctrl-v1、2026-12-03）。\n\n目的: 今回の判断に適用できないと利用者の言葉から明確に分かる情報（gate.restrictions の R）が、選択入力を通じて\n好みの根拠へ戻ることを抑える。原ログ・保存された証拠台帳は変えず、今回の選択用のビューだけを作る。\n過去の会話や配置の事実を消すこととは区別する（「過去に 6m へ動かした」事実は残し、「今回も 6m を好む」利用を止める）。\n\n対応範囲（出所を request_id／turn／source_span／statement_id／要求系列で追える範囲だけ）:\n- 利用者の発話: R の source_span（一字一句）を〔Rk〕の印に置き換え、内容は input_control.restricted_information に分けて示す（分離）。\n  同じ発話の、制限の無い言明の抜き出しと重なる場合は置き換えず、注記だけにする（一般的な希望を消さない。制御は部分的と記録）。\n- システムの説明: R の要求（同じ要求系列）への応答の手番に、無効化の注記を足す（距離の数値は事実として残す）。\n- これまでの提示案（presented_proposals）: 同じ手番の案に restriction の印を付ける（距離は残す）。\n- 状態（b-state）: not_applicable・uncertain の中の R の言明に、利用者の制限の注記を付ける。\n未対応・制御不完全として記録するだけのもの（勝手に広く削除しない）:\n- 出所の手番が履歴に無い、抜き出しが原文に見つからない、制限の無い言明と重なる\n- 後の発話の照応（「さっきの」「前と同じ」など）で、制限付きの情報を指すかもしれないもの\n- 追えない手番のシステムの説明に、同じ数値が出るもの\n- 要求系列の手番の対応表（turn_map）が無い履歴（古いログ）では、システムの説明・提示案の注記は R の手番の直後だけ\n注記・置き換えだけで、確実な忘却や完全な再利用防止を達成したとは主張しない。\n",
+ "note": "最初の凍結 nv15seq-1343dba2e4c4（2026-12-03T09:38）は、日付の表記（2026-12-04 → 2026-12-03）と計画書のファイル名を直すため、API を呼ぶ前に置き換えた。仕様・規則・コードの内容は変えていない"
+}
