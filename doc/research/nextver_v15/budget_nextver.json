@@ -127,6 +127,52 @@
    "quote": "トラック1：最大3米ドル ・トラック2：最大4米ドル ・合計：最大7米ドル",
    "ledger_checked": "開始の前に実台帳を確認: $55.181044・7,539 呼び出し・965,873 出力トークン（指示の値と一致）",
    "rule": "起点 55.181044 ＋ 7 ＝ 絶対上限 62.181044。トラックごとの使用額は run_id の接頭辞で別に追跡し、トラックの上限を超えない。再開のたびに起点を動かさない"
+  },
+  "compress_2026_12_04": {
+   "approved_usd": 5.0,
+   "ledger_at_approval_usd": 56.835148,
+   "ledger_calls_at_approval": 7627,
+   "ledger_output_tokens_at_approval": 970573,
+   "absolute_cap_usd": 61.835148,
+   "max_calls_total": 10000,
+   "max_output_tokens_total": 1500000,
+   "max_interpreter_calls": 100,
+   "max_selection_calls": 96,
+   "max_resends": 4,
+   "max_api_calls_this_frame": 200,
+   "scope": "履歴圧縮型の最小検証: 8 系列の履歴作成（台本の利用者＋解釈器 v6 の実API）と、16 機会 × F・R・C × 2 回の候補選択",
+   "not_included": "旧トラック・旧枠の残額、未送信案、新しい学習機構、追加条件、閉ループ、人の実験",
+   "unchanged": "モデル・生成設定・1 回の出力上限（interpreter・ab_selector 2000）。再試行は 1 セル最大 1 回",
+   "approved_by": "利用者（2026-12-04 の指示）",
+   "approved_at": "2026-12-04",
+   "quote": "今回の圧縮診断専用に、新規上限5米ドルを設定してください。",
+   "ledger_checked": "開始の前に実台帳を確認: $56.835148・7,627 呼び出し・970,573 出力トークン（指示の値と一致）",
+   "rule": "起点 56.835148 ＋ 5 ＝ 絶対上限 61.835148。再開のたびに起点を動かさない"
+  },
+  "compress_long_stage2": {
+   "approved_usd": 3.0,
+   "ledger_at_approval_usd": 58.235102,
+   "ledger_calls_at_approval": 7787,
+   "ledger_output_tokens_at_approval": 989479,
+   "absolute_cap_usd": 61.235102,
+   "max_calls_total": 10000,
+   "max_output_tokens_total": 1500000,
+   "max_interpreter_calls": 85,
+   "max_selection_calls": 94,
+   "selection_calls_planned": 90,
+   "max_extra_technical_retries": 4,
+   "max_technical_retries_per_cell": 1,
+   "max_api_calls_this_frame": 180,
+   "scope": "長系列の圧縮診断の第2段階: 固定済み 3 系列（long_sequences_v1.json）の実LLM の解釈と状態形成、長系列 8 評価時点の F・R・C 比較（各 2 回、48 選択）、短系列の compress-v2 確認（C の入力が変わった 14 機会 × 2 回 ＝ 28 選択）、F の時期差確認（同じ 14 機会の F を各 1 回 ＝ 14 選択）、必要な疎通・技術的再試行、集計と文書反映",
+   "not_included": "旧枠の残額、追加条件、新方式、別系列、閉ループ評価、人の実験",
+   "unchanged": "モデル gpt-6.2-sol・生成設定（reasoning_effort low・response_format json）・1 回の出力上限 2000（interpreter・ab_selector）。通算上限 10,000 呼び出し・1,500,000 出力トークン",
+   "caps_rule": "実送信に対して適用（台帳と送信記録から数える。再開しても数え直さない）: 解釈は再試行を含め最大 85、選択は通常予定 90・技術的再試行を含め最大 94、追加の技術的再試行は両役割の合計で最大 4、全役割・全再試行を含む総 API 呼び出しは最大 180、1 セルの技術的再試行は最大 1 回。内部の再試行の後に成功した場合も数える。どれかに達したら送信しない",
+   "approved_by": "利用者（2026-12-04 の指示）",
+   "approved_at": "2026-12-04",
+   "quote": "今回の第2段階に、新規上限3米ドルを承認します。",
+   "ledger_checked": "開始の前に実台帳を確認: $58.235102・7,787 呼び出し・989,479 出力トークン（指示の値と一致。この枠の run_id 接頭辞 nv15-cmplong の記録は 0）",
+   "rule": "起点 58.235102 ＋ 3 ＝ 絶対上限 61.235102。再開のたびに起点を動かさない",
+   "start_condition": "設計の固定 nv15cl-design-21e73f10d20b ＋ 追補（運用・集計の修正）と一致し、実解釈の後の検査（check-inputs・check-short）に合格し、選択の前の固定（freeze-preselect）で開始可であること"
   }
  },
  "approval_template": {
@@ -226,6 +272,20 @@
    "basis": "R 修正（gate-vr-v2）の無料の回帰（関連テスト 49 件 OK）、系列診断 v1 の保存した解釈の再生（65/65、取りこぼし 0、機会の入力・状態が元と一致）、負荷版の入力の検査（11/11: 短版の全手番が A・GH の最終本文に順に残る、80 手番以内、正準状態・V/R・現在要求・候補が手番の付替え以外で不変、中立文の禁止語 0、A の追加 +9,083 推定トークン）、偽の通信での全経路（88/88、再開で再課金なし）",
    "not_checked_by_human": "人の確認は行っていない。human_checks は変えない",
    "status": "エージェントがレビューした開発診断の門。人の確認の門ではない"
+  },
+  "compress_agent_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-04",
+   "basis": "compress-v1 の窓・メモリの規則、F・R・C の入力の一致（状態欄以外）、過去情報の別経路（提示案）からの混入 0、必要な情報のメモリへの保持（既存 11 機会 13/13、新しい系列の偽の実行 15/15）、関連テスト、系列の仕様・真値・制限帯の作り方を点検した",
+   "not_checked_by_human": "人の確認は行っていない。human_checks は変えない",
+   "status": "エージェントがレビューした開発診断の門"
+  },
+  "compress_long_agent_review": {
+   "by": "Claude（エージェント）",
+   "at": "2026-12-04",
+   "basis": "第1段階（設計の固定 nv15cl-design-21e73f10d20b）の系列・評価時点・真値・制限帯の作り方、compress-v2 の出力の修正（保持検査 v2 18/18・F・R の v1 との一致・C の入力の変化 14/16）、偽の解釈器での全経路（8 評価時点の到達・F 最大 70 手番・混入 0）を確認した。第2段階の前の運用・集計の修正（送信の上限 SendGuard、選択の開始条件 check-inputs・check-short・freeze-preselect、短系列の集計で旧 C を入力不変の 2 機会だけに限る）を、無料の回帰（stage2/free/stage2_fix_tests.log の 24 件 OK。変わった C の欠測、内部の再試行の後の成功の計上、再開時の残量、検査不合格時の開始拒否を含む）と偽の通信での通し確認（stage2/free/e2e_fake_stage2.log）で確かめた。実台帳を読み取りで確認した",
+   "not_checked_by_human": "人の確認は行っていない（真値・制限帯・ペルソナに相当する台本の意味づけはエージェントによる）。human_checks は変えない",
+   "status": "エージェントがレビューした開発診断の門（人手確認ではない）"
   }
  },
  "usage_dev_diagnosis": {
@@ -368,5 +428,80 @@
   "absolute_cap_usd": 62.181044,
   "remaining_note": "トラック1 の $3・トラック2 の $2.345896 は、それぞれの対象専用。ほかに流用しない",
   "caps_applied": "通算 10,000 呼び出し・1,500,000 出力トークン。役割ごとの max_calls はすべて 10,000（runs.jsonl の derived_max_calls）。1 セル最大 1 回の再試行"
+ },
+ "usage_compress_2026_12_04": {
+  "histories": {
+   "run_id": "nv15-compress-hist-1",
+   "calls": 64,
+   "usd": 0.558068,
+   "failed_calls": 0,
+   "role": "interpreter"
+  },
+  "selection": {
+   "run_id": "nv15-compress-sel-1",
+   "calls": 96,
+   "usd": 0.841886,
+   "failed_calls": 0,
+   "retries": 0,
+   "resends": 0
+  },
+  "total_calls": 160,
+  "total_usd": 1.399954,
+  "ledger_after": {
+   "usd": 58.235102,
+   "calls": 7787,
+   "output_tokens": 989479
+  },
+  "fixed_start_usd": 56.835148,
+  "absolute_cap_usd": 61.835148,
+  "remaining_in_frame_usd": 3.600046,
+  "remaining_note": "この枠（compress_2026_12_04）の残りは、この圧縮診断専用。ほかに流用しない",
+  "caps_applied": "門で、履歴の段階は通算の呼び出し数を 起点 7,627 ＋ 100 に、選択の段階は この枠の残り 200−64 に制限した（通算 10,000・出力 1,500,000 も維持）。1 セル最大 1 回の再試行"
+ },
+ "usage_compress_long_stage2": {
+  "histories": {
+   "run_id": "nv15-cmplong-hist-1",
+   "calls": 74,
+   "usd": 0.659146,
+   "failed_calls": 1,
+   "role": "interpreter",
+   "note": "送信 74 ＝ 通常 73 ＋ 内部の再試行 1（通信のタイムアウト、2 回目で成功）。費用はタイムアウトの最悪値の予約 $0.029872 を含む"
+  },
+  "selection_long": {
+   "run_id": "nv15-cmplong-sel-1",
+   "calls": 48,
+   "usd": 0.46667,
+   "failed_calls": 0,
+   "retries": 0,
+   "resends": 0
+  },
+  "selection_short": {
+   "run_id": "nv15-cmplong-short-1",
+   "calls": 42,
+   "usd": 0.385742,
+   "failed_calls": 0,
+   "retries": 0,
+   "resends": 0,
+   "cells": "C v2 28（変わった 14 機会 × 2）＋ F の時期差の確認 14"
+  },
+  "total_calls": 164,
+  "total_usd": 1.511558,
+  "extra_technical_retries_used": 1,
+  "blocked_sends": 0,
+  "ledger_after": {
+   "usd": 59.74666,
+   "calls": 7951,
+   "output_tokens": 1011227
+  },
+  "fixed_start_usd": 58.235102,
+  "absolute_cap_usd": 61.235102,
+  "remaining_in_frame_usd": 1.488442,
+  "remaining_note": "この枠（compress_long_stage2）の残りは、この第2段階専用。ほかに流用しない",
+  "caps_applied": "SendGuard（台帳と送信記録から数える）: 解釈 74/85、選択 90/94、全役割 164/180、追加の技術的再試行 1/4。通算 10,000・出力 1,500,000 も維持",
+  "freezes": {
+   "design": "nv15cl-design-21e73f10d20b ＋ 追補 nv15cl-design-21e73f10d20b-a1-9ab92cb3",
+   "post_generation": "nv15seqpost-81f78a51c999",
+   "before_selection": "nv15cl-presel-8e8f91e59762"
+  }
  }
 }

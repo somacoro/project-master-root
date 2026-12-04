@@ -1,0 +1,1332 @@
+[
+  {
+    "id": "A01",
+    "section": "付録：数式",
+    "title": "旧重みの投影と優先選択を、実装の順序で読む",
+    "kind": "formula",
+    "formula": [
+      "Π_cap(v) = v  （‖v‖₂ ≤ cap）",
+      "Π_cap(v) = cap × v / ‖v‖₂  （それ以外）"
+    ],
+    "body": [
+      "cap=1。成分選別mは有効性・操作との関連・極性との方向整合を調べる。局所・未確定の根拠では、同じepisodeであることも確認する。",
+      "最終重みは特徴ごとに課題方針の非0→成立評価の非0→一般を選び、その後でベクトルを投影する。",
+      "直接方式のα=0.3は固定係数。利用者が本当に持つ好みの強さを推定した値ではない。"
+    ],
+    "notes": "差分の更新方向にsを掛け直さない。sは方向guardとして用いる。課題終了でtask/evaluationを失効させる。 同じepisodeを要求するのはcurrent_edit／uncertainの根拠であり、一般選好に一律に要求しない。",
+    "sources": [
+      "archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py:29–34,120–187,285–328,445–454",
+      "archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py:142"
+    ],
+    "foot": "凍結v12：learners",
+    "page": 83,
+    "old_pages": [
+      83
+    ],
+    "spoken": "ここでは、旧重み方式で重みを上限内に収める処理と、最後に使う重みを決める順序を補足しています。ノルムが上限以下なら値を変えず、上限を超えた場合だけ全成分を同じ比率で縮めます。差分の成分選別では、有効な根拠か、操作と関係するか、極性と変化の方向が合うかを調べています。同じ操作のまとまりであることも確認するのは、局所的な根拠や範囲が未確定の根拠の場合です。一般選好にも一律に要求しているわけではありません。最後は特徴ごとに、課題方針、成立した評価、一般選好の順で非ゼロの値を一つ選び、投影しています。直接方式の0.3は固定係数で、本人の好みの強さを測定した値ではありません。",
+    "references": [
+      "archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py:29–34,120–187,285–328,445–454",
+      "archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py:142",
+      "参照用の実装・条件注記（読み上げ不要）：\n差分の更新方向にsを掛け直さない。sは方向guardとして用いる。課題終了でtask/evaluationを失効させる。 同じepisodeを要求するのはcurrent_edit／uncertainの根拠であり、一般選好に一律に要求しない。"
+    ]
+  },
+  {
+    "id": "A02",
+    "section": "付録：数式",
+    "title": "距離コストは、下側と上側を別々に場合分けする",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "証拠の状態",
+        "下側コスト",
+        "上側コスト"
+      ],
+      "rows": [
+        [
+          "両側の仮説範囲を使える",
+          "平均_H (L−d)₊",
+          "平均_H (d−U)₊"
+        ],
+        [
+          "片側のみ・範囲が未限定",
+          "(min_H L−d)₊",
+          "(d−max_H U)₊"
+        ],
+        [
+          "その側に情報がない",
+          "0",
+          "0"
+        ]
+      ],
+      "widths": [
+        0.44,
+        0.28,
+        0.28
+      ]
+    },
+    "body": [
+      "P_Eは左右のコストの和をスケールs=1mで割る。",
+      "no_evidence／conflict／unsupportedでは個人化コスト0。矛盾を下位層への切替で隠さない。"
+    ],
+    "notes": "下側平均はL側の情報があり、L_leまたはU_ltが仮説範囲を区切る場合。上側平均はU側に情報があり、U_geまたはL_gtが区切る場合。両側を常に一様平均する実装ではない。格子は0〜15m、0.25m刻み。",
+    "sources": [
+      "archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:256–320",
+      "evidence/distance.md §2"
+    ],
+    "foot": "距離v1.1：derive・cost",
+    "page": 84,
+    "old_pages": [
+      84
+    ],
+    "spoken": "この表は、距離コストの下側と上側を、どのような情報があるかに応じて使い分ける処理です。仮説の範囲を使える側では、整合する仮説について区間外距離を平均しています。片側の証拠しかなく範囲を絞れないときは、確実に違反している部分だけを罰しています。情報がない側はゼロにしています。左右のコストを足して1メートルのスケールで割り、変更コストと合わせて候補を比べます。証拠がない場合や矛盾がある場合には、距離に基づく個人化をゼロにしています。矛盾を別の適用層へ切り替えて隠す処理にはしていません。",
+    "references": [
+      "archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:256–320",
+      "doc/presentations/2026-12-08_consultation_review/evidence/distance.md §2",
+      "参照用の実装・条件注記（読み上げ不要）：\n下側平均はL側の情報があり、L_leまたはU_ltが仮説範囲を区切る場合。上側平均はU側に情報があり、U_geまたはL_gtが区切る場合。両側を常に一様平均する実装ではない。格子は0〜15m、0.25m刻み。"
+    ]
+  },
+  {
+    "id": "A03",
+    "section": "付録：補助診断",
+    "title": "ゲート・例示・入力負荷では、利益を判定できなかった",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "実験",
+        "観測",
+        "解釈"
+      ],
+      "rows": [
+        [
+          "E21 ゲート/履歴制御",
+          "4条件すべて22/22",
+          "天井。対象指定を制限とする偽陽性"
+        ],
+        [
+          "E22 例示情報の棚卸し",
+          "使える1機会でAが2/2成功",
+          "利益を判定できずAPIを開始せず"
+        ],
+        [
+          "E23 中立な入力負荷",
+          "全4条件22/22、入力+7,798",
+          "今回の負荷でAが崩れなかった"
+        ]
+      ],
+      "widths": [
+        0.3,
+        0.35,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "E21は11固有機会×4条件×2。E22は7組=適用1・課題限定2・保留4。E23は短9〜29/負荷59〜79手番で、長さと証拠からの距離が同時に変わり純粋な長さの因果効果ではない。gate-vr-v2は限定語必須ではなく、操作対象指定と利用者が述べた転用制限を区別する修正。",
+    "sources": [
+      "doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md",
+      "doc/research/nextver_v15/seqdiag_v2/track1/summary.json",
+      "doc/research/nextver_v15/seqdiag_v2/track2/nv15-track2-sel-1/report.json"
+    ],
+    "experiments": [
+      "E21",
+      "E22",
+      "E23"
+    ],
+    "foot": "系列診断・例示棚卸し・中立負荷",
+    "page": 85,
+    "old_pages": [
+      85
+    ],
+    "spoken": "ここでは、圧縮比較へ進む前に行った三つの補助診断をまとめています。ゲートと履歴制御の比較は、11の固有機会を2回ずつ選ばせましたが、4条件とも22回すべて成功していて、利益を判定できませんでした。一方で、今回の操作対象の指定を転用制限として扱ってしまう誤りが見つかりました。例示情報の棚卸しでも、後続で使える一つの機会では履歴のみの条件がすでに成功していたため、追加のAPI比較は始めていません。中立な入力負荷を増やした比較でも全条件が成功しており、今回の負荷では履歴のみの条件が崩れませんでした。これらは、制御の利益を示した結果ではありません。",
+    "references": [
+      "doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md",
+      "doc/research/nextver_v15/seqdiag_v2/track1/summary.json",
+      "doc/research/nextver_v15/seqdiag_v2/track2/nv15-track2-sel-1/report.json",
+      "参照用の実装・条件注記（読み上げ不要）：\nE21は11固有機会×4条件×2。E22は7組=適用1・課題限定2・保留4。E23は短9〜29/負荷59〜79手番で、長さと証拠からの距離が同時に変わり純粋な長さの因果効果ではない。gate-vr-v2は限定語必須ではなく、操作対象指定と利用者が述べた転用制限を区別する修正。"
+    ]
+  },
+  {
+    "id": "A04",
+    "section": "付録：補助診断",
+    "title": "保証付き介入：現観測では、相対改善を保証する候補は見つからなかった",
+    "kind": "bullets",
+    "body": [
+      "独立予備の保存A選択94セルで、絶対受容保証0/94、Aに対する相対改善0/94。新しい選択APIは使わない解析診断。",
+      "内訳：証拠なし64、片側の評価のみ26、Aと受容点の間に候補なし4。",
+      "系列診断は絶対保証4（候補精度で判定不能）、相対改善0。",
+      "今回0であった理由は観測された証拠と候補の組合せ。保証付き介入が一般に不可能とは言わない。"
+    ],
+    "notes": "「Aが評価制約を満たすなら相対改善は構造上不可能」は一般には誤りとして撤回。整合する連続区間全体で、絶対保証と元LLM案との差を別に定義した。",
+    "sources": [
+      "doc/research/nextver_v15/seqdiag_v2/common/guarantee_v2.json",
+      "doc/presentations/2026-12-08_copy_ready/manuscript_appendix.md A25"
+    ],
+    "experiments": [
+      "E24"
+    ],
+    "foot": "保証付き介入解析／API0",
+    "page": 86,
+    "old_pages": [
+      86
+    ],
+    "spoken": "ここでは、今ある証拠から、元のLLM案より確実によい案へ変えられるかを調べています。新しい選択を実行したのではなく、保存された候補と証拠を解析した診断です。独立予備評価の94セルでは、絶対的な受容保証も、元の案に対する相対改善の保証も得られませんでした。証拠がない場合や片側だけの場合が多く、残りにも候補の位置関係による制約がありました。したがって、現観測では、相対改善を保証する候補は見つからなかった、という結論です。改善できる可能性が一切ないことや、保証付き介入が一般に不可能なことまで示しているわけではありません。",
+    "references": [
+      "doc/research/nextver_v15/seqdiag_v2/common/guarantee_v2.json",
+      "doc/presentations/2026-12-08_copy_ready/manuscript_appendix.md A25",
+      "参照用の実装・条件注記（読み上げ不要）：\n「Aが評価制約を満たすなら相対改善は構造上不可能」は一般には誤りとして撤回。整合する連続区間全体で、絶対保証と元LLM案との差を別に定義した。"
+    ]
+  },
+  {
+    "id": "A05",
+    "section": "付録：関連研究・評価",
+    "research": "R07",
+    "title": "PrefEval：提示形式と後続利用を評価する",
+    "kind": "bullets",
+    "body": [
+      "ICLR2025本会議。1,000固有の選好・質問を3表現に展開し、20話題・3,000例を評価する。",
+      "明示文・選択への反応・人物設定の対話→無関係な会話→最終質問。生成と四択を採点する。",
+      "Zero-shot／Reminder／RAG等を比較。GPT-4oの旅行/レストラン・10ターンでは0.07→0.98（Reminder）。",
+      "保持形式は条件で異なり、共通台帳の保存法は提案しない。距離境界・撤回・配置判断、人の満足は本研究から未比較。"
+    ],
+    "notes": "数値は10ターン・約3k tokensの旅行/レストラン生成課題に限定し、全モデル/話題の値にしない。RAGは類似会話交換を検索して追加。微調整比較もある。",
+    "sources": [
+      "https://proceedings.iclr.cc/paper_files/paper/2025/hash/28a46044775d97a4efcbcf14e7f13209-Abstract-Conference.html",
+      "https://proceedings.iclr.cc/paper_files/paper/2025/file/28a46044775d97a4efcbcf14e7f13209-Paper-Conference.pdf §2–3・Table2"
+    ],
+    "foot": "ICLR2025／PrefEval §2–3",
+    "bodySize": 27,
+    "page": 87,
+    "old_pages": [
+      87
+    ],
+    "spoken": "PrefEvalは、会話の中で伝えた好みを、その後の回答へ反映できるかを評価する研究です。1,000種類の選好と質問を三つの表現に展開し、無関係な会話を挟んでから、生成回答や四択で採点しています。表に挙げた0.07から0.98への変化は、GPT-4oの旅行やレストランに関する課題で、10ターン後に好みを思い出すよう促した条件の値です。全話題や全モデルに一般化する値ではありません。保持の方法は比較条件によって異なり、共通の保存台帳を提案する研究ではありません。本研究とは過去の好みを後続へ使う点が重なりますが、距離境界や撤回、配置判断、人の満足についての直接比較はしていません。",
+    "references": [
+      "https://proceedings.iclr.cc/paper_files/paper/2025/hash/28a46044775d97a4efcbcf14e7f13209-Abstract-Conference.html",
+      "https://proceedings.iclr.cc/paper_files/paper/2025/file/28a46044775d97a4efcbcf14e7f13209-Paper-Conference.pdf §2–3・Table2",
+      "参照用の実装・条件注記（読み上げ不要）：\n数値は10ターン・約3k tokensの旅行/レストラン生成課題に限定し、全モデル/話題の値にしない。RAGは類似会話交換を検索して追加。微調整比較もある。"
+    ]
+  },
+  {
+    "id": "A06",
+    "section": "付録：関連研究・評価",
+    "research": "R08",
+    "title": "LongMemEvalは、索引・検索・読み取りを別々に診断する",
+    "kind": "bullets",
+    "body": [
+      "Wu et al.／ICLR2025本会議。日時付き会話から500問で抽出・複数会話推論・更新・時間推論・保留を評価。",
+      "会話→(key,value)索引→質問と時間範囲で検索→時系列に並べてLLMが回答する。",
+      "Value=Round・Top10で、keyを原文のみ→原文＋事実にするとRecall@10が0.692→0.784、GPT-4o回答正確度が0.670→0.720。",
+      "要約や事実だけへの置換には情報損失もあり、短ければ常に有利ではない。特定のディスク保存形式は断定しない。",
+      "本研究は保存・適用・最終選択を分けて診断する点が重なるが、QAでの優位や長期運用は未比較。"
+    ],
+    "notes": "LONGMEMEVAL_M、Table3の条件限定値。キー拡張・時間検索・Chain-of-Note等の設計を比較。商用サービス性能は論文時点の設定であり現在の性能の主張ではない。",
+    "sources": [
+      "https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html",
+      "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf §3–5・Table3"
+    ],
+    "foot": "ICLR2025／LongMemEval §3–5",
+    "page": 88,
+    "old_pages": [
+      88
+    ],
+    "spoken": "LongMemEvalは、会話の情報を保存できたかだけでなく、必要なものを検索し、最終的に使えたかを分けて評価する研究です。日時付きの会話に500問を置き、情報の抽出、複数会話の推論、更新、時間推論、分からない場合の保留を調べています。ここに示した数値は、会話の往復を保持する単位に固定し、検索キーへ抽出した事実を加えた比較です。検索の再現率と、その後の回答正確度が改善しています。ただし、原文を要約や事実だけへ置き換えると、情報を失う場合もあります。本研究でも、短い記憶なら必ずよいとはせず、保持と適用と最終選択を分けて考える参考にしています。",
+    "references": [
+      "https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html",
+      "https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf §3–5・Table3",
+      "参照用の実装・条件注記（読み上げ不要）：\nLONGMEMEVAL_M、Table3の条件限定値。キー拡張・時間検索・Chain-of-Note等の設計を比較。商用サービス性能は論文時点の設定であり現在の性能の主張ではない。"
+    ]
+  },
+  {
+    "id": "A07",
+    "section": "付録：関連研究・評価",
+    "research": "R09",
+    "title": "Lost in Simulationは、LLM利用者役と人の結果のずれを調べた",
+    "kind": "bullets",
+    "body": [
+      "Seshadri et al.／ACL2026本会議Long。固定GPT-4o支援者に、LLM利用者役または人が小売タスクを依頼する。",
+      "全115課題×3回で利用者モデルを変えると、成功率は67.0%〜75.9%。",
+      "人との比較は別の難度別18課題、4か国の参加者が各4課題。115課題の率と直接並べない。",
+      "難度による過大/過小推定、質問頻度・丁寧さ等に差がある。記憶保存法の提案ではなく代理評価の監査。",
+      "本研究の人への一般化を留保する根拠。英語小売・支援者1モデルの結果を日本語3D配置の補正係数には使わない。"
+    ],
+    "notes": "成功は要求操作と必要情報の達成であり満足ではない。全模擬実験が無価値という結論ではない。公式PDFの会議・巻・頁を確認し、書誌HTMLは今回取得できなかった。",
+    "sources": [
+      "https://aclanthology.org/2026.acl-long.2192.pdf §3–4・Limitations"
+    ],
+    "foot": "ACL2026 Long／Lost in Simulation",
+    "page": 89,
+    "old_pages": [
+      89
+    ],
+    "spoken": "Lost in Simulationは、LLMが利用者役を務める評価が、人の評価の代理になるかを調べた研究です。支援側のモデルを固定し、小売の同じ目的を複数の利用者モデルや人に依頼してもらっています。全115課題の比較では、利用者モデルを変えるだけで成功率に差がありました。人との比較は別に選んだ18課題なので、その率を115課題の結果と直接並べないようにしています。難しい課題かどうかで過大評価や過小評価が変わり、質問の頻度などにも違いがありました。本研究の利用者役の結果を人へそのまま一般化しない根拠ですが、日本語の3D配置でも同じ差が出ると断定したり、数値を補正係数として使ったりはしていません。",
+    "references": [
+      "https://aclanthology.org/2026.acl-long.2192.pdf §3–4・Limitations",
+      "参照用の実装・条件注記（読み上げ不要）：\n成功は要求操作と必要情報の達成であり満足ではない。全模擬実験が無価値という結論ではない。公式PDFの会議・巻・頁を確認し、書誌HTMLは今回取得できなかった。"
+    ]
+  },
+  {
+    "id": "A08",
+    "section": "付録：関連研究・数値とLLM",
+    "research": "R10",
+    "title": "AdaPA-Agentは、対話との整合度を選好の相対強度にする",
+    "kind": "formula",
+    "formula": [
+      "C_i = [元の好み → 文脈に合う言い換え → 具体例]",
+      "s_i = 平均_D f(C_i,D)　／　ω_i = s_i / Σ_j s_j"
+    ],
+    "body": [
+      "Nie et al.／NeurIPS2025 Main。文章の好みと、現在対話の言い換え集合の整合度を採点・正規化する。",
+      "LLMパラメータを追加訓練する方式ではない。保持するのは好みの文章・鎖・相対重みで、保存ファイル形式は未確認。",
+      "旧直接方式w=Π(αs)の固定極性値とは違う。ただしωも本人の真の強さの直接測定ではなく、整合度に基づく代理。"
+    ],
+    "notes": "§4.1 Eq1/3/4。採点尺度は本文1〜10、付録0〜10と記述に差があるため端点を強調しない。著者コードは未確認。",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/964b1c8dd5667fd647c09c8772829fd1-Abstract-Conference.html",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/964b1c8dd5667fd647c09c8772829fd1-Paper-Conference.pdf §4.1"
+    ],
+    "foot": "NeurIPS2025 Main／AdaPA-Agent §4.1",
+    "page": 90,
+    "old_pages": [
+      90
+    ],
+    "spoken": "AdaPA-Agentは、好みの内容が同じでも、現在の対話ではどれが重要かが変わると考える研究です。好みを文章の言い換えや具体例の鎖にし、現在の対話との整合度を採点して、相対的な重みに正規化しています。保持するのは文章と数値の重みで、LLM自体を追加訓練する方式ではありません。この点は、旧直接方式で極性へ固定の0.3を与える処理とは異なります。ただし、この重みも、本人の真の強さを直接測定した値ではなく、対話との整合度を代理にした値です。著者実装の保存ファイル形式は確認できていません。",
+    "references": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/hash/964b1c8dd5667fd647c09c8772829fd1-Abstract-Conference.html",
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/964b1c8dd5667fd647c09c8772829fd1-Paper-Conference.pdf §4.1",
+      "参照用の実装・条件注記（読み上げ不要）：\n§4.1 Eq1/3/4。採点尺度は本文1〜10、付録0〜10と記述に差があるため端点を強調しない。著者コードは未確認。"
+    ]
+  },
+  {
+    "id": "A09",
+    "section": "付録：関連研究・数値とLLM",
+    "research": "R10",
+    "title": "AdaPAの重みは、幾何候補ではなく次トークン分布に作用する",
+    "kind": "formula",
+    "formula": [
+      "P_mix(w_k) = Σ_i ω_i Q_i(w_k | 出力接頭辞, 現在対話, C_i)"
+    ],
+    "body": [
+      "§4.2 Eq5・Algorithm1は、好みごとの次トークン分布の線形混合として説明する。",
+      "映画推薦・上限5手番のRSR：ReAct49.60%、AdaPA67.24%。Web複数ターンの機能選択精度：0.718→0.917。",
+      "課題・指標が異なり本研究と直接比較しない。シミュレーション、追加呼出し費用、領域一般化が限界。",
+      "注意：Eq7〜8の正規化幾何平均をEq5の算術混合と同値とは再主張しない。著者実装がどちらかは未確認。"
+    ],
+    "notes": "主要実験は上位2好み、ローカルLlama3.1-8B-Instructの次トークン分布。Eq7/8の逆向きKL最小化は一般に幾何平均となり、算術混合と同値ではない。この数式上の照合は本調査の指摘であり、著者実装を断定するものではない。",
+    "sources": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/964b1c8dd5667fd647c09c8772829fd1-Paper-Conference.pdf §4.2・Table1/3・Appendix B/F",
+      "evidence/research_adapa.md"
+    ],
+    "foot": "AdaPA Eq5・Algorithm1／Table1・3",
+    "page": 91,
+    "old_pages": [
+      91
+    ],
+    "spoken": "このページは、AdaPAが推定した重みを使う場所を示しています。本研究の旧方式では配置候補の点数に使いますが、AdaPAの式5とアルゴリズム1では、好みごとの次トークン分布を重み付きで混ぜて生成します。映画推薦やWeb操作で比較結果を報告していますが、課題も指標も本研究とは異なります。また、論文中には算術的な混合と正規化した幾何平均を同等とする記述がありますが、一般には同じ式ではありません。その同値性はここで再主張せず、著者実装がどちらを使うかも未確認として残しています。",
+    "references": [
+      "https://proceedings.neurips.cc/paper_files/paper/2025/file/964b1c8dd5667fd647c09c8772829fd1-Paper-Conference.pdf §4.2・Table1/3・Appendix B/F",
+      "doc/presentations/2026-12-08_consultation_review/evidence/research_adapa.md",
+      "参照用の実装・条件注記（読み上げ不要）：\n主要実験は上位2好み、ローカルLlama3.1-8B-Instructの次トークン分布。Eq7/8の逆向きKL最小化は一般に幾何平均となり、算術混合と同値ではない。この数式上の照合は本調査の指摘であり、著者実装を断定するものではない。"
+    ]
+  },
+  {
+    "id": "A10",
+    "section": "付録：技術確認と人評価",
+    "title": "実装が動くことと、人の役に立つことを分ける",
+    "kind": "bullets",
+    "body": [
+      "v12手順1〜19は2026-11-26の利用者申告で確認済み。実装者の直接観察とは別。現行distance版の手動表示は未確認。",
+      "通信・二重採用・保存復元・共通候補・予算制御の技術確認は、有効性の比較実験とは別に記録する。",
+      "v14はC0/C1を通過しC2/C3を完了。v15の意図ラベル・新しいペルソナのhuman_checksは未確認のまま。",
+      "人の実験は約10名×20分の草案。所属先手続き・承認・研究者の通し確認を含め、実施は相談して決める。"
+    ],
+    "notes": "技術台帳T01–T11。初期表欄が空という理由だけでv12の手動未実施と結論しない。自動試験や文書の準備完了を人の比較評価の実施と呼ばない。",
+    "sources": [
+      "doc/unity_manual_check_2026-11-26.md",
+      "doc/presentations/2026-12-08_copy_ready/manuscript_appendix.md A30",
+      "doc/human_study_v2/README.md",
+      "doc/research/nextver_v15/README.md"
+    ],
+    "foot": "技術台帳T01–T11／人実験準備記録",
+    "page": 92,
+    "old_pages": [
+      92
+    ],
+    "spoken": "ここでは、技術的に経路が動くことと、研究上の効果があることを分けています。旧v12の手順1から19は、利用者から確認したという申告がありますが、実装者が直接観察した記録とは別です。現在の距離方式の手動表示確認は未確認です。通信や二重採用、保存と復元の確認も、方式の有効性を比べる実験とは区別しています。v14の対話評価は完了していますが、v15の意図ラベルや新しい利用者役設定について、人が確認した記録は未確認のままです。人の実験は草案がある段階で、手続きや承認、通し確認を踏まえて実施範囲を相談します。",
+    "references": [
+      "doc/unity_manual_check_2026-11-26.md",
+      "doc/presentations/2026-12-08_copy_ready/manuscript_appendix.md A30",
+      "doc/human_study_v2/README.md",
+      "doc/research/nextver_v15/README.md",
+      "参照用の実装・条件注記（読み上げ不要）：\n技術台帳T01–T11。初期表欄が空という理由だけでv12の手動未実施と結論しない。自動試験や文書の準備完了を人の比較評価の実施と呼ばない。"
+    ]
+  },
+  {
+    "id": "A11",
+    "section": "付録：訂正と未確認",
+    "title": "元資料の日時・版・分母を、最新の保存結果へ合わせる",
+    "kind": "bullets",
+    "body": [
+      "初期Bの実行日は未記録。設定版名から11/21〜22の実行と断定しない。",
+      "v14途中50/72の図から、完了したC2/C3の8/66・10/66・49/66・33/66へ更新。",
+      "再採点E17の分母はC2=29、C3=28。両方29としない。H履歴1〜24、M新規1〜5＋文章メモも区別。",
+      "D2は重複行を修正したreport_v2を使用する。旧原稿の優位や未実装の記述は、その作成時点と比較条件を限定する。"
+    ],
+    "notes": "詳しい訂正表はcorrections_and_unconfirmed.md。既存の原本は変更していない。",
+    "sources": [
+      "evidence/old_weights.md §2",
+      "evidence/distance.md §10",
+      "evidence/state_compression.md §10",
+      "doc/presentations/2026-12-08_manual_powerpoint_guide.md §1"
+    ],
+    "foot": "本版の保存結果照合・訂正記録",
+    "page": 93,
+    "old_pages": [
+      93
+    ],
+    "spoken": "このページは、古い資料から引き継ぐときに間違えやすい日時、版、分母をまとめています。初期Bの実行日は記録がないので、設定の名前から推測していません。v14は途中結果ではなく、完了した二つの試行の結果を使っています。保存履歴の再採点は、C2が29機会、C3が28機会です。また、履歴を読む条件と、短い新規対話と文章メモを読む条件では、渡している内容が違います。D2は重複行を修正した集計を使い、古い時点の未実装という説明を、現在の状態へそのまま持ち込まないようにしています。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/evidence/old_weights.md §2",
+      "doc/presentations/2026-12-08_consultation_review/evidence/distance.md §10",
+      "doc/presentations/2026-12-08_consultation_review/evidence/state_compression.md §10",
+      "doc/presentations/2026-12-08_manual_powerpoint_guide.md §1",
+      "参照用の実装・条件注記（読み上げ不要）：\n詳しい訂正表はcorrections_and_unconfirmed.md。既存の原本は変更していない。"
+    ]
+  },
+  {
+    "id": "A12",
+    "section": "付録：訂正と未確認",
+    "title": "未確認を埋めず、主張と今後の判断に残す",
+    "kind": "bullets",
+    "body": [
+      "同事実の文章メモリ、同入力予算の直近履歴、未知系列での一般化、現方式の人との自由対話は未比較。",
+      "請求額・運用キャッシュ率は未確認。損益分岐22〜71回は撤回し、接頭履歴の配分モデルへ置換する。",
+      "関連研究のファイル保存形式を本文から読めない場合は未確認。AdaPAの式の不整合も未解消として記録。",
+      "PowerPointアプリ上での実表示・実機投影は未確認。指定W3フォントは環境で実在を確認して使用した。"
+    ],
+    "notes": "新しい研究API、実験、方式変更、コミット、公開を行っていない。元スライドと研究原本は保持。",
+    "sources": [
+      "evidence/state_compression.md §10",
+      "evidence/research_adapa.md",
+      "research_selection.md"
+    ],
+    "foot": "未確認事項一覧／確認日2026-12-04",
+    "page": 94,
+    "old_pages": [
+      94
+    ],
+    "spoken": "ここでは、まだ確認していない点をまとめています。同じ事実を持つ文章メモリや、同じ入力予算の直近履歴との比較、未知の系列での一般化、人との自由な対話は未比較です。費用も請求額を確認したものではなく、運用時のキャッシュ率は分かっていません。以前の損益分岐の数字は使わず、接頭履歴ごとの試算へ置き換えています。関連研究についても、読めなかった保存形式や、解消していない式の問題は補っていません。今回の資料は描画して確認していますが、PowerPointアプリ上での表示と実機投影は未確認として残します。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/evidence/state_compression.md §10",
+      "doc/presentations/2026-12-08_consultation_review/evidence/research_adapa.md",
+      "doc/presentations/2026-12-08_consultation_review/research_selection.md",
+      "参照用の実装・条件注記（読み上げ不要）：\n新しい研究API、実験、方式変更、コミット、公開を行っていない。元スライドと研究原本は保持。"
+    ]
+  },
+  {
+    "id": "EX01",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E01〜E03",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E01 重み更新の共通記録",
+          "構造化・30判定/方式",
+          "理想ラベル一致3/14/16/12（各30）"
+        ],
+        [
+          "E02 net_delta比較",
+          "構造化・40判定×5",
+          "N4 FAIL、既定より悪化5件"
+        ],
+        [
+          "E03 初期B・模擬",
+          "構造化・主比較12",
+          "gap 明示.120／なし.197"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E01\nappendix: A03\nname: 学習方式の共通記録比較（重み更新）\nversion: config mvp-2026-11-19-v4\nruns: learner_comparison\ndate: 2026-11-19\ndata_type: structured\nseries_users_layouts: 3 配置 × 9 シナリオ＝27 採用記録（S4 は理想ラベル 2 通り）\nunique_opportunities: 27 記録（30 判定）\nrepeats: 決定的（1）\nscore_denominator: 30 判定／方式 × 4 方式\nturn_unit_and_range: 該当なし（LLM の選択入力なし）\nwindow_rule_and_cap: 該当なし\nreuse: 同じ採用記録を 4 方式へ再生（記録は no_update のセッションで 1 回作成）\ncost_definition: API 0\nfinding: 理想ラベルとの一致 no_update 3・分離なし 14・guard あり 16・guard なし 12（各 /30）\nlimitation: 重みの照合だけで後続提案の評価を含まない。理想は設計者ラベル。統計的主張なし\nsources: doc/experiments/learner_comparison/README.md・summary.csv\nverified: 一致数 3/14/16/12・30 判定\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）\n\nid: E02\nappendix: A03\nname: net_delta（案A）と既存方式の比較\nversion: config mvp-2026-11-21\nruns: net_delta_comparison\ndate: 2026-11-21\ndata_type: structured\nseries_users_layouts: 採用記録（S・R・RT 群）\nunique_opportunities: 37 固有記録（理想の仮定を含め 40 判定）\nrepeats: 決定的（1）\nscore_denominator: 40 判定 × 5 方式＝200 行\nturn_unit_and_range: 該当なし\nwindow_rule_and_cap: 該当なし\nreuse: 共通の採用記録を 5 方式へ再生\ncost_definition: API 0\nfinding: 事前登録の N4（後続候補が既定より悪い記録 0 件）は FAIL（5 件）\nlimitation: 200 行を独立実験と数えない。真意の仮定（一時的／好み変化）は記録から決まらない\nsources: doc/experiments/net_delta_comparison/README.md・judgements.csv・followup.csv\nverified: 200 行・37 固有記録・5 方式・N4 5 件\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）\n\nid: E03\nappendix: A04\nname: 初期 B 比較（後続の曖昧要求、模擬）\nversion: config mvp-2026-11-21-v6、interpreter mock-rule-v4\nruns: b_comparison（tuning／evaluation）\ndate: 2026-11-21\ndata_type: structured\nseries_users_layouts: 評価用配置 L2〜L5 × 好み 3（shade・avoid・center）\nunique_opportunities: 12 主機会（S_rel）\nrepeats: 決定的（1）\nscore_denominator: 12（主比較 S_rel）\nturn_unit_and_range: 該当なし（規則解釈、LLM なし）\nwindow_rule_and_cap: 該当なし\nreuse: 固定入力の再生と分岐の数理を別表\ncost_definition: API 0\nfinding: 主比較 gap：明示 0.120・なし 0.197、悪化 0/12（事前登録 C1〜C4 を満たす）\nlimitation: 改善は一部の配置に集中。評価効用と真値が同じ 2 特徴の模擬で、特徴モデルの妥当性は未検証\nsources: doc/experiments/b_comparison/README.md\nverified: 0.120・0.197・0/12\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）",
+    "sources": [
+      "doc/experiments/learner_comparison/README.md",
+      "summary.csv",
+      "doc/experiments/net_delta_comparison/README.md",
+      "judgements.csv",
+      "followup.csv",
+      "doc/experiments/b_comparison/README.md"
+    ],
+    "experiments": [
+      "E01",
+      "E02",
+      "E03"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 95,
+    "old_pages": [
+      95
+    ],
+    "spoken": "ここでは、最初期の三つの実験を探せるようにしています。E01は同じ採用記録を四つの重み更新方式へ再生し、設計者の理想ラベルとの一致を調べた比較です。後続提案の成績まで測ったものではありません。E02は40判定を五方式で比較し、既定の案より悪くなる記録がゼロという基準を満たせませんでした。E03の模擬比較では、主比較12機会で明示方式のgapが小さくなりましたが、真値と評価が同じ特徴で作られた条件です。方式や分母が異なるので、この三つを連続的な性能向上としては扱っていません。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E01・E02・E03",
+      "doc/experiments/learner_comparison/README.md",
+      "summary.csv",
+      "doc/experiments/net_delta_comparison/README.md",
+      "judgements.csv",
+      "followup.csv",
+      "doc/experiments/b_comparison/README.md",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E01\nappendix: A03\nname: 学習方式の共通記録比較（重み更新）\nversion: config mvp-2026-11-19-v4\nruns: learner_comparison\ndate: 2026-11-19\ndata_type: structured\nseries_users_layouts: 3 配置 × 9 シナリオ＝27 採用記録（S4 は理想ラベル 2 通り）\nunique_opportunities: 27 記録（30 判定）\nrepeats: 決定的（1）\nscore_denominator: 30 判定／方式 × 4 方式\nturn_unit_and_range: 該当なし（LLM の選択入力なし）\nwindow_rule_and_cap: 該当なし\nreuse: 同じ採用記録を 4 方式へ再生（記録は no_update のセッションで 1 回作成）\ncost_definition: API 0\nfinding: 理想ラベルとの一致 no_update 3・分離なし 14・guard あり 16・guard なし 12（各 /30）\nlimitation: 重みの照合だけで後続提案の評価を含まない。理想は設計者ラベル。統計的主張なし\nsources: doc/experiments/learner_comparison/README.md・summary.csv\nverified: 一致数 3/14/16/12・30 判定\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）\n\nid: E02\nappendix: A03\nname: net_delta（案A）と既存方式の比較\nversion: config mvp-2026-11-21\nruns: net_delta_comparison\ndate: 2026-11-21\ndata_type: structured\nseries_users_layouts: 採用記録（S・R・RT 群）\nunique_opportunities: 37 固有記録（理想の仮定を含め 40 判定）\nrepeats: 決定的（1）\nscore_denominator: 40 判定 × 5 方式＝200 行\nturn_unit_and_range: 該当なし\nwindow_rule_and_cap: 該当なし\nreuse: 共通の採用記録を 5 方式へ再生\ncost_definition: API 0\nfinding: 事前登録の N4（後続候補が既定より悪い記録 0 件）は FAIL（5 件）\nlimitation: 200 行を独立実験と数えない。真意の仮定（一時的／好み変化）は記録から決まらない\nsources: doc/experiments/net_delta_comparison/README.md・judgements.csv・followup.csv\nverified: 200 行・37 固有記録・5 方式・N4 5 件\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）\n\nid: E03\nappendix: A04\nname: 初期 B 比較（後続の曖昧要求、模擬）\nversion: config mvp-2026-11-21-v6、interpreter mock-rule-v4\nruns: b_comparison（tuning／evaluation）\ndate: 2026-11-21\ndata_type: structured\nseries_users_layouts: 評価用配置 L2〜L5 × 好み 3（shade・avoid・center）\nunique_opportunities: 12 主機会（S_rel）\nrepeats: 決定的（1）\nscore_denominator: 12（主比較 S_rel）\nturn_unit_and_range: 該当なし（規則解釈、LLM なし）\nwindow_rule_and_cap: 該当なし\nreuse: 固定入力の再生と分岐の数理を別表\ncost_definition: API 0\nfinding: 主比較 gap：明示 0.120・なし 0.197、悪化 0/12（事前登録 C1〜C4 を満たす）\nlimitation: 改善は一部の配置に集中。評価効用と真値が同じ 2 特徴の模擬で、特徴モデルの妥当性は未検証\nsources: doc/experiments/b_comparison/README.md\nverified: 0.120・0.197・0/12\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）"
+    ]
+  },
+  {
+    "id": "EX02",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E04〜E06",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E04 初期B・実LLM構造化",
+          "固定入力・主比較12",
+          "gap 履歴.0042／明示.1202"
+        ],
+        [
+          "E05 初期B・自然言語",
+          "固定入力20試行",
+          "解釈を通す比較、E04と別"
+        ],
+        [
+          "E06 初期45分岐対話",
+          "LLM利用者役・15組",
+          "履歴7/7/1、明示1/12/2"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E04\nappendix: A05\nname: 初期 B の実LLM 比較（構造化トラック）\nversion: config mvp-2026-11-21-v7＋evaluation_sol、hist-select-v1\nruns: eval-structured-evaluation\ndate: 実行日未記録（設定版名から推測しない）\ndata_type: fixed_nl\nseries_users_layouts: 評価用配置 × 好み × シナリオ（総 64 試行）\nunique_opportunities: 64 試行（主比較 S_rel は 12）\nrepeats: 履歴LLM 2 回（他条件は決定的）\nscore_denominator: 主比較 12（総 64 試行と混ぜない）\nturn_unit_and_range: 実送信の履歴長は未保存（生の API 本文を保存していない）\nwindow_rule_and_cap: 履歴の上限 30（凍結設定 config_v7_2026-11-21.json）\nreuse: 前段の模擬の固定入力を再利用\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：128 API・$1.094852\nfinding: 主比較 S_rel の gap：履歴LLM 0.0042・明示 0.1202・なし 0.1972。履歴LLM 対 なし 8 勝 1 分 3 敗（負け率の既定基準は未達）\nlimitation: 評価効用は模擬。現在の方式とは別の版\nsources: doc/experiments/b_llm_comparison/eval-structured-evaluation/{meta.json,report.json}\nverified: 64 試行・128 API・$1.094852・gap 3 値・8/1/3\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）\nreview_correction: 元索引の日付は実行日の確認にならない。ガイド第1節に基づき訂正。\n\nid: E05\nappendix: A05\nname: 初期 B の実LLM 比較（自然言語トラック）\nversion: config mvp-2026-11-21-v7＋evaluation_sol、interp-prompt-v2\nruns: eval-nl-evaluation\ndate: 実行日未記録（設定版名から推測しない）\ndata_type: fixed_nl\nseries_users_layouts: 好み 3 × シナリオ 3 ほか（総 20 試行）\nunique_opportunities: 20 試行\nrepeats: 1\nscore_denominator: 20\nturn_unit_and_range: 実送信の履歴長は未保存\nwindow_rule_and_cap: 履歴の上限 30（凍結設定 config_v7）\nreuse: 構造化トラックの入力に対応する自然言語版\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：96 API・$0.425672\nfinding: 自然言語の解釈を通しても比較を実行（主結果は E04 と別欄）\nlimitation: 試行数が少ない。解釈器の言い換えへの頑健性は限定的\nsources: doc/experiments/b_llm_comparison/eval-nl-evaluation/{meta.json,report.json}\nverified: 20 試行・96 API・$0.425672\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）\nreview_correction: 元索引の日付は実行日の確認にならない。ガイド第1節に基づき訂正。\n\nid: E06\nappendix: A06\nname: 初期ペルソナ 45 対話（3 条件の分岐対話）\nversion: config v7、gpt-6.2-sol、personas v0\nruns: eval-persona-sol-1\ndate: 2026-11-21\ndata_type: branching_dialogue\nseries_users_layouts: 5 ペルソナ × 3 配置 × 3 条件 × 1 試行＝45 対話\nunique_opportunities: 15 組（ペルソナ × 配置）\nrepeats: 1\nscore_denominator: 15 組（対話単位の ΔU*）\nturn_unit_and_range: 利用者役の意思決定ターン 最大 10／対話（平均 6.9〜8.1）。選択器への実送信の履歴長は未保存\nwindow_rule_and_cap: 履歴の上限 30（凍結設定 config_v7。run 内に設定の写しは無い）\nreuse: なし（後に E07 で同じログを再分析）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：推定 $3.27\nfinding: 履歴LLM は 7/7/1 で基準を満たした。明示は 1/12/2。復元後、明示の最初の任せ案は 13/13 で好み利用なしと同じ候補（E07）\nlimitation: 「uncertain の失効が主因」という初版の説明は採用しない（E07 の訂正）。同系モデルの利用者役、1 試行\nsources: doc/experiments/persona_dialogue/README.md、doc/research/state_formation/README.md\nverified: 45 対話・5×3×3×1・$3.27・最大 10 ターン\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）",
+    "sources": [
+      "doc/experiments/b_llm_comparison/eval-structured-evaluation/{meta.json,report.json}",
+      "doc/experiments/b_llm_comparison/eval-nl-evaluation/{meta.json,report.json}",
+      "doc/experiments/persona_dialogue/README.md、doc/research/state_formation/README.md"
+    ],
+    "experiments": [
+      "E04",
+      "E05",
+      "E06"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 96,
+    "old_pages": [
+      96
+    ],
+    "spoken": "このページは、初期Bの実LLM比較と、最初の分岐対話の索引です。E04は固定入力を使った構造化トラックで、主比較は12機会です。E05は20試行の自然言語トラックで、E04と同じ分母ではありません。どちらも実行日は記録されていないため、設定名から日付を決めていません。E06は利用者役が自由に話す45対話、15組の比較です。履歴を読む条件は基準を満たしましたが、明示方式は同じ結果ではありませんでした。固定入力の比較と、その後の発話が変わる分岐対話を分けて参照するためのページです。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E04・E05・E06",
+      "doc/experiments/b_llm_comparison/eval-structured-evaluation/{meta.json,report.json}",
+      "doc/experiments/b_llm_comparison/eval-nl-evaluation/{meta.json,report.json}",
+      "doc/experiments/persona_dialogue/README.md、doc/research/state_formation/README.md",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E04\nappendix: A05\nname: 初期 B の実LLM 比較（構造化トラック）\nversion: config mvp-2026-11-21-v7＋evaluation_sol、hist-select-v1\nruns: eval-structured-evaluation\ndate: 実行日未記録（設定版名から推測しない）\ndata_type: fixed_nl\nseries_users_layouts: 評価用配置 × 好み × シナリオ（総 64 試行）\nunique_opportunities: 64 試行（主比較 S_rel は 12）\nrepeats: 履歴LLM 2 回（他条件は決定的）\nscore_denominator: 主比較 12（総 64 試行と混ぜない）\nturn_unit_and_range: 実送信の履歴長は未保存（生の API 本文を保存していない）\nwindow_rule_and_cap: 履歴の上限 30（凍結設定 config_v7_2026-11-21.json）\nreuse: 前段の模擬の固定入力を再利用\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：128 API・$1.094852\nfinding: 主比較 S_rel の gap：履歴LLM 0.0042・明示 0.1202・なし 0.1972。履歴LLM 対 なし 8 勝 1 分 3 敗（負け率の既定基準は未達）\nlimitation: 評価効用は模擬。現在の方式とは別の版\nsources: doc/experiments/b_llm_comparison/eval-structured-evaluation/{meta.json,report.json}\nverified: 64 試行・128 API・$1.094852・gap 3 値・8/1/3\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）\nreview_correction: 元索引の日付は実行日の確認にならない。ガイド第1節に基づき訂正。\n\nid: E05\nappendix: A05\nname: 初期 B の実LLM 比較（自然言語トラック）\nversion: config mvp-2026-11-21-v7＋evaluation_sol、interp-prompt-v2\nruns: eval-nl-evaluation\ndate: 実行日未記録（設定版名から推測しない）\ndata_type: fixed_nl\nseries_users_layouts: 好み 3 × シナリオ 3 ほか（総 20 試行）\nunique_opportunities: 20 試行\nrepeats: 1\nscore_denominator: 20\nturn_unit_and_range: 実送信の履歴長は未保存\nwindow_rule_and_cap: 履歴の上限 30（凍結設定 config_v7）\nreuse: 構造化トラックの入力に対応する自然言語版\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：96 API・$0.425672\nfinding: 自然言語の解釈を通しても比較を実行（主結果は E04 と別欄）\nlimitation: 試行数が少ない。解釈器の言い換えへの頑健性は限定的\nsources: doc/experiments/b_llm_comparison/eval-nl-evaluation/{meta.json,report.json}\nverified: 20 試行・96 API・$0.425672\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）\nreview_correction: 元索引の日付は実行日の確認にならない。ガイド第1節に基づき訂正。\n\nid: E06\nappendix: A06\nname: 初期ペルソナ 45 対話（3 条件の分岐対話）\nversion: config v7、gpt-6.2-sol、personas v0\nruns: eval-persona-sol-1\ndate: 2026-11-21\ndata_type: branching_dialogue\nseries_users_layouts: 5 ペルソナ × 3 配置 × 3 条件 × 1 試行＝45 対話\nunique_opportunities: 15 組（ペルソナ × 配置）\nrepeats: 1\nscore_denominator: 15 組（対話単位の ΔU*）\nturn_unit_and_range: 利用者役の意思決定ターン 最大 10／対話（平均 6.9〜8.1）。選択器への実送信の履歴長は未保存\nwindow_rule_and_cap: 履歴の上限 30（凍結設定 config_v7。run 内に設定の写しは無い）\nreuse: なし（後に E07 で同じログを再分析）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：推定 $3.27\nfinding: 履歴LLM は 7/7/1 で基準を満たした。明示は 1/12/2。復元後、明示の最初の任せ案は 13/13 で好み利用なしと同じ候補（E07）\nlimitation: 「uncertain の失効が主因」という初版の説明は採用しない（E07 の訂正）。同系モデルの利用者役、1 試行\nsources: doc/experiments/persona_dialogue/README.md、doc/research/state_formation/README.md\nverified: 45 対話・5×3×3×1・$3.27・最大 10 ターン\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）"
+    ]
+  },
+  {
+    "id": "EX03",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E07〜E09",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E07 再分析・F1〜F16",
+          "固定シナリオ／再分析",
+          "逆向き案39/118→0/117"
+        ],
+        [
+          "E08 抽出診断A",
+          "期待根拠15",
+          "残存7、LLM未出力8"
+        ],
+        [
+          "E09 抽出/範囲v3・v4",
+          "固定自然言語",
+          "開発15/15、未見23/23"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E07\nappendix: A07\nname: 状態形成・訂正整合の再分析と固定シナリオ F1〜F16\nversion: 凍結設定 config_v7 で復元、v8（必須条件）\nruns: state_formation（復元・fixed-scenarios-v1/v2/v3）\ndate: 2026-11-25\ndata_type: reanalysis\nseries_users_layouts: 既存 45 対話（86 発話に下書きラベル）＋固定シナリオ F1〜F16 × L1〜L5\nunique_opportunities: 提案 201・最終効用 45（復元）、固定シナリオ 80\nrepeats: 決定的\nscore_denominator: 必要な学習 112／不要な学習の機会 196（固定シナリオ、方式表の定義）\nturn_unit_and_range: 元 run のまま（追加の選択なし）\nwindow_rule_and_cap: 元 run（config_v7、上限 30）\nreuse: 45 対話のログ・候補ハッシュを再利用\ncost_definition: API 0\nfinding: 提案 201/201・最終効用 45/45 を復元。説明と逆向きの案 v7 39/118 → v8 0/117（1 件は案を出せず失敗）。直接方式 112/112 は正しいラベルを与えた構成上の性質\nlimitation: ラベルは Claude の下書きで人手確認前。112/112 は有効性の独立証拠ではない\nsources: doc/research/state_formation/README.md\nverified: 201/201・45/45・39/118→0/117・1 件失敗・86 発話・112/196\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E08\nappendix: A08\nname: 抽出診断 A\nversion: interp-prompt-v2、gpt-6.2-sol\nruns: diagA-sol-1\ndate: 2026-11-25\ndata_type: reanalysis\nseries_users_layouts: 保存 86 発話（45 対話由来）\nunique_opportunities: 86 発話（期待根拠 required 15）\nrepeats: 1（87 送信＝切断の再送 1 を含む）\nscore_denominator: 期待根拠 15\nturn_unit_and_range: 発話・文脈単位（長期の会話窓の比較ではない）\nwindow_rule_and_cap: 該当なし\nreuse: 保存発話を 1 回ずつ再取得\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：$0.328（課金不明の切断 1 回の予約 $0.0238 を含む）\nfinding: 期待根拠 15 のうち残存 7・LLM が未出力 8・検証で破棄 0\nlimitation: 下書きラベルとの照合で、人の意図の正解率ではない。過去の生応答の原因は証明しない\nsources: doc/research/state_formation/diagA-sol-1/README.md\nverified: 15・7・8・0・87 送信・$0.328\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E09\nappendix: A09\nname: 抽出・範囲の改善 v3／v4（開発・合成・未見の発話）\nversion: interp-prompt-v3／v4、config v10\nruns: dev-v3-1・dev-v4-1・syn-v4-1・unseen-v2-1・unseen-v4-1\ndate: 2026-11-25\ndata_type: fixed_nl\nseries_users_layouts: 固定シナリオ 12 種 × 5 配置、開発の代表 31 発話、未見 43 発話、合成 10\nunique_opportunities: 開発 31・未見 43 発話（必要な抽出 15・23、例外 3・5 は別分母）\nrepeats: 1\nscore_denominator: 必要な抽出 15／23、例外の見落とし 3／5\nturn_unit_and_range: 発話・文脈単位\nwindow_rule_and_cap: 該当なし\nreuse: 診断 A の発話（開発）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：抽出確認の合計 $0.5233（未見 v2 基準 $0.1478 は別）。run_log の作業枠の内訳と二重計上しない\nfinding: 必要な抽出 開発 7/15 → 15/15、未見 16/23 → 23/23。v4 は期間限定の操作の例外を 2/5 見落とした\nlimitation: 発話・ラベル・プロンプトの作成者が同じ（Claude）。未見の一致は高めに出る\nsources: doc/research/scope_v3/README.md・run_log.md・unseen-v4-1/summary.json\nverified: 7/15→15/15・16/23→23/23・2/5・31 発話・未見 43 発話（構成案の 42 は 43 に訂正）\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）",
+    "sources": [
+      "doc/research/state_formation/README.md",
+      "doc/research/state_formation/diagA-sol-1/README.md",
+      "doc/research/scope_v3/README.md",
+      "run_log.md",
+      "unseen-v4-1/summary.json"
+    ],
+    "experiments": [
+      "E07",
+      "E08",
+      "E09"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 97,
+    "old_pages": [
+      97
+    ],
+    "spoken": "ここでは、状態の形成をどこで取りこぼしたか調べた実験をまとめています。E07では保存記録を復元し、説明と逆向きになる提案を修正前後で確認しています。ただし、案を出せなかった1件は別の失敗として残しています。E08では期待していた根拠15件のうち8件が、検証で捨てられたのではなく、LLMから出ていなかったことが分かりました。E09で抽出や範囲の扱いを直し、開発例と未見の発話で改善しましたが、期間限定の例外を取りこぼす例は残っています。抽出の正しさと、後続配置がよくなることは別に扱っています。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E07・E08・E09",
+      "doc/research/state_formation/README.md",
+      "doc/research/state_formation/diagA-sol-1/README.md",
+      "doc/research/scope_v3/README.md",
+      "run_log.md",
+      "unseen-v4-1/summary.json",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E07\nappendix: A07\nname: 状態形成・訂正整合の再分析と固定シナリオ F1〜F16\nversion: 凍結設定 config_v7 で復元、v8（必須条件）\nruns: state_formation（復元・fixed-scenarios-v1/v2/v3）\ndate: 2026-11-25\ndata_type: reanalysis\nseries_users_layouts: 既存 45 対話（86 発話に下書きラベル）＋固定シナリオ F1〜F16 × L1〜L5\nunique_opportunities: 提案 201・最終効用 45（復元）、固定シナリオ 80\nrepeats: 決定的\nscore_denominator: 必要な学習 112／不要な学習の機会 196（固定シナリオ、方式表の定義）\nturn_unit_and_range: 元 run のまま（追加の選択なし）\nwindow_rule_and_cap: 元 run（config_v7、上限 30）\nreuse: 45 対話のログ・候補ハッシュを再利用\ncost_definition: API 0\nfinding: 提案 201/201・最終効用 45/45 を復元。説明と逆向きの案 v7 39/118 → v8 0/117（1 件は案を出せず失敗）。直接方式 112/112 は正しいラベルを与えた構成上の性質\nlimitation: ラベルは Claude の下書きで人手確認前。112/112 は有効性の独立証拠ではない\nsources: doc/research/state_formation/README.md\nverified: 201/201・45/45・39/118→0/117・1 件失敗・86 発話・112/196\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E08\nappendix: A08\nname: 抽出診断 A\nversion: interp-prompt-v2、gpt-6.2-sol\nruns: diagA-sol-1\ndate: 2026-11-25\ndata_type: reanalysis\nseries_users_layouts: 保存 86 発話（45 対話由来）\nunique_opportunities: 86 発話（期待根拠 required 15）\nrepeats: 1（87 送信＝切断の再送 1 を含む）\nscore_denominator: 期待根拠 15\nturn_unit_and_range: 発話・文脈単位（長期の会話窓の比較ではない）\nwindow_rule_and_cap: 該当なし\nreuse: 保存発話を 1 回ずつ再取得\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：$0.328（課金不明の切断 1 回の予約 $0.0238 を含む）\nfinding: 期待根拠 15 のうち残存 7・LLM が未出力 8・検証で破棄 0\nlimitation: 下書きラベルとの照合で、人の意図の正解率ではない。過去の生応答の原因は証明しない\nsources: doc/research/state_formation/diagA-sol-1/README.md\nverified: 15・7・8・0・87 送信・$0.328\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E09\nappendix: A09\nname: 抽出・範囲の改善 v3／v4（開発・合成・未見の発話）\nversion: interp-prompt-v3／v4、config v10\nruns: dev-v3-1・dev-v4-1・syn-v4-1・unseen-v2-1・unseen-v4-1\ndate: 2026-11-25\ndata_type: fixed_nl\nseries_users_layouts: 固定シナリオ 12 種 × 5 配置、開発の代表 31 発話、未見 43 発話、合成 10\nunique_opportunities: 開発 31・未見 43 発話（必要な抽出 15・23、例外 3・5 は別分母）\nrepeats: 1\nscore_denominator: 必要な抽出 15／23、例外の見落とし 3／5\nturn_unit_and_range: 発話・文脈単位\nwindow_rule_and_cap: 該当なし\nreuse: 診断 A の発話（開発）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：抽出確認の合計 $0.5233（未見 v2 基準 $0.1478 は別）。run_log の作業枠の内訳と二重計上しない\nfinding: 必要な抽出 開発 7/15 → 15/15、未見 16/23 → 23/23。v4 は期間限定の操作の例外を 2/5 見落とした\nlimitation: 発話・ラベル・プロンプトの作成者が同じ（Claude）。未見の一致は高めに出る\nsources: doc/research/scope_v3/README.md・run_log.md・unseen-v4-1/summary.json\nverified: 7/15→15/15・16/23→23/23・2/5・31 発話・未見 43 発話（構成案の 42 は 43 に訂正）\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）"
+    ]
+  },
+  {
+    "id": "EX04",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E10〜E12",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E10 scope-v3開発対話C",
+          "LLM分岐16対話",
+          "例外は全条件で学習除外"
+        ],
+        [
+          "E11 v12 D1構造化",
+          "120試行",
+          "gap .160/.029/.153/.007"
+        ],
+        [
+          "E12 v12 D1自然言語",
+          "30試行",
+          "gap .213/.050/.199/.007"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E10\nappendix: A09\nname: 開発対話 C（scope-v3、4 条件）\nversion: config v10、interp-prompt-v4、personas-v1\nruns: dev-C-scope3-sol-1〜3\ndate: 2026-11-25\ndata_type: branching_dialogue\nseries_users_layouts: 4 型 × 1 配置（L3）× 4 条件 × 1＝16 対話（通信断で途中終了した 1 対話は除外）\nunique_opportunities: 16 対話\nrepeats: 1\nscore_denominator: 16 対話（開発用、優劣の結論に使わない）\nturn_unit_and_range: 利用者役の意思決定ターン 最大 10。選択器への実送信の履歴長は未保存\nwindow_rule_and_cap: 履歴の上限 30（run の設定の写し config_snapshot）\nreuse: なし\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：C の 3 run の合計 $1.0695（sol-1 課金 $0.318＋予約 $0.110、sol-2 $0.0986、sol-3 $0.5429。run_log の作業枠 $1.7403 は抽出確認を含む）\nfinding: 範囲が正しい根拠が提案に使われた対話がある。例外操作は 4 条件とも学習から除外。制約違反 0\nlimitation: 開発用 1 試行。作者が同じ。例外の見落とし\nsources: doc/research/scope_v3/README.md・run_log.md\nverified: 16 対話・除外 1・上限 30（設定の写し）\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）\n\nid: E11\nappendix: A11\nname: v12 D1 構造化入力トラック\nversion: 凍結 v12-bab1e4a13708\nruns: D1-structured-1\ndate: 2026-11-26\ndata_type: structured\nseries_users_layouts: 配置 × 好み × シナリオ（120 試行）、候補の幾何 23 通り\nunique_opportunities: 120 試行\nrepeats: 履歴LLM 2 回（240 API）、他は決定的\nscore_denominator: 120（P3 型を除く 90、P3 型 30 を別表）\nturn_unit_and_range: 履歴LLM の実入力 0〜8 項目（trials.jsonl の history_payload から集計）\nwindow_rule_and_cap: 履歴の上限 30（凍結 v12）\nreuse: 共通の候補集合（全条件が同じ集合から選択）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：D1 $2.0686、疎通込み $2.1024\nfinding: gap：なし 0.160・履歴 0.029・差分 0.153・直接 0.007\nlimitation: 同型効用・特定の台本に依存。120 を独立の幾何問題と数えない\nsources: doc/experiments/D/D1-structured-1/README.md・trace/trials.jsonl\nverified: 120・240・$2.0686/$2.1024・gap 4 値・実入力 0〜8\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）\n\nid: E12\nappendix: A12\nname: v12 D1 自然言語トラック\nversion: 凍結 v12-bab1e4a13708\nruns: D1-nl-1（疎通 D-interp-connectivity-1 は別）\ndate: 2026-11-26\ndata_type: fixed_nl\nseries_users_layouts: 10 セル × 3 配置＝30 試行\nunique_opportunities: 30 試行\nrepeats: 1\nscore_denominator: 30\nturn_unit_and_range: 履歴LLM の実入力 1〜8 項目（record/api_calls.jsonl から集計）\nwindow_rule_and_cap: 履歴の上限 30（設定の写し）\nreuse: 構造化トラックに対応する 30 入力\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：$0.6913（解釈 96＋履歴 30＝126 API）、疎通 $0.0437 は別\nfinding: gap：なし 0.213・履歴 0.050・差分 0.199・直接 0.007。変わったのは主に履歴LLM（確認で止まった履歴の影響）\nlimitation: gold 抽出 33 件は下書きとの一致で、別作者の発話は未実施\nsources: doc/experiments/D/D1-nl-1/README.md\nverified: 30・126 API・$0.6913・$0.0437・gap 4 値・実入力 1〜8\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）",
+    "sources": [
+      "doc/research/scope_v3/README.md",
+      "run_log.md",
+      "doc/experiments/D/D1-structured-1/README.md",
+      "trace/trials.jsonl",
+      "doc/experiments/D/D1-nl-1/README.md"
+    ],
+    "experiments": [
+      "E10",
+      "E11",
+      "E12"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 98,
+    "old_pages": [
+      98
+    ],
+    "spoken": "このページは、範囲を扱う開発対話と、D1の二つの入力トラックをまとめた索引です。E10は開発用の16分岐対話で、例外操作を学習から除く経路を確認しましたが、方式の優劣を結論するための評価ではありません。E11とE12は共通の台本と候補を使い、構造化入力と自然言語入力を比べています。表のgapは、好みなし、履歴LLM、差分、直接の順です。直接方式の値は小さくなりましたが、評価効用と実装が同じ特徴を使う条件に依存しています。自然言語を通した30試行も、独立した人の評価ではありません。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E10・E11・E12",
+      "doc/research/scope_v3/README.md",
+      "run_log.md",
+      "doc/experiments/D/D1-structured-1/README.md",
+      "trace/trials.jsonl",
+      "doc/experiments/D/D1-nl-1/README.md",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E10\nappendix: A09\nname: 開発対話 C（scope-v3、4 条件）\nversion: config v10、interp-prompt-v4、personas-v1\nruns: dev-C-scope3-sol-1〜3\ndate: 2026-11-25\ndata_type: branching_dialogue\nseries_users_layouts: 4 型 × 1 配置（L3）× 4 条件 × 1＝16 対話（通信断で途中終了した 1 対話は除外）\nunique_opportunities: 16 対話\nrepeats: 1\nscore_denominator: 16 対話（開発用、優劣の結論に使わない）\nturn_unit_and_range: 利用者役の意思決定ターン 最大 10。選択器への実送信の履歴長は未保存\nwindow_rule_and_cap: 履歴の上限 30（run の設定の写し config_snapshot）\nreuse: なし\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：C の 3 run の合計 $1.0695（sol-1 課金 $0.318＋予約 $0.110、sol-2 $0.0986、sol-3 $0.5429。run_log の作業枠 $1.7403 は抽出確認を含む）\nfinding: 範囲が正しい根拠が提案に使われた対話がある。例外操作は 4 条件とも学習から除外。制約違反 0\nlimitation: 開発用 1 試行。作者が同じ。例外の見落とし\nsources: doc/research/scope_v3/README.md・run_log.md\nverified: 16 対話・除外 1・上限 30（設定の写し）\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）\n\nid: E11\nappendix: A11\nname: v12 D1 構造化入力トラック\nversion: 凍結 v12-bab1e4a13708\nruns: D1-structured-1\ndate: 2026-11-26\ndata_type: structured\nseries_users_layouts: 配置 × 好み × シナリオ（120 試行）、候補の幾何 23 通り\nunique_opportunities: 120 試行\nrepeats: 履歴LLM 2 回（240 API）、他は決定的\nscore_denominator: 120（P3 型を除く 90、P3 型 30 を別表）\nturn_unit_and_range: 履歴LLM の実入力 0〜8 項目（trials.jsonl の history_payload から集計）\nwindow_rule_and_cap: 履歴の上限 30（凍結 v12）\nreuse: 共通の候補集合（全条件が同じ集合から選択）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：D1 $2.0686、疎通込み $2.1024\nfinding: gap：なし 0.160・履歴 0.029・差分 0.153・直接 0.007\nlimitation: 同型効用・特定の台本に依存。120 を独立の幾何問題と数えない\nsources: doc/experiments/D/D1-structured-1/README.md・trace/trials.jsonl\nverified: 120・240・$2.0686/$2.1024・gap 4 値・実入力 0〜8\ndata_type_label: 構造化（採用記録・固定シナリオ・模擬）\n\nid: E12\nappendix: A12\nname: v12 D1 自然言語トラック\nversion: 凍結 v12-bab1e4a13708\nruns: D1-nl-1（疎通 D-interp-connectivity-1 は別）\ndate: 2026-11-26\ndata_type: fixed_nl\nseries_users_layouts: 10 セル × 3 配置＝30 試行\nunique_opportunities: 30 試行\nrepeats: 1\nscore_denominator: 30\nturn_unit_and_range: 履歴LLM の実入力 1〜8 項目（record/api_calls.jsonl から集計）\nwindow_rule_and_cap: 履歴の上限 30（設定の写し）\nreuse: 構造化トラックに対応する 30 入力\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：$0.6913（解釈 96＋履歴 30＝126 API）、疎通 $0.0437 は別\nfinding: gap：なし 0.213・履歴 0.050・差分 0.199・直接 0.007。変わったのは主に履歴LLM（確認で止まった履歴の影響）\nlimitation: gold 抽出 33 件は下書きとの一致で、別作者の発話は未実施\nsources: doc/experiments/D/D1-nl-1/README.md\nverified: 30・126 API・$0.6913・$0.0437・gap 4 値・実入力 1〜8\ndata_type_label: 固定の自然言語入力（実LLM の解釈・選択）"
+    ]
+  },
+  {
+    "id": "EX05",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E13〜E15",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E13 v12 D2分岐対話",
+          "60対話・15ブロック",
+          "直接対履歴 初回1/12/2"
+        ],
+        [
+          "E14 距離数理seed202",
+          "構造化2,200基本系列",
+          "H1+.394、H2a+.254、H3=0"
+        ],
+        [
+          "E15 距離数理seed505",
+          "構造化2,200基本系列",
+          "H1+.592、H2a+.212、H3=0"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E13\nappendix: A13\nname: v12 D2 ペルソナ分岐対話\nversion: 凍結 v12D2-590d1f42d533\nruns: D2-t0（集計は report_v2）\ndate: 2026-11-26\ndata_type: branching_dialogue\nseries_users_layouts: 5 ペルソナ × 3 配置 × 4 条件 × 1＝60 対話\nunique_opportunities: 15 ブロック（ペルソナ × 配置）\nrepeats: 1\nscore_denominator: 15 ブロック（任せる依頼への到達 59/60）\nturn_unit_and_range: 利用者役の意思決定ターン 5〜10。履歴LLM の実入力 1〜10 項目（record から集計）\nwindow_rule_and_cap: 履歴の上限 30（設定の写し）\nreuse: なし\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：634 API・$3.2281\nfinding: 15 ブロック中 11〜14 が引き分け。履歴LLM への優位は示せない。一般的な好みの記録は 60 対話で 1 件（評価の仮定と逆の符号）\nlimitation: 構造化テキストの観察だけ（画像なし）。同系モデル\nsources: doc/experiments/D/D2-t0/README.md、doc/research/D_results_2026-11-26.md・D_results_supplement_2026-11-28.md\nverified: 60・59/60・634・$3.2281・1/60・実入力 1〜10\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）\n\nid: E14\nappendix: A14\nname: 距離証拠 v1 の数理評価（未見 seed 202）\nversion: distance_evidence_v1、凍結 dist-math-7983eff07e65\nruns: sim-unseen-1\ndate: 2026-11-28\ndata_type: math\nseries_users_layouts: 20 配置 × 10 利用者設定 × 11 系列／情報条件＝2,200 基本系列（200 の利用者×配置の束）\nunique_opportunities: H1 1,400・H2a 1,400・H2b 1,200・H3 50（続きが要る系列）\nrepeats: 決定的\nscore_denominator: 各仮説の n（上記）\nturn_unit_and_range: 該当なし（LLM なし）\nwindow_rule_and_cap: 該当なし\nreuse: replay と branch を別集計\ncost_definition: API 0\nfinding: H1 S−F +0.394、H2a S−P +0.254、H2b 0、H3 S−R 0（不支持）\nlimitation: 構造化の模擬利用者（言語・LLM・人を含まない）。2,200 を人数と読まない。200 の交差単位に依存\nsources: doc/research/distance_v1/README.md・sim-unseen-1/report/report.json\nverified: 2,200・n 1,400/1,400/1,200/50・差 4 値\ndata_type_label: 数理（構造化の模擬利用者）\n\nid: E15\nappendix: A15\nname: 独立 seed 505 と感度分析\nversion: v1.1、凍結 dist-math-v11-3693801318c7\nruns: sim-indep505-v11（seed202 の交差感度 report_sensitivity_v1 は別欄）\ndate: 2026-12-01\ndata_type: math\nseries_users_layouts: 20 配置 × 10 利用者設定 × 11＝2,200 基本系列\nunique_opportunities: H3 の続きが要る系列 76\nrepeats: 決定的\nscore_denominator: 各仮説の n\nturn_unit_and_range: 該当なし\nwindow_rule_and_cap: 該当なし\nreuse: seed 202 と生成規則を共有（旧結果の再分析と新 seed の本評価を区別）\ncost_definition: API 0\nfinding: H1 +0.592（交差区間 0.46〜0.72）、H2a +0.212（0.16〜0.28）、H2b 0、H3 0\nlimitation: 固定区間 F の合い方に依存。V′ との差は距離表現だけの純粋な効果ではない\nsources: doc/research/distance_v1/README.md §7・sim-indep505-v11\nverified: +0.592・0.46〜0.72・+0.212・0.16〜0.28・H3 76\ndata_type_label: 数理（構造化の模擬利用者）",
+    "sources": [
+      "doc/experiments/D/D2-t0/README.md、doc/research/D_results_2026-11-26.md",
+      "D_results_supplement_2026-11-28.md",
+      "doc/research/distance_v1/README.md",
+      "sim-unseen-1/report/report.json",
+      "doc/research/distance_v1/README.md §7",
+      "sim-indep505-v11"
+    ],
+    "experiments": [
+      "E13",
+      "E14",
+      "E15"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 99,
+    "old_pages": [
+      99
+    ],
+    "spoken": "ここでは、旧重み方式のD2と、距離方式の二つの数理評価を並べて参照できます。D2は60の分岐対話、15対応ブロックで、直接方式が履歴LLMを一般的に上回る結果は示せませんでした。数理評価は、それとは別に、正しい評価語と範囲が与えられる構造化の模擬利用者を使っています。どちらのseedでも距離推定と範囲分離の仮説は支持されましたが、採用後の続きに対する要求系列の寄与は差がゼロで、不支持でした。2,200は基本系列の数で、人数や独立した2,200標本という意味ではありません。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E13・E14・E15",
+      "doc/experiments/D/D2-t0/README.md、doc/research/D_results_2026-11-26.md",
+      "D_results_supplement_2026-11-28.md",
+      "doc/research/distance_v1/README.md",
+      "sim-unseen-1/report/report.json",
+      "doc/research/distance_v1/README.md §7",
+      "sim-indep505-v11",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E13\nappendix: A13\nname: v12 D2 ペルソナ分岐対話\nversion: 凍結 v12D2-590d1f42d533\nruns: D2-t0（集計は report_v2）\ndate: 2026-11-26\ndata_type: branching_dialogue\nseries_users_layouts: 5 ペルソナ × 3 配置 × 4 条件 × 1＝60 対話\nunique_opportunities: 15 ブロック（ペルソナ × 配置）\nrepeats: 1\nscore_denominator: 15 ブロック（任せる依頼への到達 59/60）\nturn_unit_and_range: 利用者役の意思決定ターン 5〜10。履歴LLM の実入力 1〜10 項目（record から集計）\nwindow_rule_and_cap: 履歴の上限 30（設定の写し）\nreuse: なし\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：634 API・$3.2281\nfinding: 15 ブロック中 11〜14 が引き分け。履歴LLM への優位は示せない。一般的な好みの記録は 60 対話で 1 件（評価の仮定と逆の符号）\nlimitation: 構造化テキストの観察だけ（画像なし）。同系モデル\nsources: doc/experiments/D/D2-t0/README.md、doc/research/D_results_2026-11-26.md・D_results_supplement_2026-11-28.md\nverified: 60・59/60・634・$3.2281・1/60・実入力 1〜10\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）\n\nid: E14\nappendix: A14\nname: 距離証拠 v1 の数理評価（未見 seed 202）\nversion: distance_evidence_v1、凍結 dist-math-7983eff07e65\nruns: sim-unseen-1\ndate: 2026-11-28\ndata_type: math\nseries_users_layouts: 20 配置 × 10 利用者設定 × 11 系列／情報条件＝2,200 基本系列（200 の利用者×配置の束）\nunique_opportunities: H1 1,400・H2a 1,400・H2b 1,200・H3 50（続きが要る系列）\nrepeats: 決定的\nscore_denominator: 各仮説の n（上記）\nturn_unit_and_range: 該当なし（LLM なし）\nwindow_rule_and_cap: 該当なし\nreuse: replay と branch を別集計\ncost_definition: API 0\nfinding: H1 S−F +0.394、H2a S−P +0.254、H2b 0、H3 S−R 0（不支持）\nlimitation: 構造化の模擬利用者（言語・LLM・人を含まない）。2,200 を人数と読まない。200 の交差単位に依存\nsources: doc/research/distance_v1/README.md・sim-unseen-1/report/report.json\nverified: 2,200・n 1,400/1,400/1,200/50・差 4 値\ndata_type_label: 数理（構造化の模擬利用者）\n\nid: E15\nappendix: A15\nname: 独立 seed 505 と感度分析\nversion: v1.1、凍結 dist-math-v11-3693801318c7\nruns: sim-indep505-v11（seed202 の交差感度 report_sensitivity_v1 は別欄）\ndate: 2026-12-01\ndata_type: math\nseries_users_layouts: 20 配置 × 10 利用者設定 × 11＝2,200 基本系列\nunique_opportunities: H3 の続きが要る系列 76\nrepeats: 決定的\nscore_denominator: 各仮説の n\nturn_unit_and_range: 該当なし\nwindow_rule_and_cap: 該当なし\nreuse: seed 202 と生成規則を共有（旧結果の再分析と新 seed の本評価を区別）\ncost_definition: API 0\nfinding: H1 +0.592（交差区間 0.46〜0.72）、H2a +0.212（0.16〜0.28）、H2b 0、H3 0\nlimitation: 固定区間 F の合い方に依存。V′ との差は距離表現だけの純粋な効果ではない\nsources: doc/research/distance_v1/README.md §7・sim-indep505-v11\nverified: +0.592・0.46〜0.72・+0.212・0.16〜0.28・H3 76\ndata_type_label: 数理（構造化の模擬利用者）"
+    ]
+  },
+  {
+    "id": "EX06",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E16〜E18",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E16 v14 C2/C3",
+          "144分岐対話",
+          "N8/S10/H49/M33（各66）"
+        ],
+        [
+          "E17 v14意味別再採点",
+          "保存C2=29/C3=28",
+          "5→9→14、開発用再採点"
+        ],
+        [
+          "E18 v15開発診断",
+          "固定28機会×3×2",
+          "A43/B33/診断D50（各50）"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E16\nappendix: A17\nname: v14 C2／C3 ペルソナ分岐対話（N・S・H・M）\nversion: v14、凍結 distP-31bce4a55a33\nruns: dist-C2-t0・dist-C3-t1\ndate: 2026-12-02〜03\ndata_type: branching_dialogue\nseries_users_layouts: 6 ペルソナ × 3 配置 × 4 条件 × 2 試行＝144 対話（各条件 36 対話・72 課題）\nunique_opportunities: 区間ありの機会 33／試行\nrepeats: 2 試行\nscore_denominator: 66（33 × 2）／条件\nturn_unit_and_range: 利用者役の上限 課題1 10・課題2 6 ターン。H・M の選択入力の履歴 1〜24 項目（record から集計）\nwindow_rule_and_cap: 履歴の上限 80（v14）\nreuse: 課題間で配置を復元し、履歴と一般の状態は継承\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：C2 約 $13.30・C3 約 $13.25\nfinding: 区間内 N 8・S 10・H 49・M 33（/66）。訂正／課題 3.72・3.68・1.50・1.56。S−N ＝ +2 で暫定基準 +7 に未達\nlimitation: S は数式、H・M は LLM が選択（状態が同じ LLM を改善するかの比較ではない）。66 機会は独立標本ではない\nsources: doc/research/distance_v1/c2c3_results_2026-12-03.md・api_plan_2026-12-02.md\nverified: 144・66・8/10/49/33・訂正 4 値・履歴 1〜24・上限 80\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）\n\nid: E17\nappendix: A18\nname: v14 の失敗診断と、意味を分けた保持の再採点\nversion: dist-stated-range-dev-v1\nruns: dev_stated_range_v1（C2/C3 の保存記録）\ndate: 2026-12-02〜03\ndata_type: reanalysis\nseries_users_layouts: C2／C3 の S の履歴\nunique_opportunities: 区間定義・到達 29 機会（C2）／28（C3）\nrepeats: 元 run\nscore_denominator: C2到達29機会、C3到達28機会\nturn_unit_and_range: A17 と同じ（元 run）\nwindow_rule_and_cap: 元 run（上限 80）\nreuse: 元の履歴・候補を固定（対話全体の再実行ではない）\ncost_definition: API 0\nfinding: 現行 5 → 意味を分けて保持 9 → 帯の中を先に選ぶ 14（両試行で同じ）\nlimitation: 改善は「述べた帯＝評価区間」の機会に集中。適用できる言明が無い 20/29 は直らない\nsources: doc/research/distance_v1/dev_stated_range_v1/README.md\nverified: 29・5→9→14・20/29\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E18\nappendix: A19\nname: v15 開発診断（同じ選択 LLM で状態の有無、A／B／D）\nversion: v15-dev、sel-ab-v2、凍結 nv15dev-a7e01ee3c440\nruns: nv15-dev-diag-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: 旧 C2/C3 の 24 対話由来 28 事例\nunique_opportunities: 28 事例（区間あり 25）\nrepeats: 2\nscore_denominator: 区間あり 25 × 2＝50（全 168 セル）\nturn_unit_and_range: 選択入力の履歴 4〜25 項目（snapshots から集計）\nwindow_rule_and_cap: 履歴の上限 80\nreuse: 同じ履歴と候補。状態は新しい解釈器で作り直し\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：323 送信（解釈 153・選択 170、HTTP 503 の再試行 2）・$3.311166\nfinding: 区間内 A 43/50・B 33/50・D（正解状態、診断）50/50\nlimitation: B の悪化の原因は候補の仮説で、理由の文だけから因果を断定しない\nsources: doc/research/nextver_v15/dev_diag_results_2026-12-03.md・budget_nextver.json\nverified: 323・153・170・再試行 2・$3.311166・履歴 4〜25\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）",
+    "sources": [
+      "doc/research/distance_v1/c2c3_results_2026-12-03.md",
+      "api_plan_2026-12-02.md",
+      "doc/research/distance_v1/dev_stated_range_v1/README.md",
+      "doc/research/nextver_v15/dev_diag_results_2026-12-03.md",
+      "budget_nextver.json"
+    ],
+    "experiments": [
+      "E16",
+      "E17",
+      "E18"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 100,
+    "old_pages": [
+      100
+    ],
+    "spoken": "このページは、距離方式が実LLM対話でうまく働かなかった結果と、その後の診断を結ぶ索引です。v14では144の分岐対話を完了し、距離方式Sの成功は66機会中10でした。個人化しないNとの差は2件で、暫定基準へ届きませんでした。E17はその保存履歴を数式で再採点した開発用診断で、対話をやり直した成績ではありません。C2とC3では分母も違います。E18では同じ元履歴へ状態を足す比較へ進みましたが、開発集合でBはAを下回りました。正解状態Dは診断専用で、実際の状態形成の成績には数えません。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E16・E17・E18",
+      "doc/research/distance_v1/c2c3_results_2026-12-03.md",
+      "api_plan_2026-12-02.md",
+      "doc/research/distance_v1/dev_stated_range_v1/README.md",
+      "doc/research/nextver_v15/dev_diag_results_2026-12-03.md",
+      "budget_nextver.json",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E16\nappendix: A17\nname: v14 C2／C3 ペルソナ分岐対話（N・S・H・M）\nversion: v14、凍結 distP-31bce4a55a33\nruns: dist-C2-t0・dist-C3-t1\ndate: 2026-12-02〜03\ndata_type: branching_dialogue\nseries_users_layouts: 6 ペルソナ × 3 配置 × 4 条件 × 2 試行＝144 対話（各条件 36 対話・72 課題）\nunique_opportunities: 区間ありの機会 33／試行\nrepeats: 2 試行\nscore_denominator: 66（33 × 2）／条件\nturn_unit_and_range: 利用者役の上限 課題1 10・課題2 6 ターン。H・M の選択入力の履歴 1〜24 項目（record から集計）\nwindow_rule_and_cap: 履歴の上限 80（v14）\nreuse: 課題間で配置を復元し、履歴と一般の状態は継承\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：C2 約 $13.30・C3 約 $13.25\nfinding: 区間内 N 8・S 10・H 49・M 33（/66）。訂正／課題 3.72・3.68・1.50・1.56。S−N ＝ +2 で暫定基準 +7 に未達\nlimitation: S は数式、H・M は LLM が選択（状態が同じ LLM を改善するかの比較ではない）。66 機会は独立標本ではない\nsources: doc/research/distance_v1/c2c3_results_2026-12-03.md・api_plan_2026-12-02.md\nverified: 144・66・8/10/49/33・訂正 4 値・履歴 1〜24・上限 80\ndata_type_label: 分岐対話（LLM の利用者役が自由に話す）\n\nid: E17\nappendix: A18\nname: v14 の失敗診断と、意味を分けた保持の再採点\nversion: dist-stated-range-dev-v1\nruns: dev_stated_range_v1（C2/C3 の保存記録）\ndate: 2026-12-02〜03\ndata_type: reanalysis\nseries_users_layouts: C2／C3 の S の履歴\nunique_opportunities: 区間定義・到達 29 機会（C2）／28（C3）\nrepeats: 元 run\nscore_denominator: C2到達29機会、C3到達28機会\nturn_unit_and_range: A17 と同じ（元 run）\nwindow_rule_and_cap: 元 run（上限 80）\nreuse: 元の履歴・候補を固定（対話全体の再実行ではない）\ncost_definition: API 0\nfinding: 現行 5 → 意味を分けて保持 9 → 帯の中を先に選ぶ 14（両試行で同じ）\nlimitation: 改善は「述べた帯＝評価区間」の機会に集中。適用できる言明が無い 20/29 は直らない\nsources: doc/research/distance_v1/dev_stated_range_v1/README.md\nverified: 29・5→9→14・20/29\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E18\nappendix: A19\nname: v15 開発診断（同じ選択 LLM で状態の有無、A／B／D）\nversion: v15-dev、sel-ab-v2、凍結 nv15dev-a7e01ee3c440\nruns: nv15-dev-diag-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: 旧 C2/C3 の 24 対話由来 28 事例\nunique_opportunities: 28 事例（区間あり 25）\nrepeats: 2\nscore_denominator: 区間あり 25 × 2＝50（全 168 セル）\nturn_unit_and_range: 選択入力の履歴 4〜25 項目（snapshots から集計）\nwindow_rule_and_cap: 履歴の上限 80\nreuse: 同じ履歴と候補。状態は新しい解釈器で作り直し\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：323 送信（解釈 153・選択 170、HTTP 503 の再試行 2）・$3.311166\nfinding: 区間内 A 43/50・B 33/50・D（正解状態、診断）50/50\nlimitation: B の悪化の原因は候補の仮説で、理由の文だけから因果を断定しない\nsources: doc/research/nextver_v15/dev_diag_results_2026-12-03.md・budget_nextver.json\nverified: 323・153・170・再試行 2・$3.311166・履歴 4〜25\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）"
+    ]
+  },
+  {
+    "id": "EX07",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E19〜E21",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E19 v15提示比較",
+          "同じ28機会×3×2",
+          "A=B0=B1=42/50"
+        ],
+        [
+          "E20 v15独立予備",
+          "24元履歴・78採点/条件",
+          "A50/78、B45/78"
+        ],
+        [
+          "E21 ゲート＋履歴制御",
+          "固定11機会×4×2",
+          "全条件22/22、天井"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E19\nappendix: A20\nname: 状態の提示だけを変える比較（A／B0／B1）\nversion: sel-ab-v3、凍結 nv15pres-2fbbf0d17e45\nruns: nv15-present-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: E18 と同じ 28 事例・保存した状態\nunique_opportunities: 28 事例（区間あり 25）\nrepeats: 2\nscore_denominator: 50（全 168 セル）\nturn_unit_and_range: 履歴 4〜25 項目\nwindow_rule_and_cap: 上限 80\nreuse: E18 の状態を再利用（旧 v2 の run とは別の時点）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：179 送信・$2.242848（予約 $0.36556 を含む）\nfinding: 区間内 A・B0・B1 とも 42/50。成否の違う対 0。誤転用の代理 A 4/18・B 0\nlimitation: B1 は派生情報も省くので同じ事実の単純な言い換えではない。枠付けが原因とは未確認\nsources: doc/research/nextver_v15/presentation_compare_results_2026-12-03.md・budget_nextver.json\nverified: 179・$2.242848・42/50\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E20\nappendix: A21\nname: 独立予備評価（新しい利用者役・未見の配置、A／B）\nversion: sel-ab-v3＋B0、凍結 nv15prelim-5aab943637c4\nruns: nv15-prelim-hist-1・nv15-prelim-ab-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: 8 利用者役 × 3 配置（seed 404）＝24 生成履歴、2 課題\nunique_opportunities: 予定 48（区間あり 39、到達 47）\nrepeats: 2\nscore_denominator: 78（区間あり 39 × 2、未到達は 0 とする）。到達分の実対 76\nturn_unit_and_range: 選択入力の履歴 4〜25 項目（opportunities から集計）\nwindow_rule_and_cap: 上限 80\nreuse: 生成履歴を固定して A・B を比較（方式で対話は分岐しない）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：695 API（履歴生成 507・選択 188）・$6.582874\nfinding: 区間内 A 50/78・B 45/78。対で B が悪い 5・良い 0。U3 10/18 対 10/18。誤転用の代理 6/16 同点\nlimitation: 以後は開発データ。真値はエージェントのレビュー。人への有効性は主張しない\nsources: doc/research/nextver_v15/prelim_eval_results_2026-12-03.md・prelim_eval_plan_2026-12-03.md・budget_nextver.json\nverified: 695・$6.582874・50/78・45/78・履歴 4〜25\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E21\nappendix: A22\nname: ゲート＋限定履歴制御の 4 条件系列診断\nversion: gate-vr-v1・hist-ctrl-v1、凍結 nv15seq-c6f07d269c14\nruns: nv15-seqdiag-hist-1・nv15-seqdiag-sel-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: 3 基本系列（値違いの対を含む 5 履歴）\nunique_opportunities: 11 機会\nrepeats: 2\nscore_denominator: 22／条件（4 条件 × 2 ＝ 88 選択）\nturn_unit_and_range: 選択入力の履歴 9〜29 項目\nwindow_rule_and_cap: 上限 80\nreuse: 台本＋実解釈で固定した履歴\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 65・選択 88＝153 API・$1.590122\nfinding: 4 条件とも 22/22（天井）。誤転用の代理 0。R の偽陽性（「このベンチを」を対象限定）を発見し、後に gate-vr-v2 で修正\nlimitation: 必要な情報が短い履歴にはっきりあり、A で十分だった。GH は分離と注記で、完全な削除・忘却ではない\nsources: doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md・budget_nextver.json\nverified: 153・$1.590122・22/22・履歴 9〜29\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）",
+    "sources": [
+      "doc/research/nextver_v15/presentation_compare_results_2026-12-03.md",
+      "budget_nextver.json",
+      "doc/research/nextver_v15/prelim_eval_results_2026-12-03.md",
+      "prelim_eval_plan_2026-12-03.md",
+      "budget_nextver.json",
+      "doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md",
+      "budget_nextver.json"
+    ],
+    "experiments": [
+      "E19",
+      "E20",
+      "E21"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 101,
+    "old_pages": [
+      101
+    ],
+    "spoken": "ここでは、v15の提示比較、独立予備評価、ゲート診断を参照できます。E19では同じ機会で提示の仕方を変えても、三条件とも50回中42回が区間内でした。E20の独立予備評価は新しい利用者役と配置から24の元履歴を作り、Aが78回中50回、Bが45回でした。未到達は成功数0として分母に残しています。E21は固定した11機会を2回ずつ選ばせた診断で、全条件が22回すべて成功していました。天井に当たったため、ゲートや制御の独立した利益を示した比較ではありません。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E19・E20・E21",
+      "doc/research/nextver_v15/presentation_compare_results_2026-12-03.md",
+      "budget_nextver.json",
+      "doc/research/nextver_v15/prelim_eval_results_2026-12-03.md",
+      "prelim_eval_plan_2026-12-03.md",
+      "budget_nextver.json",
+      "doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md",
+      "budget_nextver.json",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E19\nappendix: A20\nname: 状態の提示だけを変える比較（A／B0／B1）\nversion: sel-ab-v3、凍結 nv15pres-2fbbf0d17e45\nruns: nv15-present-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: E18 と同じ 28 事例・保存した状態\nunique_opportunities: 28 事例（区間あり 25）\nrepeats: 2\nscore_denominator: 50（全 168 セル）\nturn_unit_and_range: 履歴 4〜25 項目\nwindow_rule_and_cap: 上限 80\nreuse: E18 の状態を再利用（旧 v2 の run とは別の時点）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：179 送信・$2.242848（予約 $0.36556 を含む）\nfinding: 区間内 A・B0・B1 とも 42/50。成否の違う対 0。誤転用の代理 A 4/18・B 0\nlimitation: B1 は派生情報も省くので同じ事実の単純な言い換えではない。枠付けが原因とは未確認\nsources: doc/research/nextver_v15/presentation_compare_results_2026-12-03.md・budget_nextver.json\nverified: 179・$2.242848・42/50\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E20\nappendix: A21\nname: 独立予備評価（新しい利用者役・未見の配置、A／B）\nversion: sel-ab-v3＋B0、凍結 nv15prelim-5aab943637c4\nruns: nv15-prelim-hist-1・nv15-prelim-ab-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: 8 利用者役 × 3 配置（seed 404）＝24 生成履歴、2 課題\nunique_opportunities: 予定 48（区間あり 39、到達 47）\nrepeats: 2\nscore_denominator: 78（区間あり 39 × 2、未到達は 0 とする）。到達分の実対 76\nturn_unit_and_range: 選択入力の履歴 4〜25 項目（opportunities から集計）\nwindow_rule_and_cap: 上限 80\nreuse: 生成履歴を固定して A・B を比較（方式で対話は分岐しない）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：695 API（履歴生成 507・選択 188）・$6.582874\nfinding: 区間内 A 50/78・B 45/78。対で B が悪い 5・良い 0。U3 10/18 対 10/18。誤転用の代理 6/16 同点\nlimitation: 以後は開発データ。真値はエージェントのレビュー。人への有効性は主張しない\nsources: doc/research/nextver_v15/prelim_eval_results_2026-12-03.md・prelim_eval_plan_2026-12-03.md・budget_nextver.json\nverified: 695・$6.582874・50/78・45/78・履歴 4〜25\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E21\nappendix: A22\nname: ゲート＋限定履歴制御の 4 条件系列診断\nversion: gate-vr-v1・hist-ctrl-v1、凍結 nv15seq-c6f07d269c14\nruns: nv15-seqdiag-hist-1・nv15-seqdiag-sel-1\ndate: 2026-12-03\ndata_type: fixed_history_llm\nseries_users_layouts: 3 基本系列（値違いの対を含む 5 履歴）\nunique_opportunities: 11 機会\nrepeats: 2\nscore_denominator: 22／条件（4 条件 × 2 ＝ 88 選択）\nturn_unit_and_range: 選択入力の履歴 9〜29 項目\nwindow_rule_and_cap: 上限 80\nreuse: 台本＋実解釈で固定した履歴\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 65・選択 88＝153 API・$1.590122\nfinding: 4 条件とも 22/22（天井）。誤転用の代理 0。R の偽陽性（「このベンチを」を対象限定）を発見し、後に gate-vr-v2 で修正\nlimitation: 必要な情報が短い履歴にはっきりあり、A で十分だった。GH は分離と注記で、完全な削除・忘却ではない\nsources: doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md・budget_nextver.json\nverified: 153・$1.590122・22/22・履歴 9〜29\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）"
+    ]
+  },
+  {
+    "id": "EX08",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E22〜E24",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E22 例示情報棚卸し",
+          "保存・後続機会7組",
+          "適用1ではAが既に成功"
+        ],
+        [
+          "E23 短/中立負荷",
+          "固定11機会×4×2",
+          "全条件22/22、+7,798token"
+        ],
+        [
+          "E24 保証介入の解析",
+          "独立予備A94セル",
+          "絶対保証0、相対改善0"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E22\nappendix: A23\nname: トラック1：観測された例示情報の整理\nversion: nextver-track1-v1\nruns: seqdiag_v2/track1（保存記録の整理）\ndate: 2026-12-04\ndata_type: reanalysis\nseries_users_layouts: 独立予備評価の 24 履歴\nunique_opportunities: 例示の候補 39 発話（22 系列）→ 後続へ使える例示 5 → 適用できる 1\nrepeats: —\nscore_denominator: 例示 × 後続の機会 7 組（適用 1・課題限定 2・範囲不明 4）\nturn_unit_and_range: 元履歴 4〜25 項目\nwindow_rule_and_cap: 上限 80\nreuse: 独立予備評価の保存記録\ncost_definition: API 0（枠 $3 は未使用）\nfinding: 適用できる 1 機会では保存した A が 2/2 区間内で、判定できる機会が無かった（API を開始しない）\nlimitation: ±0.5m は便宜的な近傍で許容幅の推定ではない。例示一般が無効とは結論しない\nsources: doc/research/nextver_v15/seqdiag_v2/track1/track1_report_2026-12-04.md\nverified: 39・22・5・1・API 0\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E23\nappendix: A24\nname: トラック2：短版／中立な負荷版（A・GH）\nversion: gate-vr-v2、凍結 nv15t2-48e2c05188e1\nruns: nv15-track2-sel-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: E21 の 11 機会（R 修正後に再生）\nunique_opportunities: 11 機会\nrepeats: 2\nscore_denominator: 22／条件（A・GH × 短・負荷 ＝ 88 選択）\nturn_unit_and_range: 短版 9〜29、負荷版 59〜79 項目（中立の 50 手番を追加）\nwindow_rule_and_cap: 上限 80\nreuse: 同じ状態と証拠（選択入力の負荷だけ）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：88 API・$1.654104、解釈の追加 0\nfinding: 4 条件とも 22/22。入力トークン（実測平均）A 短 4,447・GH 短 6,018・A 負荷 12,245・GH 負荷 13,816。実測の増加 +7,798\nlimitation: 履歴量と証拠からの隔たりが同時に変わる。純粋な長さの効果・長期学習の評価ではない\nsources: doc/research/nextver_v15/seqdiag_v2/track2/track2_results_2026-12-04.md\nverified: 88・$1.654104・22/22・入力 4 値・履歴 9〜29／59〜79\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E24\nappendix: A25\nname: 保証付き介入の解析診断（絶対保証と A に対する相対改善）\nversion: nextver-guarantee-v2\nruns: seqdiag_v2/common/guarantee_v2.json\ndate: 2026-12-04\ndata_type: reanalysis\nseries_users_layouts: 独立予備評価の到達 47 機会・系列診断 11 機会\nunique_opportunities: 47（独立予備）・11（系列診断）\nrepeats: 保存した A の 2 回（独立標本ではない）\nscore_denominator: 94 実 A（独立予備）・22（系列診断）\nturn_unit_and_range: 元履歴（A21・A22）\nwindow_rule_and_cap: 元 run（上限 80）\nreuse: 保存した候補と A の選択\ncost_definition: API 0\nfinding: 独立予備評価で絶対保証・相対改善とも 0/94（証拠なし 64・片側の評価だけ 26・A と受容点の間に候補なし 4）。系列診断では絶対 4（精度で判定不能）・相対 0\nlimitation: 「A が評価制約を満たせば相対改善は構造上不可能」という説明は誤りとして撤回（反例 acceptable@3m・A 2.5m・候補 2.9m）\nsources: doc/research/nextver_v15/seqdiag_v2/README.md §1-2・common/guarantee_v2.json\nverified: 0/94・64/26/4\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ） 現観測では、相対改善を保証する候補は見つからなかった、という限定であり、改善可能性一般がないとはしない。",
+    "sources": [
+      "doc/research/nextver_v15/seqdiag_v2/track1/track1_report_2026-12-04.md",
+      "doc/research/nextver_v15/seqdiag_v2/track2/track2_results_2026-12-04.md",
+      "doc/research/nextver_v15/seqdiag_v2/README.md §1-2",
+      "common/guarantee_v2.json"
+    ],
+    "experiments": [
+      "E22",
+      "E23",
+      "E24"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 102,
+    "old_pages": [
+      102
+    ],
+    "spoken": "このページは、追加情報と保証の診断の索引です。例示情報の棚卸しでは、後続で使える機会が一つありましたが、履歴のみの条件がすでに成功しており、利益を判定できませんでした。中立な入力負荷を増やした比較でも全条件が成功したため、今回の負荷に対する制御の利益は見えていません。保証付き介入の解析では、独立予備の94セルで絶対保証も相対改善の保証も得られませんでした。ここから言えるのは、現観測で相対改善を保証する候補が見つからなかったことです。改善の可能性一般がないという意味には広げません。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E22・E23・E24",
+      "doc/research/nextver_v15/seqdiag_v2/track1/track1_report_2026-12-04.md",
+      "doc/research/nextver_v15/seqdiag_v2/track2/track2_results_2026-12-04.md",
+      "doc/research/nextver_v15/seqdiag_v2/README.md §1-2",
+      "common/guarantee_v2.json",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E22\nappendix: A23\nname: トラック1：観測された例示情報の整理\nversion: nextver-track1-v1\nruns: seqdiag_v2/track1（保存記録の整理）\ndate: 2026-12-04\ndata_type: reanalysis\nseries_users_layouts: 独立予備評価の 24 履歴\nunique_opportunities: 例示の候補 39 発話（22 系列）→ 後続へ使える例示 5 → 適用できる 1\nrepeats: —\nscore_denominator: 例示 × 後続の機会 7 組（適用 1・課題限定 2・範囲不明 4）\nturn_unit_and_range: 元履歴 4〜25 項目\nwindow_rule_and_cap: 上限 80\nreuse: 独立予備評価の保存記録\ncost_definition: API 0（枠 $3 は未使用）\nfinding: 適用できる 1 機会では保存した A が 2/2 区間内で、判定できる機会が無かった（API を開始しない）\nlimitation: ±0.5m は便宜的な近傍で許容幅の推定ではない。例示一般が無効とは結論しない\nsources: doc/research/nextver_v15/seqdiag_v2/track1/track1_report_2026-12-04.md\nverified: 39・22・5・1・API 0\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）\n\nid: E23\nappendix: A24\nname: トラック2：短版／中立な負荷版（A・GH）\nversion: gate-vr-v2、凍結 nv15t2-48e2c05188e1\nruns: nv15-track2-sel-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: E21 の 11 機会（R 修正後に再生）\nunique_opportunities: 11 機会\nrepeats: 2\nscore_denominator: 22／条件（A・GH × 短・負荷 ＝ 88 選択）\nturn_unit_and_range: 短版 9〜29、負荷版 59〜79 項目（中立の 50 手番を追加）\nwindow_rule_and_cap: 上限 80\nreuse: 同じ状態と証拠（選択入力の負荷だけ）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：88 API・$1.654104、解釈の追加 0\nfinding: 4 条件とも 22/22。入力トークン（実測平均）A 短 4,447・GH 短 6,018・A 負荷 12,245・GH 負荷 13,816。実測の増加 +7,798\nlimitation: 履歴量と証拠からの隔たりが同時に変わる。純粋な長さの効果・長期学習の評価ではない\nsources: doc/research/nextver_v15/seqdiag_v2/track2/track2_results_2026-12-04.md\nverified: 88・$1.654104・22/22・入力 4 値・履歴 9〜29／59〜79\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E24\nappendix: A25\nname: 保証付き介入の解析診断（絶対保証と A に対する相対改善）\nversion: nextver-guarantee-v2\nruns: seqdiag_v2/common/guarantee_v2.json\ndate: 2026-12-04\ndata_type: reanalysis\nseries_users_layouts: 独立予備評価の到達 47 機会・系列診断 11 機会\nunique_opportunities: 47（独立予備）・11（系列診断）\nrepeats: 保存した A の 2 回（独立標本ではない）\nscore_denominator: 94 実 A（独立予備）・22（系列診断）\nturn_unit_and_range: 元履歴（A21・A22）\nwindow_rule_and_cap: 元 run（上限 80）\nreuse: 保存した候補と A の選択\ncost_definition: API 0\nfinding: 独立予備評価で絶対保証・相対改善とも 0/94（証拠なし 64・片側の評価だけ 26・A と受容点の間に候補なし 4）。系列診断では絶対 4（精度で判定不能）・相対 0\nlimitation: 「A が評価制約を満たせば相対改善は構造上不可能」という説明は誤りとして撤回（反例 acceptable@3m・A 2.5m・候補 2.9m）\nsources: doc/research/nextver_v15/seqdiag_v2/README.md §1-2・common/guarantee_v2.json\nverified: 0/94・64/26/4\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ） 現観測では、相対改善を保証する候補は見つからなかった、という限定であり、改善可能性一般がないとはしない。"
+    ]
+  },
+  {
+    "id": "EX09",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E25〜E27",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E25 短圧縮v1",
+          "16時点×3×2",
+          "F28/R2/C25（各28）"
+        ],
+        [
+          "E26 短圧縮v2再確認",
+          "旧F/R再利用",
+          "C26/28、変化1セル"
+        ],
+        [
+          "E27 長系列圧縮v2",
+          "8時点×3×2",
+          "F12/R4/C10（各12）"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E25\nappendix: A26\nname: 履歴圧縮型の最小検証（短系列、compress-v1）\nversion: compress-v1・compress-mem-v1、凍結 nv15cmp-2102615f5e79\nruns: nv15-compress-hist-1・nv15-compress-sel-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: 人工 8 系列（seed 707 の 8 配置）\nunique_opportunities: 16 時点（区間あり 14）\nrepeats: 2\nscore_denominator: 28／条件（区間あり 14 × 2）、全 96 選択\nturn_unit_and_range: F 7〜25 項目、R・C 4 項目＋窓内の提示案 1\nwindow_rule_and_cap: F は上限 80。R・C は現在要求の系列＋直前の完了系列 1 つ\nreuse: なし（新規取得）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 64・選択 96＝160 API・$1.399954\nfinding: 区間内 F 28・R 2・C 25（/28）。C 対 R 改善 23・悪化 0。C の入力は F 比 −5.2%（実測）\nlimitation: メモリに評価の範囲の欄が無かった（1 セル）。範囲不明を持ち越さない規則（2 セル）。旧損益分岐 22〜71 回は評価時点 2 回だけを数えた値で流用しない\nsources: doc/research/nextver_v15/compress_v1/compress_results_2026-12-04.md・nv15-compress-sel-1/report.json\nverified: 160・$1.399954・28/2/25・F 7〜25・R/C 4＋提示案 1\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E26\nappendix: A26\nname: 短系列の compress-v2 再確認と F の時期差の確認\nversion: compress-v2・compress-mem-v2（設計の固定 nv15cl-design-21e73f10d20b＋追補 -a1-9ab92cb3）\nruns: nv15-cmplong-short-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: E25 と同じ 8 系列・保存した状態（再解釈しない）\nunique_opportunities: 16 時点（区間あり 14）。C の入力が変わったのは 14\nrepeats: C v2 2 回・F の時期差 1 回\nscore_denominator: 28／条件（F・R は E25 の選択を再利用、C は新規 28＋入力不変の旧 C 4 セル）\nturn_unit_and_range: E25 と同じ\nwindow_rule_and_cap: E25 と同じ\nreuse: 旧 F・R の 64 セル（送信本文と生成設定の完全一致を確認）、入力不変の Q3・O2 と Q8・O1 の旧 C（payload 一致）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：42 API・$0.385742（第 2 段階 $1.511558 の内訳）\nfinding: 区間内 C v2 26/28（F 28・R 2 は再利用）。成否が変わったのは Q7・O1 の 1 回目だけ。F の時期差 14/14 同じ候補\nlimitation: 旧 F・R との異時点の比較で、同時期の全条件の再取得ではない。v2 の入力トークンは新版の C だけ実測（−5.2% は v1 の値）\nsources: doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-short-1/report_short_v2.json・short_input_checks.json\nverified: 26/28・42 API・$0.385742・14/14\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E27\nappendix: A27\nname: 長い複数要求系列での履歴圧縮（第 2 段階、F／R／C）\nversion: compress-v2、設計の固定 nv15cl-design-21e73f10d20b＋追補、選択前の固定 nv15cl-presel-8e8f91e59762\nruns: nv15-cmplong-hist-1・nv15-cmplong-sel-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: 人工 3 系列（seed 808 の配置 5・17・19）\nunique_opportunities: 8 時点（区間あり 6）\nrepeats: 2\nscore_denominator: 12／条件（区間あり 6 × 2）、全 48 選択\nturn_unit_and_range: F 20・44・70／29・67／31・45・66 項目。R・C 4 項目＋窓内の提示案 1\nwindow_rule_and_cap: F は上限 80（全時点で範囲内）。R・C は現在要求の系列＋直前の完了系列 1 つ\nreuse: なし（同時期に新規取得）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 74 送信 $0.659146（タイムアウトの予約 $0.029872 を含む）、長系列の選択 48 送信 $0.466670\nfinding: 区間内 F 12・R 4・C 10（/12）。C 対 R 改善 6（3 固有時点 × 2）・悪化 0。C 対 F 悪化 2（範囲不明の 1 時点 × 2）。入力合計 C は F 比 −29.0%\nlimitation: 人工台本と規則の反応。実状態の要約は 8 時点で仮状態と一致したが、73 発話全項目の人手正解率ではない。restrictions_visible は全時点 0\nsources: doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md・stage2/nv15-cmplong-sel-1/report.json・stage2/input_checks.json\nverified: F12/R4/C10・6/0・10/2・−29.0%・F 手番 8 値・R/C 4＋1・restrictions_visible 0\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）",
+    "sources": [
+      "doc/research/nextver_v15/compress_v1/compress_results_2026-12-04.md",
+      "nv15-compress-sel-1/report.json",
+      "doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-short-1/report_short_v2.json",
+      "short_input_checks.json",
+      "doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md",
+      "stage2/nv15-cmplong-sel-1/report.json",
+      "stage2/input_checks.json"
+    ],
+    "experiments": [
+      "E25",
+      "E26",
+      "E27"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 103,
+    "old_pages": [
+      103
+    ],
+    "spoken": "ここでは、短い系列と長い系列の圧縮比較を参照できます。短v1はFが28回中28回、Rが2回、Cが25回でした。短v2ではCが26回へ変わっていますが、FとRは旧結果を再利用していて、成否が変わったのは一つのセルだけです。長系列は新しく全48選択を取得し、区間を採点できる6固有時点を2回ずつ数えています。CはRの欠落を補いましたが、全履歴Fより低い2セルは、範囲不明の一つの時点の反復です。また、今回の長系列では非空の制限項目を提示した時点は8時点中ゼロで、制限制御の独立した利益は未確認です。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E25・E26・E27",
+      "doc/research/nextver_v15/compress_v1/compress_results_2026-12-04.md",
+      "nv15-compress-sel-1/report.json",
+      "doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-short-1/report_short_v2.json",
+      "short_input_checks.json",
+      "doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md",
+      "stage2/nv15-cmplong-sel-1/report.json",
+      "stage2/input_checks.json",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E25\nappendix: A26\nname: 履歴圧縮型の最小検証（短系列、compress-v1）\nversion: compress-v1・compress-mem-v1、凍結 nv15cmp-2102615f5e79\nruns: nv15-compress-hist-1・nv15-compress-sel-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: 人工 8 系列（seed 707 の 8 配置）\nunique_opportunities: 16 時点（区間あり 14）\nrepeats: 2\nscore_denominator: 28／条件（区間あり 14 × 2）、全 96 選択\nturn_unit_and_range: F 7〜25 項目、R・C 4 項目＋窓内の提示案 1\nwindow_rule_and_cap: F は上限 80。R・C は現在要求の系列＋直前の完了系列 1 つ\nreuse: なし（新規取得）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 64・選択 96＝160 API・$1.399954\nfinding: 区間内 F 28・R 2・C 25（/28）。C 対 R 改善 23・悪化 0。C の入力は F 比 −5.2%（実測）\nlimitation: メモリに評価の範囲の欄が無かった（1 セル）。範囲不明を持ち越さない規則（2 セル）。旧損益分岐 22〜71 回は評価時点 2 回だけを数えた値で流用しない\nsources: doc/research/nextver_v15/compress_v1/compress_results_2026-12-04.md・nv15-compress-sel-1/report.json\nverified: 160・$1.399954・28/2/25・F 7〜25・R/C 4＋提示案 1\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E26\nappendix: A26\nname: 短系列の compress-v2 再確認と F の時期差の確認\nversion: compress-v2・compress-mem-v2（設計の固定 nv15cl-design-21e73f10d20b＋追補 -a1-9ab92cb3）\nruns: nv15-cmplong-short-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: E25 と同じ 8 系列・保存した状態（再解釈しない）\nunique_opportunities: 16 時点（区間あり 14）。C の入力が変わったのは 14\nrepeats: C v2 2 回・F の時期差 1 回\nscore_denominator: 28／条件（F・R は E25 の選択を再利用、C は新規 28＋入力不変の旧 C 4 セル）\nturn_unit_and_range: E25 と同じ\nwindow_rule_and_cap: E25 と同じ\nreuse: 旧 F・R の 64 セル（送信本文と生成設定の完全一致を確認）、入力不変の Q3・O2 と Q8・O1 の旧 C（payload 一致）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：42 API・$0.385742（第 2 段階 $1.511558 の内訳）\nfinding: 区間内 C v2 26/28（F 28・R 2 は再利用）。成否が変わったのは Q7・O1 の 1 回目だけ。F の時期差 14/14 同じ候補\nlimitation: 旧 F・R との異時点の比較で、同時期の全条件の再取得ではない。v2 の入力トークンは新版の C だけ実測（−5.2% は v1 の値）\nsources: doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-short-1/report_short_v2.json・short_input_checks.json\nverified: 26/28・42 API・$0.385742・14/14\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）\n\nid: E27\nappendix: A27\nname: 長い複数要求系列での履歴圧縮（第 2 段階、F／R／C）\nversion: compress-v2、設計の固定 nv15cl-design-21e73f10d20b＋追補、選択前の固定 nv15cl-presel-8e8f91e59762\nruns: nv15-cmplong-hist-1・nv15-cmplong-sel-1\ndate: 2026-12-04\ndata_type: fixed_history_llm\nseries_users_layouts: 人工 3 系列（seed 808 の配置 5・17・19）\nunique_opportunities: 8 時点（区間あり 6）\nrepeats: 2\nscore_denominator: 12／条件（区間あり 6 × 2）、全 48 選択\nturn_unit_and_range: F 20・44・70／29・67／31・45・66 項目。R・C 4 項目＋窓内の提示案 1\nwindow_rule_and_cap: F は上限 80（全時点で範囲内）。R・C は現在要求の系列＋直前の完了系列 1 つ\nreuse: なし（同時期に新規取得）\ncost_definition: 設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 74 送信 $0.659146（タイムアウトの予約 $0.029872 を含む）、長系列の選択 48 送信 $0.466670\nfinding: 区間内 F 12・R 4・C 10（/12）。C 対 R 改善 6（3 固有時点 × 2）・悪化 0。C 対 F 悪化 2（範囲不明の 1 時点 × 2）。入力合計 C は F 比 −29.0%\nlimitation: 人工台本と規則の反応。実状態の要約は 8 時点で仮状態と一致したが、73 発話全項目の人手正解率ではない。restrictions_visible は全時点 0\nsources: doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md・stage2/nv15-cmplong-sel-1/report.json・stage2/input_checks.json\nverified: F12/R4/C10・6/0・10/2・−29.0%・F 手番 8 値・R/C 4＋1・restrictions_visible 0\ndata_type_label: LLM 生成・台本の履歴の固定比較（実LLM の選択）"
+    ]
+  },
+  {
+    "id": "EX10",
+    "section": "付録：全実験索引",
+    "title": "全実験索引 E28",
+    "kind": "table",
+    "table": {
+      "headers": [
+        "ID・実験",
+        "データと分母",
+        "主な結果"
+      ],
+      "rows": [
+        [
+          "E28 入力分解・費用モデル",
+          "保存入力/利用量の試算",
+          "配分・キャッシュ前提に依存"
+        ]
+      ],
+      "widths": [
+        0.35,
+        0.3,
+        0.35
+      ]
+    },
+    "body": [],
+    "notes": "id: E28\nappendix: A28\nname: 入力の分解と全提案経路の累積収支（モデル試算）\nversion: nextver-compress-long-v1（prefix_costs）\nruns: compress_long_v1/free（第 1 段階）・stage2 report.json（第 2 段階）\ndate: 2026-12-04\ndata_type: reanalysis\nseries_users_layouts: 長系列 3 本の全提案時点（各 22）\nunique_opportunities: 全 66 提案時点（保守的な基準では 9〜11／系列）\nrepeats: —（実験の反復を利用回数に数えない）\nscore_denominator: 系列ごとの累積\nturn_unit_and_range: F 1〜70 項目（提案時点ごと）\nwindow_rule_and_cap: E27 と同じ\nreuse: 実際の推定状態と推定 payload（補正比 K 1.066・履歴 0.914・メモリ 0.855）\ncost_definition: 評価時点以外は推定 payload によるモデル試算。解釈費用は実測を発話番号で対応付け。抽出費用は 3 つの配分の感度分析。キャッシュは未確認の仮定\nfinding: 全提案基準の最後の時点：共通処理 +$0.050〜0.051、追加部分の配分 −$0.017〜−0.021、全額 −$0.16〜−0.19（3 系列）\nlimitation: 閉ループで全系列を各方式で実行した実測の総費用ではない。単一候補の呼び出しの省略は反実仮想で実装の変更ではない\nsources: doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md §5・README.md §4\nverified: 3 シナリオの範囲\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）",
+    "sources": [
+      "doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md §5",
+      "README.md §4"
+    ],
+    "experiments": [
+      "E28"
+    ],
+    "foot": "元台帳の全条件・反復・再利用・費用定義はノートと同梱CSV",
+    "page": 104,
+    "old_pages": [
+      104
+    ],
+    "spoken": "最後の索引は、入力の分解と全系列の費用試算です。実際に選択した評価時点の使用量と、それ以外の提案時点で推定した入力を分けています。全系列をそれぞれの方式で閉ループ実行した総費用ではありません。状態形成の費用を共通処理とするか、追加分を配分するか、全額を負担させるかで、収支の符号が変わります。共通処理の試算が正になるのはキャッシュ割引なしの前提で、90パーセント割引を置く未確認シナリオでは共通処理の場合も負になります。費用は配分とキャッシュの前提に依存する、という位置付けです。",
+    "references": [
+      "doc/presentations/2026-12-08_consultation_review/experiment_ledger.csv：E28",
+      "doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md §5",
+      "README.md §4",
+      "参照用の実装・条件注記（読み上げ不要）：\nid: E28\nappendix: A28\nname: 入力の分解と全提案経路の累積収支（モデル試算）\nversion: nextver-compress-long-v1（prefix_costs）\nruns: compress_long_v1/free（第 1 段階）・stage2 report.json（第 2 段階）\ndate: 2026-12-04\ndata_type: reanalysis\nseries_users_layouts: 長系列 3 本の全提案時点（各 22）\nunique_opportunities: 全 66 提案時点（保守的な基準では 9〜11／系列）\nrepeats: —（実験の反復を利用回数に数えない）\nscore_denominator: 系列ごとの累積\nturn_unit_and_range: F 1〜70 項目（提案時点ごと）\nwindow_rule_and_cap: E27 と同じ\nreuse: 実際の推定状態と推定 payload（補正比 K 1.066・履歴 0.914・メモリ 0.855）\ncost_definition: 評価時点以外は推定 payload によるモデル試算。解釈費用は実測を発話番号で対応付け。抽出費用は 3 つの配分の感度分析。キャッシュは未確認の仮定\nfinding: 全提案基準の最後の時点：共通処理 +$0.050〜0.051、追加部分の配分 −$0.017〜−0.021、全額 −$0.16〜−0.19（3 系列）\nlimitation: 閉ループで全系列を各方式で実行した実測の総費用ではない。単一候補の呼び出しの省略は反実仮想で実装の変更ではない\nsources: doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md §5・README.md §4\nverified: 3 シナリオの範囲\ndata_type_label: 保存記録の再分析（追加 API 0 または再取得のみ）"
+    ]
+  },
+  {
+    "id": "J1-1",
+    "section": "付録：実保存例の全キー",
+    "title": "旧重み：evidence[0] 全キー（1/2）",
+    "kind": "code",
+    "code": "{\n  \"feature_id\": \"central_openness\",\n  \"polarity\": 1,\n  \"source_span\": \"中央を広く使いたい\",\n  \"evidence_type\": \"general_preference\",\n  \"scope\": \"task_policy\",\n  \"matched\": {\n    \"by\": \"llm:openai_chat:gpt-6.2-sol:interp-prompt-v4\"\n  },\n  \"evidence_id\": \"ev001\",\n  \"seq\": 1,",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/experiments/D/D2-t0/sessions/Q2__E3__explicit_state@explicit_direct_state__t0/committed_scene.json:preference_state.evidence[0]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 105,
+    "old_pages": [
+      105
+    ],
+    "spoken": "ここからは、旧重み方式で実際に保存した一つの根拠を、二ページに分けて全キーを示しています。「中央を広く使いたい」という原文に対して、中央余白の特徴と、正の極性を記録しています。適用範囲はこの課題の方針です。根拠の文章と、更新に使う数値は別に保持しています。ここは作った説明例ではなく、保存された記録の前半です。",
+    "references": [
+      "doc/experiments/D/D2-t0/sessions/Q2__E3__explicit_state@explicit_direct_state__t0/committed_scene.json:preference_state.evidence[0]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  },
+  {
+    "id": "J1-2",
+    "section": "付録：実保存例の全キー",
+    "title": "旧重み：evidence[0] 全キー（2/2）",
+    "kind": "code",
+    "code": "  \"utterance_id\": \"ad62c429088f4250abc8dffd047ec7b3\",\n  \"episode_id\": \"e001\",\n  \"created_revision\": 0,\n  \"related_proposal_id\": null,\n  \"status\": \"active\",\n  \"supported_feature\": true,\n  \"label_source\": \"llm:openai_chat:gpt-6.2-sol:interp-prompt-v4\",\n  \"task_id\": \"t001\"\n}",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/experiments/D/D2-t0/sessions/Q2__E3__explicit_state@explicit_direct_state__t0/committed_scene.json:preference_state.evidence[0]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 106,
+    "old_pages": [
+      106
+    ],
+    "spoken": "前のページの根拠の続きです。発話や操作のまとまりを識別する番号、記録を作った配置の版、現在有効かどうか、課題の番号などが残っています。これらは根拠を後から追跡するための情報です。状態がactiveと記録されていても、適用範囲がこの課題であることは前のページで決まっています。番号があることだけで、別の対象や期間へ一般化するわけではありません。",
+    "references": [
+      "doc/experiments/D/D2-t0/sessions/Q2__E3__explicit_state@explicit_direct_state__t0/committed_scene.json:preference_state.evidence[0]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  },
+  {
+    "id": "J2-1",
+    "section": "付録：実保存例の全キー",
+    "title": "距離区間：dv003 全キー（1/4）",
+    "kind": "code",
+    "code": "{\n  \"evidence_id\": \"dv003\",\n  \"request_id\": \"8a74631ef1ea4f979f2e4202838ca09e\",\n  \"utterance_id\": \"8a74631ef1ea4f979f2e4202838ca09e\",\n  \"source_span\": \"12.1メートルだとまだ遠い\",\n  \"source_kind\": \"distance_evaluation\",\n  \"extractor_version\": \"llm:openai_chat:gpt-6.2-sol:interp-prompt-v5\",\n  \"evaluated_proposal_id\": \"p-a0b2c0fb32\",\n  \"evaluated_is_current\": true,\n  \"scene_revision\": 1,\n  \"target_object_id\": \"bench-002\",",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 107,
+    "old_pages": [
+      107
+    ],
+    "spoken": "ここからは、距離方式で保存したdv003という証拠の全キーを、四ページに分けて示しています。前半には「12.1メートルだとまだ遠い」という原文と、どの提示案を評価したか、どの対象の案だったかが入っています。発話だけで距離を推測するのではなく、提示した配置と結び付けて記録するための情報です。ここに示したものは、実際の対話評価の保存記録です。",
+    "references": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  },
+  {
+    "id": "J2-2",
+    "section": "付録：実保存例の全キー",
+    "title": "距離区間：dv003 全キー（2/4）",
+    "kind": "code",
+    "code": "  \"target_type\": \"bench\",\n  \"reference_object_id\": \"tree-001\",\n  \"reference_policy\": \"fixed_id\",\n  \"distance_m\": 12.1486,\n  \"feedback_kind\": \"too_far\",\n  \"explicit_distance_evaluation\": true,\n  \"episode_id\": \"e002\",\n  \"request_family_id\": \"rf002\",\n  \"task_id\": \"t001\",\n  \"scope\": {\n    \"kind\": \"general\",",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 108,
+    "old_pages": [
+      108
+    ],
+    "spoken": "距離証拠の二ページ目です。実距離は12.1486メートルで、評価語は遠すぎる、つまり上端がこの距離より小さいという証拠です。参照する木、同じ要求の系列、課題、適用範囲も一緒に残しています。この例では範囲が一般として確認されていますが、これだけで希望する距離全体や最適な距離が分かるわけではありません。",
+    "references": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  },
+  {
+    "id": "J2-3",
+    "section": "付録：実保存例の全キー",
+    "title": "距離区間：dv003 全キー（3/4）",
+    "kind": "code",
+    "code": "    \"object_id\": null,\n    \"object_type\": \"bench\",\n    \"task_id\": \"t001\",\n    \"confirmed_by\": null,\n    \"source_span\": \"どのベンチでも普段から好きな距離です\"\n  },\n  \"status\": \"active\",\n  \"duplicate_of\": null,\n  \"supersedes\": null,\n  \"superseded_by\": null,\n  \"retracted_by\": null,",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 109,
+    "old_pages": [
+      109
+    ],
+    "spoken": "三ページ目では、一般という範囲の根拠になった「どのベンチでも普段から好きな距離です」という原文と、有効性を示しています。置き換えや撤回の相手を指す欄も用意されています。この例では、それらの欄は空です。証拠の数値だけを残すのではなく、どこへ使えるかと、後から使わなくなった理由も追えるようにしています。",
+    "references": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  },
+  {
+    "id": "J2-4",
+    "section": "付録：実保存例の全キー",
+    "title": "距離区間：dv003 全キー（4/4）",
+    "kind": "code",
+    "code": "  \"ended_reason\": null,\n  \"scope_inherited\": null\n}",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 110,
+    "old_pages": [
+      110
+    ],
+    "spoken": "これが同じ距離証拠の最後です。終了理由と、範囲を継承したかどうかの欄まで含めて、一つの記録になります。ここでnullなのは、その欄に値が入っていないという意味です。利用者に好みがないと判断したことではありません。四ページを合わせると一つの証拠の全キーになり、保存状態全体の全文は別の付録ファイルで参照できます。",
+    "references": [
+      "doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  },
+  {
+    "id": "J3-1",
+    "section": "付録：実保存例の全キー",
+    "title": "v15：ds005 全キー（1/4）",
+    "kind": "code",
+    "code": "{\n  \"statement_id\": \"ds005\",\n  \"observation_id\": \"ob004\",\n  \"request_id\": \"aeaa295e3aee43aa8fbfccd5b2ca5299\",\n  \"turn\": 11,\n  \"source_text\": \"普段から、どのベンチでも木の幹から3〜4mくらいが落ち着きます\n。4.8mだとまだ少し遠いので、もう少し近づけてください。\",\n  \"source_span\": \"普段から、どのベンチでも木の幹から3〜4mくらいが落ち着きます\n\",\n  \"source_kind\": \"preferred_band\",\n  \"value\": {",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 111,
+    "old_pages": [
+      111
+    ],
+    "spoken": "ここからは、v15で保持した希望帯ds005の全キーを、四ページに分けて示しています。「どのベンチでも木の幹から3〜4メートルくらいが落ち着く」という原文と、その出所を残しています。これは最終的に保存された時点の記録です。課題2の開始時に選択器へ送った有効な状態とは、後の言い直しを挟んで時点が異なることに注意してください。",
+    "references": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。",
+      "時点の注記：ds005の最終保存時点はsuperseded。課題2開始時の実送信ビューでは有効であり、最終保存と送信時点を区別する。"
+    ]
+  },
+  {
+    "id": "J3-2",
+    "section": "付録：実保存例の全キー",
+    "title": "v15：ds005 全キー（2/4）",
+    "kind": "code",
+    "code": "    \"type\": \"range\",\n    \"a\": 3,\n    \"b\": 4,\n    \"unit\": \"m\",\n    \"direction\": null,\n    \"a_m\": 3,\n    \"b_m\": 4\n  },\n  \"value_text\": \"3〜4m\",\n  \"target_object_id\": \"bench-002\",\n  \"target_type\": \"bench\",",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 112,
+    "old_pages": [
+      112
+    ],
+    "spoken": "二ページ目は、希望の値を数値として表した部分です。3と4、単位メートル、正規化した数値、対象のベンチなどを持っています。希望帯として述べられた3〜4メートルを保存していますが、その外側が必ず不満だとか、3メートルが最適だと推定したわけではありません。数値の意味を、原文の意味と一緒に扱っています。",
+    "references": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。",
+      "時点の注記：ds005の最終保存時点はsuperseded。課題2開始時の実送信ビューでは有効であり、最終保存と送信時点を区別する。"
+    ]
+  },
+  {
+    "id": "J3-3",
+    "section": "付録：実保存例の全キー",
+    "title": "v15：ds005 全キー（3/4）",
+    "kind": "code",
+    "code": "  \"target_cue\": \"unknown\",\n  \"reference_object_id\": \"tree-001\",\n  \"task_id\": \"t001\",\n  \"request_family_id\": \"rf002\",\n  \"scope\": {\n    \"objects\": \"all_benches\",\n    \"duration\": \"lasting\",\n    \"exception\": false,\n    \"source_span\": \"普段から、どのベンチでも\"\n  },\n  \"status\": \"superseded\",",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 113,
+    "old_pages": [
+      113
+    ],
+    "spoken": "三ページ目は、対象と参照する木、課題と要求系列、適用する範囲、有効性を示しています。この言明は、どのベンチでも、継続的にという範囲を持っています。一方、最終保存時の状態はsupersededで、後の言い直しによって置き換えられています。課題2開始時の選択用状態では適用されていたため、二つの記録の時点を混同しないようにしています。",
+    "references": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。",
+      "時点の注記：ds005の最終保存時点はsuperseded。課題2開始時の実送信ビューでは有効であり、最終保存と送信時点を区別する。"
+    ]
+  },
+  {
+    "id": "J3-4",
+    "section": "付録：実保存例の全キー",
+    "title": "v15：ds005 全キー（4/4）",
+    "kind": "code",
+    "code": "  \"supersedes\": [],\n  \"superseded_by\": \"ds008\",\n  \"retracted_by\": null,\n  \"ended_reason\": null,\n  \"dp_evidence_ids\": [],\n  \"extractor\": \"llm:openai_chat:gpt-6.2-sol:interp-prompt-v6\"\n}",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 114,
+    "old_pages": [
+      114
+    ],
+    "spoken": "これが希望帯の記録の最後です。どの記録に置き換えられたか、撤回や終了の情報、距離証拠との対応、解釈器の版を残しています。この例ではds008に置き換えられたことが分かります。保存した言明そのものと、ある時点で選択器へ出した情報は別のものです。この対応を残すことで、後から更新や適用の理由を確認できます。",
+    "references": [
+      "doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。",
+      "時点の注記：ds005の最終保存時点はsuperseded。課題2開始時の実送信ビューでは有効であり、最終保存と送信時点を区別する。"
+    ]
+  },
+  {
+    "id": "J4-1",
+    "section": "付録：実保存例の全キー",
+    "title": "圧縮C：preferences[0] 全キー（1/2）",
+    "kind": "code",
+    "code": "{\n  \"id\": \"ds001\",\n  \"meaning\": \"希望帯\",\n  \"value\": \"2〜3m\",\n  \"said\": \"普段はどのベンチも、木から2〜3mくらいが落ち着きます\",\n  \"turn\": 4,\n  \"about_object\": \"bench-001\",\n  \"task\": \"t001\",\n  \"scope\": {\n    \"objects\": \"all_benches\",\n    \"duration\": \"lasting\",",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/api_calls.jsonl:L5:preference_state.preferences[0]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 115,
+    "old_pages": [
+      115
+    ],
+    "spoken": "最後は、圧縮条件Cで実際に選択器へ送ったメモリのうち、有効な希望の一項目です。内部の保存台帳全体ではなく、今回の選択に使うために構成した表現です。「普段はどのベンチも木から2〜3メートルくらいが落ち着く」という希望を出し、元の文章、手番、どの物体について述べたか、課題の情報を残しています。これも実送信された記録で、説明用に作った例ではありません。",
+    "references": [
+      "doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/api_calls.jsonl:L5:preference_state.preferences[0]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  },
+  {
+    "id": "J4-2",
+    "section": "付録：実保存例の全キー",
+    "title": "圧縮C：preferences[0] 全キー（2/2）",
+    "kind": "code",
+    "code": "    \"exception\": false\n  },\n  \"range_m\": [\n    2,\n    3\n  ]\n}",
+    "codeCaption": "実記録。連続ページを通して全キーを表示。改行のみ表示幅に合わせて調整。",
+    "body": [],
+    "notes": "表示単位のキーは省略していない。JSONの単独断片ではなく連続ページで一つのオブジェクト。完全な機械可読JSONと選択ビュー全体はsaved_examples.json、全文はappendix_saved_examples.md。v15の最終保存時点ds005はsupersededであり、課題2の送信時点のactiveなビューと時点が異なる。",
+    "sources": [
+      "doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/api_calls.jsonl:L5:preference_state.preferences[0]"
+    ],
+    "foot": "実保存/実送信オブジェクトの全キー／全文は同梱付録",
+    "page": 116,
+    "old_pages": [
+      116
+    ],
+    "spoken": "前のページの希望項目の続きです。適用範囲はどのベンチでも継続的に、例外ではない、という内容で、希望帯の数値は2から3メートルです。元の発話で範囲が分かっているため、別のベンチへの後続要求にも使う対象になります。この二ページは一つの希望項目の全キーです。ほかのメモリ欄や共通の現在要求まで含む選択入力全体は、別の付録ファイルから参照できます。",
+    "references": [
+      "doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/api_calls.jsonl:L5:preference_state.preferences[0]",
+      "全文参照：doc/presentations/2026-12-08_consultation_review/saved_examples.json／appendix_saved_examples.md。表示上の改行を除き、この記録単位のキーは省略していない。"
+    ]
+  }
+]

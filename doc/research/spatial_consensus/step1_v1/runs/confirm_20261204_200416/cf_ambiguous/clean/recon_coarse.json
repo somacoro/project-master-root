@@ -1,0 +1,296 @@
+{
+ "recon_version": "recon-opt-v1",
+ "level": "coarse",
+ "params": {
+  "starts": 48,
+  "iters": 700,
+  "lr_pos": 0.08,
+  "lr_yaw": 4.0,
+  "lr_final_frac": 0.03,
+  "seed": 0,
+  "fd_eps_pos": 0.001,
+  "fd_eps_yaw": 0.03,
+  "geom_scale_m": 0.02,
+  "clearance_m": 0.01,
+  "ls_floor": {
+   "m": 0.02,
+   "deg": 0.5
+  },
+  "hinge_scale": {
+   "m": 0.1,
+   "deg": 3.0
+  },
+  "coarse_margin_frac": 0.15,
+  "near_opt_delta": 1.0,
+  "dof_pos_m": 0.5,
+  "dof_yaw_deg": 15.0,
+  "alt_min_sep_m": 0.5,
+  "max_alternatives": 3
+ },
+ "input_rel_version": "spatial-rel-v1",
+ "issues": [
+  {
+   "severity": "unresolved",
+   "code": "unresolved",
+   "detail": "bench#1: front (yaw known only modulo 180 deg)"
+  },
+  {
+   "severity": "unresolved",
+   "code": "unresolved",
+   "detail": "inventory:bench: count_mismatch:bench:expected=3:detected=2"
+  }
+ ],
+ "objects": [
+  {
+   "id": "bench#1",
+   "type": "bench",
+   "x": 9.77402394219285,
+   "z": 6.831337320886568,
+   "yaw_deg": 168.2214078054114,
+   "role": "movable",
+   "yaw_status": "axis_only"
+  },
+  {
+   "id": "bench#2",
+   "type": "bench",
+   "x": 10.660052114475635,
+   "z": 3.379873991379686,
+   "yaw_deg": 80.23139093741594,
+   "role": "movable",
+   "yaw_status": "resolved"
+  }
+ ],
+ "unplaced": [],
+ "status": "satisfied",
+ "inventory_unplaced": [
+  {
+   "type": "bench",
+   "missing": 1,
+   "reason": "inventory count exceeds objects in the relation set; not placed"
+  }
+ ],
+ "skipped_relations": [],
+ "anchors": [
+  {
+   "id": "T1",
+   "type": "tree",
+   "x": 6.0,
+   "z": 5.0,
+   "yaw_deg": 0.0,
+   "role": "anchor"
+  },
+  {
+   "id": "T2",
+   "type": "tree",
+   "x": 14.0,
+   "z": 5.0,
+   "yaw_deg": 0.0,
+   "role": "anchor"
+  }
+ ],
+ "relation_check": [
+  {
+   "rid": "r001",
+   "type": "distance",
+   "status": "satisfied",
+   "quantities": {
+    "distance_m": {
+     "value": 4.1949,
+     "excess": 0.0
+    }
+   }
+  },
+  {
+   "rid": "r002",
+   "type": "direction",
+   "status": "satisfied",
+   "quantities": {
+    "bearing_deg": {
+     "value": 64.1151,
+     "excess": 0.0
+    }
+   }
+  },
+  {
+   "rid": "r003",
+   "type": "distance",
+   "status": "satisfied",
+   "quantities": {
+    "distance_m": {
+     "value": 3.7122,
+     "excess": 0.0
+    }
+   }
+  },
+  {
+   "rid": "r004",
+   "type": "direction",
+   "status": "satisfied",
+   "quantities": {
+    "bearing_deg": {
+     "value": 244.1231,
+     "excess": 0.0
+    }
+   }
+  },
+  {
+   "rid": "r005",
+   "type": "orientation",
+   "status": "satisfied",
+   "quantities": {
+    "yaw_deg": {
+     "value": 168.2214,
+     "excess": 0.0
+    }
+   }
+  },
+  {
+   "rid": "r006",
+   "type": "orientation",
+   "status": "satisfied",
+   "quantities": {
+    "yaw_deg": {
+     "value": 80.2314,
+     "excess": 0.0
+    }
+   }
+  }
+ ],
+ "geometry_violations": [],
+ "solver": {
+  "starts": 48,
+  "iters": 700,
+  "best_loss": 0.0,
+  "n_feasible": 46,
+  "n_near_optimal": 46,
+  "best_start": 0,
+  "loss_terms": {
+   "relation": 0.0,
+   "geometry": 0.0
+  }
+ },
+ "dof": {
+  "bench#1": {
+   "pos_spread_m": 2.842,
+   "yaw_spread_deg": 34.13,
+   "yaw_status": "axis_only",
+   "underdetermined": true,
+   "note": "position varies up to 2.84 m among 46 near-optimal solutions; front unresolved: yaw only modulo 180 (both directions found)",
+   "constraints": [
+    "direction",
+    "distance",
+    "orientation"
+   ],
+   "n_solutions": 46
+  },
+  "bench#2": {
+   "pos_spread_m": 2.57,
+   "yaw_spread_deg": 33.91,
+   "yaw_status": "resolved",
+   "underdetermined": true,
+   "note": "position varies up to 2.57 m among 46 near-optimal solutions",
+   "constraints": [
+    "direction",
+    "distance",
+    "orientation"
+   ],
+   "n_solutions": 46
+  }
+ },
+ "alternatives": [
+  {
+   "start": 0,
+   "loss": 0.0,
+   "objects": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 9.77402394219285,
+     "z": 6.831337320886568,
+     "yaw_deg": 168.2214078054114,
+     "role": "movable",
+     "yaw_status": "axis_only"
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 10.660052114475635,
+     "z": 3.379873991379686,
+     "yaw_deg": 80.23139093741594,
+     "role": "movable",
+     "yaw_status": "resolved"
+    }
+   ]
+  },
+  {
+   "start": 1,
+   "loss": 0.559569,
+   "objects": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 7.835481637396572,
+     "z": 8.79141124066539,
+     "yaw_deg": 16.22418487405147,
+     "role": "movable",
+     "yaw_status": "axis_only"
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 10.578307008108718,
+     "z": 3.492440552601076,
+     "yaw_deg": 102.07762672112752,
+     "role": "movable",
+     "yaw_status": "resolved"
+    }
+   ]
+  },
+  {
+   "start": 46,
+   "loss": 0.0,
+   "objects": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 7.839130837763151,
+     "z": 8.785929219175008,
+     "yaw_deg": 9.335376337656138,
+     "role": "movable",
+     "yaw_status": "axis_only"
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 12.381247093245237,
+     "z": 1.664172443014845,
+     "yaw_deg": 101.08710680196346,
+     "role": "movable",
+     "yaw_status": "resolved"
+    }
+   ]
+  }
+ ],
+ "unresolved": [
+  {
+   "severity": "unresolved",
+   "code": "unresolved",
+   "detail": "bench#1: front (yaw known only modulo 180 deg)"
+  },
+  {
+   "severity": "unresolved",
+   "code": "unresolved",
+   "detail": "inventory:bench: count_mismatch:bench:expected=3:detected=2"
+  },
+  {
+   "severity": "unresolved",
+   "code": "underdetermined",
+   "detail": "bench#1: position varies up to 2.84 m among 46 near-optimal solutions; front unresolved: yaw only modulo 180 (both directions found)"
+  },
+  {
+   "severity": "unresolved",
+   "code": "underdetermined",
+   "detail": "bench#2: position varies up to 2.57 m among 46 near-optimal solutions"
+  }
+ ]
+}

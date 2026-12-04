@@ -1,0 +1,345 @@
+{
+ "rel_version": "spatial-rel-v1",
+ "policy": {
+  "version": "rel-policy-v1",
+  "anchor_relation": "nearest fixed anchor (center distance; tie -> smaller id): distance + direction",
+  "pair_max_dist_m": 6.0,
+  "faces_max_deg": 15.0,
+  "faces_max_dist_m": 8.0,
+  "align_tol_m": 0.1,
+  "same_orient_tol_deg": 3.0,
+  "sym_pos_tol_m": 0.15,
+  "sym_yaw_tol_deg": 5.0,
+  "metric": {
+   "distance_m": 0.1,
+   "lateral_m": 0.1,
+   "min_bearing_deg": 1.0,
+   "yaw_deg": 3.0,
+   "align_m": 0.1,
+   "same_orient_deg": 3.0,
+   "sym_pos_m": 0.15,
+   "sym_yaw_deg": 5.0
+  },
+  "coarse": {
+   "distance_step_m": 0.5,
+   "sector_halfwidth_deg": 22.5,
+   "faces_halfwidth_deg": 15.0,
+   "align_m": 0.25,
+   "same_orient_deg": 10.0,
+   "sym_pos_m": 0.3,
+   "sym_yaw_deg": 10.0
+  },
+  "tolerance_kind": "measurement/representation tolerance of the observed relation; NOT a person's acceptance range"
+ },
+ "frame": {
+  "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+  "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+  "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+  "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+  "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+  "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+ },
+ "source": {
+  "kind": "image",
+  "image_sha256": "7ed9d91b61ff799cb2267f66e2533210025a3088c0b05233091e0ae211cf6897",
+  "obs_version": "diagram-obs-v1",
+  "spec_version": "diagram-spec-v1",
+  "extraction_issues": [],
+  "unresolved_extra": []
+ },
+ "objects": [
+  {
+   "id": "T1",
+   "type": "tree",
+   "role": "anchor",
+   "dims_m": {
+    "x": 1.0,
+    "y": 5.0,
+    "z": 1.0
+   },
+   "front_status": "not_applicable"
+  },
+  {
+   "id": "T2",
+   "type": "tree",
+   "role": "anchor",
+   "dims_m": {
+    "x": 1.0,
+    "y": 5.0,
+    "z": 1.0
+   },
+   "front_status": "not_applicable"
+  },
+  {
+   "id": "bench#1",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  },
+  {
+   "id": "bench#2",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  }
+ ],
+ "relations": [
+  {
+   "type": "distance",
+   "subject": "bench#1",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 2.642,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 2.642,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 2.5,
+      "halfwidth": 0.25,
+      "label": "約2.5m"
+     }
+    }
+   },
+   "rid": "r001",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#1",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 60.5241,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 60.5241,
+      "halfwidth": 2.1676
+     },
+     "coarse": {
+      "center": 45.0,
+      "halfwidth": 22.5,
+      "label": "北東"
+     }
+    }
+   },
+   "rid": "r002",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 3.0,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 3.0,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 3.0,
+      "halfwidth": 0.25,
+      "label": "約3.0m"
+     }
+    }
+   },
+   "rid": "r003",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 233.1301,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 233.1301,
+      "halfwidth": 1.9092
+     },
+     "coarse": {
+      "center": 225.0,
+      "halfwidth": 22.5,
+      "label": "南西"
+     }
+    }
+   },
+   "rid": "r004",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#1",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 237.0832,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 237.0832,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 225.0,
+      "halfwidth": 22.5,
+      "label": "南西"
+     }
+    }
+   },
+   "rid": "r005",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#2",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 19.9801,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 19.9801,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 22.5,
+      "label": "北"
+     }
+    }
+   },
+   "rid": "r006",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "faces",
+   "subject": "bench#1",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "subject's front points toward reference",
+   "quantities": {
+    "offset_deg": {
+     "value": -3.4409,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": -3.4409,
+      "halfwidth": 5.1676
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 15.0,
+      "label": "15°以内"
+     }
+    }
+   },
+   "rid": "r007",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  }
+ ],
+ "unresolved": [],
+ "notes": [
+  "tolerances are measurement/representation tolerances, not acceptance ranges",
+  "movable coordinates are intentionally not included; anchors are public (see public spec)"
+ ]
+}

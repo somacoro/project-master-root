@@ -1,0 +1,121 @@
+[
+  {
+    "id":"D01","section":"距離区間方式","title":"距離への評価を証拠にし、数式で候補を選ぶ","kind":"flow",
+    "flow":[
+      {"heading":"利用者の発話","text":"提示案への「近すぎる・遠すぎる・この距離ならよい」"},
+      {"heading":"抽出と幾何計算","text":"LLMが評価語・対象・木・範囲を抽出し、Pythonが実距離dを計算"},
+      {"heading":"保存する状態","text":"原文、d、対象・木、要求系列、範囲、有効性を証拠ごとに保持"},
+      {"heading":"更新と適用","text":"有効な証拠の層を選び、整合する区間仮説を再構成"},
+      {"heading":"最終候補の選択","text":"区間外距離のコスト＋変更コストを数式で比較し、candidate_idを決定"}
+    ],
+    "aside":["内部dictはpref[\"distance\"]、保存・復元はJSON、選択時はPython内の数値・仮説集合を使う。","Sには選択LLMへの文字列入力がなく、LLM自体を追加学習する方式でもない。"],
+    "body":[],
+    "notes":"distance_evidence_v1/v1.1を旧重み方式と区別する。評価した案のID・対象・参照木の結び付けを検証し、距離はその提示配置から計算する。通常の採用だけでは距離の受容証拠を作らない。明示的距離評価時に状態へ追加し、配置の確定版は採用まで変えない。内部保持はsettings/evidence/events/families/questions/seqを持つdict。Session.saveはsceneとpreference_stateをJSON保存し復元する。deriveが生成する内部_hypsは選択用の数値で、public(est)では除かれる。凍結値とのSHA-256照合をdistance_facts.json.hash_checksへ記録した。作業ツリーsession.pyを読んだのはv14対話凍結distP-31bce4a55a33と完全一致するためで、現行挙動から過去を推測していない。",
+    "sources":["archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:1–15,34–37,97–145,256–320,367–370","python-backend/plaza_backend/session.py:50–54,299,726–787,801–845（SHA-256がdistP-31bce4a55a33と一致）","doc/research/distance_v1/freeze_dist_persona_2026-12-03.json:files"],
+    "foot":"出典：距離方式v1.1凍結コード／session.save・_distance_select"
+  },
+  {
+    "id":"D02","section":"距離区間方式","title":"証拠が決めるのは、受容境界への制約","kind":"formula",
+    "formula":["近すぎる(d) ⇒ L > d　／　遠すぎる(d) ⇒ U < d","受容できる(d) ⇒ L ≤ d ≤ U","H_E = { (L,U) ∈ G² : L ≤ U かつ有効証拠と整合 }"],
+    "body":["Gは0〜15mを0.25m刻みにした格子。整合する複数の区間仮説を残す。","L_range／U_rangeは、仮説の下端L／上端Uが取り得る範囲。利用者の受容区間そのものではない。","仮説の均等平均は計算上の仮定で、真の確率・校正された事後分布とは呼ばない。"],
+    "notes":"単一の受容区間[L,U]を仮定すること自体がモデル上の仮定。too_closeはLへの厳密な下限制約、too_farはUへの厳密な上限制約、acceptableはLの上限とUの下限を与える。有効証拠はL_gt=max(too_close)、L_le=min(acceptable)、U_ge=max(acceptable)、U_lt=min(too_far)へ集約できる。同じ制約を繰り返しても結果は変わらない。矛盾または格子上で仮説が空ならconflictとして保留し、古い証拠を黙って捨てない。L_range/U_rangeはmin/max over H_Eであり、人の受容帯を二つ持つという意味ではない。",
+    "sources":["archive/v13-distance-v1-2026-11-28/python-backend/plaza_backend/distance_pref.py:1–15,256–292","archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:256–292","doc/research/distance_v1/prereg_math_2026-11-28.md:§1"],
+    "foot":"出典：distance_pref.derive（数理v1／v1.1の凍結と照合）"
+  },
+  {
+    "id":"D03","section":"距離区間方式","title":"不明な境界を、都合のよい好みとして補わない","kind":"formula",
+    "formula":["c* = argmin_c { α P_E(d(c)) ＋ λ C_change(c) }","P_E(d) = { g_L(d) ＋ g_U(d) } / s","両側平均：g_L＋g_U = |H_E|⁻¹ Σ_(L,U)∈H_E [ (L−d)₊＋(d−U)₊ ]"],
+    "body":["(x)₊=max(x,0)。証拠で仮説範囲を区切れる側は平均。区切れない片側は確実な区間外だけを罰する。","情報のない側は0。証拠なし・矛盾時も距離個人化の寄与は0。","設定はα=0.1、s=1m、λ=0.1。C_changeは移動距離を広場対角長で正規化した値。"],
+    "notes":"実装は側ごとに分岐する。lower_side=bool(too_close or acceptable)、upper_side=bool(too_far or acceptable)。下側の平均を使う条件はlower_sideかつ(L_leがある、またはU_ltがある)。それ以外で下側情報があればmax(min_H L−d,0)、なければ0。上側平均はupper_sideかつ(U_geがある、またはL_gtがある)。それ以外で上側情報があればmax(d−max_H U,0)、なければ0。両側を合計しcost_scale_mで割る。共通の現在要求・幾何を満たした有限候補集合の中で選び、同点は変更コスト、候補生成順。変更コストの距離基準はcost_basisに従い、量の訂正は直前の案から測る。係数は暫定設定で人の真の心理強度ではない。",
+    "sources":["archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:280–320","python-backend/plaza_backend/session.py:819–835（対話凍結とハッシュ一致）","archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/planner.py:59,267–301","doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/config_snapshot.json:config.planner.change_cost_weight,config.distance_pref"],
+    "foot":"出典：distance_pref.cost／凍結session・planner／保存config"
+  },
+  {
+    "id":"D04","section":"距離区間方式","title":"3つの評価からも、最適距離は一つに決まらない","kind":"formula",
+    "formula":["1mは近すぎる、5mは遠すぎる、3mは明示受容 ⇒ 1 < L ≤ 3 ≤ U < 5","0.25m格子：L_range=[1.25,3]、U_range=[3,4.75]、64仮説","P_E(2m)=0.3125　／　P_E(3m)=0　／　P_E(5m)=1.125"],
+    "body":["説明用の計算例。実験で観測した利用者・候補の例ではない。","変更コストを仮に2m候補0.10、3m候補0.40とすると、目的値は0.04125対0.04000で3mを選ぶ。","この証拠から「1〜5m全体が受容」「3mが最適」とは結論しない。"],
+    "notes":"計算は凍結コードの式を説明するための派生算術で、新しい実験ではない。Lは1.25,1.5,...,3の8値、Uは3,3.25,...,4.75の8値で64組。2mの下側罰の平均は(0.25+0.5+0.75+1)/8=0.3125、3mは両側0、5mの上側平均は(2+1.75+1.5+1.25+1+0.75+0.5+0.25)/8=1.125。α=λ=0.1、s=1mで、仮のC_changeを入れた目的値0.1×0.3125+0.1×0.10=0.04125、0.1×0+0.1×0.40=0.04。適合境界や許容誤差を評価結果へ合わせて変えた例ではない。",
+    "sources":["archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:256–320","doc/research/distance_preference_spec_2026-11-28.md:§3,§8.1（証拠の例）"],
+    "foot":"出典：凍結コードの式に基づく説明用計算（実験観測ではない）"
+  },
+  {
+    "id":"D05","section":"距離区間方式","title":"対象・課題・一般は、加算せず優先層を一つ選ぶ","kind":"split",
+    "columns":[
+      {"heading":"今回に適用する順序","body":["① 同じ対象・現在要求系列の局所証拠","② 同じ課題の証拠","③ 一般的な証拠","有効な証拠がある最初の層だけを使用。参照木・対象種類も照合する。"]},
+      {"heading":"期限・撤回と不明情報","body":["新要求へ旧系列の局所・範囲不明を持ち越さない。","課題終了で一般以外はtask_ended。一般は残す。","撤回・置換はstatusを変え、原文と失効理由を残す。","上位層の矛盾を下位層への切替で隠さない。"]}
+    ],
+    "body":[],
+    "notes":"Sの局所層はthis_object/unknown/exceptionで、同じtarget_object_idとrequest_family_idが必要。task層は同じtask_id、general層は種類と参照木の照合に従う。優先されない一般証拠は削除しない。retractでretracted、supersedeでsuperseded、end_taskで非一般はtask_ended。v1.1では候補選択の前に新規/続き系列を解決する。確認済み範囲は同対象・参照木・要求系列でのみ継承。数理Rは系列の代わりにepisodeを使い、圧縮Rとは意味が違う。数理Pは範囲・期限を区別せずactive/task_endedをまとめる。",
+    "sources":["archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:59–88,151–185,230–252,333–357"],
+    "foot":"出典：凍結distance_pref.applicable／end_task／retract"
+  },
+  {
+    "id":"D06","section":"距離区間方式","title":"実発話を、距離・対象・範囲付きの証拠へ保存する","kind":"code",
+    "code":"{\n  \"evidence_id\": \"dv003\",\n  \"source_span\": \"12.1メートルだとまだ遠い\",\n  \"distance_m\":12.1486, \"feedback_kind\":\"too_far\",\n  \"target_object_id\": \"bench-002\",\n  \"reference_object_id\": \"tree-001\",\n  \"request_family_id\":\"rf002\", \"task_id\":\"t001\",\n  \"scope\": {\"kind\": \"general\"},\n  \"status\": \"active\"\n}",
+    "codeCaption":"実験で保存されたdv003の抜粋。scope内の原文・由来ID・提示案ID・監査項目等を省略。",
+    "body":["原発話には「3〜4mくらいが、どのベンチでも普段から好きな距離です」も含まれた。","「まだ遠い」→too_far、提示案の幾何→12.1486m、「普段・どのベンチでも」→general。"],
+    "notes":"説明用に作ったJSONではなく、R1/sim303-0/distance_S/t0の実保存記録。committed_scene.jsonのpreference_state.distance.evidence[2]。scope.source_spanは『どのベンチでも普段から好きな距離です』。元発話はpreference_state.dialogue[11].textで、評価は案p-a0b2c0fb32へ結び付く。ここでの3〜4mは希望帯の言明だが、v14 Sは距離評価のtoo_farだけを証拠にする。希望帯を意味別に保持するv15と異なる。保存内部dictとJSON直列化を区別し、この数値保存だけで最終判断がLLMになるわけではない。完全状態はdistance_full_saved_state.jsonへ読み取り抽出済み。",
+    "sources":["doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/committed_scene.json:preference_state.distance.evidence[2],preference_state.dialogue[11]","archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:97–143"],
+    "foot":"出典：v14 C2・R1/sim303-0/Sの実保存記録"
+  },
+  {
+    "id":"D07","section":"距離区間方式：数理評価","title":"数理評価は、距離推定と範囲管理の機構を分けて問う","kind":"table",
+    "table":{"headers":["条件","取り除く／固定するもの","比較の問い"],"rows":[["数理F","証拠を使わず固定区間[4.38,6.45]m","H1：距離推定の利益"],["数理P","対象・課題・期限を区別しない","H2：適用範囲の利益"],["数理R","要求系列の代わりにepisodeで管理","H3：採用後の続き"],["数理S","距離証拠＋範囲＋要求系列","提案方式"]],"widths":[0.14,0.51,0.35]},
+    "body":["各seedで20配置×10利用者設定×11系列＝2,200基本系列。人数ではない。","正しい評価語・範囲を返す構造化模擬利用者。共通記録を再生するreplayが主評価、分岐branchは別集計。","API0・LLMの窓なし。H1/H2a/H2bの採点分母は1,400／1,400／1,200。"],
+    "notes":"数理Nは個人化なし。Fの固定値は開発seed101の真区間中央値。未見202と独立505は同じ生成規則の別データで、20配置×10利用者設定の200交差単位へ依存する。11系列/情報条件はA一般・B課題・C対象限定のstated/asked/silent、およびD例外、E採用後の続きを含む。模擬利用者は評価側真区間に従って評価し、askedでは範囲を正直に答える。評価用真区間・範囲は支援側入力へ渡さない。全方式の分岐や出力行を独立標本に数えない。V′は旧Gaussian表現＋同じ範囲規則の補助近似で、v12再現ではない。反復は決定的、技術的再試行なし。",
+    "sources":["doc/research/distance_v1/prereg_math_2026-11-28.md:§1–5","doc/research/distance_v1/prereg_math_v11_2026-12-01.md","doc/research/distance_v1/sim-unseen-1/meta.json:sequences,profiles,layouts,forms","doc/research/distance_v1/sim-indep505-v11/meta.json:sequences,profiles,layouts,forms"],
+    "foot":"出典：数理評価の事前登録・meta／数理F・Rは圧縮F・Rと別名"
+  },
+  {
+    "id":"D08","section":"距離区間方式：数理評価","title":"H1・H2は成立したが、H3は2回とも差0","kind":"table",
+    "table":{"headers":["区間内率の差","seed202","seed505","事前の判定"],"rows":[["H1：S−F","+0.394","+0.592","両回支持"],["H2a：S−P（不適切転用）","+0.254","+0.212","両回支持"],["H2b：S−P（適切・伝達あり）","0","0","同等"],["H3：S−R（採用後の続き）","0（n=50）","0（n=76）","両回不支持"]],"widths":[0.43,0.19,0.19,0.19]},
+    "body":["H1の二元交差95%区間：202は[0.22,0.57]、505は[0.46,0.72]。","H2aの同区間：202は[0.19,0.33]、505は[0.16,0.28]。構造化・生成規則内での結果。"],
+    "notes":"直接の保存値はH1 0.3943/0.5921、H2a 0.2543/0.2121。事前登録の束bootstrap95%CIはH1 [0.3379,0.4543]/[0.5386,0.6443]、H2a [0.2207,0.2907]/[0.1786,0.2479]。画面は交差依存を考慮した感度区間を丸めて表示する。H1/H2a n1400、H2b n1200、H3は続きが必要な50/76系列。H3の残り150/124系列は2回以内に受容し続きが不要。H2の誤転用差はPの構成上ほぼ自明なので、受容率も条件にしている。差は率であり+0.394は+39.4ポイント。人やLLM利用者の効果ではない。",
+    "sources":["doc/research/distance_v1/sim-unseen-1/report/report.json:hypotheses,judgement_prereg","doc/research/distance_v1/sim-indep505-v11/report/report.json:hypotheses,judgement_prereg","doc/research/distance_v1/sim-unseen-1/report_sensitivity_v1/sensitivity.json:rows[*].ci_crossed","doc/research/distance_v1/sim-indep505-v11/report_sensitivity_v1/sensitivity.json:rows[*].ci_crossed"],
+    "foot":"出典：seed202／505の保存report・交差依存の感度分析"
+  },
+  {
+    "id":"D09","section":"距離区間方式：数理評価","title":"数理条件での成立にも、保留と生成分布の限界がある","kind":"split",
+    "columns":[
+      {"heading":"H3が差0だった理由","body":["同じ制約を重複しても、推定は変わらない。","片側証拠だけでは、同方向の続き候補を確実な区間外としない。","要求系列の管理は働くが、性能への寄与は示せなかった。"]},
+      {"heading":"H1・H2を一般化しない条件","body":["Fの固定帯が利用者分布に合うかでS−Fの差は変わる。","H2は異なる真区間を0.5m以上離すストレス条件。","silentではSは持ち越さず、Pより率が0.341／0.305低い。"]}
+    ],
+    "body":["V′との差には表現・重み強度・証拠の使い方が混在し、距離表現だけの純粋な効果ではない。"],
+    "notes":"H3は2回とも不支持のまま残し、勝つよう方式や場面を調整していない。Fは開発データの真区間中央値で、同生成規則の利用者分布を知る有利さがあり得る。Pの誤転用害は区間が重なれば小さくなる。silent S−Pの率差はseed202 −0.341、505 −0.305。範囲を言わないとS=Nになる設計上の取りこぼしで、正直な回答を得るaskedの改善を実際の人の効果と混ぜない。V′は最新評価の向きから±0.3を割り当てた旧Gaussian特徴の補助近似で、区間集合を使わず受容のみなら0。",
+    "sources":["doc/research/distance_v1/README.md:§3.4,§7.1,§7.4","doc/research/distance_v1/sim-unseen-1/report/report.json:hypotheses.silent_tradeoff_S_minus_P_in_interval","doc/research/distance_v1/sim-indep505-v11/report/report.json:hypotheses.silent_tradeoff_S_minus_P_in_interval"],
+    "foot":"出典：数理結果の読み方・感度分析／保存report"
+  },
+  {
+    "id":"D10","section":"距離区間方式：v14対話評価","title":"v14は、実LLM利用者役との分岐対話で比較した","kind":"table",
+    "table":{"headers":["条件","最終選択","利用する過去情報"],"rows":[["N","数式","好みを使わず変更量最小"],["S","数式","有効な距離証拠からの区間仮説"],["H","LLM","対話履歴＋現在要求・配置・候補"],["M","LLM","文章メモ＋新規対話・共通入力"]],"widths":[0.12,0.18,0.70]},
+    "body":["6ペルソナ×3配置×4条件×2試行＝144対話。各条件33機会×2＝66を採点（未到達0）。","利用者役の上限は課題1が10、課題2が6ターン。課題間は初期配置へ戻し、履歴・一般状態を継承。","Hの履歴は1〜24項目（上限80）。Mは新規対話1〜5項目＋最大20件・各120字のメモ。"],
+    "notes":"各条件36対話・72課題で、そのうち区間定義33機会/試行×2=66が主指標の分母。予定された最初の委任を採点し、未到達を0として後の成功に置換しない。案が変われば利用者役の次の発話も変わる分岐対話であり、同一固定履歴再生ではない。SとH/Mでは最終選択器も違うので、構造化対文章のみの比較ではない。C2/C3保存api_callsのH dialogue_historyは216送信で1–24項目、M new_dialogueは214送信で1–5項目。メモは最大20件・各120字で、選択呼出しの中で更新して候補を選ぶ。評価側の秘密ペルソナ・真区間を支援側へ渡さない。C2途中50/72の結果は判定なしだったが、その後C2もC3も72/72完了している。",
+    "sources":["doc/research/distance_v1/freeze_dist_persona_2026-12-03.json:plan,conditions","doc/research/distance_v1/dist-C2-t0/report_v3_combined/report.json:scheduled_dialogs,scoring_unit,by_condition","doc/research/distance_v1/dist-C2-t0/record/api_calls.jsonl:transport.request.messages","doc/research/distance_v1/dist-C3-t1/record/api_calls.jsonl:transport.request.messages","archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/selectors.py:CTX_MEMORY_PROMPT,ContextMemorySelector.build_payload"],
+    "foot":"出典：v14凍結計画・完了report・実送信入力"
+  },
+  {
+    "id":"D11","section":"距離区間方式：v14対話評価","title":"SはNに対する暫定の改善基準へ届かなかった","kind":"table",
+    "table":{"headers":["条件","C2","C3","合算","訂正／課題"],"rows":[["N","4/33","4/33","8/66","3.72"],["S","5/33","5/33","10/66","3.68"],["H","26/33","23/33","49/66","1.50"],["M","19/33","14/33","33/66","1.56"]],"widths":[0.12,0.18,0.18,0.22,0.30]},
+    "body":["S−N＝+2成功。必要な暫定基準は+7成功で、主指標は未達。到達・負担・違反は基準内。","N/Sの成否は両試行33/33で一致。SがNに勝ったのは両回同じ1固有機会で、66独立標本ではない。","この6ペルソナ・3配置での観測であり、人への有効性や統計的な一般的棄却ではない。"],
+    "notes":"合算率はN0.1212、S0.1515、H0.7424、M0.5。S−Nは+0.0303でall_pass=false。到達率N84.72%、S87.5%、H/M100%。Sの意味上の誤転用0は監査63課題のみで、適用すべき証拠の見落とし9。H/M内部はnot_auditableで内部誤転用0と数えない。C2 Sの推定/選択で絞れない10件は片側8/両側幅2、C3は9件で片側6/両側3。到達時の候補不足はなく、保存候補で再採点したS選択は記録と一致した。C2費用13.298840 USD、C3 13.245500 USDは設定単価による台帳推計で請求額とは別。現在の主張は負の結果を含めて限定する。",
+    "sources":["doc/research/distance_v1/c2c3_results_2026-12-03.md:§2,§6.2–6.7","doc/research/distance_v1/dist-C2-t0/report_v3_combined/report.json:by_condition,criteria_S_vs_N,audit"],
+    "foot":"出典：v14 C2/C3完了結果／合算report（設定単価の費用はノート）"
+  },
+  {
+    "id":"D12","section":"距離区間方式：v14対話評価","title":"実際の失敗：片側の証拠では、希望帯へ絞れなかった","kind":"code",
+    "code":"{\n  \"layer\": \"general\",\n  \"estimate\": {\n    \"status\": \"partially_identified\",\n    \"constraints\": {\"U_lt\": 12.1486},\n    \"L_range\":[0,12], \"U_range\":[0,12],\n    \"lower_cost\": \"unused\",\n    \"upper_cost\": \"certain_violation_only\"\n  }\n}",
+    "codeCaption":"C2実選択時の監査表現の抜粋。constraints内のnull、使用ID、仮説数、設定等を省略。",
+    "body":["R1/sim303-0のc000＝11.6486mは距離罰0。3〜4mへ近づける順位差を作れず、変更量最小を選択。","このSは数式へ数値と仮説を渡す。監査JSONを選択LLMへ渡した例ではない。"],
+    "notes":"原ファイルevents.jsonl:30のcomparison_selections._distance.modes.distance_S。constraintsの完全形はL_gt=null,L_le=null,U_ge=null,U_lt=12.1486、n_hypotheses=1225、used_evidence_ids=[dv002,dv003]。L_range/U_range=[0,12]は仮説境界の幅で、受容区間[0,12]という意味ではない。同イベントcomparison_selections.distance_Sはcandidate_id=c000,distance_m=11.6486,penalty=0,score=-0.0022360679774997873。発話の3〜4m希望帯は証拠に入らず、too_farだけ残った。課題2のevents.jsonl:46ではU_lt=11.6486、c036=11.4726m、penalty=0。範囲不明として保留した圧縮のL3E3とは異なる原因。v14は原文の数値帯を後続に使ったHの方が高かったが、Hの2.5m事前傾向の寄与は切り分けられない。",
+    "sources":["doc/research/distance_v1/dist-C2-t0/sessions/R1__sim-303-0__distance_S__t0/events.jsonl:30.comparison_selections._distance.modes.distance_S,30.comparison_selections.distance_S,46.comparison_selections","doc/research/distance_v1/c2c3_results_2026-12-03.md:§3","archive/v14-dist-v1.1-2026-12-01/python-backend/plaza_backend/distance_pref.py:302–320"],
+    "foot":"出典：v14 C2の実選択監査／距離罰の凍結コード"
+  },
+  {
+    "id":"D13","section":"距離区間方式：v14対話評価","title":"保持の追加だけで直る失敗と、順位付けの失敗は異なる","kind":"table",
+    "table":{"headers":["保存履歴の再採点","C2（n=29）","C3（n=28）"],"rows":[["V0：現行Sの式","5","5"],["V1：意味を分けて希望帯を保持","9","9"],["V1R：帯内の候補を先に選ぶ","14","14"]],"widths":[0.56,0.22,0.22]},
+    "body":["保存したSの同じ履歴・候補を再採点。API0で、変更後の分岐対話を実行した結果ではない。","C2の20/29は適用できる言明がなく、保持追加だけでは直らない。改善は述べた帯＝評価区間に集中。","意味・期限を無視した数値帯の転用では、課題限定5〜6mを失効後も使う誤転用の代理が生じた。"],
+    "notes":"開発診断dist-stated-range-dev-v1。V1は適用できる希望帯・受容言明・委任発話内の帯を両端acceptableとして追加、V1Rは帯内候補があればその中だけからSの式で選ぶ。C2 V0_matches_record_Sは32/32、C3は31/31（区間未定義を含むため採点分母29/28と別）。帯外4.63mは変更コスト0.400、帯内3.51mは0.460で、追加罰α×0.0037が小さいためV1でも帯外を選ぶ例がある。V2は全数値帯を意味・期限を問わず足し、C2成功9/C3成功10だが失効した課題帯を全4履歴へ転用した。C3発話で分類器を修正しているためC3も未見評価ではなく開発データ。保持・選択方式の一般的有効性や訂正負担の改善は示さない。",
+    "sources":["doc/research/distance_v1/dev_stated_range_v1/README.md:§1–5","doc/research/distance_v1/dev_stated_range_v1/dist-C2-t0/summary.json:by_history.distance_S","doc/research/distance_v1/dev_stated_range_v1/dist-C3-t1/summary.json:by_history.distance_S"],
+    "foot":"出典：v14保存履歴の開発用再採点（新しい実対話評価ではない）"
+  }
+]

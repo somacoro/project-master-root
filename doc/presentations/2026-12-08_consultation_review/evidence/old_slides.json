@@ -1,0 +1,128 @@
+[
+  {
+    "id":"O01","section":"旧重み方式","title":"旧重み方式は、根拠を数値重みに接続して選ぶ","kind":"flow",
+    "flow":[
+      {"heading":"発話","text":"現在要求・選択対象\n提示中の案と発話"},
+      {"heading":"抽出","text":"特徴・極性・範囲\n操作の意味を解釈"},
+      {"heading":"保持","text":"根拠evidence\n出典別の数値重み"},
+      {"heading":"更新・適用","text":"差分／直接方式\n範囲・有効性を判定"},
+      {"heading":"選択","text":"共通候補の効用\n−変更コストを最大化"}
+    ],
+    "aside":["LLMは発話を解釈する。明示方式の最終候補は数式が決める。","比較対象の履歴LLMは、履歴と候補説明から候補IDを選ぶ。"],
+    "body":[],
+    "notes":"旧v12の明示方式はLLM自体を追加学習しない。解釈→根拠の保持→候補生成→数式による順位付けを分離する。好みなしは重み0で最小変更量、明示・差分は採用差分から重みを加算、明示・直接は明言の極性を固定値へ写像する。履歴LLM条件は別の選択器であり、同一LLMに状態入力の有無だけを変える後のv15比較とは異なる。凍結実体archive/v12D2-590d1f42d533の核9ファイルをD1基底freezeとD2freezeの両sha256へ照合し、全件一致を確認した。",
+    "sources":["archive/v12D2-590d1f42d533/python-backend/plaza_backend/selectors.py:1–7,26–32,95–104","archive/v12D2-590d1f42d533/python-backend/plaza_backend/session.py:89–126,554–615","doc/research/eval_v2/freeze_v12.json:files","doc/research/eval_v2/freeze_v12_D2.json:files"],
+    "foot":"凍結v12：selectors・session／D1・D2"
+  },
+  {
+    "id":"O02","section":"旧重み方式","title":"二つの特徴と変更コストが、発話の意味を近似した","kind":"formula",
+    "formula":["c* = argmax_c { Σ_k w_k f_k(c) − λ C_change(c) }","f_shade(c) = 平均_b exp[−(d_b(c)−2.5)²／(2×1.0²)]"],
+    "body":["shade_proximity：最寄り木の中心までの距離。\n2.5mで最大。実日射の計算ではない。","central_openness：中央の最大空虚円の半径rを\n5mで割り、1で上限処理する。","λ=0.1。変更コストは移動量を敷地対角長で正規化。\n候補は先に現在要求・幾何制約を満たす。"],
+    "notes":"全特徴0〜1。木陰近接度は全ベンチについて計算した平均で、移動対象1個の距離だけではない。中央余白は中央領域の0.25m格子上で、敷地境界と物体footprintまでの距離を計算する。単一ベンチの寄与はd=2.5mで1、d=3.5mで約0.607となる（式の説明用計算で実観測ではない）。特徴は2つだけの部分実装。任意の自然言語選好を自由な特徴へ変換する機能ではない。順位はscore、変更コスト、生成順。量の訂正では変更コストを直前の案から測る場合がある。",
+    "sources":["archive/v12D2-590d1f42d533/python-backend/plaza_backend/features.py:46–59,80–97","archive/v12D2-590d1f42d533/python-backend/plaza_backend/planner.py:55–62,272–305,357–364","archive/v12D2-590d1f42d533/python-backend/config/frozen/config_v12_2026-11-26.json:features.definitions,planner.change_cost_weight"],
+    "foot":"凍結v12：features・planner・config"
+  },
+  {
+    "id":"O03","section":"旧重み方式","title":"差分方式：採用だけではなく、有効な根拠が必要","kind":"formula",
+    "formula":["w_new = Π_{‖w‖₂≤1} [ w_old + η(m ⊙ Δf) ]","実例：0 + 0.3 × 0.00538677 = 0.00161603"],
+    "body":["Δfは採用前後の特徴差、η=0.3。\nmは有効・関連する根拠がある特徴だけ1。","極性sとΔfが逆向きなら除外する（sΔf<0）。\n一時的な操作episodeも更新から除外する。","実記録：『木陰が好き』＋木へ近づける編集の採用。\n中央余白も変わったが、その成分の重みは0のまま。"],
+    "notes":"D1のtrial=E1/shade/S_rel/structuredを実例に使用。根拠はshade_proximity,+1,general,active。採用編集のΔf_shade=0.0053867669551698975、Δf_central=0.04999999999999993。木への接近と木陰特徴だけが操作↔特徴対応表で関連するため、shade重みは0.0016160300865509692、centralは0。更新式はηsΔfではない。極性は方向guardへ使い、実際の増分はηmΔf。ノルム上限1を超えた場合にのみL2投影。採用だけを無条件に使うno_separationは別の補助比較である。",
+    "sources":["archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py:29–34,50–67,71–94,120–187","archive/v12D2-590d1f42d533/python-backend/plaza_backend/session.py:762–813","doc/experiments/D/D1-structured-1/trace/trials.jsonl:trial=E1/shade/S_rel/structured,learning_inputs[0],learners.explicit_retained_delta"],
+    "foot":"凍結v12：learners／D1保存trace"
+  },
+  {
+    "id":"O04","section":"旧重み方式","title":"直接方式：明言の極性を固定値に写し、強さは推定しない","kind":"formula",
+    "formula":["w = Π_{‖w‖₂≤1}(αs)　　α=0.3","同じ実記録：差分 0.00161603 ／ 直接 0.3"],
+    "body":["特徴ごとに最新・有効・非0の明言を使う。\n正なら+0.3、負なら−0.3を代入する。","根拠の記録時に更新し、採用差分は使わない。\n撤回後に有効な根拠がなければ0へ戻る。","一般選好・課題方針・成立した配置評価を\n別々の状態として管理する。"],
+    "notes":"explicit_direct_stateは最新の有効な一般選好の極性から、毎回状態を代入する方式。真の好みの強さや重要度の推定ではない。scope_v4では同じ式を一般、課題、成立評価の各根拠集合へ別々に適用する。採用時にも同じ有効根拠集合から作り直すが、Δfは重みの大きさには使わない。D1 E1/shade/S_rel/structuredのweightsはshade=0.3,central=0。関連する編集が採用されたときだけcurrent_edit評価を成立させる入口は、差分・直接で共通。",
+    "sources":["archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py:285–328,353–366,407–441","archive/v12D2-590d1f42d533/python-backend/plaza_backend/session.py:137–154,205–233","doc/experiments/D/D1-structured-1/trace/trials.jsonl:trial=E1/shade/S_rel/structured,learners.explicit_direct_state"],
+    "foot":"凍結v12：learners／D1保存trace"
+  },
+  {
+    "id":"O05","section":"旧重み方式","title":"使う重みは、一般・課題・評価の単純加算ではない","kind":"formula",
+    "formula":["特徴ごとに：課題方針の非0 → 成立評価の非0 → 一般選好","説明例：一般+0.3／課題−0.3／評価+0.3 → 最終−0.3"],
+    "body":["この順に1値を選び、全特徴を組み合わせた後に\nノルム上限へ投影する。","配置評価は、同じepisodeの関連する編集を採用し、\n評価の向きに特徴が動いたときだけ成立する。","課題終了では課題方針と成立評価を失効させ、\n一般選好は残す。"],
+    "notes":"effective_weightsの実装は各特徴についてtaskが有効かつ非0ならそれを使い、そうでなければ同課題の成立評価が非0なら使い、残りは一般選好へフォールバックする。3値の加算ではない。表示した+0.3/−0.3/+0.3は説明用の計算例で、特定実験の観測値ではない。current_edit評価は同じepisode、関連関係、sΔf>1e-12、一時的操作でないことが必要。採用のみでは成立しない。差分は今回成立分、直接は同じ課題で成立済みの評価も扱う。",
+    "sources":["archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py:369–404,445–454","archive/v12D2-590d1f42d533/python-backend/plaza_backend/session.py:119–154,158–202,801–807"],
+    "foot":"凍結v12：effective_weights・課題終了処理"
+  },
+  {
+    "id":"O06","section":"旧重み方式","title":"根拠の記録と、選択へ使う数値は別に保存する","kind":"code",
+    "code":"\"evidence\": [{\n  \"source_span\": \"中央を広く使いたい\",\n  \"scope\": \"task_policy\", \"status\": \"active\"\n}],\n\"learners\": {\"explicit_direct_state\": {\n  \"weights\": {\"central_openness\": 0.0},\n  \"task_weights\": {\"central_openness\": 0.3},\n  \"evaluation_weights\": {\"central_openness\": 0.0}\n}}",
+    "codeCaption":"実保存：D2 Q2/E3/直接のpreference_state抜粋。別の根拠・特徴・監査等を省略。",
+    "body":["内部はPython辞書。committed_scene.jsonへ保存し、\npreference_stateを読み直して復元する。","明示方式の選択器へは、優先選択した数値重みと\n候補特徴を渡す。最終判断はPythonの数式。"],
+    "notes":"実際の保存はpreference_state.evidenceとpreference_state.learnersである。例の原文、scope、statusとcentral重みは保存値。shade_proximity=0.0、他の根拠やID、task_id、監査、dialogue、learning_inputsは画面で省略した。完全な抜粋はold_weights_data.jsonのD2_persist_excerpt。根拠の原文をJSONで保存していることと、それをLLMへJSON文字列で渡すことは別である。履歴LLM比較条件はdialogue_history,current_request,objects,site,candidatesをJSON文字列にして渡すが、推定重みは渡さない。",
+    "sources":["doc/experiments/D/D2-t0/sessions/Q2__E3__explicit_state@explicit_direct_state__t0/committed_scene.json:preference_state.evidence,preference_state.learners.explicit_direct_state","archive/v12D2-590d1f42d533/python-backend/plaza_backend/session.py:32–50,89–117,235–244,641–651","archive/v12D2-590d1f42d533/python-backend/plaza_backend/selectors.py:95–104"],
+    "foot":"D2実保存／凍結v12：session・selectors"
+  },
+  {
+    "id":"O07","section":"旧重み方式","title":"更新があっても、候補を変えるほど大きいとは限らない","kind":"table",
+    "table":{"headers":["重みの方式","c002のscore約","c030のscore約","実選択"],"rows":[["差分","−0.00706","−0.04868","c002"],["直接","−0.00540","+0.10199","c030"]],"widths":[0.22,0.27,0.27,0.24]},
+    "body":["実入力の抜粋：c002はshade特徴0.00555・移動1.5811m、\nc030は0.50494・11.0680m。","同じ候補から、差分は最小移動の側、直接は木陰特徴の高い側を選んだ。\n履歴LLMは2回ともc030だった。"],
+    "notes":"D1 trial=E1/shade/S_rel/structured。差分w_shade=0.0016160300865509692、直接w_shade=0.3、central重みは両方0。候補c002:shade=0.005554498269121153、c030:0.5049420696399896。表示scoreは保存済みの丸めた移動量を使いCchange=moved_m/√(20²+10²)、λ=.1で再計算した説明値であり、新しい実験ではない。実選択IDは保存結果そのもの。数式選択の実呼び出しはselect_by_weights(planner,cands,self.weights(s),\"explicit_state\")。候補入力は内部ではfeatures.values_by_idを持ち、traceではfeaturesへ平坦化して保存されているため、traceのスキーマをそのまま内部関数の形と呼ばない。",
+    "sources":["doc/experiments/D/D1-structured-1/trace/trials.jsonl:trial=E1/shade/S_rel/structured,candidates,selected,learners","archive/v12D2-590d1f42d533/python-backend/plaza_backend/planner.py:55–62,300–301,357–364","archive/v12D2-590d1f42d533/python-backend/plaza_backend/session.py:641–651"],
+    "foot":"D1実trace／scoreは保存値からの説明用再計算"
+  },
+  {
+    "id":"O08","section":"旧重み方式・D1","title":"D1：共通の台本と候補で、保持と選択の効果を比べた","kind":"split",
+    "columns":[
+      {"heading":"構造化入力","body":["未見6配置・120試行。\n特徴・極性・範囲は実験者が指定。","同じ台本・採用・候補集合を\n好みなし／履歴／差分／直接へ渡す。","履歴LLMだけ2反復、他は決定的。\n実履歴0〜8項目、上限30。"]},
+      {"heading":"自然言語入力","body":["対応する10セル×3配置＝30試行。\n台本の文を実LLMが解釈。","解釈は条件間で共通。\n履歴LLMの選択は各1回。","実履歴1〜8項目、上限30。\n自由な利用者役の分岐対話ではない。"]}
+    ],
+    "body":[],
+    "notes":"問いは、正しく意味を与えたときに根拠保持が後続の曖昧要求へ効くか。D1構造化はE1〜E6・120試行、候補の幾何23通り。履歴LLMの2反復は試行内平均で、独立標本へ数えない。自然言語は対応する30入力を使い、解釈96＋選択30呼び出し。どちらも人や自由発話ペルソナの採否評価ではない。評価指標gap=max_c U*(c)−U*(選択)は候補集合内の最良からの差で、U*は同じ特徴と移動コストを使う研究者の数理仮定。",
+    "sources":["doc/experiments/D/D1-structured-1/README.md:冒頭,§1,§5","doc/experiments/D/D1-nl-1/README.md:冒頭,§2","doc/experiments/D/D1-structured-1/meta.json","doc/experiments/D/D1-nl-1/meta.json","doc/presentations/2026-12-08_copy_ready/manuscript_appendix.md:A11,A12"],
+    "foot":"D1構造化・自然言語：計画・保存入力・結果"
+  },
+  {
+    "id":"O09","section":"旧重み方式・D1","title":"D1の直接方式は小さいgapを示したが、成功は条件付き","kind":"table",
+    "table":{"headers":["方式","構造化 n=120","自然言語 n=30"],"rows":[["好みなし","0.1604","0.2133"],["履歴LLM","0.0288","0.0499"],["明示・差分","0.1525","0.1991"],["明示・直接","0.0067","0.0066"]],"widths":[0.36,0.32,0.32]},
+    "body":["gapは候補集合内の最良との差で、小さい方がよい。\nただし評価効用と明示方式が同じ形を使う。","直接対履歴の平均差はS_corrとP3型の影響が大きい。\n人への有効性や履歴LLMへの一般的優位ではない。"],
+    "notes":"保存CSVのgroup=全体を転記。構造化の直接対なし56勝64分0敗、直接対履歴29勝87分4敗（|差|<.01で分）。ただし平均差.022の約6割はshade/S_corrの1台本。S_corrを除くと.009、P3も除くと.007で引き分け幅未満（事後分析）。差分は状態非0の34試行でも選択変更6、gap変更4。自然言語の抽出・範囲・更新値は対応30/30同じ。確認5試行が入り、候補は29/30一致、数式3方式の選択は30/30一致。自然言語化で主に変わったのは履歴LLM。構造化D1費用$2.0686、疎通込み$2.1024。自然言語$0.6913、疎通$0.0437別。すべて台帳推計で請求額ではない。",
+    "sources":["doc/experiments/D/D1-structured-1/report/main_table.csv:group=全体","doc/experiments/D/D1-nl-1/report/main_table.csv:group=全体","doc/experiments/D/D1-structured-1/report/pairs_main.csv","doc/experiments/D/D1-structured-1/README.md:§2–5","doc/experiments/D/D1-structured-1/posthoc/sensitivity.csv","doc/experiments/D/D1-nl-1/README.md:§1–3"],
+    "foot":"D1保存結果／gapは数理的効用の仮定"
+  },
+  {
+    "id":"O10","section":"旧重み方式・D1","title":"『遠ざけたい』と、負のGaussian重みは一致しなかった","kind":"table",
+    "table":{"headers":["P3型30試行","木までの変化m","参考gap"],"rows":[["好みなし","−0.2452","0.1527"],["履歴LLM","+4.0013","0.0162"],["明示・差分","+0.0804","0.1211"],["明示・直接","+1.5887","0.0001"]],"widths":[0.36,0.34,0.30]},
+    "body":["負のshade重みは『2.5mから外れる』を好む。\n『木から遠いほどよい』という意味ではない。","距離では履歴LLMがより遠ざけ、gapとは順位が逆。\n異なる尺度の結果を一本の改善曲線にしない。"],
+    "notes":"D1構造化P3型のみ30試行の保存値。移動量も異なり、なし1.3657m、履歴4.6271m、差分1.3657m、直接1.7860m。距離で優劣を断定するにも、移動負担と本人の意図が必要である。直接の小さいGaussian gapを『遠ざけたい人へ適合』とそのまま読めない。S_evalでも直接が履歴へ負けた4試行は、関連編集の採用に伴い特徴が評価方向へ動かず、評価が成立しなかった配置に集中した。こうした意味の不足が距離証拠方式の問題設定につながるが、版間成績を同一尺度の改善と扱わない。",
+    "sources":["doc/experiments/D/D1-structured-1/report/main_table.csv:group=P3型だけ","doc/experiments/D/D1-structured-1/report/p3_distance.csv","doc/experiments/D/D1-structured-1/README.md:§2–5","archive/v12D2-590d1f42d533/python-backend/plaza_backend/features.py:46–59"],
+    "foot":"D1構造化：P3型の距離とgapを分離"
+  },
+  {
+    "id":"O11","section":"旧重み方式・D2","title":"D2：各方式の提案に応じて、利用者役の対話が分岐した","kind":"bullets",
+    "body":["5ペルソナ×3配置×4条件×1＝60対話。\nペルソナ×配置の15対応ブロック。","LLM利用者役が構造化した配置を見て、採否・訂正を決める。\n後続発話と候補は方式ごとに変わる。","任せる依頼へ59/60到達。各セル1対話。\n履歴LLMの実入力1〜10項目、上限30。","初回の任せ提案の効用改善と、訂正回数を評価。\ngapは各自の候補集合内なので直接順位づけしない。","人の利用者ではなく、画像なし・同系モデル。\n方式差と利用者役の応答の揺れを含む。"],
+    "notes":"D2は自由に話す利用者役との分岐対話を旧版で実施した。現在compress-v2で未実施なことと混同しない。差分Q2/E3が9回の訂正と3回の失敗を経て最大ターンとなり任せ依頼へ未到達。60対話は技術失敗0、finish54、最大ターン6。利用者役意思決定5〜10ターン。634 API、$3.2281は当時の台帳推計。U*は研究者が与えた評価仮定で、ペルソナ本人の満足の真値ではない。集計はreport_v2を使用する。",
+    "sources":["doc/experiments/D/D2-t0/README.md:冒頭,§1,§5","doc/experiments/D/D2-t0/meta.json","doc/experiments/D/D2-t0/report_v2/per_dialog.csv","doc/experiments/D/D2-t0/transcripts.jsonl","doc/experiments/D/D2-t0/record/api_calls.jsonl"],
+    "foot":"D2：60分岐対話／report_v2"
+  },
+  {
+    "id":"O12","section":"旧重み方式・D2","title":"D2では、明示方式の履歴LLMに対する優位は示せない","kind":"table",
+    "table":{"headers":["方式","初回の効用改善","任せた後の訂正","任せ依頼へ到達"],"rows":[["好みなし","0.0511","0.8667","15/15"],["履歴LLM","0.0950","0.5333","15/15"],["明示・差分","0.0822","0.8571","14/15"],["明示・直接","0.0900","0.8667","15/15"]],"widths":[0.24,0.26,0.26,0.24]},
+    "body":["直接対履歴：初回改善は1勝12分2敗、\n訂正回数は0勝13分2敗。","15ブロック中11〜14が引き分け。\n改善を示した対話は少数で、人の満足の証明ではない。"],
+    "notes":"全体の保存CSV値を転記。初回効用改善と任せた後の訂正の平均は任せ依頼へ到達した対話の値。差分は14対話で、直接・履歴は15対話。対比較の差分対履歴も14対応ブロックで、初回1勝11分2敗、訂正0勝11分3敗。直接対なしは初回2勝13分0敗だが、訂正は2勝12分1敗で平均差0。D2は各条件が別の対話へ分岐するため、方式単独の因果効果としない。report_v1のQ6除外対比較の重複6行はreport_v2で整理されたが、この全体の主要値は変わらない。",
+    "sources":["doc/experiments/D/D2-t0/report_v2/d2_table.csv:group=全体","doc/experiments/D/D2-t0/report_v2/d2_pairs.csv:metric=first_amb_improvement,revise_after_amb","doc/experiments/D/D2-t0/report_v2/CHANGES.json","doc/research/D_results_supplement_2026-11-28.md:§3"],
+    "foot":"D2保存結果：効用改善と訂正負担を分離"
+  },
+  {
+    "id":"O13","section":"旧重み方式・D2","title":"自然な依頼の中の希望を、持ち越す状態にしにくかった","kind":"code",
+    "code":"{\n  \"evidence_id\": \"ev001\",\n  \"source_span\": \"幹のすぐそばじゃなくて、少し離して置いてください。\",\n  \"feature_id\": \"shade_proximity\",\n  \"polarity\": -1,\n  \"scope\": \"current_edit\",\n  \"status\": \"expired\"\n}",
+    "codeCaption":"実保存：D2 Q1/E1/直接。ID等を抜粋。ほかの記録フィールドは省略。",
+    "body":["一般選好として記録されたのは60対話で1件だけ。\nその1件も評価仮定と逆の符号だった。","Q1の言及は多くが今回の操作だけのcurrent_edit。\n採用されない、または方向が整合せず失効した。"],
+    "notes":"表示は実保存committed_sceneのpreference_state.evidence[0]からの抜粋。Q1では『木のそばで』『もう少し木のそばがいい』と述べるが、明示更新器はgeneral/task_policy/成立評価として保持しない限り、訂正の繰り返しだけから一般選好を発見しない。履歴LLMは訂正を参照できるが、Q1の3対話では初回案の改善につながらなかった。旧報告の『どの方式も学ばない』を、全方式が訂正履歴を使えないと説明しない。木陰−1のQ1根拠5件の内訳は幹への近すぎ回避4、移動許容の誤読1。一般選好1/60の実記録はQ1/E3/直接の『幹のすぐそばじゃなくて、少し離れて座れるくらいが好きです』。",
+    "sources":["doc/experiments/D/D2-t0/sessions/Q1__E1__explicit_state@explicit_direct_state__t0/committed_scene.json:preference_state.evidence[0]","doc/experiments/D/D2-t0/sessions/Q1__E3__explicit_state@explicit_direct_state__t0/events.jsonl:event_type=evidence_recorded","doc/experiments/D/D2-t0/README.md:§3–4","doc/research/D_results_supplement_2026-11-28.md:§1–2"],
+    "foot":"D2実保存／状態形成の失敗と設計上の保留"
+  },
+  {
+    "id":"O14","section":"旧重み方式","title":"旧方式から残った課題は、表現と状態形成の両方にある","kind":"split",
+    "columns":[
+      {"heading":"成立した範囲","body":["正しい意味ラベルを与えたD1では、\n明言・方針・成立評価が選択へ反映された。","根拠と重みを分け、範囲・撤回・\n課題終了を実装として追跡できる。"]},
+      {"heading":"未解決の範囲","body":["Gaussianの符号だけでは距離の意味を\n表し切れない。差分は小さく効きにくい。","D2では一般選好がほぼ形成されず、\n履歴LLMへの優位を示せなかった。","反復訂正からの好み発見、人の負担、\n課題をまたぐ有効性は未検証。"]}
+    ],
+    "body":[],
+    "notes":"D1の同形効用・固定台本での小さいgapを、一般的な選好学習の完成としない。D2で効いたのは主に課題方針Q2と成立した配置評価Q6で、一般選好の経路はほぼ働かなかった。Q3の例外操作は12/12達成したが、継続的選好の発言がなく、後続への反映は検証できない。Q5の根拠なし12/12は仕様どおり。ここから距離証拠の意味、適用条件、選択器への表現を分ける後の方式へ進むが、データ・指標・選択器が変わるため一本の性能改善の話にしない。",
+    "sources":["doc/experiments/D/D1-structured-1/README.md:§2–5","doc/experiments/D/D2-t0/README.md:§3–5","doc/research/D_results_2026-11-26.md:§2,§5","doc/research/D_results_supplement_2026-11-28.md"],
+    "foot":"旧v12の成立範囲と限界／次の距離証拠方式への問い"
+  }
+]

@@ -1,0 +1,216 @@
+{
+ "spec_version": "diagram-spec-v1",
+ "image": {
+  "width_px": 1680,
+  "height_px": 880,
+  "px_per_m": 80,
+  "margin_px": 40,
+  "view": "orthographic top-down (fixed)",
+  "origin_px": [
+   40,
+   840
+  ],
+  "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+  "axes_in_image": {
+   "+x": "right",
+   "+z": "up"
+  }
+ },
+ "conventions": {
+  "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+  "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+  "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+  "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+  "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+  "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+ },
+ "plaza": {
+  "boundary": [
+   [
+    0,
+    0
+   ],
+   [
+    20.0,
+    0
+   ],
+   [
+    20.0,
+    10.0
+   ],
+   [
+    0,
+    10.0
+   ]
+  ],
+  "width_m": 20.0,
+  "depth_m": 10.0
+ },
+ "legend": {
+  "tree": {
+   "fill": [
+    46,
+    139,
+    58
+   ],
+   "shape": "circle of diameter dims.x",
+   "front_marker": null,
+   "note": "回転対称の記号として描く（向きは描かない）"
+  },
+  "bench": {
+   "fill": [
+    200,
+    120,
+    42
+   ],
+   "shape": "rectangle dims.x × dims.z rotated by yaw",
+   "front_marker": {
+    "color": [
+     31,
+     63,
+     191
+    ],
+    "band_m": 0.16,
+    "where": "ローカル +z 側（前面）の長辺に沿った帯"
+   }
+  },
+  "stall": {
+   "fill": [
+    210,
+    60,
+    60
+   ],
+   "shape": "rectangle dims.x × dims.z rotated by yaw",
+   "front_marker": {
+    "color": [
+     31,
+     63,
+     191
+    ],
+    "band_m": 0.3,
+    "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+   }
+  },
+  "outline": [
+   80,
+   80,
+   80
+  ],
+  "boundary": [
+   0,
+   0,
+   0
+  ],
+  "ground": [
+   233,
+   230,
+   223
+  ],
+  "grid": [
+   214,
+   210,
+   200
+  ]
+ },
+ "types": {
+  "tree": {
+   "display_name": "樹木",
+   "dims_m": {
+    "x": 1.0,
+    "y": 5.0,
+    "z": 1.0
+   }
+  },
+  "bench": {
+   "display_name": "ベンチ",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   }
+  },
+  "stall": {
+   "display_name": "露店",
+   "dims_m": {
+    "x": 2.0,
+    "y": 2.5,
+    "z": 2.0
+   }
+  }
+ },
+ "fixed_anchors": [
+  {
+   "id": "T1",
+   "type": "tree",
+   "x": 10.0,
+   "z": 5.0
+  },
+  {
+   "id": "T2",
+   "type": "tree",
+   "x": 3.0,
+   "z": 2.5
+  }
+ ],
+ "movable_inventory": [
+  {
+   "type": "bench",
+   "count": 3,
+   "interchangeable": true
+  },
+  {
+   "type": "stall",
+   "count": 1,
+   "interchangeable": false,
+   "ids": [
+    "S1"
+   ]
+  }
+ ],
+ "public_axes": [
+  {
+   "id": "plaza_ns_center",
+   "kind": "line_x",
+   "value": 10.0,
+   "label": "広場の南北中心線"
+  },
+  {
+   "id": "plaza_ew_center",
+   "kind": "line_z",
+   "value": 5.0,
+   "label": "広場の東西中心線"
+  },
+  {
+   "id": "T1_ns",
+   "kind": "line_x",
+   "value": 10.0,
+   "label": "T1を通る南北線"
+  },
+  {
+   "id": "T1_ew",
+   "kind": "line_z",
+   "value": 5.0,
+   "label": "T1を通る東西線"
+  },
+  {
+   "id": "T2_ns",
+   "kind": "line_x",
+   "value": 3.0,
+   "label": "T2を通る南北線"
+  },
+  {
+   "id": "T2_ew",
+   "kind": "line_z",
+   "value": 2.5,
+   "label": "T2を通る東西線"
+  }
+ ],
+ "public_points": [
+  {
+   "id": "plaza_center",
+   "x": 10.0,
+   "z": 5.0,
+   "label": "広場中心"
+  }
+ ]
+}

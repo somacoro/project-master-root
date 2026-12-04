@@ -271,3 +271,29 @@
   - 今回の負荷では利益を確認できなかった。
 - **次段階の候補（未実装）。** 履歴の圧縮、条件・例外付き自然言語メモリとの比較。
 
+## 15. 履歴圧縮型の最小検証（2026-12-04 夜、[計画](compress_v1/plan_compress_2026-12-04.md)・[結果](compress_v1/compress_results_2026-12-04.md)）
+- **部品。**
+  - `plaza_backend/nextver/compress.py`（compress-v1。窓の規則・R/C の入力・選択用メモリ compress-mem-v1）
+  - `analysis/nextver_compress.py`（無料の検査・凍結・履歴・選択・費用込みの集計）
+  - `tests/test_nextver_compress.py`（4 件）
+  - 保証の回帰 `tests/test_nextver_guarantee.py`（3 件）
+- **結果。**
+  - F 28/28・R 2/28・C 25/28。状態は直近の窓の欠落を補った。
+  - 入力は F 比 −5.2%で、状態形成込みの総費用の削減は成り立たない（損益分岐 22〜71 回の利用、実際 2 回）。
+
+## 16. 長い複数要求系列での履歴圧縮（2026-12-04 深夜、[第1段階](compress_long_v1/README.md)・[計画](compress_long_v1/plan_long_2026-12-04.md)・[結果](compress_long_v1/compress_long_results_2026-12-04.md)）
+- **部品。**
+  - `plaza_backend/nextver/compress_v2.py`（compress-v2。既知の適用範囲の出力漏れだけを直したメモリ compress-mem-v2。窓・F・R は v1 と同じ）
+  - `analysis/nextver_compress_long.py`（保持検査・入力の分解・累積費用の試算・設計の固定、第2段階の送信の上限 SendGuard・選択の前の検査と固定・集計）
+  - `analysis/nextver_fake_long.py`（構造検査用の偽の解釈器。仮状態だけ）
+  - `tests/test_nextver_compress_v2.py`（6 件）、`tests/test_nextver_compress_long_stage2.py`（5 件）
+- **凍結。**
+  - 設計の固定 nv15cl-design-21e73f10d20b ＋ 追補 -a1-9ab92cb3（運用・集計の修正だけ）
+  - 系列生成の後 nv15seqpost-81f78a51c999
+  - 選択の前 nv15cl-presel-8e8f91e59762
+- **結果**（$1.512／$3）。
+  - 長系列（3 系列・8 時点・2 回）は F 12・R 4・C 10（12 セル）。C と F の差は範囲不明の 1 時点だけで、誤転用の代理は 0。
+  - 短系列の C v2 は 26/28（v1 25/28 は保持）。
+  - 実メモリは 0〜594 トークン。C の実入力は F が 45 手番以上の時点で F 比 35〜39% 少ない。
+  - 総費用の利益は、抽出を共通処理とみなすモデル試算でだけ出る。
+

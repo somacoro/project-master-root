@@ -1,0 +1,153 @@
+[
+  {
+    "id":"S01","section":"全履歴＋状態","title":"v15は、発話の意味を分けて選択LLMを支援する","kind":"flow",
+    "flow":[
+      {"heading":"利用者の発話","text":"操作目標・希望・評価・撤回"},
+      {"heading":"LLM解釈＋検証","text":"数値・原文・対象・範囲を照合"},
+      {"heading":"意味別の台帳","text":"言明itemsと距離evidenceを保持"},
+      {"heading":"今回への適用判定","text":"対象・参照木・課題・要求系列"},
+      {"heading":"候補選択LLM","text":"共通入力＋全履歴＋状態→candidate_id"}
+    ],
+    "aside":["Aは状態欄null、Bは実際に推定した状態。履歴・配置・候補は共通。","区間推定は状態形成に使う。最終候補は数式のargminではなくLLMが選ぶ。"],
+    "body":[],
+    "notes":"v15の中心比較は同じLLM・候補・共通プロンプトで状態欄だけを変えるA/B。LLM追加学習ではない。候補の幾何制約はプランナが検査するが、数値の操作目標は候補生成で保証されず、候補距離で選択LLMが確認する。提示案の実距離もA/B共通に渡す。該当ソースはfreeze_prelim_v1.jsonのSHAと一致を確認した。独立予備はsel-ab-v3＋B0、基底selector.pyのv2表記と取り違えない。",
+    "sources":["python-backend/plaza_backend/nextver/session.py:69-107,137-188","python-backend/plaza_backend/nextver/stated.py:338-405","python-backend/plaza_backend/nextver/selector.py:89-111,155-160","python-backend/plaza_backend/nextver/presentation.py:142-155","doc/research/nextver_v15/freeze_prelim_v1.json:files/prompts"],"foot":"出典：v15凍結コード（stated・session・selector）"
+  },
+  {
+    "id":"S02","section":"全履歴＋状態","title":"内部の台帳と、保存JSONを具体的に分けて見る","kind":"code",
+    "code":"{\n  \"statement_id\": \"ds005\", \"source_kind\": \"preferred_band\",\n  \"value\": {\"type\":\"range\", \"a_m\":3.0, \"b_m\":4.0},\n  \"source_span\": \"普段から、どのベンチでも木の幹から3〜4mくらいが落ち着きます\",\n  \"target_object_id\": \"bench-002\",\n  \"reference_object_id\": \"tree-001\",\n  \"scope\": {\"objects\":\"all_benches\", \"duration\":\"lasting\"},\n  \"task_id\": \"t001\", \"turn\":11\n}",
+    "codeCaption":"実保存：独立予備P1／配置0の台帳。ds005の値・出所を抜粋。最終保存では後の言い直しでsuperseded（他キー省略）。",
+    "body":["内部ではPython辞書。保存時はcommitted_scene.jsonのpreference_stateに台帳全体をJSON化する。","保存全体をそのまま選択LLMへ渡すのではなく、今回に使う情報を別のビューへ構成する。"],
+    "notes":"実ファイルcommitted_scene.jsonの1797行以降。元発話は『普段から、どのベンチでも木の幹から3〜4mくらいが落ち着きます。4.8mだとまだ少し遠いので、もう少し近づけてください。』。言明の原文・数値・対象・参照木・scope・task・turn等を保持する。保存された最終ファイルでは、後続の同範囲の言明ds008によってds005.statusはsupersededになっている（1826行）。この抜粋は値と出所の形式を示し、選択時点のactive状態と最終保存時点を同一視しない。status/superseded_by等の省略キーも原ファイルには残る。保存の外枠は{scene,preference_state:self.pref}。復元はこのJSONからSession.prefを戻す。",
+    "sources":["doc/research/nextver_v15/nv15-prelim-hist-1/sessions/P1__sim-404-0__no_preference__t0/committed_scene.json:1797-1832","python-backend/plaza_backend/session.py:50-54,290-301","python-backend/plaza_backend/nextver/stated.py:124-160"],"foot":"出典：独立予備の実保存JSON／session.save"
+  },
+  {
+    "id":"S03","section":"全履歴＋状態","title":"選択LLMには、文脈ごとの状態をJSON文字列で渡す","kind":"code",
+    "code":"\"preference_state\": {\n  \"stated_by_user\": [{\"id\":\"ds005\", \"range_m\":[3.0,4.0]}],\n  \"estimated_boundaries\": {\n    \"status\": \"upper_side_only\",\n    \"constraints\": \"U < 4.81\",\n    \"boundary_hypotheses_m\": {\n      \"L_range\": null, \"U_range\": [0.0,4.75]\n    }\n  }\n}",
+    "codeCaption":"実送信：独立予備P1／配置0／課題2開始時／B・1回目。preference_stateは保存全体でなく選択用ビュー（他キー省略）。",
+    "body":["Aにも同じ履歴16項目、現在要求、配置、候補、過去の提示案の距離がある。差は状態欄。","U_rangeは境界仮説の不確実性であり、本人の受容区間を示す数値帯ではない。"],
+    "notes":"api_calls.jsonl行7のtransport.request.messages[role=user].contentをJSONとして読んだ実例。入力にはds005の希望3〜4m、過去評価dv001（5.31mに『5.3mだとまだ少し遠いです。』）とdv002（4.81mに『4.8mだとまだ少し遠い』）がある。U<4.81を形成し、L_range:null/U_range:[0,4.75]は格子上の境界仮説の範囲。希望帯を受容帯へ同一視しない。選択入力のpreference_stateは永続JSON内の同名キー（内部状態全体）とは別の派生ビュー。ABSelectorV3.messagesはbuild_user(common,state)をjson.dumpsしてuser messageへ入れる。現行LLMの重みを追加学習しない。",
+    "sources":["doc/research/nextver_v15/nv15-prelim-ab-1/api_calls.jsonl:7:transport.request.messages","python-backend/plaza_backend/nextver/selector.py:89-111","python-backend/plaza_backend/nextver/presentation.py:142-155","python-backend/plaza_backend/nextver/stated.py:374-405"],"foot":"出典：独立予備の実送信本文（api_calls行7）"
+  },
+  {
+    "id":"S04","section":"全履歴＋状態","title":"何を観測したかで、保持と更新の意味を変える","kind":"table",
+    "table":{"headers":["観測","保持・更新","後続への扱い"],"rows":[["今回の操作目標","値・原文・要求系列を記録","同じ要求の共通入力へ"],["範囲付き希望","希望帯と対象・期間を記録","範囲が合えば適用"],["案への距離評価","実距離dと評価語を記録","有効な評価から境界を推定"],["言い直し・撤回・課題終了","superseded／retracted／task_ended","旧値を有効な希望へ戻さない"]],"widths":[0.24,0.38,0.38]},
+    "body":["物体または期間が不明なら保留。相対訂正・採用だけから持続的な好みや受容境界を作らない。"],
+    "notes":"preferred_bandは区間推定を更新しない。acceptance_statementは両端をacceptableの証拠にするが、帯の外が嫌いとは推定しない。同一発話由来の複数記録は同一observation_idとする。操作目標・相対的希望は同じ要求系列・同じ対象だけ。希望・受容等は同要求なら適用、それ以外は物体と期間の両軸が既知で合う必要。参照木相違は不適用、未決は保留。新しい同範囲希望は旧希望を置換。撤回は最新有効言明を撤回し、受容から作った証拠も連動撤回。課題終了ではlasting以外と例外を失効。",
+    "sources":["python-backend/plaza_backend/nextver/stated.py:124-215,239-321,338-405","doc/research/nextver_v15/freeze_prelim_v1.json:files.stated.py"],"foot":"出典：凍結stated.py（記録・更新・適用の規則）"
+  },
+  {
+    "id":"S05","section":"全履歴＋状態","title":"開発診断では、状態追加の適合改善を確認できなかった","kind":"table",
+    "table":{"headers":["開発用の比較","履歴のみA","推定状態B","診断・他条件"],"rows":[["v15開発診断","43/50","33/50","正解状態D：50/50"],["提示方法の比較","42/50","B0：42/50","B1：42/50"]],"widths":[0.31,0.21,0.22,0.26]},
+    "body":["旧v14の24対話から事前に選んだ28機会。区間あり25機会×2反復＝50採点／条件。","同じ元履歴と候補を使う固定比較。提示比較では成否の異なる対が0だった。"],
+    "notes":"E18：各条件全56選択、全168セル、履歴4〜25項目（上限80）。旧履歴を再利用しv15解釈で状態再構成。Aだけ成功11、Bだけ1で、11は6固有事例の反復。Dは評価側真値を入力した診断で、実抽出や学習の成績ではない。E19：同じ28機会・保存状態を再利用、共通sel-ab-v3でA/B0/B1。全条件42/50、各50対で成否差0。B1は派生した境界仮説幅を省略するため完全な同事実言い換えではない。v2の悪化が消えた原因は枠付け・説明配置・実行差を分離しておらず未確定。B1は採用しない。異時点・異提示比較を一本の改善グラフにしない。",
+    "sources":["doc/research/nextver_v15/dev-diag-1/report.json:by_condition,paired_B_vs_A","doc/research/nextver_v15/present-cmp-1/report.json:by_condition,pairs","doc/research/nextver_v15/dev_diag_results_2026-12-03.md:0,1,2","doc/research/nextver_v15/presentation_compare_results_2026-12-03.md:0,1,3,4"],"foot":"出典：E18開発診断／E19提示比較"
+  },
+  {
+    "id":"S06","section":"全履歴＋状態","title":"独立予備は、新しい利用者役と配置で同じ履歴を比べた","kind":"bullets",
+    "body":["LLM利用者役8種類×未見の配置3（seed404）から24対話の元履歴を生成。","各元履歴の2課題で後続の初回委任を評価：48予定機会、47到達、1未到達。","到達した同じ履歴・配置・候補をA/Bへ入力し、それぞれ2回選択する。","区間あり39機会×2反復＝78採点／条件。未到達も失敗0として分母に残す。","選択入力の履歴は4〜25項目（上限80）。A/Bの本文は状態欄以外が一致。"],
+    "notes":"E20。実選択188セル＝47到達×2条件×2反復、技術失敗0。区間定義の到達は38機会で実対76。予定分母78と区別する。元履歴はN(no_preference)経路で生成し固定。A/Bが選択した後に会話を分岐し続ける閉ループ評価ではない。LLM利用者役が自由に発話した生成履歴を使う点は、圧縮実験の事前台本＋規則反応と異なる。人の意図ラベル確認は未実施。同利用者役・配置・反復を独立な人数として数えない。凍結nv15prelim-5aab943637c4、機会表は選択前に固定。",
+    "sources":["doc/research/nextver_v15/prelim_eval_plan_2026-12-03.md","doc/research/nextver_v15/freeze_prelim_v1.json:plan,metrics","doc/research/nextver_v15/nv15-prelim-ab-1/report.json:planned_opportunities,defined,reached,reached_defined","doc/research/nextver_v15/nv15-prelim-hist-1/opportunities.jsonl:snapshot.common.dialogue_history"],"foot":"出典：E20独立予備の計画・保存機会表"
+  },
+  {
+    "id":"S07","section":"全履歴＋状態","title":"独立予備でも、全履歴へ状態を足す利益は示されなかった","kind":"table",
+    "table":{"headers":["指標","A：履歴のみ","B：履歴＋状態"],"rows":[["模擬区間内（予定分母）","50/78","45/78"],["U3の適切転用","10/18","10/18"],["誤転用の行動代理","6/16","6/16"]],"widths":[0.48,0.26,0.26]},
+    "body":["到達した区間定義の76対：同じ71、Bが悪い5、Bが良い0。","対話負担、人の満足、正式な非劣性は、この固定履歴比較では検証していない。"],
+    "notes":"区間外距離平均A0.65m/B1.05m。候補被覆76/76、明示された評価制約違反は両方0。H-p1 U3改善不支持、H-p2 U1/U2の非悪化条件（1/12以内）はA28/30・B25/30で満たさない。誤転用代理6件は同じセルで、理由では双方とも制限された距離を持ち込まず移動量最小を選んだ。その候補が偶然制限帯へ入ったため、内部の誤転用と代理を区別する。取りこぼし代理12/47のうち7はlasting/物体unknown、2は過去操作目標、3は対象限定操作の課題終了。これら代理は人の確認前。",
+    "sources":["doc/research/nextver_v15/nv15-prelim-ab-1/report.json:main_in_interval_over_planned,pairs_B_vs_A,by_group,behaviour_same_proxy","doc/research/nextver_v15/prelim_eval_results_2026-12-03.md:2,3,5"],"foot":"出典：E20独立予備 report.json"
+  },
+  {
+    "id":"S08","section":"全履歴＋状態","title":"保守的な適用方針には、使えた情報を保留する側面がある","kind":"table",
+    "table":{"headers":["Bが悪化した固有機会","記録・方針","Aとの選択の違い"],"rows":[["P1／配置1／課題1（2回）","3〜4mは前の操作目標","Bは持ち越さず、Aは持ち越す"],["P3／配置2／課題2（1回）","3m希望は物体unknown","Bは保留、Aは原文を使う"],["P7／配置2／課題1（2回）","採用2.72mは好みにしない","Bは最小移動、Aは採用距離を使う"]],"widths":[0.32,0.33,0.35]},
+    "body":["計5選択は3固有機会の反復。保留の表示自体の一般的な因果効果を確定した結果ではない。"],
+    "notes":"厳密なopp_idはP1/sim-404-1/task1、P3/sim-404-2/task2、P7/sim-404-2/task1。全てBは状態の区分を参照して最小移動を選択。候補内に模擬区間内候補はあった。H-scope-1（lastingからobjectsを推論）は採用していない。補助診断E21は全4条件22/22、E23の中立負荷+7798入力トークンでも22/22。E22の例示棚卸しは適用1機会でA既に成功、API開始条件なし。E24は絶対受容保証0/94・相対改善0/94。これらは付録で追跡し、圧縮比較への問いの変更を全履歴追加の成功として書かない。",
+    "sources":["doc/research/nextver_v15/prelim_eval_results_2026-12-03.md:3","doc/research/nextver_v15/nv15-prelim-ab-1/analysis.json","doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md:3-5","doc/research/nextver_v15/seqdiag_v2/track2/track2_results_2026-12-04.md:3-4","doc/research/nextver_v15/seqdiag_v2/common/guarantee_v2.json:prelim"],"foot":"出典：独立予備の失敗事例／補助診断"
+  },
+  {
+    "id":"S09","section":"直近履歴＋メモリ","title":"圧縮比較では、短くした履歴の欠落を状態で補えるかを問う","kind":"flow",
+    "flow":[{"heading":"観測済みの発話","text":"実LLMが解釈し、Pythonが検証"},{"heading":"元の保存台帳","text":"原文・数値・範囲・有効性を保持"},{"heading":"直近の窓","text":"現在要求の系列＋直前の完了系列1つ"},{"heading":"選択用メモリ","text":"今回に使える情報だけを構成"},{"heading":"同じ選択LLM","text":"F：全履歴／R：窓／C：窓＋メモリ"}],
+    "aside":["R/Cは状態欄だけが異なる。現在要求・配置・候補・参照木は全条件共通。","窓の切り詰めは撤回ではない。評価用真値・未来の発話は状態形成・選択に入れない。"],"body":[],
+    "notes":"compress-v1/v2は既存v15の意味別台帳とgate-vr-v2を利用し、新しい選好推定は足さない。window_startは要求family_idの開始を基準に、進行中系列を途中で切らず、その直前の完了系列1つを残す。実データでは直近4項目＋窓内提示案1件。現在要求のstructured欄は全条件に共通の別入力。Fは上限80まで全履歴でstate null、Rはwindowed_commonでnull、Cは同じwindowed_commonにメモリ。圧縮ではGHの履歴置換・注記は使わない。",
+    "sources":["python-backend/plaza_backend/nextver/compress.py:30-69,126-143","python-backend/plaza_backend/nextver/compress_v2.py:128-140","doc/research/nextver_v15/compress_long_v1/freeze_long_design_v1.json:window_rule,memory_rule","doc/research/nextver_v15/compress_long_v1/stage2/input_checks.json:summary,points"],"foot":"出典：compress-v1/v2凍結コード・入力検査"
+  },
+  {
+    "id":"S10","section":"直近履歴＋メモリ","title":"Cに送るのは、実際の台帳から構成した小さなメモリ","kind":"code",
+    "code":"{\n \"memory_version\":\"compress-mem-v2\",\n \"preferences\":[{\"id\":\"ds001\", \"range_m\":[2.0,3.0],\n   \"said\":\"普段はどのベンチも、木から2〜3mくらいが落ち着きます\",\n   \"turn\":4,\n   \"scope\":{\"objects\":\"all_benches\",\"duration\":\"lasting\"}}],\n \"evaluation_constraints\":null,\n \"restrictions\":[], \"uncertain\":[]\n}",
+    "codeCaption":"実送信：長系列L1・E1／C。状態欄の抜粋。about・reading_guide等のキーと一部の下位キーを省略。",
+    "body":["直近4項目に残っていないturn4の希望を、id・原文・数値・範囲とともに提示。","評価があれば境界制約と実距離・適用範囲を提示する。L_range／U_range自体は送らない。"],
+    "notes":"L1|E1の実送信api_calls行5。現在要求は『こっちのベンチも、いい感じに配置してください。』、target bench-002。元の希望はbench-001への発話だがall_benches/lastingなので適用する。Cの入力にはturn17〜20の4項目だけあり、Fは20項目。Cは2.79mを選び、Rは3.53m、模擬区間[1.5,3.5]。評価の実例L1|E3ではevaluation_constraints.constraints='L <= 4.09、4.09 <= U'、evaluationsにdv001/実距離4.09/turn54/task t003/general/範囲回答dq001を示す。v1で落ちていた既知のscope/task/turnをv2で出す。新しい範囲の一般化ではない。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/api_calls.jsonl:5:transport.request.messages","doc/research/nextver_v15/compress_long_v1/stage2/opportunities.jsonl:1:snapshot.stated_items","python-backend/plaza_backend/nextver/compress_v2.py:54-125"],"foot":"出典：L1・E1の実送信JSON／compress-mem-v2"
+  },
+  {
+    "id":"S11","section":"直近履歴＋メモリ","title":"メモリへの非掲載と、選択器の全入力からの除外を区別する","kind":"table",
+    "table":{"headers":["実記録の例","監査用の台帳","Cのメモリ"],"rows":[["過去の操作目標","要求・数値・原文を保持","後続の希望にはしない"],["展示中だけ5〜6m（L3・E1）","status：task_ended","null"],["いつも1〜1.5mを撤回（L3・E2）","status：retracted","null"],["木から3mが落ち着く（L3・E3）","対象・期間：unknown","uncertainに保持"]],"widths":[0.43,0.31,0.26]},
+    "body":["現在要求と直近履歴は別入力として残る。真値・未来の発話は状態形成にも選択にも入力しない。"],
+    "notes":"長系列opportunities行6〜8の実記録。L3E1はthis_taskの5〜6m希望が課題終了、L3E2はlastingの1〜1.5m希望を撤回、L3E3は3m希望をuncertainへ。操作目標は同じ要求内ならcurrent_request共通欄へ入り、直近履歴にも発話が残り得るため、メモリへ入れないことをC全入力からの除外と説明しない。restrictionsは利用者の制限の出所turnが窓内に見える場合だけ入る。本長系列8時点でrestrictions_visibleは全て0なので、非空実観測例を作らない。未確定の情報と確定した希望は別欄に示す。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/stage2/opportunities.jsonl:6-8:snapshot.stated_items","doc/research/nextver_v15/compress_long_v1/stage2/input_checks.json:points.memory_rec","python-backend/plaza_backend/nextver/compress_v2.py:87-125","python-backend/plaza_backend/nextver/stated.py:239-321"],"foot":"出典：L3の保存台帳とCの実入力"
+  },
+  {
+    "id":"S12","section":"直近履歴＋メモリ","title":"短系列は、事前の対話例を同じ時点から3条件へ入力した","kind":"bullets",
+    "body":["人工8系列・16固有時点。台本の発話と規則の反応を、実LLMが解釈して状態を作る。","同じ元履歴の各時点から、同じ配置・候補・現在要求をF/R/Cへ入力する。","2反復で全32選択／条件。そのうち模擬区間あり14時点×2＝28を距離採点。","Fは7〜25履歴項目、R/Cは4項目＋窓内の提示案1件。上限80でFの切詰めはない。","v2は旧F/Rの選択を再利用。Cは入力が変わった28セルを新規取得し、不変4セルだけ再利用。"],
+    "notes":"E25はcompress-v1、seed707の8配置、全96選択。自由に話すLLM利用者役との分岐対話ではなく、あらかじめ用意した対話例の固定比較。採否や後続の配置は元履歴のまま固定。評価区間は設計者が台本の意図から決め、人の満足の真値ではない。2反復を独立の利用者・系列と数えない。E26は同じ保存状態を再解釈せずv2メモリへ構成し直す。F/Rの送信本文と生成設定の一致を確認して再利用。C新規28＋Q3O2/Q8O1の不変旧C4セル。F補助14回の再取得も事前固定。",
+    "sources":["doc/research/nextver_v15/compress_v1/plan_compress_2026-12-04.md","doc/research/nextver_v15/compress_v1/nv15-compress-hist-1/opportunities.jsonl","doc/research/nextver_v15/compress_long_v1/stage2/short_input_checks.json","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:2-3"],"foot":"出典：E25短系列計画／E26再利用検査"
+  },
+  {
+    "id":"S13","section":"直近履歴＋メモリ","title":"短系列では、Cが直近履歴の適合低下を回復した","kind":"table",
+    "table":{"headers":["条件","模擬区間内","取得の扱い"],"rows":[["F：全履歴","28/28","旧結果を再利用"],["R：直近のみ","2/28","旧結果を再利用"],["C v1（参考）","25/28","旧版の結果を保持"],["C v2","26/28","新規28＋不変の旧4セル"]],"widths":[0.34,0.24,0.42]},
+    "body":["v2のC対R：改善24・悪化0。Fとの差2セルは範囲不明の1時点×2反復。","v1から成功へ変わったのはQ7・O1の1回目だけ。異時点取得の比較である。"],
+    "notes":"短C v2は26/28、旧C v1は25/28として残す。Q7O1 r0は2.57m区間外から4.97m区間内へ。v2で既知の評価scopeが出力されるようになったが、異時点の取得でscopeだけの一般的因果効果を確定しない。F補助14回は14/14で旧候補・成否と一致。同時に全条件を取り直した比較ではない。Q8O2の2反復はunknown範囲を未確定として使わない方針による差。C v2の区間外距離平均0.33m、F0、R3.13m。代理誤転用F0/R4/C0だがR4は偶然例外帯へ入った最小移動で内部誤利用と同じでない。",
+    "sources":["doc/research/nextver_v15/compress_v1/nv15-compress-sel-1/report.json:main,pairs,per_opportunity","doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-short-1/report_short_v2.json:main_C_v2_with_reused_F_R","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:3"],"foot":"出典：短系列v1/v2の保存選択・集計"
+  },
+  {
+    "id":"S14","section":"直近履歴＋メモリ","title":"長系列では、要求切替・撤回・例外を含む3系列を固定した","kind":"table",
+    "table":{"headers":["条件","長系列の設定"],"rows":[["元履歴","人工3系列、8固有時点（区間あり6）"],["全選択／距離採点","2反復で16選択／条件、6×2＝12採点"],["履歴と窓","F：20〜70項目、R/C：4項目＋提示案1件"],["取得","全48選択を同時期に新規取得"]],"widths":[0.3,0.7]},
+    "body":["同じ元履歴・候補を比較し、選択後の対話は分岐させない。必要発話は全時点でFに残る。","真値は台本から定義した模擬区間。人の有効性・自然な対話の訂正負担の評価ではない。"],
+    "notes":"E27。seed808の配置5/17/19、L1/L2/L3。実LLM解釈73発話、送信74（タイムアウト1回再試行）。F手番は20,44,70／29,67／31,45,66。上限80以内で必要な発話が残ることをinput_checksで確認。R/Cは状態欄以外一致、未来発話/真値漏れ0、撤回/失効値再出現0、構成欠落0。元履歴は台本＋規則反応＋実LLM解釈、no_preference数理選択で履歴化したため数値要求5件は満たされず訂正後却下。すべての条件がこの同じ履歴を見る。解釈しやすい人工台本で実状態が仮状態と一致した可能性も限界。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/plan_long_2026-12-04.md","doc/research/nextver_v15/compress_long_v1/stage2/input_checks.json:summary,points","doc/research/nextver_v15/compress_long_v1/stage2/freeze_preselect_v1.json","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:2,8"],"foot":"出典：E27長系列計画・入力検査"
+  },
+  {
+    "id":"S15","section":"直近履歴＋メモリ","title":"長系列もCはRを回復したが、全履歴Fを上回らない","kind":"table",
+    "table":{"headers":["条件","模擬区間内","区間外距離の平均"],"rows":[["F：全履歴","12/12","0.00m"],["R：直近のみ","4/12","0.26m"],["C：直近＋メモリ","10/12","0.01m"]],"widths":[0.4,0.25,0.35]},
+    "body":["C対Rの改善6セル＝3固有時点×2反復。悪化0。","C対Fの悪化2セル＝範囲不明の1固有時点×2反復。統計的同等性は主張しない。"],
+    "notes":"全48選択新規。適切転用4時点のC/Fは8/8、区間定義のある制限・失効L2E1もC/F2/2。Rが成功したL1E3/L2E2は移動量最小が偶然区間に入った。代理誤転用は制限帯14セルで全条件0、無証拠4セルの0.5m超移動も0。反復間の候補不一致0。候補被覆12/12。長系列のC-F差16.7ポイントは探索上5ポイントの目安を超えるが、正式な検定・非劣性基準ではない。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/report.json:main,pairs,per_opportunity","doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/selections.jsonl","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:3"],"foot":"出典：E27長系列report.json"
+  },
+  {
+    "id":"S16","section":"直近履歴＋メモリ","title":"残った差は、範囲不明の希望を保留した1時点","kind":"table",
+    "table":{"headers":["L3・E3","選んだ距離","模擬区間[2.5,3.5]"],"rows":[["F：全履歴","2.94m（2反復とも）","区間内"],["R・C","3.54m（2反復とも）","上端から0.04m外"]],"widths":[0.3,0.36,0.34]},
+    "body":["「木から3mくらいが落ち着く」は、希望として記録したが、対象・期間が不明。","Cはuncertainに情報を残し、今回に使わず最小移動を選んだ。Fは原文から使った。","0.04m外が2/12＝16.7ポイント差になる。境界や許容差を後から変更していない。"],
+    "notes":"opportunities行8 snapshot.stated_items ds006はpreferred_band/point3m、scope.objects/duration unknown、status active、turn50、about bench001。C preference_state.uncertainには意味・原文・値・範囲が残る。よって記録欠落でもメモリ構成欠落でもない。操作目標としての3m記録ds007等とは別。Fは2.94mを選択、R/Cは3.54m。範囲不明を一般へ昇格させない設計の得失。短Q8O2にも同型差。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/stage2/opportunities.jsonl:8:snapshot.stated_items","doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/selections.jsonl:L3|E3","doc/research/nextver_v15/compress_long_v1/stage2/input_checks.json:points[L3|E3]"],"foot":"出典：L3・E3の実状態・候補選択"
+  },
+  {
+    "id":"S17","section":"直近履歴＋メモリ","title":"入力合計は29.0%減ったが、大幅削減の全てが状態の利益ではない","kind":"table",
+    "table":{"headers":["長系列8時点×2反復","入力prompt_tokens合計","F比"],"rows":[["F","93,698","基準"],["R","60,758","35.2%減"],["C","66,564","29.0%減"]],"widths":[0.42,0.34,0.24]},
+    "body":["Cで30%以上減った4/8時点：Rも成功2、メモリnull1、C失敗1。","CがRを回復した3時点でも8.2%・25.9%・13.7%は減った。両立不能という意味ではない。"],
+    "notes":"合計の比であり、時点別削減率の単純平均ではない。C−Rの実測メモリ増分はメモリあり6時点428〜594tokens、null2。30%以上時点はL1E3 35.8、L2E2 37.5、L3E2null34.7、L3E3失敗38.8。CがRを回復したのはL1E1 8.2、L1E2 25.9、L2E1 13.7。訂正した表現は『30%以上の入力削減と、CによるRの適合回復は、同じ時点では観測されなかった』。短v1の入力削減5.2%を短v2の測定値として書かない。raw selectionsからtokens合計を再計算し一致を確認。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/report.json:inputs_by_point,eval_point_api","doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/selections.jsonl:prompt_tokens","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:4"],"foot":"出典：実APIのprompt_tokens（長系列）"
+  },
+  {
+    "id":"S18","section":"直近履歴＋メモリ","title":"評価時点の選択費用は、設定単価の台帳推計で27.9%減","kind":"table",
+    "table":{"headers":["長系列16セル／条件","選択費用","遅延の平均"],"rows":[["F","$0.1959","2.52秒"],["R","$0.1295","2.29秒"],["C","$0.1413（27.9%減）","2.53秒"]],"widths":[0.4,0.36,0.24]},
+    "body":["実測した入出力トークン×保存した設定単価。請求実績ではなく、キャッシュ割引も反映しない。","解釈・状態形成の費用は別。選択入力の削減だけで、運用全体の費用利益とは言わない。"],
+    "notes":"raw選択記録の合計はF0.195926/R0.129476/C0.141268USD、C-F比27.897%。入力93698/60758/66564、出力853/796/814。48回すべてgpt-6.2-sol応答、技術失敗・再試行0。cached_tokens合計F46825/R30355/C40730は記録のみで、2回目反復・共通前置きを含む。運用キャッシュ率や請求割引の検証ではない。実解釈は74送信で0.659146USD（成功73、タイムアウト1の最悪値予約0.0299含む）。短v1は入力5.2%・選択台帳費用4.9%減の別条件。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/report.json:eval_point_api,interpretation_actual","doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/selections.jsonl:cost_usd,latency_ms","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:5"],"foot":"出典：実測使用量×設定単価の台帳推計"
+  },
+  {
+    "id":"S19","section":"直近履歴＋メモリ","title":"状態形成を含む利益は、費用配分とキャッシュ前提に依存する","kind":"table",
+    "table":{"headers":["全提案経路のモデル試算","3系列の累積純額／系列"],"rows":[["解釈を共通処理とする（配分0）","+$0.050〜0.051"],["状態用の追加部分を配分","−$0.017〜−0.021"],["観測した解釈費用を全額負担","−$0.16〜−0.19"]],"widths":[0.61,0.39]},
+    "body":["評価時点以外は、各系列22提案の推定入力で累積するモデル。閉ループ総費用の実測ではない。","表はキャッシュ割引なし。未確認の90%割引シナリオでは、共通処理の場合も負になる。"],
+    "notes":"実解釈費用0.659146USDを発話番号へ対応付け、各提案時点までの選択削減から状態形成配分を引く。反復を利用回数に数えない。表の正確値L1: +0.0508/-0.0179/-0.1625、L2:+0.0499/-0.0173/-0.1567、L3:+0.0512/-0.0213/-0.1881。厳密な上下限ではなく配分感度のシナリオ。候補2件以上のみの保守基準では9〜11選択で共通+0.0162〜0.0245、追加配分負、全額負。50%割引仮定で共通+0.0144〜0.0180、90%で共通-0.008〜-0.014。実請求・運用キャッシュは未確認。旧損益分岐22〜71回は評価時点2回のみ利用と数えたため撤回し流用しない。今回の研究実行費1.511558USDを運用総費用へ混ぜない。",
+    "sources":["doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/report.json:costs_prefix_model_estimate","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:5","python-backend/analysis/nextver_compress_long.py:prefix_costs","doc/research/nextver_v15/compress_v1/compress_results_2026-12-04.md:補足訂正②"],"foot":"出典：全系列の配分モデル試算（実測総費用とは別）"
+  },
+  {
+    "id":"S20","section":"直近履歴＋メモリ","title":"支持されたのは、切り詰めた文脈での判断回復とその限界","kind":"split",
+    "columns":[
+      {"heading":"確認できた範囲","body":["明示情報の意味・範囲・有効性を台帳で管理する。","同じ元履歴を短くした条件で、状態が失われた情報を補う。","短C26/28、長C10/12。範囲不明の保留差も残る。"]},
+      {"heading":"支持されない／未検証","body":["全履歴へ状態を足す適合改善、全履歴を上回る品質。","構造化形式自体の優位、同入力予算の直近履歴との比較。","自由対話の訂正負担、人の満足、一般的な総費用利益。"]}
+    ],
+    "body":[],
+    "notes":"全履歴A/Bと圧縮C/Rは別の問いであり、圧縮の回復で独立予備の負の結果を相殺しない。人の実験は中止とも準備完了とも決めていない。修論の中心を、数値学習の優位、適用条件を管理する記憶、編集支援システムの開発評価のどこに置くか相談する。未見系列・同事実の自然言語メモリ・同入力予算R・範囲不明の確認方策・閉ループ・人の意図ラベル・費用実績は未検証。旧重みと距離数理の負の結果/H3不支持も研究全体として保持する。",
+    "sources":["doc/research/nextver_v15/prelim_eval_results_2026-12-03.md:5-6","doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md:6,8","doc/research/nextver_v15/compress_v1/compress_results_2026-12-04.md:6-7"],"foot":"出典：v15独立予備／圧縮結果の判断・限界"
+  }
+]

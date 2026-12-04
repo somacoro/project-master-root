@@ -1,0 +1,97 @@
+// 改修前後の従来表示の比較用（一時プロジェクトの複製にだけ置く PlayMode テスト。本体の Assets には入れない）。
+// Plaza.Visuals を参照しないので、改修前の複製でも同じコードで動く。出力先は環境変数 PLAZA_VISUAL_OUT、名前の接頭辞は PLAZA_VISUAL_TAG。
+// 1) 従来表示の状態（カメラ・ライト・描画設定・有効な Renderer とマテリアル・Collider・ルート・Collect の JSON）を JSON で書く
+// 2) 同じ配置・同じ視点（俯瞰・斜め）のカメラ画像（UI なし）と、bench-001 を選択した画像を書く
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Plaza.Tests
+{
+    public class PlazaVisualBaselineCapture
+    {
+        static string F(float v) => v.ToString("F4", System.Globalization.CultureInfo.InvariantCulture);
+        static string V(Vector3 v) => $"({F(v.x)},{F(v.y)},{F(v.z)})";
+        static string C(Color c) => $"({F(c.r)},{F(c.g)},{F(c.b)},{F(c.a)})";
+        static string PathOf(Transform t) { var p = new List<string>(); for (var c = t; c != null; c = c.parent) p.Insert(0, c.name); return string.Join("/", p); }
+
+        static void Shot(Camera cam, string dir, string name, int w = 1600, int h = 900)
+        {
+            var rt = new RenderTexture(w, h, 24);
+            var prev = cam.targetTexture;
+            cam.targetTexture = rt;
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            cam.targetTexture = prev;
+            RenderTexture.active = null;
+            File.WriteAllBytes(Path.Combine(dir, name + ".png"), tex.EncodeToPNG());
+            UnityEngine.Object.Destroy(rt);
+            UnityEngine.Object.Destroy(tex);
+        }
+
+        static string Dump()
+        {
+            var sb = new StringBuilder();
+            foreach (var cam in UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None).OrderBy(c => PathOf(c.transform)))
+                sb.Append($"camera {PathOf(cam.transform)} enabled={cam.enabled} pos={V(cam.transform.position)} rot={V(cam.transform.eulerAngles)} ortho={cam.orthographic} size={F(cam.orthographicSize)} fov={F(cam.fieldOfView)} near={F(cam.nearClipPlane)} far={F(cam.farClipPlane)} clear={cam.clearFlags} bg={C(cam.backgroundColor)} mask={cam.cullingMask}\n");
+            foreach (var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).OrderBy(x => PathOf(x.transform)))
+                sb.Append($"light {PathOf(l.transform)} enabled={l.enabled} type={l.type} rot={V(l.transform.eulerAngles)} color={C(l.color)} intensity={F(l.intensity)} shadows={l.shadows} strength={F(l.shadowStrength)}\n");
+            sb.Append($"render ambientMode={RenderSettings.ambientMode} ambient={C(RenderSettings.ambientLight)} fog={RenderSettings.fog} pipeline={(GraphicsSettings.currentRenderPipeline != null ? GraphicsSettings.currentRenderPipeline.name : "builtin")} shadowDistance={F(QualitySettings.shadowDistance)}\n");
+            foreach (var r in UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None).Where(r => r.enabled && r.gameObject.activeInHierarchy).OrderBy(r => PathOf(r.transform)))
+            {
+                var m = r.sharedMaterial;
+                sb.Append($"renderer {PathOf(r.transform)} cast={r.shadowCastingMode} receive={r.receiveShadows} mat={(m != null ? m.name : "null")} shader={(m != null && m.shader != null ? m.shader.name : "null")} color={(m != null ? C(m.color) : "-")} wpos={V(r.transform.position)} wscale={V(r.transform.lossyScale)}\n");
+            }
+            foreach (var c in UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsSortMode.None).OrderBy(c => PathOf(c.transform)))
+                sb.Append($"collider {PathOf(c.transform)} {c.GetType().Name} enabled={c.enabled} trigger={c.isTrigger} center={V(c.bounds.center)} size={V(c.bounds.size)}\n");
+            foreach (var po in UnityEngine.Object.FindObjectsByType<PlazaObject>(FindObjectsSortMode.None).OrderBy(p => p.objectId, StringComparer.Ordinal))
+                sb.Append($"object {po.objectId} {po.typeId} pos={V(po.transform.position)} rot={V(po.transform.eulerAngles)} scale={V(po.transform.localScale)} dims={V(po.dimensionsM)}\n");
+            sb.Append("collect " + JsonUtility.ToJson(PlazaSceneIO.Collect()) + "\n");
+            foreach (var go in SceneManager.GetActiveScene().GetRootGameObjects().OrderBy(g => g.name))
+                sb.Append($"root {go.name} children={go.transform.childCount}\n");
+            foreach (var po in UnityEngine.Object.FindObjectsByType<PlazaObject>(FindObjectsSortMode.None).OrderBy(p => p.objectId, StringComparer.Ordinal))
+                foreach (Transform ch in po.transform) sb.Append($"child {po.objectId}/{ch.name}\n");
+            return sb.ToString();
+        }
+
+        [UnityTest]
+        public IEnumerator CaptureClassic()
+        {
+            var dir = Environment.GetEnvironmentVariable("PLAZA_VISUAL_OUT");
+            var tag = Environment.GetEnvironmentVariable("PLAZA_VISUAL_TAG") ?? "run";
+            Assert.IsFalse(string.IsNullOrEmpty(dir), "PLAZA_VISUAL_OUT が必要");
+            Directory.CreateDirectory(dir);
+            yield return SceneManager.LoadSceneAsync("PlazaMVP");
+            yield return null;
+            yield return null;
+            var app = UnityEngine.Object.FindFirstObjectByType<PlazaApp>();
+            var cam = app.viewCamera;
+            app.view.SetMode(PlazaViewController.ViewMode.TopDown);
+            yield return null;
+            File.WriteAllText(Path.Combine(dir, tag + "_classic_state_topdown.txt"), Dump());
+            Shot(cam, dir, tag + "_classic_topdown");
+            app.view.SetMode(PlazaViewController.ViewMode.Oblique);
+            yield return null;
+            File.WriteAllText(Path.Combine(dir, tag + "_classic_state_oblique.txt"), Dump());
+            Shot(cam, dir, tag + "_classic_oblique");
+            app.Select("bench-001");
+            Shot(cam, dir, tag + "_classic_oblique_selected");
+            app.view.SetMode(PlazaViewController.ViewMode.TopDown);
+            yield return null;
+            Shot(cam, dir, tag + "_classic_topdown_selected");
+            app.Select(null);
+            yield return null;
+        }
+    }
+}

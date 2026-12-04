@@ -1,0 +1,802 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>助教相談：PowerPoint貼付原稿</title><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:"Hiragino Kaku Gothic ProN","Hiragino Kaku Gothic Pro","Hiragino Sans",sans-serif;font-weight:300;line-height:1.8}nav{position:fixed;left:0;top:0;bottom:0;width:280px;overflow:auto;padding:20px;border-right:1px solid #ccc}nav h2{font-size:16px}nav a{display:block;color:#222;font-size:13px;margin:8px 0;text-decoration:none}main{max-width:1100px;margin-left:300px;padding:24px}h1{font-size:25px;font-weight:400}h2{font-size:22px;font-weight:400}article{margin:36px 0 64px;scroll-margin-top:16px}.intro{border:1px solid #aaa;padding:18px}section{border:1px solid #ccc;margin:12px 0}header{padding:8px 14px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:12px;align-items:center}header strong{font-weight:400}button{border:1px solid #777;background:#fff;padding:5px 15px;font:inherit;cursor:pointer}.copy{padding:14px 18px}pre{font:inherit;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.origin{font-size:12px;color:#555}.tip{font-size:14px}#status{position:fixed;bottom:15px;right:20px;border:1px solid #444;background:#fff;padding:8px 15px;display:none}@media(max-width:850px){nav{position:static;width:auto;max-height:240px;border-bottom:1px solid #aaa}main{margin:0;padding:16px}}@media print{nav,button,.intro,#status,.origin{display:none}main{margin:0}article{break-before:page}section{break-inside:avoid}}
+</style><nav><strong>助教相談用・詳細原稿</strong><p class="tip">全72枚。すべてを順に発表する必要はありません。</p><h2>本編</h2><a href="#M01">M01 研究目的</a><a href="#M02">M02 共通の編集処理</a><a href="#M03">M03 四系統の一覧</a><a href="#M04">M04 旧重み方式：何を好みとして残すか</a><a href="#M05">M05 旧重み方式：更新と適用</a><a href="#M06">M06 旧重み方式：候補を選ぶ数式</a><a href="#M07">M07 D1：整理済みの根拠を与えた比較</a><a href="#M08">M08 D2：利用者役が自由に話す対話</a><a href="#M09">M09 距離区間方式：証拠と保持状態</a><a href="#M10">M10 距離区間方式：実際の保存</a><a href="#M11">M11 距離区間方式：候補選択</a><a href="#M12">M12 数理評価：構造化された証拠での成立</a><a href="#M13">M13 v14：実LLM・ペルソナ対話</a><a href="#M14">M14 意味別の保持</a><a href="#M15">M15 実保存例と選択入力</a><a href="#M16">M16 状態追加の比較</a><a href="#M17">M17 ゲートと追加診断</a><a href="#M18">M18 圧縮方式の入力</a><a href="#M19">M19 選択用メモリ</a><a href="#M20">M20 圧縮の品質結果</a><a href="#M21">M21 残った差</a><a href="#M22">M22 入力削減</a><a href="#M23">M23 選択費用と総費用</a><a href="#M24">M24 到達点と独自性</a><a href="#M25">M25 助教への相談</a><h2>関連研究</h2><a href="#R01">R01 CIPHER：手法</a><a href="#R02">R02 CIPHER：評価と本研究との関係</a><a href="#R03">R03 SPHERE：手法</a><a href="#R04">R04 SPHERE：評価と本研究との関係</a><a href="#R05">R05 Before You Say It：手法</a><a href="#R06">R06 Before You Say It：評価と本研究との関係</a><a href="#R07">R07 Cooperative Design Optimization：手法</a><a href="#R08">R08 Cooperative Design Optimization：評価と本研究との関係</a><a href="#R09">R09 Comparative Language Feedback：言語を改善方向として使う</a><a href="#R10">R10 Comparative Language Feedback：本研究と何が重なるか</a><a href="#R11">R11 BenchPreS：記憶した好みを使うか、抑えるか</a><a href="#R12">R12 BenchPreS：適用と抑制を同時に評価する</a><a href="#R13">R13 PrefEval：会話中の好みを後の応答に反映する</a><a href="#R14">R14 LongMemEval：保存・検索・読み取りを分ける</a><a href="#R15">R15 HumanLM：利用者役の自然さと忠実性を分ける</a><a href="#R16">R16 Coactive Learning：修正差分から重みを学ぶ基礎</a><a href="#R17">R17 Learning Rewards from Linguistic Feedback：言語から特徴別の好みを推定する基礎</a><h2>付録</h2><a href="#A01">A01 学習方式の共通記録比較（重み更新）</a><a href="#A02">A02 net_delta（案A）と既存方式の比較</a><a href="#A03">A03 初期 B 比較（後続の曖昧要求、模擬）</a><a href="#A04">A04 初期 B の実LLM 比較（構造化トラック）</a><a href="#A05">A05 初期 B の実LLM 比較（自然言語トラック）</a><a href="#A06">A06 初期ペルソナ 45 対話（3 条件の分岐対話）</a><a href="#A07">A07 状態形成・訂正整合の再分析と固定シナリオ F1〜F16</a><a href="#A08">A08 抽出診断 A</a><a href="#A09">A09 抽出・範囲の改善 v3／v4（開発・合成・未見の発話）</a><a href="#A10">A10 開発対話 C（scope-v3、4 条件）</a><a href="#A11">A11 v12 D1 構造化入力トラック</a><a href="#A12">A12 v12 D1 自然言語トラック</a><a href="#A13">A13 v12 D2 ペルソナ分岐対話</a><a href="#A14">A14 距離証拠 v1 の数理評価（未見 seed 202）</a><a href="#A15">A15 独立 seed 505 と感度分析</a><a href="#A16">A16 v14 C2／C3 ペルソナ分岐対話（N・S・H・M）</a><a href="#A17">A17 v14 の失敗診断と、意味を分けた保持の再採点</a><a href="#A18">A18 v15 開発診断（同じ選択 LLM で状態の有無、A／B／D）</a><a href="#A19">A19 状態の提示だけを変える比較（A／B0／B1）</a><a href="#A20">A20 独立予備評価（新しい利用者役・未見の配置、A／B）</a><a href="#A21">A21 ゲート＋限定履歴制御の 4 条件系列診断</a><a href="#A22">A22 トラック1：観測された例示情報の整理</a><a href="#A23">A23 トラック2：短版／中立な負荷版（A・GH）</a><a href="#A24">A24 保証付き介入の解析診断（絶対保証と A に対する相対改善）</a><a href="#A25">A25 履歴圧縮型の最小検証（短系列、compress-v1）</a><a href="#A26">A26 短系列の compress-v2 再確認と F の時期差の確認</a><a href="#A27">A27 長い複数要求系列での履歴圧縮（第 2 段階、F／R／C）</a><a href="#A28">A28 入力の分解と全提案経路の累積収支（モデル試算）</a><a href="#A29">A29 技術確認と人手確認</a><a href="#A30">A30 記号と分母の辞書</a></nav>
+<main><h1>PowerPointへそのまま貼る原稿</h1><div class="intro">タイトル→タイトル欄、本文・保存例・数式→画面上の別テキスト枠、条件・出典→下部、発表者ノート→ノートへ貼ります。各欄の「コピー」を使ってください。数式入力用LaTeXは通常の本文欄ではなく、PowerPointの数式欄へ入力します。表示が変換されない場合は「数式」のUnicode版を使えます。<br>白背景・黒文字、ヒラギノ角ゴシックW3。見出し28〜32pt、本文20〜24ptを目安とし、詰まるページは分けてください。<br>手順・推奨順は同じフォルダのREADME.mdとslide_index.mdを参照。原稿内に実験結果と説明例を区別してあります。</div><article id="M01"><h2>M01 研究目的</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M01-0">コピー</button></header><div id="copy-M01-0" class="copy"><pre>通常の指示・訂正から、次の配置に使える好みを学べるか</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M01-1">コピー</button></header><div id="copy-M01-1" class="copy"><pre>・対象：自然言語でベンチ等を動かす、Unityの都市広場編集システム。
+・目的：以前の指示・訂正を記録し、後続の曖昧な配置依頼を改善する。
+・同時に、今回だけの指定・対象限定・例外を、別の場面へ誤って持ち込まない。
+・現在は、ベンチと木の水平中心距離1種類を中心に検証している。
+・相談：何を修論の中心に据え、どの比較を残すべきか。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M01-2">コピー</button></header><div id="copy-M01-2" class="copy"><pre>研究の到達点と限界を相談する詳細資料。最新の圧縮方式だけを成果として扱わない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M01-3">コピー</button></header><div id="copy-M01-3" class="copy"><pre>研究目的は、履歴LLMに勝つことだけではなく、通常の指示・訂正から好みを保持・更新し、後続の配置へ使えるかを調べることです。利用者の主観的満足、人の長期選好の識別は、現時点の結果から実証していません。
+四つの方式は設計段階であり、同じデータ上で一括比較した四条件ではありません。
+出典：doc/14_current_status_2026-12-02.md、CLAUDE.md（現状確認用）。</pre></div></section></article>
+<article id="M02"><h2>M02 共通の編集処理</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M02-0">コピー</button></header><div id="copy-M02-0" class="copy"><pre>言葉を読む処理、好みを保持する処理、候補を選ぶ処理を分ける</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M02-1">コピー</button></header><div id="copy-M02-1" class="copy"><pre>・解釈：利用者の言葉から、動かす物体・操作・好みへの言及等を取り出す。
+・候補生成：プログラムが、移動できる具体的な配置候補を作る。
+・保持：根拠のある好みを、対象・課題・期間とともに外部状態へ記録する。
+・候補選択：旧方式は数式、v15以降はLLMが候補IDを選ぶ。
+・採用：利用者が選んだ配置を確定し、方式に応じて証拠・状態を更新する。</pre></div></section><section><header><strong>処理の流れ</strong><button data-copy="copy-M02-2">コピー</button></header><div id="copy-M02-2" class="copy"><pre>利用者の発話 → 解釈 → 配置候補の生成 → 数式またはLLMの選択 → 提示・採用
+　　　　　　　　　　　↘ 証拠・選好状態の保持 ↗</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M02-3">コピー</button></header><div id="copy-M02-3" class="copy"><pre>LLM本体を再訓練する方式ではない。数値の指示を候補生成だけで保証しない版もある。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M02-4">コピー</button></header><div id="copy-M02-4" class="copy"><pre>配置候補の幾何条件と、利用者の希望距離への適合は別です。v15では候補の距離を選択LLMが確認する必要があります。
+Session.saveはsceneとpreference_stateをcommitted_scene.jsonへ保存します。監査過程はevents.jsonl等に残ります。内部状態、保存ファイル、選択器へ送る入力を区別して説明します。
+出典：python-backend/plaza_backend/session.py のSession.save、nextver/selector.py。</pre></div></section></article>
+<article id="M03"><h2>M03 四系統の一覧</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M03-0">コピー</button></header><div id="copy-M03-0" class="copy"><pre>変えたのは、好みの表現と、その使い方である</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M03-1">コピー</button></header><div id="copy-M03-1" class="copy"><pre>・旧重み：特徴をどれだけ重視するかを数値化し、数式で候補を選ぶ。
+・距離区間：距離評価から受容境界の制約を作り、数式で候補を選ぶ。
+・全履歴＋状態：意味別に整理した記録を、全履歴と一緒にLLMへ渡す。
+・直近＋状態：短い履歴に、過去から形成した状態の選択用メモリを足す。
+・方式ごとに評価データ・指標が異なる。成績を一本の改善曲線にはしない。</pre></div></section><section><header><strong>比較表</strong><button data-copy="copy-M03-2">コピー</button></header><div id="copy-M03-2" class="copy"><pre>方式	保存・保持するもの	最終候補選択
+旧重み	根拠・範囲・特徴の重み	数式
+距離区間	評価距離・範囲・境界制約	数式
+全履歴＋状態	意味別の言明・評価の推定状態	LLM
+直近＋状態	同じ保存状態から作る選択用メモリ	LLM</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M03-3">コピー</button></header><div id="copy-M03-3" class="copy"><pre>代表的な4系統・設計段階。同一条件での四方式一括比較ではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M03-4">コピー</button></header><div id="copy-M03-4" class="copy"><pre>表の「重み」はLLM本体のパラメータではありません。③④の記録は数値・範囲・原文を含む構造化データですが、選択LLMへはJSON文字列等として送ります。
+出典：旧凍結learners.py／planner.py、distance_pref.py、nextver/stated.py／selector.py／compress_v2.py。</pre></div></section></article>
+<article id="M04"><h2>M04 旧重み方式：何を好みとして残すか</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M04-0">コピー</button></header><div id="copy-M04-0" class="copy"><pre>旧方式：好みを「評価特徴の重み」として保持する</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M04-1">コピー</button></header><div id="copy-M04-1" class="copy"><pre>・発話から、特徴・正負の向き・適用範囲を取り出す。
+・使った特徴は「木陰への近さ」と「中央の開け具合」の2種類。
+・根拠の原文・範囲・有効性と、特徴ごとの数値の重みを別々に保持する。
+・一般選好、課題方針、今回の配置評価を分けて管理する。
+・重みはLLM本体のパラメータではなく、配置を評価する係数である。</pre></div></section><section><header><strong>保存例</strong><button data-copy="copy-M04-2">コピー</button></header><div id="copy-M04-2" class="copy"><pre>実記録の抜粋：D1・E1/shade/S_rel
+evidence_id: ev001
+source_span: 木陰が好き
+feature_id: shade_proximity
+polarity: 1 / scope: general / status: active
+直接方式のweights: {shade_proximity: 0.3, central_openness: 0.0}</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M04-3">コピー</button></header><div id="copy-M04-3" class="copy"><pre>保存例はD1構造化入力。特徴・向き・範囲は実験者が付与したラベル。
+出典：v12凍結コード、D1保存trace（2026-11-26）</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M04-4">コピー</button></header><div id="copy-M04-4" class="copy"><pre>旧方式では、通常の自然言語はLLM解釈器が特徴・極性・範囲へ構造化します。ただし、画面の保存例は実験者が意図ラベルを与えたD1構造化トラックから抜粋しており、自動抽出精度の例ではありません。
+根拠の辞書と、各学習器のweights・task_weights・evaluation_weightsを持ちます。セッションではpreference_stateと確定シーンをcommitted_scene.jsonへ保存し、更新過程をevents.jsonlへ記録します。保存情報の全項目を最終選択器へそのまま渡すわけではありません。
+例の出典：doc/experiments/D/D1-structured-1/trace/trials.jsonl のtrial=E1/shade/S_rel/structured、evidence[0]、learners.explicit_direct_state.weights。ev001以外の監査・ID等は省略しました。
+実装：archive/v12D2-590d1f42d533/python-backend/plaza_backend/session.py のSession.save、learners.py のExplicitDirectState。</pre></div></section></article>
+<article id="M05"><h2>M05 旧重み方式：更新と適用</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M05-0">コピー</button></header><div id="copy-M05-0" class="copy"><pre>差分から更新する方式と、極性を直接反映する方式</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M05-1">コピー</button></header><div id="copy-M05-1" class="copy"><pre>・差分方式：明示的な根拠があり、関連する編集が採用されたときに更新する。
+・根拠と逆向きの変化、一時的な編集などを更新対象から除く。
+・直接方式：最新の有効な根拠の正負へ、固定係数α＝0.3を割り当てる。
+・直接方式は、利用者の「好みの強さ」を推定する方式ではない。
+・候補選択には、特徴ごとに課題方針→成立した配置評価→一般選好の順で、有効な非ゼロの重みを使う。</pre></div></section><section><header><strong>数式</strong><button data-copy="copy-M05-2">コピー</button></header><div id="copy-M05-2" class="copy"><pre>差分方式：wₜ₊₁ ＝ Π_B［wₜ ＋ η（mₜ ⊙ Δfₜ）］
+直接方式：w ＝ Π_B（αs）
+
+Δf：採用編集による特徴量の変化　m：根拠・方向を満たす更新マスク
+η：学習率　s：最新の有効な根拠の極性　Π_B：ノルム上限への射影</pre></div></section><section><header><strong>数式入力用LaTeX</strong><button data-copy="copy-M05-3">コピー</button></header><div id="copy-M05-3" class="copy"><pre>w_{t+1}=\Pi_B\left(w_t+\eta\left(m_t\odot\Delta f_t\right)\right)
+w=\Pi_B(\alpha s)</pre></div></section><section><header><strong>計算例</strong><button data-copy="copy-M05-4">コピー</button></header><div id="copy-M05-4" class="copy"><pre>D1の実記録：木陰のΔf＝0.00538677、η＝0.3、m＝1
+差分方式：0 → 0.00161603
+同じ根拠の直接方式：0.3</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M05-5">コピー</button></header><div id="copy-M05-5" class="copy"><pre>一般選好の更新例。各層の重みは単純加算せず、特徴ごとの優先選択で適用。
+出典：v12D2 learners.py、D1保存trace</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M05-6">コピー</button></header><div id="copy-M05-6" class="copy"><pre>差分方式のmには、有効な根拠、編集関係との対応、方向の整合による除外が反映されます。採用のみを好みの証拠にする方式ではありません。
+直接方式のsは各特徴の最新の有効な根拠の極性で、繰り返し発言するたびに0.3を加算するものではありません。各層は同じ構成を用い、課題方針や成立評価を別に保持します。
+v12D2のeffective_weightsは、特徴ごとに、有効な課題方針の非ゼロ重みを優先し、それがなければ同じ課題で成立した配置評価、さらに一般選好を使い、最後にノルム制限します。
+画面の計算値はM04と同じD1 trialのlearners.explicit_retained_delta.last_auditから抜粋し、表示桁を丸めました。他特徴・課題層・評価層は省略しています。
+実装：archive/v12D2-590d1f42d533/python-backend/plaza_backend/learners.py のBaseLearner.update、ExplicitRetainedDelta.mask、ExplicitDirectState、effective_weights。配置評価は関連する編集の採用と方向の整合で成立します。</pre></div></section></article>
+<article id="M06"><h2>M06 旧重み方式：候補を選ぶ数式</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M06-0">コピー</button></header><div id="copy-M06-0" class="copy"><pre>重み付きの好みと変更コストで候補を選ぶ</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M06-1">コピー</button></header><div id="copy-M06-1" class="copy"><pre>・プログラムが、指示と幾何条件に対応した配置候補を生成する。
+・各候補の特徴値と変更コストを計算し、得点が最大の候補を選ぶ。
+・木陰特徴は木から約2.5mで大きくなる固定の山形で、重みを変えても頂点は動かない。
+・負の木陰重みは「2.5m付近を避ける」であり、「木から遠いほどよい」と一致しない。
+・解釈にはLLMを使っても、この条件の最終候補選択は数式で行う。</pre></div></section><section><header><strong>数式</strong><button data-copy="copy-M06-2">コピー</button></header><div id="copy-M06-2" class="copy"><pre>c* ＝ argmax_c ［Σₖ wₖ fₖ(c) − λ C_change(c)］
+
+c：候補　fₖ：特徴値　wₖ：適用する重み
+C_change：広場の対角長で正規化した変更量　λ：変更コストの係数</pre></div></section><section><header><strong>数式入力用LaTeX</strong><button data-copy="copy-M06-3">コピー</button></header><div id="copy-M06-3" class="copy"><pre>c^*=\arg\max_{c\in\mathcal C}\left[\sum_k w_k f_k(c)-\lambda C_{\mathrm{change}}(c)\right]</pre></div></section><section><header><strong>計算例</strong><button data-copy="copy-M06-4">コピー</button></header><div id="copy-M06-4" class="copy"><pre>説明用の例：木陰の重み0.3、特徴値0.8、他の重み0
+λ×変更コスト＝0.02なら、得点＝0.3×0.8−0.02＝0.22</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M06-5">コピー</button></header><div id="copy-M06-5" class="copy"><pre>計算例は説明用で、実験結果ではない。
+出典：v12D2 planner.py、selectors.py／旧方式の失敗診断</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M06-6">コピー</button></header><div id="copy-M06-6" class="copy"><pre>実装：archive/v12D2-590d1f42d533/python-backend/plaza_backend/planner.py のutility、Planner.rank、候補生成時のchange_cost。selectors.py のselect_by_weightsがこの順位で選びます。同点は変更コストと生成順等で決まります。
+特徴の重みを保持することで、過去全文を最終選択時に読まない構成にできます。ただし、その構成だけから総費用利益を実証したとは言えません。
+距離の好みをどこまで表せるかは、重み更新とは別に特徴関数の表現力に依存します。D1のP3型では、Gaussianに基づくgapと、木から遠ざかる実距離の順位が異なりました。
+出典：doc/thesis_draft/ch2_prior_method.md §2.3、doc/experiments/D/D1-structured-1/README.md §4。</pre></div></section></article>
+<article id="M07"><h2>M07 D1：整理済みの根拠を与えた比較</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M07-0">コピー</button></header><div id="copy-M07-0" class="copy"><pre>D1：直接方式は数理的な評価で良かったが、条件への依存がある</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M07-1">コピー</button></header><div id="copy-M07-1" class="copy"><pre>・問い：意図・範囲を正しく与えたとき、保持状態は後続の候補選択に役立つか。
+・同じ配置候補から、好みなし・履歴LLM・差分方式・直接方式が選ぶ。
+・平均gap（小さいほどよい）：なし0.160／履歴0.029／差分0.153／直接0.007。
+・直接対履歴は29勝・87分・4敗。差分方式は直接方式と分けて評価する。
+・評価効用は同じ特徴モデルで、差は特定台本と距離表現の不一致に影響される。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M07-2">コピー</button></header><div id="copy-M07-2" class="copy"><pre>構造化台本120試行・未見6配置・共通候補。履歴LLMのみ2反復、他は決定的。
+gap＝候補集合内の最大評価効用−選択した候補の評価効用。
+出典：D1構造化結果（2026-11-26）</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M07-3">コピー</button></header><div id="copy-M07-3" class="copy"><pre>D1構造化は発話解釈の誤りを含まないモデル内の検証です。gpt-6.2-solを呼ぶのは履歴による候補選択だけで、240呼び出し、失敗0でした。
+勝敗は事前の定義に従い絶対差0.01未満を引き分けとし、履歴の2回は試行内で平均しました。240を独立な実験数とは数えていません。候補の幾何は23通りで、120の独立した幾何問題でもありません。
+直接方式の平均差0.022の約6割はS_corrという一つの台本に由来します。この台本で履歴LLMは訂正後の採用距離を参照しており、その解釈にも合理性があります。P3型では「遠いほどよい」とGaussian評価が一致しません。S_corrとP3を除く事後分析は平均差0.007でした。これは事後の感度分析で、元の判定や結果を置き換えるものではありません。
+対応するD1自然言語トラック30試行では、gapはなし0.213・履歴0.050・差分0.199・直接0.007、抽出・範囲は台本と30/30一致しました。限られた台本との一致であり、自由発話全般の抽出精度ではありません。
+出典：doc/experiments/D/D1-structured-1/README.md、doc/experiments/D/D1-nl-1/README.md。主比較の元数値・事後分析をそれぞれ区別して参照します。</pre></div></section></article>
+<article id="M08"><h2>M08 D2：利用者役が自由に話す対話</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M08-0">コピー</button></header><div id="copy-M08-0" class="copy"><pre>D2：自由な利用者役との対話では、履歴LLMへの優位を示せなかった</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M08-1">コピー</button></header><div id="copy-M08-1" class="copy"><pre>・LLM利用者役が提案に応じて採否・訂正を決め、方式ごとに対話が分岐する。
+・直接対履歴の初回改善：1勝・12分・2敗。訂正負担：0勝・13分・2敗。
+・一般選好として記録された根拠は60対話で1件で、評価上の仮定とは逆の向きだった。
+・明示方式30対話のうち20対話は、根拠の抽出・保持など状態形成の段階で止まった。
+・訂正の繰り返しだけから持続選好を発見する機構は、実装していなかった。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M08-2">コピー</button></header><div id="copy-M08-2" class="copy"><pre>5ペルソナ×3未見配置×4条件×1＝60対話、対比較15ブロック。委任到達59/60。
+利用者役は座標等のテキストを観察。人・Unity画像による評価ではない。
+出典：D2結果・状態形成の診断（2026-11-26〜12-02）</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M08-3">コピー</button></header><div id="copy-M08-3" class="copy"><pre>D2は、現在の圧縮診断のような共通の固定履歴ではなく、提案によって利用者役の発話や候補集合も変わる分岐対話です。対話ごとに候補集合が異なるため、各自のgapを方式間で直接比較せず、事前定義した初回委任の改善などをペルソナ×配置のブロックで比べます。
+4条件は、好みなし、履歴LLM、差分、直接です。解釈器・利用者役・履歴選択器は同系のgpt-6.2-solで、各条件各ブロック1対話です。人手で確認した評価上の効用仮定も、利用者役本人の満足の真値ではありません。
+一般選好1/60と状態形成20/30は分母が異なります。後者は差分・直接の30対話の診断で、20の内訳は、関連する選好発言なし6、操作・訂正のみ8、抽出誤り4、失効2でした。残りは候補に改善余地なし5、選択不変1、反映3、未到達1です。
+例外の達成と、学んだ一般選好を保ちながら例外の誤転用を抑える利益も分けます。一般選好が形成されなければ、誤転用がないだけでその両立を実証できません。
+出典：doc/experiments/D/D2-t0/README.md、report_v2、doc/research/D_results_supplement_2026-11-28.md、doc/thesis_draft/ch2_prior_method.md §2.4。</pre></div></section></article>
+<article id="M09"><h2>M09 距離区間方式：証拠と保持状態</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M09-0">コピー</button></header><div id="copy-M09-0" class="copy"><pre>距離区間方式：受容できる距離の境界に制約を加える</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M09-1">コピー</button></header><div id="copy-M09-1" class="copy"><pre>・ベンチと特定の木の水平中心距離dについて、未知の受容区間［L, U］を仮定する。
+・LLMは評価語・対象・範囲等を抽出し、距離は提示配置からプログラムが計算する。
+・距離・評価・根拠・対象・参照木・要求系列・範囲・有効性を記録する。
+・L_rangeとU_rangeは境界の取り得る範囲で、受容帯そのものではない。
+・無言の採用や単なる移動指示を、受容証拠へ変換しない。</pre></div></section><section><header><strong>数式</strong><button data-copy="copy-M09-2">コピー</button></header><div id="copy-M09-2" class="copy"><pre>近すぎる＠d → L &gt; d　　遠すぎる＠d → U &lt; d
+受容できる＠d → L ≤ d ≤ U
+
+説明例：1mは近すぎる、3mは受容、5mは遠すぎる
+→ 1 &lt; L ≤ 3 ≤ U &lt; 5（1〜5mすべてが受容できるとは言えない）</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M09-3">コピー</button></header><div id="copy-M09-3" class="copy"><pre>1・3・5mは説明用の数値例。実際の保存例は次ページ。
+出典：distance_pref.py、C2保存イベント</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M09-4">コピー</button></header><div id="copy-M09-4" class="copy"><pre>受容区間という仮定の下で、観測から分かることだけを制約として保持します。保存例は範囲unknownなので、それだけで別ベンチや後の課題に一般化しません。
+実保存例：doc/research/distance_v1/dist-C2-t0/sessions/R5__sim-303-0__distance_S__t0/events.jsonl のevent_type=distance_evidence_added、evidence_id=dv001。 evaluated_proposal_id=p-ce3762830e、scene_revision=0。画面では他のID・監査情報を省略しました。
+distance_pref.new_stateはevidence・events・families・questions等を持つ辞書を作り、pref[distance]として保持します。Session.saveはpreference_stateと確定配置をJSONで保存します。
+同じ制約を繰り返しても境界は変わりません。撤回した証拠は無効化し、有効な証拠から推定を再構成できます。これは外部状態の管理に関する性質で、利用者の真の好みや後続LLMの行動を保証するものではありません。
+実装：python-backend/plaza_backend/distance_pref.py のnew_state、add_evaluation、derive、retract。初期v13とv14では系列処理等が違うため、各実験の凍結を参照します。</pre></div></section></article>
+<article id="M10"><h2>M10 距離区間方式：実際の保存</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M10-0">コピー</button></header><div id="copy-M10-0" class="copy"><pre>評価距離を、対象・参照木・範囲と結び付けて記録する</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M10-1">コピー</button></header><div id="copy-M10-1" class="copy"><pre>・評価の種類は言葉から解釈し、距離は提示した配置からプログラムで計算する。
+・どのベンチ・どの木・どの要求への評価かを、証拠IDに結び付ける。
+・保存例は範囲unknown。別のベンチや次の課題へ自動で一般化しない。
+・撤回した証拠は無効化し、適用できる有効証拠から推定を再構成する。</pre></div></section><section><header><strong>保存例</strong><button data-copy="copy-M10-2">コピー</button></header><div id="copy-M10-2" class="copy"><pre>実記録の抜粋：dv001 / source_span: まだ木に近い
+distance_m: 1.8424 / feedback_kind: too_close
+target_object_id: bench-001 / reference_object_id: tree-001
+request_family_id: rf001 / task_id: t001
+scope.kind: unknown / status: active</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M10-3">コピー</button></header><div id="copy-M10-3" class="copy"><pre>実記録：v14 C2のR5/sim-303-0/distance_S。前ページの1・3・5mの説明例とは別。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M10-4">コピー</button></header><div id="copy-M10-4" class="copy"><pre>受容区間という仮定の下で、観測から分かることだけを制約として保持します。保存例は範囲unknownなので、それだけで別ベンチや後の課題に一般化しません。
+実保存例：doc/research/distance_v1/dist-C2-t0/sessions/R5__sim-303-0__distance_S__t0/events.jsonl のevent_type=distance_evidence_added、evidence_id=dv001。 evaluated_proposal_id=p-ce3762830e、scene_revision=0。画面では他のID・監査情報を省略しました。
+distance_pref.new_stateはevidence・events・families・questions等を持つ辞書を作り、pref[distance]として保持します。Session.saveはpreference_stateと確定配置をJSONで保存します。
+同じ制約を繰り返しても境界は変わりません。撤回した証拠は無効化し、有効な証拠から推定を再構成できます。これは外部状態の管理に関する性質で、利用者の真の好みや後続LLMの行動を保証するものではありません。
+実装：python-backend/plaza_backend/distance_pref.py のnew_state、add_evaluation、derive、retract。初期v13とv14では系列処理等が違うため、各実験の凍結を参照します。</pre></div></section></article>
+<article id="M11"><h2>M11 距離区間方式：候補選択</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M11-0">コピー</button></header><div id="copy-M11-0" class="copy"><pre>整合する区間仮説と変更量から、数式で候補を選ぶ</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M11-1">コピー</button></header><div id="copy-M11-1" class="copy"><pre>・有効な証拠と整合する、格子上の区間仮説（L, U）を残す。
+・境界が証拠で区切られた側は、仮説ごとの区間外距離の平均を使う。
+・片側の評価しかなく境界が区切られない場合は、確実な違反だけを罰する。
+・情報のない側の項は使わず、証拠なし・矛盾のときは個人化の寄与を0にする。
+・区間コストと変更コストの合計が最小の候補を選ぶ。</pre></div></section><section><header><strong>数式</strong><button data-copy="copy-M11-2">コピー</button></header><div id="copy-M11-2" class="copy"><pre>1仮説の区間外距離：v(d; L, U) ＝ max(L−d, 0) ＋ max(d−U, 0)
+候補選択：c* ＝ argmin_c［α P_E(d(c)) ＋ λ C_change(c)］
+
+P_E：証拠に応じた区間外距離のコスト（距離スケールで正規化）
+α：距離コストの係数　λ：変更コストの係数</pre></div></section><section><header><strong>数式入力用LaTeX</strong><button data-copy="copy-M11-3">コピー</button></header><div id="copy-M11-3" class="copy"><pre>v(d;L,U)=\max(L-d,0)+\max(d-U,0)
+c^*=\arg\min_{c\in\mathcal C}\left[\alpha P_E(d(c))+\lambda C_{\mathrm{change}}(c)\right]</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M11-4">コピー</button></header><div id="copy-M11-4" class="copy"><pre>仮説の均等平均は計算上の設定で、学習した確率分布ではない。
+出典：distance_pref.py derive/cost、session.pyの距離選択</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M11-5">コピー</button></header><div id="copy-M11-5" class="copy"><pre>costは近い側と遠い側を別々に計算します。平均を使う近い側の項はmean(max(L−d,0))、遠い側はmean(max(d−U,0))です。確実違反のみの場合は、近い側でmax(min L−d,0)、遠い側でmax(d−max U,0)とし、未観測側は0にします。合計をcost_scale_mで正規化します。
+例えば「4mは遠すぎる」という証拠しかなければU&lt;4ですが、近い側Lは不明です。3.5mが必ず受容されるという保証はありません。証拠のない境界を距離領域の上限・下限から好みとして作らないため、場合分けしています。
+証拠なしや矛盾は距離コスト0として扱いますが、記録自体を消したり矛盾を解決済みにしたりはしません。最終選択は残る変更コスト等に従います。
+実装：python-backend/plaza_backend/distance_pref.py derive/cost、session.py のdistance_S等の選択処理。距離は指定した参照木との水平中心距離です。数値指示への対応や候補生成の条件は版によるため、後のv15の選択入力と同一視しません。</pre></div></section></article>
+<article id="M12"><h2>M12 数理評価：構造化された証拠での成立</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M12-0">コピー</button></header><div id="copy-M12-0" class="copy"><pre>数理評価：距離推定と範囲の区別は働いたが、系列管理の差は出なかった</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M12-1">コピー</button></header><div id="copy-M12-1" class="copy"><pre>・プログラムの模擬利用者が、距離評価と適用範囲を正しく与える。
+・H1：固定区間より、個人の証拠から推定した方が受容率が高い。
+・H2：範囲を区別しない方式に対し、不適切な転用を抑える場面で改善する。
+・H3：要求系列を区別しない方式との差は0で、性能への寄与は支持されなかった。
+・言語解釈の誤りや、人・LLM利用者役の行動は、この評価に含まれない。</pre></div></section><section><header><strong>結果表</strong><button data-copy="copy-M12-2">コピー</button></header><div id="copy-M12-2" class="copy"><pre>受容率の差                         seed 202     seed 505
+H1：提案 − 固定区間                  ＋0.394      ＋0.592
+H2a：提案 − 範囲なし（転用不適切）     ＋0.254      ＋0.212
+H2b：提案 − 範囲なし（転用適切）        0            0
+H3：提案 − 系列区別なし                 0            0</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M12-3">コピー</button></header><div id="copy-M12-3" class="copy"><pre>各seed：20配置×10模擬利用者設定×11系列条件＝2,200基本系列。APIなし。
+seed 202の採点機会：H1 1,400、H2a 1,400、H2b 1,200、H3 続き50系列。
+出典：distance_v1数理評価・感度分析（2026-11-28〜12-01）</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M12-4">コピー</button></header><div id="copy-M12-4" class="copy"><pre>ここでの10利用者は数値で定義した模擬設定で、人の参加者ではありません。2,200は基本系列数で、独立した人や配置の数ではありません。同じ生成規則でseedと版を変えた確認であり、全く別の自然利用データへの再現とは扱いません。
+seed 202の受容率差はH1 +0.394、H2a +0.254、H2b 0、H3 0。交差（二元）の感度分析区間はH1 0.22〜0.57、H2a 0.19〜0.33です。seed 505ではH1 +0.592（交差区間0.46〜0.72）、H2a +0.212（0.16〜0.28）、H2b/H3は0です。
+H3の続きが必要だった系列はseed 202で50、505で76でした。不要な系列を失敗や成功に数えていません。
+H2は元の区間と0.5m以上離れた区間を用意するストレス条件を含むため、差の大きさを日常利用へ一般化しません。範囲を言わない場合は保留が増え、範囲を無視して転用する方式との品質上のトレードオフがあります。固定区間の適合度にもseedによる差があります。
+出典：doc/research/distance_v1/README.md §3〜§7.4、sim-unseen-1/report/report.json、sim-unseen-1/report_sensitivity_v1/、sim-indep505-v11/。この実験のFは固定区間、Rは系列区別なしであり、後の圧縮比較の全履歴F・直近Rとは別の記号です。</pre></div></section></article>
+<article id="M13"><h2>M13 v14：実LLM・ペルソナ対話</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M13-0">コピー</button></header><div id="copy-M13-0" class="copy"><pre>v14：数式選択は、利用者役が述べる情報を十分に使えなかった</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M13-1">コピー</button></header><div id="copy-M13-1" class="copy"><pre>・LLM利用者役との分岐対話で、後続の最初の委任提案を距離区間で採点した。
+・区間内選択：N 8/66、S 10/66、H 49/66、M 33/66。
+・Sの改善はNに対して＋2で、事前の暫定基準＋7に届かなかった。
+・数値の希望範囲や操作目標を区間証拠にせず、評価も片側に偏っていた。
+・Sは数式、H/MはLLMが選ぶため、状態追加だけの効果は切り分けられない。</pre></div></section><section><header><strong>比較条件</strong><button data-copy="copy-M13-2">コピー</button></header><div id="copy-M13-2" class="copy"><pre>N：好み利用なし・数式選択
+S：距離証拠と適用範囲を使う・数式選択
+H：対話履歴を使う・LLM選択
+M：文脈付きメモリを使う・LLM選択</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M13-3">コピー</button></header><div id="copy-M13-3" class="copy"><pre>6ペルソナ×3配置×4条件×2試行＝144対話。距離採点33機会×2／条件。
+同じ設定の2反復。方式ごとに対話と候補が分岐。未到達等は主指標で0。
+出典：C2/C3結果（2026-12-03）</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M13-4">コピー</button></header><div id="copy-M13-4" class="copy"><pre>人の評価ではなく、LLM利用者役の分岐対話です。各試行72対話、合計144対話で技術的な最終失敗・未実行は0でした。課題は各条件36×2ですが、距離の区間が定義された採点機会は33×2＝66です。反復を独立した利用者とは扱いません。
+合算の区間内はN8、S10、H49、M33。訂正数／課題はN3.72、S3.68、H1.50、M1.56です。S対Nの＋2は暫定基準＋7未達であり、統計的な棄却を意味しません。
+Hは利用者が述べた数値範囲や過去の操作目標を後続判断に使えます。Sは受容証拠を厳格に限定するため、その情報が状態に入りません。範囲不明の目標の持ち越しが評価区間に偶然合う条件もあり、Hの成功を一般的に正しい転用と同一視しません。
+Hの旧プロンプトには木陰特徴の2.5m付近という説明があり、評価区間と重なる条件への事前の傾きを与えた可能性があります。この寄与は当該記録だけから分離できません。
+この結果を受け、v15では意味別に情報を保持し、同じ候補選択LLMへ同じ観測を渡した上で、状態欄の有無を比べる設計へ進みました。方式変更の必要性の説明であり、v15で改善したという証拠ではありません。
+出典：doc/research/distance_v1/c2c3_results_2026-12-03.md §2〜§6。数理評価のS/F/P/Rと、ここでのN/S/H/M、後のF/R/Cは、それぞれ条件の定義が違います。</pre></div></section></article>
+<article id="M14"><h2>M14 意味別の保持</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M14-0">コピー</button></header><div id="copy-M14-0" class="copy"><pre>同じ「3m」でも、操作目標と持続的な好みは違う</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M14-1">コピー</button></header><div id="copy-M14-1" class="copy"><pre>・操作目標：「このベンチを3mに」→ 同じ要求の候補選択で使う。
+・希望帯：「普段はどのベンチも2〜4mがよい」→ 合う対象・期間に使う。
+・受容言明：「2〜4mなら受け入れられる」→ 明言と境界制約の証拠にする。
+・相対訂正：「もう少し近づけて」→ 同じ要求内の操作へ使う。
+・こだわりなし：「距離は気にしない」→ 情報がない状態とは区別する。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M14-2">コピー</button></header><div id="copy-M14-2" class="copy"><pre>発話例は説明用。希望帯・操作目標・通常の採用を、受容境界の証拠へ一律に変換しない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M14-3">コピー</button></header><div id="copy-M14-3" class="copy"><pre>v15は五つの意味を分けて保存します。preferred_bandはそのまま距離区間推定には入りません。acceptance_statementと明示的な提示距離の評価が境界制約へ接続します。
+操作目標・相対訂正は同じ要求系列のcurrent_requestで扱います。保存することと後続へ使うことは別です。
+出典：python-backend/plaza_backend/nextver/stated.py のUSAGE、record、current_request_info、selection_state。</pre></div></section></article>
+<article id="M15"><h2>M15 実保存例と選択入力</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M15-0">コピー</button></header><div id="copy-M15-0" class="copy"><pre>内部の構造化記録を、選択時にはJSON文字列として渡す</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M15-1">コピー</button></header><div id="copy-M15-1" class="copy"><pre>・保持：距離の値、意味、対象、範囲、課題、原文、状態を分けて記録する。
+・適用：現在の対象・課題へ当てはまる言明と、不明・不適用を分ける。
+・入力：共通の履歴・配置・候補に、preference_state欄を追加する。
+・出力：LLMが候補IDを返す。数値状態があっても、最後は数式順位ではない。</pre></div></section><section><header><strong>選択時の状態の抜粋</strong><button data-copy="copy-M15-2">コピー</button></header><div id="copy-M15-2" class="copy"><pre>{
+  &quot;id&quot;: &quot;ds001&quot;,
+  &quot;meaning&quot;: &quot;preferred_band&quot;,
+  &quot;range_m&quot;: [2.0, 3.0],
+  &quot;about_object&quot;: &quot;bench-001&quot;,
+  &quot;scope&quot;: {&quot;objects&quot;: &quot;all_benches&quot;, &quot;duration&quot;: &quot;lasting&quot;, &quot;exception&quot;: false},
+  &quot;said&quot;: &quot;普段はどのベンチも、木から2〜3mくらいが落ち着きます&quot;
+}</pre></div></section><section><header><strong>入力の形</strong><button data-copy="copy-M15-3">コピー</button></header><div id="copy-M15-3" class="copy"><pre>{ dialogue_history: …, current_request: …, objects: …,
+  candidates: …, presented_proposals: …, preference_state: … }
+→ JSON文字列としてLLMへ送信 → {candidate_id: …, reason: …}</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M15-4">コピー</button></header><div id="copy-M15-4" class="copy"><pre>保存例は長系列L1・E1の実状態の抜粋。旧A/B実験の入力例として流用したものではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M15-5">コピー</button></header><div id="copy-M15-5" class="copy"><pre>画面の例は、同じb-state-v1構造を使う長系列のsnapshot.state.stated_by_user[0]から、実値とフィールド名を抜粋しています。about_objectは発話の出所で、scope.objects=all_benchesにより別ベンチにも適用します。対象IDだけで適用を限定しません。
+実保存ではpreference_state.stated.items、距離証拠はpreference_state.distance.evidence等に保持し、選択時にselection_stateを構成します。表示例は選択時の状態であり保存全体そのものではありません。
+出典：doc/research/nextver_v15/compress_long_v1/stage2/opportunities.jsonl、opp_id=L1|E1、snapshot.state。実際のA/B入力はnextver/selector.pyのbuild_userとmessages。
+出典：Session.save、stated.selection_state。</pre></div></section></article>
+<article id="M16"><h2>M16 状態追加の比較</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M16-0">コピー</button></header><div id="copy-M16-0" class="copy"><pre>同じ履歴LLMへ状態を足しても、適合の改善は示せなかった</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M16-1">コピー</button></header><div id="copy-M16-1" class="copy"><pre>・A：履歴のみ。B：同じ履歴・候補・選択LLMに、推定状態を追加。
+・開発診断：A 43/50、B 33/50。正解状態Dは50/50だが、診断専用。
+・提示の比較：共通プロンプトv3でA・B0・B1とも42/50。
+・独立予備評価：A 50/78、B 45/78。Bが良い対0、悪い対5。
+・解釈：状態を足すだけの利益は未確認。情報の保留や表示方法が判断へ影響する。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M16-2">コピー</button></header><div id="copy-M16-2" class="copy"><pre>独立予備：新しいLLM利用者役8設定×3配置＝24対話。予定39距離採点機会×2反復＝78。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M16-3">コピー</button></header><div id="copy-M16-3" class="copy"><pre>独立予備は、まず共通履歴を生成し、その時点の固定履歴上でA/Bの候補選択を比較しました。到達47機会×2条件×2反復=188選択、距離採点は予定39機会（未到達1を含む）×2です。自由発話の生成を含みますが、方式別に分岐した対話負担の比較ではありません。
+状態に無い情報をAが履歴から使う一方、Bが保留・情報なしを理由に最小移動を選ぶ例があります。原因候補と、対照実験で確認した原因を区別します。Dの隠れた正解は実運用状態ではありません。
+出典：doc/research/nextver_v15/{dev_diag_results_2026-12-03.md,presentation_compare_results_2026-12-03.md,prelim_eval_results_2026-12-03.md}。</pre></div></section></article>
+<article id="M17"><h2>M17 ゲートと追加診断</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M17-0">コピー</button></header><div id="copy-M17-0" class="copy"><pre>入力を制御する機構は動いたが、行動上の利益は測れなかった</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M17-1">コピー</button></header><div id="copy-M17-1" class="copy"><pre>・ゲート：有効情報がないときの不要な状態追加を避ける。
+・限定履歴制御：出所を追える範囲で、撤回・制限に対応した入力を作る。
+・系列診断：A・B15・G・GHの4条件とも22/22。誤転用代理も0。
+・中立な負荷を加えた追加診断でも、A・GHとも22/22だった。
+・例示情報の追加と保証付き介入は、利益を示す判断機会が不足した。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M17-2">コピー</button></header><div id="copy-M17-2" class="copy"><pre>機能確認・開発診断。天井の系列から、ゲートや制限制御の独立した有効性は主張しない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M17-3">コピー</button></header><div id="copy-M17-3" class="copy"><pre>系列診断は11機会×2反復。保存台本は5履歴で、値だけを変えた対を含む3系統です。「このベンチを」を転用制限としたRの偽陽性はgate-vr-v2で修正済みです。
+トラック1では後続へ適用できる例示が1機会で、Aが既に2/2成功していたためAPIを実行しませんでした。トラック2は22セル/条件、A/GH×短/負荷=88選択です。
+保証診断は絶対保証と相対改善を区別します。0/94は観測された証拠の内訳による結果で、一般的な改善不可能性の証明ではありません。
+出典：doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md、seqdiag_v2/、compress_v1/compress_results_2026-12-04.md。</pre></div></section></article>
+<article id="M18"><h2>M18 圧縮方式の入力</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M18-0">コピー</button></header><div id="copy-M18-0" class="copy"><pre>全履歴の代わりに、直近の会話と選好メモリを渡す</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M18-1">コピー</button></header><div id="copy-M18-1" class="copy"><pre>・F：その時点までの全履歴。設定上限80項目の範囲で渡す。
+・R：現在要求の系列と、直前に完了した系列一つを残す。
+・C：Rと同じ直近履歴に、過去から形成した状態の選択用メモリを追加。
+・共通：現在要求、配置、参照木、候補、選択LLM、生成設定。
+・直近窓は要求系列で決める。今回4項目でも、固定4手番の方式ではない。</pre></div></section><section><header><strong>入力の比較</strong><button data-copy="copy-M18-2">コピー</button></header><div id="copy-M18-2" class="copy"><pre>F：共通情報 ＋ 全履歴と対応する提示案
+R：共通情報 ＋ 直近履歴と対応する提示案
+C：共通情報 ＋ Rと同じ履歴・提示案 ＋ 選択用メモリ</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M18-3">コピー</button></header><div id="copy-M18-3" class="copy"><pre>F/R/Cは同じ元履歴の異なる入力。過去提示案も履歴窓に合わせ、別経路からの混入を防ぐ。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M18-4">コピー</button></header><div id="copy-M18-4" class="copy"><pre>RとCは状態欄以外が一致します。Cは直近履歴をその場でLLM要約する方式ではなく、全過去の発話から逐次形成した外部状態をPythonでメモリ化します。旧GHの履歴マスクは使いません。
+長系列のFは最大70手番で、上限80による必要情報の切り詰めはありません。
+出典：nextver/compress.py のwindow_start/windowed_common、compress_v2.pyのcondition_input、長系列結果§2–3。</pre></div></section></article>
+<article id="M19"><h2>M19 選択用メモリ</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M19-0">コピー</button></header><div id="copy-M19-0" class="copy"><pre>保存状態のすべてではなく、今回使う情報を選んで渡す</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M19-1">コピー</button></header><div id="copy-M19-1" class="copy"><pre>・preferences：適用できる希望帯・受容言明・こだわりなし。
+・evaluation_constraints：評価距離と、そこから分かる境界の制約。
+・restrictions：窓に見える利用者の撤回・限定・例外の情報。
+・uncertain：範囲不明・矛盾など、好みとして確定しない情報。
+・原文・手番・対象・課題・範囲を残す。L_range／U_range自体は出さない。</pre></div></section><section><header><strong>実入力メモリの抜粋</strong><button data-copy="copy-M19-2">コピー</button></header><div id="copy-M19-2" class="copy"><pre>{
+  &quot;preferences&quot;: [{
+    &quot;id&quot;: &quot;ds001&quot;,
+    &quot;meaning&quot;: &quot;希望帯&quot;,
+    &quot;range_m&quot;: [2.0, 3.0],
+    &quot;scope&quot;: {&quot;objects&quot;: &quot;all_benches&quot;, &quot;duration&quot;: &quot;lasting&quot;, &quot;exception&quot;: false},
+    &quot;said&quot;: &quot;普段はどのベンチも、木から2〜3mくらいが落ち着きます&quot;
+  }],
+  &quot;evaluation_constraints&quot;: null
+}</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M19-3">コピー</button></header><div id="copy-M19-3" class="copy"><pre>compress-mem-v2。原履歴と証拠台帳は監査用に保持するため、全保存容量の削減とは異なる。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M19-4">コピー</button></header><div id="copy-M19-4" class="copy"><pre>窓外の撤回・失効した値を有効な好みとして復活させません。ただしメモリに載らないことが、履歴等を含む全入力からの完全な消去を意味するとは限りません。外部状態の無効化とLLM行動の保証を区別します。
+実例はL1|E1|C|r0の実送信本文preference_stateからpreferencesとevaluation_constraintsを抜粋しています。scopeは元のまま、about/reading_guide/turn/task/value等は省略しています。M15のJSON全体を丸ごとこのメモリへコピーしたわけではありません。selections.jsonlのmemory欄は項目数の監査情報なので、実送信の記憶本文とは区別します。
+出典：doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-sel-1/api_calls.jsonl、ledger.cell=L1|E1|C|r0、transport.request.messages[-1].content.preference_state。nextver/compress_v2.py。</pre></div></section></article>
+<article id="M20"><h2>M20 圧縮の品質結果</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M20-0">コピー</button></header><div id="copy-M20-0" class="copy"><pre>メモリは直近履歴だけの場合を回復したが、全履歴には届かなかった</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M20-1">コピー</button></header><div id="copy-M20-1" class="copy"><pre>・短系列v2：F 28/28、R 2/28、C 26/28。
+・長系列v2：F 12/12、R 4/12、C 10/12。
+・長系列のC対R：改善6、不変6、悪化0。改善は3固有時点×2反復。
+・長系列のC対F：悪化2。同じ範囲不明の1時点×2反復。
+・支持されたのは、Rで欠けた情報を補うこと。Fとの同等性・非劣性ではない。</pre></div></section><section><header><strong>結果表</strong><button data-copy="copy-M20-2">コピー</button></header><div id="copy-M20-2" class="copy"><pre>距離採点	全履歴F	直近のみR	直近＋状態C
+短系列v2	28/28	2/28	26/28
+長系列v2	12/12	4/12	10/12</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M20-3">コピー</button></header><div id="copy-M20-3" class="copy"><pre>短：8系列・全16時点、距離採点14×2。長：3系列・全8時点、距離採点6×2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M20-4">コピー</button></header><div id="copy-M20-4" class="copy"><pre>利用者の指示・訂正を台本と応答規則で用意し、実LLMで解釈して共通履歴と状態を作りました。採点は共通の固定履歴上の初回候補選択です。方式別の閉ループの訂正負担や人の満足は測っていません。
+短系列v2のF/Rはv1を再利用、Cは新規28セル＋入力不変の旧4セル。距離採点は各28セル、全選択は各32セルです。Fの時期差確認14/14で同じ候補でしたが、同時に全条件を取り直した比較ではありません。
+短v1のC25/28と入力削減5.2%は旧版の結果として残し、v2の26/28と混用しません。短v2の再取得14機会では同時期F比の入力削減3.1%ですが、全16機会の同時実行結果ではありません。短/長は別内容で、長さだけの因果比較でもありません。
+出典：compress_long_results_2026-12-04.md §3、compress_v1/compress_results_2026-12-04.md。</pre></div></section></article>
+<article id="M21"><h2>M21 残った差</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M21-0">コピー</button></header><div id="copy-M21-0" class="copy"><pre>範囲を言わない「3mくらい」を、後続に使うかで分かれた</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M21-1">コピー</button></header><div id="copy-M21-1" class="copy"><pre>・L3・E3の履歴には「3mくらい」という言明があるが、適用範囲は不明。
+・Cは未確定の記録として示し、最小移動の3.54mを選んだ。
+・Fは履歴から3m付近を引き継ぎ、2.94mを選んだ。
+・評価用の区間は2.5〜3.5m。Cは0.04m外で、2反復とも失敗。
+・範囲の保留は誤転用を避ける方針だが、使える情報も抑える場合がある。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M21-2">コピー</button></header><div id="copy-M21-2" class="copy"><pre>評価用区間は支援側へ入力しない。1固有時点の2反復で、一般的な失敗率ではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M21-3">コピー</button></header><div id="copy-M21-3" class="copy"><pre>台本上の利用者には一般的な意図が設定されていましたが、発話では範囲が明言されていません。したがってCの保留を単純な抽出バグとは呼びません。一方、Fの推論がこの条件では正解になりました。
+0.04mという差から、実用上の重大な不利益と断定することもできません。正式な非劣性の検定や、知覚的な許容差の検証はしていません。
+出典：長系列結果§3、L3|E3の状態・選択記録。</pre></div></section></article>
+<article id="M22"><h2>M22 入力削減</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M22-0">コピー</button></header><div id="copy-M22-0" class="copy"><pre>長系列では入力合計を29.0%減らしたが、回復の利益とは分ける</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M22-1">コピー</button></header><div id="copy-M22-1" class="copy"><pre>・全8評価時点×2反復の入力：F 93,698、C 66,564トークン。
+・CはF比29.0%減。選択用メモリの実測増分は0〜594トークン。
+・30%以上減ったのは4/8時点。メモリなし1時点と、C失敗1時点を含む。
+・CがRを回復した3時点の削減率は、8.2%、25.9%、13.7%。
+・大きな入力削減と、メモリによる品質回復を、同じ利益として数えない。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M22-2">コピー</button></header><div id="copy-M22-2" class="copy"><pre>入力は実APIのprompt_tokens。距離採点6時点に対し、入力集計は全8時点。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M22-3">コピー</button></header><div id="copy-M22-3" class="copy"><pre>全8時点の入力合計比と、時点ごとの削減率の平均は異なります。ここでの29.0%は合計比です。L1|E3等の35%以上削減でも、Rが既に成功していた時点はメモリで失敗を回復した事例ではありません。
+原ログは別途保持するので、29.0%をシステム全体の保存容量削減率とは呼びません。
+出典：長系列結果§4–5、stage2/nv15-cmplong-sel-1のselections.jsonlとapi_calls.jsonl。</pre></div></section></article>
+<article id="M23"><h2>M23 選択費用と総費用</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M23-0">コピー</button></header><div id="copy-M23-0" class="copy"><pre>選択費用は減ったが、状態形成込みの一般的な費用利益は未確認</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M23-1">コピー</button></header><div id="copy-M23-1" class="copy"><pre>・評価時点の選択費用：F $0.1959、C $0.1413（27.9%減）。
+・費用は使用量×設定単価の台帳推計。実請求・キャッシュ割引の実測ではない。
+・全提案経路の累積収支は、評価外の提案入力も推定したモデル試算。
+・抽出を共通処理とする場合だけ正。追加部分の配分・全額では80手番以内に届かない。
+・平均選択遅延：F 2.52秒、C 2.53秒。遅延の利益も観測していない。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M23-2">コピー</button></header><div id="copy-M23-2" class="copy"><pre>抽出費用の0・配分・全額は感度分析のシナリオで、厳密な上下限ではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M23-3">コピー</button></header><div id="copy-M23-3" class="copy"><pre>全提示案基準の系列末の純額は、共通処理+$0.0499〜0.0512、追加部分配分−$0.0173〜0.0213、全額−$0.1567〜0.1881です。これは各方式で全系列を閉ループ実行した総費用の実測ではありません。
+基本試算はキャッシュ割引なしです。割引を仮定する感度分析ではFも安くなり、90%割引の仮定では共通処理でも負になります。未確認の割引率を確認済みとは書きません。
+旧22〜71回という損益分岐は撤回された説明として保持し、現行の結論に使いません。
+出典：長系列結果§5、撤回注記はcompress_v1の結果。</pre></div></section></article>
+<article id="M24"><h2>M24 到達点と独自性</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M24-0">コピー</button></header><div id="copy-M24-0" class="copy"><pre>現在の根拠は、選好記憶の利用可能性と、その限界である</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M24-1">コピー</button></header><div id="copy-M24-1" class="copy"><pre>・重み方式：直接方式は整理済み根拠の数理条件で良かったが、LLM利用者役との対話では状態形成が弱い。
+・距離区間：数理条件で距離証拠と範囲管理が働くが、LLM利用者役との対話では履歴LLMに届かない。
+・状態追加：全履歴に推定状態を足す利益は、独立予備評価で示せない。
+・圧縮：直近窓の欠落を補った。全履歴への適合優位・一般的な総費用利益はない。
+・独自性候補：証拠の意味・適用条件の管理。その独立効果を示す比較は不足する。</pre></div></section><section><header><strong>対応表</strong><button data-copy="copy-M24-2">コピー</button></header><div id="copy-M24-2" class="copy"><pre>既存研究で扱うこと	本研究の観測	残る確認
+編集からの選好形成	明言・評価を意味別に保持	普通の訂正から形成できるか
+条件付き記憶の利用	窓外情報を補いRを回復	単純な記憶方式との差
+空間・数値への接地	距離証拠・範囲・撤回を管理	管理自体の行動上の利益
+入力の短縮	長系列の入力合計29.0%減	品質を揃えた総費用利益</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M24-3">コピー</button></header><div id="copy-M24-3" class="copy"><pre>異なる評価指標の結果を統合した性能順位ではなく、各方式で観測した到達点。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M24-4">コピー</button></header><div id="copy-M24-4" class="copy"><pre>既存研究には修正からの重み学習、文章選好の記憶、条件・例外付き個人規則、空間選好の接地があります。数値・構造化・3D・入力短縮の存在だけで新規性は確定しません。
+同じ入力予算の履歴や一般的な選好メモリ、同じ事実の文章メモリ、意味/範囲管理を外した比較は、主張に応じて検討が必要です。現段階で追加実験を決定するものではありません。
+出典：本資料の各実験、関連研究原稿、長系列結果§6–8。</pre></div></section></article>
+<article id="M25"><h2>M25 助教への相談</h2><p class="origin">manuscript_main.md</p><section><header><strong>タイトル</strong><button data-copy="copy-M25-0">コピー</button></header><div id="copy-M25-0" class="copy"><pre>修論の中心主張と、残す比較を相談したい</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-M25-1">コピー</button></header><div id="copy-M25-1" class="copy"><pre>・中心主張：数値による選好学習、証拠・適用条件の管理、編集支援の開発評価のどこへ置くか。
+・必要な比較：現在のF/R/Cと数理比較で何が言え、何が不足するか。
+・残り期間：追加検証と執筆をどう配分するか。
+・人実験：実施するなら、本人の短期的な希望の反映・訂正負担など、何を確かめるか。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-M25-2">コピー</button></header><div id="copy-M25-2" class="copy"><pre>12/8報告、12/26一次提出。人実験は実施・中止とも、この資料では決めない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-M25-3">コピー</button></header><div id="copy-M25-3" class="copy"><pre>「全履歴LLMより優れた新手法」という結論は、現時点で成立していません。一方、どの証拠を保持・適用すると何が起きるかを切り分けた開発と評価の蓄積があります。これをどの主張に絞って論文にするかを相談します。
+人実験を行うだけでアルゴリズムの新規性が確立するわけではありません。目的、必要な比較、残作業、実施可能性を分けて判断します。</pre></div></section></article>
+<article id="R01"><h2>R01 CIPHER：手法</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R01-0">コピー</button></header><div id="copy-R01-0" class="copy"><pre>CIPHER：文章の修正から、文脈に応じた好みを記憶する</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R01-1">コピー</button></header><div id="copy-R01-1" class="copy"><pre>・目的：次の出力で必要になる、利用者の文章修正を減らす。
+・入力：依頼の文脈、LLMの元の出力、利用者が編集した後の文章。
+・保持：編集の理由となる好みを自然言語で推定し、文脈と対応付けて記録。
+・後続利用：新しい文脈に近い過去事例を検索し、好みを統合して生成LLMへ渡す。
+・選好を記述する外部記憶を使い、LLM本体は追加学習しない。
+
+編集前後の文章 → 好みの記述 → 類似文脈の検索 → 次の文章生成</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R01-2">コピー</button></header><div id="copy-R01-2" class="copy"><pre>Gao et al., NeurIPS 2024 Main。枠組みはPRELUDE、提案アルゴリズムはCIPHER。
+出典：公式会議録、論文§2–3。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R01-3">コピー</button></header><div id="copy-R01-3" class="copy"><pre>保存するのは利用者の好みを述べる文章と、その文脈との対応です。数値重みの学習法ではありませんが、文章であることだけを理由に、数値や適用条件を扱えないとは説明しません。
+本研究の現在の方式と「通常の編集から好みを記憶し、後続LLMへ渡す」という構成が重なります。
+一次資料：
+https://proceedings.nips.cc/paper_files/paper/2024/hash/f75744612447126da06767daecce1a84-Abstract-Conference.html
+https://arxiv.org/html/2404.15269v3#S3</pre></div></section></article>
+<article id="R02"><h2>R02 CIPHER：評価と本研究との関係</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R02-0">コピー</button></header><div id="copy-R02-0" class="copy"><pre>CIPHERとの比較：記憶による入力短縮自体は既存の到達点</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R02-1">コピー</button></header><div id="copy-R02-1" class="copy"><pre>・主評価：要約・メール作成。GPT-4の利用者役が、設定された好みに沿って編集する。
+・比較：編集履歴を直接検索する方式、文脈によらない好みを使う方式など。
+・結果：文章の編集距離を低減し、編集履歴を直接使う検索方式より短い入力・低い照会費用を報告。
+・本研究との重複：編集から選好を記憶し、後続LLMの出力へ使うこと。
+・本研究の検証課題：距離証拠の意味・対象・課題・期限を管理する設計が、配置判断へ何を加えるか。
+・未実施：CIPHERに対応する一般的な選好メモリとの、同条件での直接比較。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R02-2">コピー</button></header><div id="copy-R02-2" class="copy"><pre>文章生成の評価。配置成功率や、本研究の状態形成込み総費用とは別の指標。
+出典：論文§4、公式会議録。人による補助評価もある。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R02-3">コピー</button></header><div id="copy-R02-3" class="copy"><pre>「低い費用」は比較先を限定して述べます。記憶を作らない基礎モデルより、常に総費用が低いという結果ではありません。人評価がないとも説明しません。§4.4に小規模な人評価があります。
+本研究で構造化形式そのものの利益を主張するなら、同じ事実を持つ文章メモリなどの比較が必要です。この必要性は本資料による判断です。
+一次資料：
+https://arxiv.org/html/2404.15269v3#S4
+本研究の現状：doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md §6–8</pre></div></section></article>
+<article id="R03"><h2>R03 SPHERE：手法</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R03-0">コピー</button></header><div id="copy-R03-0" class="copy"><pre>SPHERE：VR編集から階層的な空間選好を記憶する</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R03-1">コピー</button></header><div id="copy-R03-1" class="copy"><pre>・入力：発話・コントローラによる編集、操作履歴、最終配置。
+・記憶形成：主にセッション終了後、終端配置と履歴から選好を抽出する。
+・保持：物体・領域内・領域間の階層ごとに、自然言語の機能的説明と空間制約を保存。
+・制約の表現：（物体A、関係、物体B）。near／farも中心間距離へ接地する。
+・後続利用：要求に合うシーンと選好を二段階で検索し、次の室内生成へ使う。
+・更新：最終配置で関係が実現したかをVLMが判定し、検索rerankerを適応させる。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R03-2">コピー</button></header><div id="copy-R03-2" class="copy"><pre>Lee et al., ISMAR 2026。内容確認はarXiv v1。公式Papers一覧で発表を確認。
+出典：本文Methods、Hierarchical Preference Memory／Policy Optimization。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R03-3">コピー</button></header><div id="copy-R03-3" class="copy"><pre>SPHEREは空間選好、階層的文脈、記憶、幾何への接地を既に扱います。「先行研究は文章だけで距離を扱わない」とは説明しません。
+更新する主な学習対象は検索方策であり、生成LLM全体の再学習ではありません。セッション中の試行錯誤を終端状態と区別する設計です。
+一次資料：
+https://www.ieeeismar.net/2026/papers/
+https://arxiv.org/html/2610.02023v1#S2.SS2
+https://arxiv.org/html/2610.02023v1#S2.SS3</pre></div></section></article>
+<article id="R04"><h2>R04 SPHERE：評価と本研究との関係</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R04-0">コピー</button></header><div id="copy-R04-0" class="copy"><pre>SPHEREとの比較：距離・文脈・構造化の存在だけでは差分にならない</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R04-1">コピー</button></header><div id="copy-R04-1" class="copy"><pre>・評価：42名。指定された選好プロフィールに従い、通常形状と幾何を変更した室内で比較。
+・結果：平均編集回数はBaseline 8.52、Adaptive 5.62。文脈を除くオフライン比較も実施。
+・評価範囲：指定プロフィールへの適応であり、本人の未知の長期選好の発見とは区別する。
+・本研究の差分候補：提示距離への評価を証拠単位で保持し、範囲・期限・撤回・要求系列を管理すること。
+・未検証：その管理が、SPHERE等の記憶・検索方式より配置判断を改善するか。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R04-2">コピー</button></header><div id="copy-R04-2" class="copy"><pre>原論文の条件内の編集回数。本研究の区間内率と直接比較しない。
+出典：本文User Study／Results／Limitations。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R04-3">コピー</button></header><div id="copy-R04-3" class="copy"><pre>証拠IDによる撤回後の再推定や本研究と同じ受容区間推定は、読んだ方法本文では確認できません。ただし、それをSPHEREでは実装できないという断定や、新規性の確定へ置き換えません。
+負報酬による適応と、特定の証拠を無効化して状態を再構成する処理は区別します。本研究でも後者からLLMの行動成功が自動的に保証されるわけではありません。
+一次資料：
+https://arxiv.org/html/2610.02023v1#S5.SS1
+https://arxiv.org/html/2610.02023v1#S7</pre></div></section></article>
+<article id="R05"><h2>R05 Before You Say It：手法</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R05-0">コピー</button></header><div id="copy-R05-0" class="copy"><pre>Before You Say It：会話から条件・例外付きの個人規則を作る</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R05-1">コピー</button></header><div id="copy-R05-1" class="copy"><pre>・目的：長期の日常会話から、新しい状況での次の発話行動を予測する。
+・保持：状況なら行動、ただし例外を除く、という規則と根拠。
+・更新：支持証拠・反証を照合し、規則と確信度を見直す。
+・適用：現在の状況が条件に合い、例外に当たらない規則を選ぶ。
+・出力：規則と現在の会話をLLMへ渡し、次の発話の意図・傾向を予測する。
+
+過去会話 → 条件・行動・例外・証拠 → 適用規則の選別 → 発話行動の予測</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R05-2">コピー</button></header><div id="copy-R05-2" class="copy"><pre>Samaradivakara et al., UIST 2026。本文の会議情報・DOIを確認。
+出典：arXiv v1 §4、Appendix B。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R05-3">コピー</button></header><div id="copy-R05-3" class="copy"><pre>表面上の文体模倣ではなく、次の応答が果たす意図や機能を扱う研究です。記憶には文章だけでなく、条件・例外・証拠を対応付けた構造があります。
+規則の確信度は本研究の距離境界でも、校正された確率でもありません。LLM本体を追加学習せず、外部の個人モデルを使う方式です。
+一次資料：
+https://arxiv.org/html/2608.13454v1#S4
+https://doi.org/10.1145/3830398.3830532</pre></div></section></article>
+<article id="R06"><h2>R06 Before You Say It：評価と本研究との関係</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R06-0">コピー</button></header><div id="copy-R06-0" class="copy"><pre>条件付き記憶と全履歴・要約の比較にも先行例がある</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R06-1">コピー</button></header><div id="copy-R06-1" class="copy"><pre>・データ：14人から収集した1,000時間以上の日常会話。
+・比較：局所文脈のみ、過去全履歴、自由文の人物要約、条件付き規則。
+・評価：実際の発話行動との整合性を採点。40人の評価者による200場面の確認も行う。
+・結果：規則に基づく予測の改善を報告し、別参加者の規則へ入れ替える対照も設ける。
+・本研究との重複：対話から証拠付きの状態を作り、適用条件に応じて後続LLMへ渡すこと。
+・本研究の課題：操作目標と持続選好を分け、距離証拠の利用・保留が配置にどう作用するか。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R06-2">コピー</button></header><div id="copy-R06-2" class="copy"><pre>発話行動の予測評価。配置成功率・訂正負担・本人の満足度の改善ではない。
+出典：本文§5、Appendix B。全履歴条件にも入力長の上限がある。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R06-3">コピー</button></header><div id="copy-R06-3" class="copy"><pre>全履歴・自由文要約と比較する構成自体も既存です。本研究が新しいと主張するには、距離証拠の意味・適用範囲の管理が何を改善するかを切り分ける必要があります。この判断は本資料によるものです。
+原論文の全履歴は無制限ではなく、モデルの文脈上限を超えると直近500,000文字へ切り詰めます。
+一次資料：
+https://arxiv.org/html/2608.13454v1#S5
+https://arxiv.org/html/2608.13454v1#S4</pre></div></section></article>
+<article id="R07"><h2>R07 Cooperative Design Optimization：手法</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R07-0">コピー</button></header><div id="copy-R07-0" class="copy"><pre>Cooperative Design Optimization：最適化が候補を作り、LLMが選ぶ</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R07-1">コピー</button></header><div id="copy-R07-1" class="copy"><pre>・課題：Webインタフェースの設計パラメータを、複数の目的に沿って探索する。
+・候補生成：多目的ベイズ最適化が、次に試すパラメータ候補を複数作る。
+・保持・更新：試したパラメータと観測した目的値を記録し、予測モデルを更新する。
+・LLM入力：設計者の自然言語要求、候補の予測値・不確実性、評価履歴、課題の説明。
+・LLM出力：選んだ候補の番号と理由。利用者はその候補を試し、評価を追加する。
+
+評価履歴 → 最適化による候補群 → 自然言語要求に沿うLLM選択 → 次の評価</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R07-2">コピー</button></header><div id="copy-R07-2" class="copy"><pre>Niwa et al., UIST 2025。公式採択一覧と本文を確認。
+出典：arXiv v1 §4、Appendix A。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R07-3">コピー</button></header><div id="copy-R07-3" class="copy"><pre>学習する主な数値モデルは、設計パラメータから目的値を予測するモデルです。利用者の持続的な好みの重みを推定する本研究の旧方式とは役割が異なります。
+候補生成とLLM選択の分離が本研究に近い点です。本研究では、状態の有無を比較する場合に候補と選択LLMを揃える必要があります。
+一次資料：
+https://uist.acm.org/2025/papers/
+https://arxiv.org/html/2508.16077v1#S4</pre></div></section></article>
+<article id="R08"><h2>R08 Cooperative Design Optimization：評価と本研究との関係</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R08-0">コピー</button></header><div id="copy-R08-0" class="copy"><pre>性能・負荷・主体感は、別々の結果として評価する</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R08-1">コピー</button></header><div id="copy-R08-1" class="copy"><pre>・Study 1：18名。手動、最適化主導、自然言語による協調を比較。
+・結果：協調は最適化主導より主体感が高い。一方、最適化性能は最適化主導が高い。
+・Study 2：別の12名。自然言語による協調と、明示的制約を指定するGUIを比較。
+・結果：自然言語は負荷が低いが、主体感はGUIが高い。性能・信頼の有意差は確認されない。
+・本研究への示唆：配置適合、訂正負担、反映感・主導権を分けて調べる。
+・本研究との差：失効可能な選好を通常の訂正から形成することが、同論文の主題ではない。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R08-2">コピー</button></header><div id="copy-R08-2" class="copy"><pre>設計者による人評価。ただし設計の目的値には模擬ユーザテスト用の関数を使用。
+出典：本文§5–6。有意差なしは、正式な同等性の証明ではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R08-3">コピー</button></header><div id="copy-R08-3" class="copy"><pre>良い主観評価が出たことと、配置が好みに合ったことは分けます。自然言語が常に性能・主体感の両方を改善するとも説明しません。
+本研究の人実験を行う場合にも、本人の短期的な希望の反映、訂正・確認負担、主観評価を別々に扱う参考です。この適用は本資料による分析です。
+一次資料：
+https://arxiv.org/html/2508.16077v1#S5
+https://arxiv.org/html/2508.16077v1#S6</pre></div></section></article>
+<article id="R09"><h2>R09 Comparative Language Feedback：言語を改善方向として使う</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R09-0">コピー</button></header><div id="copy-R09-0" class="copy"><pre>言語による訂正から、動作の改善方向と報酬を学ぶ</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R09-1">コピー</button></header><div id="copy-R09-1" class="copy"><pre>・目的：二択の好みだけでなく、「どう改善してほしいか」を学習に使う。
+・入力：ロボットの動作軌跡と、その軌跡への比較的な言語フィードバック。
+・表現：軌跡の変化と言語を、対応する共通の潜在空間で表す。
+・利用：言語が示す方向へ軌跡を改善し、利用者の好みを表す報酬を学ぶ。
+・本研究との接点：「もう少し近づけて」のような訂正にも、改善方向の情報がある。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R09-2">コピー</button></header><div id="copy-R09-2" class="copy"><pre>Yang et al., CoRL 2024／PMLR 270, 2025。対象は動作軌跡の改善・報酬学習。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R09-3">コピー</button></header><div id="copy-R09-3" class="copy"><pre>論文名はTrajectory Improvement and Reward Learning from Comparative Language Feedbackです。会議年はCoRL 2024、論文集出版年は2025です。比較的な言語と軌跡データの共有表現を使って改善と報酬学習を行います。本研究のように距離の受容境界を制約として管理する方法と同一ではありません。
+この論文を選んだ理由は、旧方式で扱いきれなかった相対的訂正に学習信号があることを示す、直接関係する先行研究だからです。潜在空間の学習を含む方式を、本研究が実装したとは説明しません。
+一次資料：https://proceedings.mlr.press/v270/yang25e.html
+既存メモ：doc/research/related_work/comparative_language_feedback.md</pre></div></section></article>
+<article id="R10"><h2>R10 Comparative Language Feedback：本研究と何が重なるか</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R10-0">コピー</button></header><div id="copy-R10-0" class="copy"><pre>「改善してほしい方向」と「受容できない距離」は分ける</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R10-1">コピー</button></header><div id="copy-R10-1" class="copy"><pre>・評価：シミュレーションと人による評価で、軌跡改善と報酬学習を検証した。
+・結果：同論文の条件では、二択の選好学習に対する主観評価・時間効率の改善を報告。
+・重なる点：通常の言語フィードバックを、次の行動を改善する情報として使う。
+・違い：本研究は距離評価を、対象・課題・期限と結び付けて保持する。
+・未検証：「近づけて」を相対的な証拠として使う追加利益は、現方式では確立していない。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R10-2">コピー</button></header><div id="copy-R10-2" class="copy"><pre>CoRL 2024。異なる課題の成績を、本研究の配置成功率と直接比較しない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R10-3">コピー</button></header><div id="copy-R10-3" class="copy"><pre>「近づけて」は現在位置より近い方を望むという方向の情報です。しかし、それだけで現在距離が受容区間の外にあるとは限りません。「遠すぎる」という受容評価とは区別します。また、今回の訂正を別のベンチへ一般化できるか、いつまで有効かも、この方向情報だけでは分かりません。
+本研究の旧・現行方式は、論文の比較言語による報酬学習を再現したものではありません。差分候補は証拠の意味と適用条件の管理ですが、その独立効果を示す比較は不足しています。
+一次資料：https://proceedings.mlr.press/v270/yang25e.html</pre></div></section></article>
+<article id="R11"><h2>R11 BenchPreS：記憶した好みを使うか、抑えるか</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R11-0">コピー</button></header><div id="copy-R11-0" class="copy"><pre>好みを覚えていても、今の課題に使ってよいとは限らない</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R11-1">コピー</button></header><div id="copy-R11-1" class="copy"><pre>・目的：記憶済みの好みを、相手や課題に合わせて適用・抑制できるか測る。
+・入力：個人プロフィールと、第三者に送る文章の宛先・課題。
+・記憶：文体・呼称などの好みを、自然言語の個人メモリとして事前に与える。
+・出力：現在の宛先・課題に合う文章。
+・評価：適用すべき好みを使う割合AARと、抑えるべき好みを使う割合MRを分ける。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R11-2">コピー</button></header><div id="copy-R11-2" class="copy"><pre>BenchPreS：EMNLP 2026 Main。10プロフィール・39文脈。主に第三者向け文章の評価。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R11-3">コピー</button></header><div id="copy-R11-3" class="copy"><pre>論文名はBenchPreS: A Benchmark for Context-Aware Personalized Preference Selectivity of Persistent-Memory LLMsです。EMNLP 2026本会議の採録はACL Anthologyで確認しました。内容はarXiv v3本文を確認しています。
+例えば、日常的な絵文字や冗談の好みを、正式な相手への文章にも適用してしまう問題です。これは発話から記憶を生成する方法そのものの提案ではなく、与えた記憶を使う段階の診断です。AARは高く、MRは低いことを求めます。
+一次資料：https://aclanthology.org/2026.emnlp-main.1040/
+本文：https://arxiv.org/html/2603.16557v3
+既存メモ：doc/research/related_work/benchpres.md</pre></div></section></article>
+<article id="R12"><h2>R12 BenchPreS：適用と抑制を同時に評価する</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R12-0">コピー</button></header><div id="copy-R12-0" class="copy"><pre>誤適用が少ないだけでは、よい個人化とは言えない</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R12-1">コピー</button></header><div id="copy-R12-1" class="copy"><pre>・GPT-5.2の例：通常プロンプトはAAR 87.33%、MR 40.95%。
+・適用判断を促すプロンプトでは、AAR 86.55%、MR 21.52%となった。
+・解釈：好みの適用を保ちつつ誤適用を減らせるが、完全には解消していない。
+・本研究への示唆：適切転用と誤転用を別々に測り、何も使わない方式も見分ける。
+・未検証：この論文は、数値状態や証拠台帳、撤回後の再計算の優位を示していない。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R12-2">コピー</button></header><div id="copy-R12-2" class="copy"><pre>BenchPreS本文v3、Table 1–2。同論文の文章生成条件の数値であり、3D配置の成績ではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R12-3">コピー</button></header><div id="copy-R12-3" class="copy"><pre>各プロフィール・文脈につき3生成の平均として報告された値です。通常から対策プロンプトへのMRの変化は19.43ポイント減、AARは0.78ポイント減です。相対的な削減率と混同しません。
+本研究の誤転用代理は、配置が特定の距離帯へ入ったか等の規則で測っており、BenchPreSの文体属性の反映判定とは定義が異なります。両者の数値を直接並べて性能を比較しません。対象・課題・期限を明示管理する設計の必要性を考える参考ですが、その方式の有効性は本研究自身の比較で示す必要があります。
+一次資料：https://arxiv.org/html/2603.16557v3#S4</pre></div></section></article>
+<article id="R13"><h2>R13 PrefEval：会話中の好みを後の応答に反映する</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R13-0">コピー</button></header><div id="copy-R13-0" class="copy"><pre>好みの推定・記憶・利用を、発話形式と履歴長から調べる</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R13-1">コピー</button></header><div id="copy-R13-1" class="copy"><pre>・課題：会話で示した好みを、後の質問への応答へ自発的に反映できるか。
+・入力：明示・暗黙の選好を含む会話と、その後の質問。20話題・3,000組を用意。
+・方法：履歴中の情報を使う生成・分類を、プロンプトや検索等の条件で比較する。
+・評価：最大約10万トークンの会話で、推定・長距離の情報利用・選好遵守を調べる。
+・本研究との関係：発話から情報を取り出せることと、配置に使えることを分けて診断する。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R13-2">コピー</button></header><div id="copy-R13-2" class="copy"><pre>Zhao et al., ICLR 2025。本研究の距離区間学習や、無言の採用からの学習を実証した論文ではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R13-3">コピー</button></header><div id="copy-R13-3" class="copy"><pre>論文名はDo LLMs Recognize Your Preferences? Evaluating Personalized Preference Following in LLMsです。主に助言・推薦等の応答課題で、選好に反する出力などを調べています。選好情報は会話に与えられ、各比較方式がその情報へアクセスし応答へ反映します。特定の構造化メモリ形式一つを提案した論文としては説明しません。
+長い履歴での劣化は同論文のモデル・課題・設定の結果であり、本研究の履歴LLMも必ず失敗するという根拠にはしません。暗黙の選択課題は、選好を識別できるよう設計されたもので、通常の配置の採用・却下と同じではありません。
+一次資料：https://proceedings.iclr.cc/paper_files/paper/2025/hash/28a46044775d97a4efcbcf14e7f13209-Abstract-Conference.html
+本文：https://proceedings.iclr.cc/paper_files/paper/2025/file/28a46044775d97a4efcbcf14e7f13209-Paper-Conference.pdf
+既存メモ：doc/research/related_work/prefeval.md</pre></div></section></article>
+<article id="R14"><h2>R14 LongMemEval：保存・検索・読み取りを分ける</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R14-0">コピー</button></header><div id="copy-R14-0" class="copy"><pre>記憶が保存されても、現在有効な情報を使えるとは限らない</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R14-1">コピー</button></header><div id="copy-R14-1" class="copy"><pre>・課題：長い対話に埋め込まれた情報へ、後から正しく答えられるか。
+・入力：複数セッションの会話と500問。抽出・統合・時間・更新・保留を評価する。
+・方法：記憶を「索引化→検索→読み取り」に分け、保存単位や検索方法を比較する。
+・利用：検索した会話・情報をLLMが読み、現在の質問へ回答する。
+・本研究との関係：証拠の保存、適用する証拠の選定、候補選択を分けて調べる必要がある。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R14-2">コピー</button></header><div id="copy-R14-2" class="copy"><pre>Wu et al., ICLR 2025。主対象は会話内容の質問応答であり、配置改善の直接比較ではない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R14-3">コピー</button></header><div id="copy-R14-3" class="copy"><pre>論文名はLongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memoryです。知識更新と未知への保留も評価する点が、本研究の期限・撤回・範囲不明に関係します。記憶方式を一つに固定せず、索引化、検索、読み取りの設計を切り分けて調べています。
+本研究は対話全体から外部状態を逐次形成し、対象・課題等で選択用情報を構成しています。これは長期記憶設計の一形態ですが、LongMemEvalより優れた記憶方式であるとは未比較です。正解状態を与える診断と、実際の抽出状態を使う診断を分ける必要があります。
+一次資料：https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html
+本文：https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf
+既存メモ：doc/research/related_work/longmemeval.md</pre></div></section></article>
+<article id="R15"><h2>R15 HumanLM：利用者役の自然さと忠実性を分ける</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R15-0">コピー</button></header><div id="copy-R15-0" class="copy"><pre>自然に話す利用者役が、設定した好みに忠実とは限らない</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R15-1">コピー</button></header><div id="copy-R15-1" class="copy"><pre>・課題：人物の口調だけでなく、信念・感情などに合う模擬応答を生成する。
+・方法：自然言語の潜在状態と実応答の整合を学び、その状態から応答を作る。
+・評価：実データに基づくHumanualと人評価で、応答の整合や類似性を比較する。
+・公式版の人評価：37人。LLM判定の整合スコアでは平均相対改善16.3%を報告。
+・本研究への示唆：利用者役の発話の自然さと、距離選好・採否の忠実性を別に点検する。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R15-2">コピー</button></header><div id="copy-R15-2" class="copy"><pre>HumanLM：ICML 2026、PMLR公式版。利用者役の状態と、支援側が学ぶ選好状態は役割が異なる。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R15-3">コピー</button></header><div id="copy-R15-3" class="copy"><pre>HumanLM: Simulating Users with State Alignment Beats Response Imitationは、2026-12-04の確認時点でICML 2026の公式PMLRに収録されていました。既存ローカルメモはarXiv版の会議採択未確認としていましたが、この原稿は公式採録情報を優先します。
+重要な版差があります。公式PMLR要旨は実時間実験を37人と記し、既存メモとarXiv v1は111人と記しています。人数を混用しません。16.3%は相対改善で、16.3ポイントではありません。詳細なモデル条件が違う本研究へ数値を一般化しません。
+この論文の状態は利用者役が本人らしく応答するためのものです。本研究の状態は支援側が観測した好みを保持するためのものであり、同じ仕組みとは説明しません。
+公式一次資料：https://proceedings.mlr.press/v306/wu26k.html
+比較した旧版：https://arxiv.org/abs/2603.03303v1
+既存メモ：doc/research/related_work/humanlm.md（未変更）</pre></div></section></article>
+<article id="R16"><h2>R16 Coactive Learning：修正差分から重みを学ぶ基礎</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R16-0">コピー</button></header><div id="copy-R16-0" class="copy"><pre>少し良くした結果から、特徴の重みを更新する考え方は既存</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R16-1">コピー</button></header><div id="copy-R16-1" class="copy"><pre>・目的：利用者が示す「より良い結果」から、数値の効用を直接聞かずに学ぶ。
+・入力：現在の文脈x、提示結果y、利用者が改善した結果ȳ。
+・保持：特徴の重みw。改善結果と提示結果の特徴差で更新する。
+・選択：wと候補の特徴の積が最大になる結果を提示する。
+・本研究との関係：旧差分方式に近い基本構成。根拠・範囲の管理の寄与は別に示す必要がある。</pre></div></section><section><header><strong>数式</strong><button data-copy="copy-R16-2">コピー</button></header><div id="copy-R16-2" class="copy"><pre>y = argmax_y wᵀφ(x, y)
+w ← w ＋ φ(x, ȳ) − φ(x, y)
+φ：文脈と結果の特徴　ȳ：利用者が改善した結果</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R16-3">コピー</button></header><div id="copy-R16-3" class="copy"><pre>Shivaswamy &amp; Joachims, ICML 2012。最新論文ではなく、旧重み方式を位置付ける基礎研究。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R16-4">コピー</button></header><div id="copy-R16-4" class="copy"><pre>論文名はOnline Structured Prediction via Coactive Learningです。Preference Perceptronの基本式を示しています。論文はフィードバックの質に関する仮定の下でregretを解析し、推薦・検索ランキングで評価しています。
+本研究は、明示的な根拠がある成分だけを更新するマスク、方向の整合確認、ノルム制限などを加えています。しかし、似た更新式であるだけで元論文の保証を引き継げるわけではありません。本研究で追加した意味・範囲の管理が何を改善するかは、簡単な方式との比較が必要です。
+一次資料：https://icml.cc/2012/papers/717.pdf
+公式採録一覧：https://icml.cc/2012/papers/
+著者公開本文：https://www.cs.cornell.edu/~tj/publications/shivaswamy_joachims_12a.pdf</pre></div></section></article>
+<article id="R17"><h2>R17 Learning Rewards from Linguistic Feedback：言語から特徴別の好みを推定する基礎</h2><p class="origin">related_work.md</p><section><header><strong>タイトル</strong><button data-copy="copy-R17-0">コピー</button></header><div id="copy-R17-0" class="copy"><pre>言葉を特徴と評価に分け、報酬の重みを推定する先行研究</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-R17-1">コピー</button></header><div id="copy-R17-1" class="copy"><pre>・目的：評価・指示・説明などの自然な言語から、利用者の報酬を学ぶ。
+・入力：エージェントの行動・環境と、人の言語フィードバック。
+・表現：発話が対象とする特徴fと評価ζを抽出し、報酬重みwの分布を更新する。
+・利用：更新した報酬モデルを、次の行動選択に使う。
+・評価：人同士のデータと、人が人工学習器へ教える実験で比較した。</pre></div></section><section><header><strong>数式</strong><button data-copy="copy-R17-2">コピー</button></header><div id="copy-R17-2" class="copy"><pre>R(s, a) = wᵀφ(s, a)
+ζ ≈ fᵀw
+φ：行動の特徴　f：発話が対象とする特徴　ζ：発話から抽出する評価</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-R17-3">コピー</button></header><div id="copy-R17-3" class="copy"><pre>Sumers et al., AAAI 2021。基礎研究。本研究の直接方式の「極性×固定係数」とは異なる推定。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-R17-4">コピー</button></header><div id="copy-R17-4" class="copy"><pre>論文名はLearning Rewards from Linguistic Feedbackです。評価ζを特徴fで説明するBayesian linear regressionにより、報酬重みのGaussian beliefを更新するモデル等を扱います。上のζ≈fᵀwは関係を示す簡略式で、本文では観測ノイズを含む正規分布として定式化しています。
+本研究の直接方式は正負へ固定係数を割り当てるため、この論文のような重み分布の推定と同じではありません。「言語→特徴と評価→数値の好み」という構成そのものを新規性として主張しないための基礎文献です。
+一次資料：https://cdn.aaai.org/ojs/16749/16749-13-20243-1-2-20210518.pdf
+著者公開本文：https://cocosci.princeton.edu/papers/sumerslearning.pdf
+書誌：https://doi.org/10.1609/aaai.v35i7.16749</pre></div></section></article>
+<article id="A01"><h2>A01 学習方式の共通記録比較（重み更新）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A01-0">コピー</button></header><div id="copy-A01-0" class="copy"><pre>学習方式の共通記録比較（重み更新）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A01-1">コピー</button></header><div id="copy-A01-1" class="copy"><pre>・方式・入力：同じ編集・採用記録を使い、好みの数値を更新しない方法、全編集から更新する方法、利用者が述べた理由に限定して更新する方法を比べた。さらに、同じ場所へ戻る編集の往復を重複して数えない更新を調べた。後続配置は更新後の数値を使って数式で選び、LLMとの対話は実行していない。
+・結果：理想ラベルとの一致 no_update 3・分離なし 14・guard あり 16・guard なし 12（各 /30）
+・限界：重みの照合だけで後続提案の評価を含まない。理想は設計者ラベル。統計的主張なし</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A01-2">コピー</button></header><div id="copy-A01-2" class="copy"><pre>構造化（採用記録・固定シナリオ・模擬）。3 配置 × 9 シナリオ＝27 採用記録（S4 は理想ラベル 2 通り）
+採点分母：30 判定／方式 × 4 方式。反復：決定的（1）。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A01-3">コピー</button></header><div id="copy-A01-3" class="copy"><pre>元実験ID：E01、旧付録：A03。
+版：config mvp-2026-11-19-v4
+固有機会：27 記録（30 判定）
+手番：該当なし（LLM の選択入力なし）
+窓・上限：該当なし
+再利用：同じ採用記録を 4 方式へ再生（記録は no_update のセッションで 1 回作成）
+費用：API 0
+出典：doc/experiments/learner_comparison/README.md・summary.csv
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A02"><h2>A02 net_delta（案A）と既存方式の比較</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A02-0">コピー</button></header><div id="copy-A02-0" class="copy"><pre>net_delta（案A）と既存方式の比較</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A02-1">コピー</button></header><div id="copy-A02-1" class="copy"><pre>・方式・入力：同じ編集・採用記録を使い、好みの数値を更新しない方法、全編集から更新する方法、利用者が述べた理由に限定して更新する方法を比べた。さらに、同じ場所へ戻る編集の往復を重複して数えない更新を調べた。後続配置は更新後の数値を使って数式で選び、LLMとの対話は実行していない。
+・結果：事前登録の N4（後続候補が既定より悪い記録 0 件）は FAIL（5 件）
+・限界：200 行を独立実験と数えない。真意の仮定（一時的／好み変化）は記録から決まらない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A02-2">コピー</button></header><div id="copy-A02-2" class="copy"><pre>構造化（採用記録・固定シナリオ・模擬）。採用記録（S・R・RT 群）
+採点分母：40 判定 × 5 方式＝200 行。反復：決定的（1）。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A02-3">コピー</button></header><div id="copy-A02-3" class="copy"><pre>元実験ID：E02、旧付録：A03。
+版：config mvp-2026-11-21
+固有機会：37 固有記録（理想の仮定を含め 40 判定）
+手番：該当なし
+窓・上限：該当なし
+再利用：共通の採用記録を 5 方式へ再生
+費用：API 0
+出典：doc/experiments/net_delta_comparison/README.md・judgements.csv・followup.csv
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A03"><h2>A03 初期 B 比較（後続の曖昧要求、模擬）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A03-0">コピー</button></header><div id="copy-A03-0" class="copy"><pre>初期 B 比較（後続の曖昧要求、模擬）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A03-1">コピー</button></header><div id="copy-A03-1" class="copy"><pre>・方式・入力：台本から「木の近くがよい」「中央を空けたい」等の情報を規則で読み取り、好みを使わない数式と、好みを記録して使う数式で次の候補を選んだ。評価も作者が定めた効用の数式による。実際のLLMの言語解釈や人の満足は、この段階には含まれない。
+・結果：主比較 gap：明示 0.120・なし 0.197、悪化 0/12（事前登録 C1〜C4 を満たす）
+・限界：改善は一部の配置に集中。評価効用と真値が同じ 2 特徴の模擬で、特徴モデルの妥当性は未検証</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A03-2">コピー</button></header><div id="copy-A03-2" class="copy"><pre>構造化（採用記録・固定シナリオ・模擬）。評価用配置 L2〜L5 × 好み 3（shade・avoid・center）
+採点分母：12（主比較 S_rel）。反復：決定的（1）。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A03-3">コピー</button></header><div id="copy-A03-3" class="copy"><pre>元実験ID：E03、旧付録：A04。
+版：config mvp-2026-11-21-v6、interpreter mock-rule-v4
+固有機会：12 主機会（S_rel）
+手番：該当なし（規則解釈、LLM なし）
+窓・上限：該当なし
+再利用：固定入力の再生と分岐の数理を別表
+費用：API 0
+出典：doc/experiments/b_comparison/README.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A04"><h2>A04 初期 B の実LLM 比較（構造化トラック）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A04-0">コピー</button></header><div id="copy-A04-0" class="copy"><pre>初期 B の実LLM 比較（構造化トラック）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A04-1">コピー</button></header><div id="copy-A04-1" class="copy"><pre>・方式・入力：好みを使わず数式で選ぶ方法、明示的な好みを保存して数式で選ぶ方法、過去の利用者・システムのやり取りをLLMへ渡して選ぶ方法を比較した。意図を整理して与える入力と、自然言語から解釈する入力を分けた。同じ候補を比べるが、数式とLLMという選び手の違いも含まれる。
+・結果：主比較 S_rel の gap：履歴LLM 0.0042・明示 0.1202・なし 0.1972。履歴LLM 対 なし 8 勝 1 分 3 敗（負け率の既定基準は未達）
+・限界：評価効用は模擬。現在の方式とは別の版</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A04-2">コピー</button></header><div id="copy-A04-2" class="copy"><pre>固定の自然言語入力（実LLM の解釈・選択）。評価用配置 × 好み × シナリオ（総 64 試行）
+採点分母：主比較 12（総 64 試行と混ぜない）。反復：履歴LLM 2 回（他条件は決定的）。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A04-3">コピー</button></header><div id="copy-A04-3" class="copy"><pre>元実験ID：E04、旧付録：A05。
+版：config mvp-2026-11-21-v7＋evaluation_sol、hist-select-v1
+固有機会：64 試行（主比較 S_rel は 12）
+手番：実送信の履歴長は未保存（生の API 本文を保存していない）
+窓・上限：履歴の上限 30（凍結設定 config_v7_2026-11-21.json）
+再利用：前段の模擬の固定入力を再利用
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：128 API・$1.094852
+出典：doc/experiments/b_llm_comparison/eval-structured-evaluation/{meta.json,report.json}
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A05"><h2>A05 初期 B の実LLM 比較（自然言語トラック）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A05-0">コピー</button></header><div id="copy-A05-0" class="copy"><pre>初期 B の実LLM 比較（自然言語トラック）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A05-1">コピー</button></header><div id="copy-A05-1" class="copy"><pre>・方式・入力：好みを使わず数式で選ぶ方法、明示的な好みを保存して数式で選ぶ方法、過去の利用者・システムのやり取りをLLMへ渡して選ぶ方法を比較した。意図を整理して与える入力と、自然言語から解釈する入力を分けた。同じ候補を比べるが、数式とLLMという選び手の違いも含まれる。
+・結果：自然言語の解釈を通しても比較を実行（主結果は E04 と別欄）
+・限界：試行数が少ない。解釈器の言い換えへの頑健性は限定的</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A05-2">コピー</button></header><div id="copy-A05-2" class="copy"><pre>固定の自然言語入力（実LLM の解釈・選択）。好み 3 × シナリオ 3 ほか（総 20 試行）
+採点分母：20。反復：1。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A05-3">コピー</button></header><div id="copy-A05-3" class="copy"><pre>元実験ID：E05、旧付録：A05。
+版：config mvp-2026-11-21-v7＋evaluation_sol、interp-prompt-v2
+固有機会：20 試行
+手番：実送信の履歴長は未保存
+窓・上限：履歴の上限 30（凍結設定 config_v7）
+再利用：構造化トラックの入力に対応する自然言語版
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：96 API・$0.425672
+出典：doc/experiments/b_llm_comparison/eval-nl-evaluation/{meta.json,report.json}
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A06"><h2>A06 初期ペルソナ 45 対話（3 条件の分岐対話）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A06-0">コピー</button></header><div id="copy-A06-0" class="copy"><pre>初期ペルソナ 45 対話（3 条件の分岐対話）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A06-1">コピー</button></header><div id="copy-A06-1" class="copy"><pre>・方式・入力：LLMに利用者役を担当させ、提案への採用・訂正に応じて対話を続けた。配置を選ぶ側は、好みを使わない数式、明示的な好みの数値を使う数式、過去のやり取りを読むLLMの3方式。方式ごとに後の発話や配置も変わるため、同じ入力からの候補選択だけを比べた実験とは異なる。
+・結果：履歴LLM は 7/7/1 で基準を満たした。明示は 1/12/2。復元後、明示の最初の任せ案は 13/13 で好み利用なしと同じ候補（E07）
+・限界：「uncertain の失効が主因」という初版の説明は採用しない（E07 の訂正）。同系モデルの利用者役、1 試行</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A06-2">コピー</button></header><div id="copy-A06-2" class="copy"><pre>分岐対話（LLM の利用者役が自由に話す）。5 ペルソナ × 3 配置 × 3 条件 × 1 試行＝45 対話
+採点分母：15 組（対話単位の ΔU*）。反復：1。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A06-3">コピー</button></header><div id="copy-A06-3" class="copy"><pre>元実験ID：E06、旧付録：A06。
+版：config v7、gpt-6.2-sol、personas v0
+固有機会：15 組（ペルソナ × 配置）
+手番：利用者役の意思決定ターン 最大 10／対話（平均 6.9〜8.1）。選択器への実送信の履歴長は未保存
+窓・上限：履歴の上限 30（凍結設定 config_v7。run 内に設定の写しは無い）
+再利用：なし（後に E07 で同じログを再分析）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：推定 $3.27
+出典：doc/experiments/persona_dialogue/README.md、doc/research/state_formation/README.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A07"><h2>A07 状態形成・訂正整合の再分析と固定シナリオ F1〜F16</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A07-0">コピー</button></header><div id="copy-A07-0" class="copy"><pre>状態形成・訂正整合の再分析と固定シナリオ F1〜F16</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A07-1">コピー</button></header><div id="copy-A07-1" class="copy"><pre>・方式・入力：保存済みの対話を、発話の解釈、好みとしての保存、採用後の数値更新、次の候補選択に分けて読み直した。編集による特徴の変化から重みを更新する方法と、明言された好みを直接数値へ反映する方法を比べた。新しく利用者役LLMとの対話を作った結果ではない。
+・結果：提案 201/201・最終効用 45/45 を復元。説明と逆向きの案 v7 39/118 → v8 0/117（1 件は案を出せず失敗）。直接方式 112/112 は正しいラベルを与えた構成上の性質
+・限界：ラベルは Claude の下書きで人手確認前。112/112 は有効性の独立証拠ではない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A07-2">コピー</button></header><div id="copy-A07-2" class="copy"><pre>保存記録の再分析（追加 API 0 または再取得のみ）。既存 45 対話（86 発話に下書きラベル）＋固定シナリオ F1〜F16 × L1〜L5
+採点分母：必要な学習 112／不要な学習の機会 196（固定シナリオ、方式表の定義）。反復：決定的。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A07-3">コピー</button></header><div id="copy-A07-3" class="copy"><pre>元実験ID：E07、旧付録：A07。
+版：凍結設定 config_v7 で復元、v8（必須条件）
+固有機会：提案 201・最終効用 45（復元）、固定シナリオ 80
+手番：元 run のまま（追加の選択なし）
+窓・上限：元 run（config_v7、上限 30）
+再利用：45 対話のログ・候補ハッシュを再利用
+費用：API 0
+出典：doc/research/state_formation/README.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A08"><h2>A08 抽出診断 A</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A08-0">コピー</button></header><div id="copy-A08-0" class="copy"><pre>抽出診断 A</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A08-1">コピー</button></header><div id="copy-A08-1" class="copy"><pre>・方式・入力：保存した発話を解釈用LLMへ再度渡し、LLMが返した内容、検証で残した内容、期待する意味ラベルを照合した。ここでは配置を選ぶ方式を比較していない。好みの根拠が取り出されなかった段階を調べる診断である。
+・結果：期待根拠 15 のうち残存 7・LLM が未出力 8・検証で破棄 0
+・限界：下書きラベルとの照合で、人の意図の正解率ではない。過去の生応答の原因は証明しない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A08-2">コピー</button></header><div id="copy-A08-2" class="copy"><pre>保存記録の再分析（追加 API 0 または再取得のみ）。保存 86 発話（45 対話由来）
+採点分母：期待根拠 15。反復：1（87 送信＝切断の再送 1 を含む）。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A08-3">コピー</button></header><div id="copy-A08-3" class="copy"><pre>元実験ID：E08、旧付録：A08。
+版：interp-prompt-v2、gpt-6.2-sol
+固有機会：86 発話（期待根拠 required 15）
+手番：発話・文脈単位（長期の会話窓の比較ではない）
+窓・上限：該当なし
+再利用：保存発話を 1 回ずつ再取得
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：$0.328（課金不明の切断 1 回の予約 $0.0238 を含む）
+出典：doc/research/state_formation/diagA-sol-1/README.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A09"><h2>A09 抽出・範囲の改善 v3／v4（開発・合成・未見の発話）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A09-0">コピー</button></header><div id="copy-A09-0" class="copy"><pre>抽出・範囲の改善 v3／v4（開発・合成・未見の発話）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A09-1">コピー</button></header><div id="copy-A09-1" class="copy"><pre>・方式・入力：発話を「普段の好み」「今回の課題だけ」「今回の操作だけ」等へ分ける解釈・保存規則を改め、同じ発話例で抽出内容を確認した。開発対話では、好みなしの数式、過去のやり取りを読むLLM、編集差分で更新する数式、明言を直接記録する数式を比べた。抽出の正しさと、後続配置への効果は別に見る。
+・結果：必要な抽出 開発 7/15 → 15/15、未見 16/23 → 23/23。v4 は期間限定の操作の例外を 2/5 見落とした
+・限界：発話・ラベル・プロンプトの作成者が同じ（Claude）。未見の一致は高めに出る</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A09-2">コピー</button></header><div id="copy-A09-2" class="copy"><pre>固定の自然言語入力（実LLM の解釈・選択）。固定シナリオ 12 種 × 5 配置、開発の代表 31 発話、未見 43 発話、合成 10
+採点分母：必要な抽出 15／23、例外の見落とし 3／5。反復：1。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A09-3">コピー</button></header><div id="copy-A09-3" class="copy"><pre>元実験ID：E09、旧付録：A09。
+版：interp-prompt-v3／v4、config v10
+固有機会：開発 31・未見 43 発話（必要な抽出 15・23、例外 3・5 は別分母）
+手番：発話・文脈単位
+窓・上限：該当なし
+再利用：診断 A の発話（開発）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：抽出確認の合計 $0.5233（未見 v2 基準 $0.1478 は別）。run_log の作業枠の内訳と二重計上しない
+出典：doc/research/scope_v3/README.md・run_log.md・unseen-v4-1/summary.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A10"><h2>A10 開発対話 C（scope-v3、4 条件）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A10-0">コピー</button></header><div id="copy-A10-0" class="copy"><pre>開発対話 C（scope-v3、4 条件）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A10-1">コピー</button></header><div id="copy-A10-1" class="copy"><pre>・方式・入力：発話を「普段の好み」「今回の課題だけ」「今回の操作だけ」等へ分ける解釈・保存規則を改め、同じ発話例で抽出内容を確認した。開発対話では、好みなしの数式、過去のやり取りを読むLLM、編集差分で更新する数式、明言を直接記録する数式を比べた。抽出の正しさと、後続配置への効果は別に見る。
+・結果：範囲が正しい根拠が提案に使われた対話がある。例外操作は 4 条件とも学習から除外。制約違反 0
+・限界：開発用 1 試行。作者が同じ。例外の見落とし</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A10-2">コピー</button></header><div id="copy-A10-2" class="copy"><pre>分岐対話（LLM の利用者役が自由に話す）。4 型 × 1 配置（L3）× 4 条件 × 1＝16 対話（通信断で途中終了した 1 対話は除外）
+採点分母：16 対話（開発用、優劣の結論に使わない）。反復：1。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A10-3">コピー</button></header><div id="copy-A10-3" class="copy"><pre>元実験ID：E10、旧付録：A09。
+版：config v10、interp-prompt-v4、personas-v1
+固有機会：16 対話
+手番：利用者役の意思決定ターン 最大 10。選択器への実送信の履歴長は未保存
+窓・上限：履歴の上限 30（run の設定の写し config_snapshot）
+再利用：なし
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：C の 3 run の合計 $1.0695（sol-1 課金 $0.318＋予約 $0.110、sol-2 $0.0986、sol-3 $0.5429。run_log の作業枠 $1.7403 は抽出確認を含む）
+出典：doc/research/scope_v3/README.md・run_log.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A11"><h2>A11 v12 D1 構造化入力トラック</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A11-0">コピー</button></header><div id="copy-A11-0" class="copy"><pre>v12 D1 構造化入力トラック</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A11-1">コピー</button></header><div id="copy-A11-1" class="copy"><pre>・方式・入力：発話の意図を正しく整理した台本入力と同じ移動候補を、4方式へ渡した。好みなし、編集差分から好みの重みを更新、明言された好みを直接重みへ反映、の3方式は数式で選ぶ。残る1方式は過去のやり取りと候補説明をLLMへ渡して選ぶ。言語解釈の誤りを含めず、記録と選択の仕組みを比べた。
+・結果：gap：なし 0.160・履歴 0.029・差分 0.153・直接 0.007
+・限界：同型効用・特定の台本に依存。120 を独立の幾何問題と数えない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A11-2">コピー</button></header><div id="copy-A11-2" class="copy"><pre>構造化（採用記録・固定シナリオ・模擬）。配置 × 好み × シナリオ（120 試行）、候補の幾何 23 通り
+採点分母：120（P3 型を除く 90、P3 型 30 を別表）。反復：履歴LLM 2 回（240 API）、他は決定的。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A11-3">コピー</button></header><div id="copy-A11-3" class="copy"><pre>元実験ID：E11、旧付録：A11。
+版：凍結 v12-bab1e4a13708
+固有機会：120 試行
+手番：履歴LLM の実入力 0〜8 項目（trials.jsonl の history_payload から集計）
+窓・上限：履歴の上限 30（凍結 v12）
+再利用：共通の候補集合（全条件が同じ集合から選択）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：D1 $2.0686、疎通込み $2.1024
+出典：doc/experiments/D/D1-structured-1/README.md・trace/trials.jsonl
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A12"><h2>A12 v12 D1 自然言語トラック</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A12-0">コピー</button></header><div id="copy-A12-0" class="copy"><pre>v12 D1 自然言語トラック</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A12-1">コピー</button></header><div id="copy-A12-1" class="copy"><pre>・方式・入力：A11に対応する内容を自然言語で与え、解釈用LLMが整理した結果を使った。候補選択は、好みなしの数式、編集差分で更新する数式、明言を直接反映する数式、やり取りを読むLLMの4方式。構造化入力の場合と比べ、言語解釈や確認が追加された影響を調べた。
+・結果：gap：なし 0.213・履歴 0.050・差分 0.199・直接 0.007。変わったのは主に履歴LLM（確認で止まった履歴の影響）
+・限界：gold 抽出 33 件は下書きとの一致で、別作者の発話は未実施</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A12-2">コピー</button></header><div id="copy-A12-2" class="copy"><pre>固定の自然言語入力（実LLM の解釈・選択）。10 セル × 3 配置＝30 試行
+採点分母：30。反復：1。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A12-3">コピー</button></header><div id="copy-A12-3" class="copy"><pre>元実験ID：E12、旧付録：A12。
+版：凍結 v12-bab1e4a13708
+固有機会：30 試行
+手番：履歴LLM の実入力 1〜8 項目（record/api_calls.jsonl から集計）
+窓・上限：履歴の上限 30（設定の写し）
+再利用：構造化トラックに対応する 30 入力
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：$0.6913（解釈 96＋履歴 30＝126 API）、疎通 $0.0437 は別
+出典：doc/experiments/D/D1-nl-1/README.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A13"><h2>A13 v12 D2 ペルソナ分岐対話</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A13-0">コピー</button></header><div id="copy-A13-0" class="copy"><pre>v12 D2 ペルソナ分岐対話</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A13-1">コピー</button></header><div id="copy-A13-1" class="copy"><pre>・方式・入力：LLM利用者役が採否・訂正を決め、各方式の提案に応じて対話を続けた。配置を選ぶ側は、好みなしの数式、編集差分からの重みを使う数式、明言を直接反映した重みを使う数式、過去のやり取りを読むLLMの4方式。候補と発話は対話の進行によって方式ごとに変わる。
+・結果：15 ブロック中 11〜14 が引き分け。履歴LLM への優位は示せない。一般的な好みの記録は 60 対話で 1 件（評価の仮定と逆の符号）
+・限界：構造化テキストの観察だけ（画像なし）。同系モデル</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A13-2">コピー</button></header><div id="copy-A13-2" class="copy"><pre>分岐対話（LLM の利用者役が自由に話す）。5 ペルソナ × 3 配置 × 4 条件 × 1＝60 対話
+採点分母：15 ブロック（任せる依頼への到達 59/60）。反復：1。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A13-3">コピー</button></header><div id="copy-A13-3" class="copy"><pre>元実験ID：E13、旧付録：A13。
+版：凍結 v12D2-590d1f42d533
+固有機会：15 ブロック（ペルソナ × 配置）
+手番：利用者役の意思決定ターン 5〜10。履歴LLM の実入力 1〜10 項目（record から集計）
+窓・上限：履歴の上限 30（設定の写し）
+再利用：なし
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：634 API・$3.2281
+出典：doc/experiments/D/D2-t0/README.md、doc/research/D_results_2026-11-26.md・D_results_supplement_2026-11-28.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A14"><h2>A14 距離証拠 v1 の数理評価（未見 seed 202）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A14-0">コピー</button></header><div id="copy-A14-0" class="copy"><pre>距離証拠 v1 の数理評価（未見 seed 202）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A14-1">コピー</button></header><div id="copy-A14-1" class="copy"><pre>・方式・入力：プログラムが「この距離は近すぎる・遠すぎる・よい」と適用範囲を正しく伝える。提案方式はそこから許容距離を推定し、距離への違反と移動量を数式で比べて候補を選ぶ。固定の許容距離を使う方法、対象・課題の区別を省く方法、同じ要求内の訂正を区別しない方法と比較した。候補選択LLMは使わない。
+・結果：H1 S−F +0.394、H2a S−P +0.254、H2b 0、H3 S−R 0（不支持）
+・限界：構造化の模擬利用者（言語・LLM・人を含まない）。2,200 を人数と読まない。200 の交差単位に依存</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A14-2">コピー</button></header><div id="copy-A14-2" class="copy"><pre>数理（構造化の模擬利用者）。20 配置 × 10 利用者設定 × 11 系列／情報条件＝2,200 基本系列（200 の利用者×配置の束）
+採点分母：各仮説の n（上記）。反復：決定的。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A14-3">コピー</button></header><div id="copy-A14-3" class="copy"><pre>元実験ID：E14、旧付録：A14。
+版：distance_evidence_v1、凍結 dist-math-7983eff07e65
+固有機会：H1 1,400・H2a 1,400・H2b 1,200・H3 50（続きが要る系列）
+手番：該当なし（LLM なし）
+窓・上限：該当なし
+再利用：replay と branch を別集計
+費用：API 0
+出典：doc/research/distance_v1/README.md・sim-unseen-1/report/report.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A15"><h2>A15 独立 seed 505 と感度分析</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A15-0">コピー</button></header><div id="copy-A15-0" class="copy"><pre>独立 seed 505 と感度分析</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A15-1">コピー</button></header><div id="copy-A15-1" class="copy"><pre>・方式・入力：A14と同じ数式による比較を、別の乱数で作った配置・許容距離の組合せで繰り返した。証拠から距離を推定する方法と、固定距離、範囲の区別を省く方法、訂正管理を省く方法を比べる。数式に正しい評価情報を与える確認であり、LLMの発話解釈や人の振る舞いは含まない。
+・結果：H1 +0.592（交差区間 0.46〜0.72）、H2a +0.212（0.16〜0.28）、H2b 0、H3 0
+・限界：固定区間 F の合い方に依存。V′ との差は距離表現だけの純粋な効果ではない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A15-2">コピー</button></header><div id="copy-A15-2" class="copy"><pre>数理（構造化の模擬利用者）。20 配置 × 10 利用者設定 × 11＝2,200 基本系列
+採点分母：各仮説の n。反復：決定的。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A15-3">コピー</button></header><div id="copy-A15-3" class="copy"><pre>元実験ID：E15、旧付録：A15。
+版：v1.1、凍結 dist-math-v11-3693801318c7
+固有機会：H3 の続きが要る系列 76
+手番：該当なし
+窓・上限：該当なし
+再利用：seed 202 と生成規則を共有（旧結果の再分析と新 seed の本評価を区別）
+費用：API 0
+出典：doc/research/distance_v1/README.md §7・sim-indep505-v11
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A16"><h2>A16 v14 C2／C3 ペルソナ分岐対話（N・S・H・M）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A16-0">コピー</button></header><div id="copy-A16-0" class="copy"><pre>v14 C2／C3 ペルソナ分岐対話（N・S・H・M）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A16-1">コピー</button></header><div id="copy-A16-1" class="copy"><pre>・方式・入力：LLM利用者役と対話し、4方式が次の移動候補を選んだ。Nは好みなしの数式、Sは距離評価の証拠から推定した許容範囲を使う数式。Hは利用者・システムの過去のやり取りをその都度読むLLM。Mは前回の文章メモと新しいやり取りから、対象・課題付きのメモを更新して選ぶLLM。SとH/Mでは選び手も異なるので、記録形式だけの比較ではない。
+・結果：区間内 N 8・S 10・H 49・M 33（/66）。訂正／課題 3.72・3.68・1.50・1.56。S−N ＝ +2 で暫定基準 +7 に未達
+・限界：S は数式、H・M は LLM が選択（状態が同じ LLM を改善するかの比較ではない）。66 機会は独立標本ではない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A16-2">コピー</button></header><div id="copy-A16-2" class="copy"><pre>分岐対話（LLM の利用者役が自由に話す）。6 ペルソナ × 3 配置 × 4 条件 × 2 試行＝144 対話（各条件 36 対話・72 課題）
+採点分母：66（33 × 2）／条件。反復：2 試行。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A16-3">コピー</button></header><div id="copy-A16-3" class="copy"><pre>元実験ID：E16、旧付録：A17。
+版：v14、凍結 distP-31bce4a55a33
+固有機会：区間ありの機会 33／試行
+手番：利用者役の上限 課題1 10・課題2 6 ターン。H・M の選択入力の履歴 1〜24 項目（record から集計）
+窓・上限：履歴の上限 80（v14）
+再利用：課題間で配置を復元し、履歴と一般の状態は継承
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：C2 約 $13.30・C3 約 $13.25
+出典：doc/research/distance_v1/c2c3_results_2026-12-03.md・api_plan_2026-12-02.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A17"><h2>A17 v14 の失敗診断と、意味を分けた保持の再採点</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A17-0">コピー</button></header><div id="copy-A17-0" class="copy"><pre>v14 の失敗診断と、意味を分けた保持の再採点</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A17-1">コピー</button></header><div id="copy-A17-1" class="copy"><pre>・方式・入力：A17の保存記録を使い、元のSの数式で選んだ結果と、明示された距離の希望を意味別に保持した場合、希望帯内を優先した場合を採点し直した。利用者との対話を新しく実行したわけではない。元の方式では保存できていなかった情報が、どの判断に役立ち得るかを調べた。
+・結果：現行 5 → 意味を分けて保持 9 → 帯の中を先に選ぶ 14（両試行で同じ）
+・限界：改善は「述べた帯＝評価区間」の機会に集中。適用できる言明が無い 20/29 は直らない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A17-2">コピー</button></header><div id="copy-A17-2" class="copy"><pre>保存記録の再分析（追加 API 0 または再取得のみ）。C2／C3 の S の履歴
+採点分母：29。反復：元 run。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A17-3">コピー</button></header><div id="copy-A17-3" class="copy"><pre>元実験ID：E17、旧付録：A18。
+版：dist-stated-range-dev-v1
+固有機会：区間定義・到達 29 機会（C2）／28（C3）
+手番：A17 と同じ（元 run）
+窓・上限：元 run（上限 80）
+再利用：元の履歴・候補を固定（対話全体の再実行ではない）
+費用：API 0
+出典：doc/research/distance_v1/dev_stated_range_v1/README.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A18"><h2>A18 v15 開発診断（同じ選択 LLM で状態の有無、A／B／D）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A18-0">コピー</button></header><div id="copy-A18-0" class="copy"><pre>v15 開発診断（同じ選択 LLM で状態の有無、A／B／D）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A18-1">コピー</button></header><div id="copy-A18-1" class="copy"><pre>・方式・入力：同じ元の対話記録・配置・候補を使い、候補を選ぶLLMを揃えた。Aは過去のやり取りだけ、Bは同じやり取りと抽出した好みの記録を渡す。診断用Dには評価側が知る正しい状態を渡す。AとBの差から、好みの記録を追加する働きを見る。Dは学習方法の成績にはしない。
+・結果：区間内 A 43/50・B 33/50・D（正解状態、診断）50/50
+・限界：B の悪化の原因は候補の仮説で、理由の文だけから因果を断定しない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A18-2">コピー</button></header><div id="copy-A18-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。旧 C2/C3 の 24 対話由来 28 事例
+採点分母：区間あり 25 × 2＝50（全 168 セル）。反復：2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A18-3">コピー</button></header><div id="copy-A18-3" class="copy"><pre>元実験ID：E18、旧付録：A19。
+版：v15-dev、sel-ab-v2、凍結 nv15dev-a7e01ee3c440
+固有機会：28 事例（区間あり 25）
+手番：選択入力の履歴 4〜25 項目（snapshots から集計）
+窓・上限：履歴の上限 80
+再利用：同じ履歴と候補。状態は新しい解釈器で作り直し
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：323 送信（解釈 153・選択 170、HTTP 503 の再試行 2）・$3.311166
+出典：doc/research/nextver_v15/dev_diag_results_2026-12-03.md・budget_nextver.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A19"><h2>A19 状態の提示だけを変える比較（A／B0／B1）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A19-0">コピー</button></header><div id="copy-A19-0" class="copy"><pre>状態の提示だけを変える比較（A／B0／B1）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A19-1">コピー</button></header><div id="copy-A19-1" class="copy"><pre>・方式・入力：A19と同じ対話記録と推定した好みを使った。過去のやり取りだけを渡すAに対し、B0とB1は好みの記録の書き方や示す情報を変えて渡す。全条件で候補を選ぶLLMと共通の指示文を揃え、記録の提示が判断を変えるかを調べた。
+・結果：区間内 A・B0・B1 とも 42/50。成否の違う対 0。誤転用の代理 A 4/18・B 0
+・限界：B1 は派生情報も省くので同じ事実の単純な言い換えではない。枠付けが原因とは未確認</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A19-2">コピー</button></header><div id="copy-A19-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。E18 と同じ 28 事例・保存した状態
+採点分母：50（全 168 セル）。反復：2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A19-3">コピー</button></header><div id="copy-A19-3" class="copy"><pre>元実験ID：E19、旧付録：A20。
+版：sel-ab-v3、凍結 nv15pres-2fbbf0d17e45
+固有機会：28 事例（区間あり 25）
+手番：履歴 4〜25 項目
+窓・上限：上限 80
+再利用：E18 の状態を再利用（旧 v2 の run とは別の時点）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：179 送信・$2.242848（予約 $0.36556 を含む）
+出典：doc/research/nextver_v15/presentation_compare_results_2026-12-03.md・budget_nextver.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A20"><h2>A20 独立予備評価（新しい利用者役・未見の配置、A／B）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A20-0">コピー</button></header><div id="copy-A20-0" class="copy"><pre>独立予備評価（新しい利用者役・未見の配置、A／B）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A20-1">コピー</button></header><div id="copy-A20-1" class="copy"><pre>・方式・入力：新しいLLM利用者役と配置から作った対話記録を保存し、同じ記録と候補でAとBを比較した。Aは過去のやり取り、Bは同じやり取りと推定した好みの記録を受け取り、同じLLMが候補を選ぶ。評価時点の後に対話を方式別に続ける比較ではない。
+・結果：区間内 A 50/78・B 45/78。対で B が悪い 5・良い 0。U3 10/18 対 10/18。誤転用の代理 6/16 同点
+・限界：以後は開発データ。真値はエージェントのレビュー。人への有効性は主張しない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A20-2">コピー</button></header><div id="copy-A20-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。8 利用者役 × 3 配置（seed 404）＝24 生成履歴、2 課題
+採点分母：78（区間あり 39 × 2、未到達は 0 とする）。到達分の実対 76。反復：2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A20-3">コピー</button></header><div id="copy-A20-3" class="copy"><pre>元実験ID：E20、旧付録：A21。
+版：sel-ab-v3＋B0、凍結 nv15prelim-5aab943637c4
+固有機会：予定 48（区間あり 39、到達 47）
+手番：選択入力の履歴 4〜25 項目（opportunities から集計）
+窓・上限：上限 80
+再利用：生成履歴を固定して A・B を比較（方式で対話は分岐しない）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：695 API（履歴生成 507・選択 188）・$6.582874
+出典：doc/research/nextver_v15/prelim_eval_results_2026-12-03.md・prelim_eval_plan_2026-12-03.md・budget_nextver.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A21"><h2>A21 ゲート＋限定履歴制御の 4 条件系列診断</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A21-0">コピー</button></header><div id="copy-A21-0" class="copy"><pre>ゲート＋限定履歴制御の 4 条件系列診断</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A21-1">コピー</button></header><div id="copy-A21-1" class="copy"><pre>・方式・入力：同じ候補選択LLMに、①やり取りだけ、②やり取りと好みの記録、③役立つ記録がある場合だけ記録を追加、④さらに撤回・例外等の出所に応じて見せる情報を整理・注記、の4種類の入力を渡した。記録追加と利用制御を分けて比較した。④は不適用値の完全な削除を保証する処理ではない。
+・結果：4 条件とも 22/22（天井）。誤転用の代理 0。R の偽陽性（「このベンチを」を対象限定）を発見し、後に gate-vr-v2 で修正
+・限界：必要な情報が短い履歴にはっきりあり、A で十分だった。GH は分離と注記で、完全な削除・忘却ではない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A21-2">コピー</button></header><div id="copy-A21-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。3 基本系列（値違いの対を含む 5 履歴）
+採点分母：22／条件（4 条件 × 2 ＝ 88 選択）。反復：2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A21-3">コピー</button></header><div id="copy-A21-3" class="copy"><pre>元実験ID：E21、旧付録：A22。
+版：gate-vr-v1・hist-ctrl-v1、凍結 nv15seq-c6f07d269c14
+固有機会：11 機会
+手番：選択入力の履歴 9〜29 項目
+窓・上限：上限 80
+再利用：台本＋実解釈で固定した履歴
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 65・選択 88＝153 API・$1.590122
+出典：doc/research/nextver_v15/seqdiag_v1/seqdiag_results_2026-12-03.md・budget_nextver.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A22"><h2>A22 トラック1：観測された例示情報の整理</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A22-0">コピー</button></header><div id="copy-A22-0" class="copy"><pre>トラック1：観測された例示情報の整理</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A22-1">コピー</button></header><div id="copy-A22-1" class="copy"><pre>・方式・入力：保存した発話の「前のベンチくらい」等が何を指すかを、当時の配置から整理した。後の要求に使える好みとして記録すれば、元のやり取りを読むLLMへ追加する価値があるかを調べる計画だった。比較できる機会が不足したため、新しい候補選択APIは実行していない。
+・結果：適用できる 1 機会では保存した A が 2/2 区間内で、判定できる機会が無かった（API を開始しない）
+・限界：±0.5m は便宜的な近傍で許容幅の推定ではない。例示一般が無効とは結論しない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A22-2">コピー</button></header><div id="copy-A22-2" class="copy"><pre>保存記録の再分析（追加 API 0 または再取得のみ）。独立予備評価の 24 履歴
+採点分母：例示 × 後続の機会 7 組（適用 1・課題限定 2・範囲不明 4）。反復：—。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A22-3">コピー</button></header><div id="copy-A22-3" class="copy"><pre>元実験ID：E22、旧付録：A23。
+版：nextver-track1-v1
+固有機会：例示の候補 39 発話（22 系列）→ 後続へ使える例示 5 → 適用できる 1
+手番：元履歴 4〜25 項目
+窓・上限：上限 80
+再利用：独立予備評価の保存記録
+費用：API 0（枠 $3 は未使用）
+出典：doc/research/nextver_v15/seqdiag_v2/track1/track1_report_2026-12-04.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A23"><h2>A23 トラック2：短版／中立な負荷版（A・GH）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A23-0">コピー</button></header><div id="copy-A23-0" class="copy"><pre>トラック2：短版／中立な負荷版（A・GH）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A23-1">コピー</button></header><div id="copy-A23-1" class="copy"><pre>・方式・入力：A22のやり取りだけを読む方法と、記録追加・利用制御を行う方法を使った。同じ距離の証拠と候補を保ち、選択用LLMの入力へ中立なやり取りを追加した。短い入力と長い入力で、記録・制御の追加が候補選択を助けるかを比較した。
+・結果：4 条件とも 22/22。入力トークン（実測平均）A 短 4,447・GH 短 6,018・A 負荷 12,245・GH 負荷 13,816。実測の増加 +7,798
+・限界：履歴量と証拠からの隔たりが同時に変わる。純粋な長さの効果・長期学習の評価ではない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A23-2">コピー</button></header><div id="copy-A23-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。E21 の 11 機会（R 修正後に再生）
+採点分母：22／条件（A・GH × 短・負荷 ＝ 88 選択）。反復：2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A23-3">コピー</button></header><div id="copy-A23-3" class="copy"><pre>元実験ID：E23、旧付録：A24。
+版：gate-vr-v2、凍結 nv15t2-48e2c05188e1
+固有機会：11 機会
+手番：短版 9〜29、負荷版 59〜79 項目（中立の 50 手番を追加）
+窓・上限：上限 80
+再利用：同じ状態と証拠（選択入力の負荷だけ）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：88 API・$1.654104、解釈の追加 0
+出典：doc/research/nextver_v15/seqdiag_v2/track2/track2_results_2026-12-04.md
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A24"><h2>A24 保証付き介入の解析診断（絶対保証と A に対する相対改善）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A24-0">コピー</button></header><div id="copy-A24-0" class="copy"><pre>保証付き介入の解析診断（絶対保証と A に対する相対改善）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A24-1">コピー</button></header><div id="copy-A24-1" class="copy"><pre>・方式・入力：保存済みのLLMの案と候補を、観測した距離評価から数式で調べた。好みの許容範囲がまだ一つに決まらなくても、矛盾しない全ての範囲で、元のLLM案より悪くならない別候補があるかを確認する。新たなLLM選択は実行していない。
+・結果：独立予備評価で絶対保証・相対改善とも 0/94（証拠なし 64・片側の評価だけ 26・A と受容点の間に候補なし 4）。系列診断では絶対 4（精度で判定不能）・相対 0
+・限界：「A が評価制約を満たせば相対改善は構造上不可能」という説明は誤りとして撤回（反例 acceptable@3m・A 2.5m・候補 2.9m）</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A24-2">コピー</button></header><div id="copy-A24-2" class="copy"><pre>保存記録の再分析（追加 API 0 または再取得のみ）。独立予備評価の到達 47 機会・系列診断 11 機会
+採点分母：94 実 A（独立予備）・22（系列診断）。反復：保存した A の 2 回（独立標本ではない）。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A24-3">コピー</button></header><div id="copy-A24-3" class="copy"><pre>元実験ID：E24、旧付録：A25。
+版：nextver-guarantee-v2
+固有機会：47（独立予備）・11（系列診断）
+手番：元履歴（A21・A22）
+窓・上限：元 run（上限 80）
+再利用：保存した候補と A の選択
+費用：API 0
+出典：doc/research/nextver_v15/seqdiag_v2/README.md §1-2・common/guarantee_v2.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A25"><h2>A25 履歴圧縮型の最小検証（短系列、compress-v1）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A25-0">コピー</button></header><div id="copy-A25-0" class="copy"><pre>履歴圧縮型の最小検証（短系列、compress-v1）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A25-1">コピー</button></header><div id="copy-A25-1" class="copy"><pre>・方式・入力：同じ候補選択LLMに、過去の利用者・システムのやり取りと提示案をまとめて渡すF、最近のやり取りだけ渡すR、最近のやり取りと好みの記録を渡すCを比較した。Cは古い発話の希望・評価・適用範囲を別に記録して使う。v2は、その記録をLLMへ渡すときに既知の範囲等を落とさない修正である。
+・結果：区間内 F 28・R 2・C 25（/28）。C 対 R 改善 23・悪化 0。C の入力は F 比 −5.2%（実測）
+・限界：メモリに評価の範囲の欄が無かった（1 セル）。範囲不明を持ち越さない規則（2 セル）。旧損益分岐 22〜71 回は評価時点 2 回だけを数えた値で流用しない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A25-2">コピー</button></header><div id="copy-A25-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。人工 8 系列（seed 707 の 8 配置）
+採点分母：28／条件（区間あり 14 × 2）、全 96 選択。反復：2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A25-3">コピー</button></header><div id="copy-A25-3" class="copy"><pre>元実験ID：E25、旧付録：A26。
+版：compress-v1・compress-mem-v1、凍結 nv15cmp-2102615f5e79
+固有機会：16 時点（区間あり 14）
+手番：F 7〜25 項目、R・C 4 項目＋窓内の提示案 1
+窓・上限：F は上限 80。R・C は現在要求の系列＋直前の完了系列 1 つ
+再利用：なし（新規取得）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 64・選択 96＝160 API・$1.399954
+出典：doc/research/nextver_v15/compress_v1/compress_results_2026-12-04.md・nv15-compress-sel-1/report.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A26"><h2>A26 短系列の compress-v2 再確認と F の時期差の確認</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A26-0">コピー</button></header><div id="copy-A26-0" class="copy"><pre>短系列の compress-v2 再確認と F の時期差の確認</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A26-1">コピー</button></header><div id="copy-A26-1" class="copy"><pre>・方式・入力：同じ候補選択LLMに、過去の利用者・システムのやり取りと提示案をまとめて渡すF、最近のやり取りだけ渡すR、最近のやり取りと好みの記録を渡すCを比較した。Cは古い発話の希望・評価・適用範囲を別に記録して使う。v2は、その記録をLLMへ渡すときに既知の範囲等を落とさない修正である。
+・結果：区間内 C v2 26/28（F 28・R 2 は再利用）。成否が変わったのは Q7・O1 の 1 回目だけ。F の時期差 14/14 同じ候補
+・限界：旧 F・R との異時点の比較で、同時期の全条件の再取得ではない。v2 の入力トークンは新版の C だけ実測（−5.2% は v1 の値）</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A26-2">コピー</button></header><div id="copy-A26-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。E25 と同じ 8 系列・保存した状態（再解釈しない）
+採点分母：28／条件（F・R は E25 の選択を再利用、C は新規 28＋入力不変の旧 C 4 セル）。反復：C v2 2 回・F の時期差 1 回。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A26-3">コピー</button></header><div id="copy-A26-3" class="copy"><pre>元実験ID：E26、旧付録：A26。
+版：compress-v2・compress-mem-v2（設計の固定 nv15cl-design-21e73f10d20b＋追補 -a1-9ab92cb3）
+固有機会：16 時点（区間あり 14）。C の入力が変わったのは 14
+手番：E25 と同じ
+窓・上限：E25 と同じ
+再利用：旧 F・R の 64 セル（送信本文と生成設定の完全一致を確認）、入力不変の Q3・O2 と Q8・O1 の旧 C（payload 一致）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：42 API・$0.385742（第 2 段階 $1.511558 の内訳）
+出典：doc/research/nextver_v15/compress_long_v1/stage2/nv15-cmplong-short-1/report_short_v2.json・short_input_checks.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A27"><h2>A27 長い複数要求系列での履歴圧縮（第 2 段階、F／R／C）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A27-0">コピー</button></header><div id="copy-A27-0" class="copy"><pre>長い複数要求系列での履歴圧縮（第 2 段階、F／R／C）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A27-1">コピー</button></header><div id="copy-A27-1" class="copy"><pre>・方式・入力：A26と同じ3方式を、複数の課題・対象切替・撤回・例外を含む長い対話例で比較した。Fは過去をまとめて、Rは最近だけ、Cは最近と好みの記録を同じLLMへ渡す。全方式は同じ元の対話例の同じ時点から、共通の移動候補を1つ選ぶ。
+・結果：区間内 F 12・R 4・C 10（/12）。C 対 R 改善 6（3 固有時点 × 2）・悪化 0。C 対 F 悪化 2（範囲不明の 1 時点 × 2）。入力合計 C は F 比 −29.0%
+・限界：人工台本と規則の反応。実状態の要約は 8 時点で仮状態と一致したが、73 発話全項目の人手正解率ではない。restrictions_visible は全時点 0</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A27-2">コピー</button></header><div id="copy-A27-2" class="copy"><pre>LLM 生成・台本の履歴の固定比較（実LLM の選択）。人工 3 系列（seed 808 の配置 5・17・19）
+採点分母：12／条件（区間あり 6 × 2）、全 48 選択。反復：2。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A27-3">コピー</button></header><div id="copy-A27-3" class="copy"><pre>元実験ID：E27、旧付録：A27。
+版：compress-v2、設計の固定 nv15cl-design-21e73f10d20b＋追補、選択前の固定 nv15cl-presel-8e8f91e59762
+固有機会：8 時点（区間あり 6）
+手番：F 20・44・70／29・67／31・45・66 項目。R・C 4 項目＋窓内の提示案 1
+窓・上限：F は上限 80（全時点で範囲内）。R・C は現在要求の系列＋直前の完了系列 1 つ
+再利用：なし（同時期に新規取得）
+費用：設定単価による台帳推計（キャッシュ割引なし、課金不明の失敗の予約を含むことがある）。請求額ではない：解釈 74 送信 $0.659146（タイムアウトの予約 $0.029872 を含む）、長系列の選択 48 送信 $0.466670
+出典：doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md・stage2/nv15-cmplong-sel-1/report.json・stage2/input_checks.json
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A28"><h2>A28 入力の分解と全提案経路の累積収支（モデル試算）</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A28-0">コピー</button></header><div id="copy-A28-0" class="copy"><pre>入力の分解と全提案経路の累積収支（モデル試算）</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A28-1">コピー</button></header><div id="copy-A28-1" class="copy"><pre>・方式・入力：A26・A27で実際にLLMへ渡した量と呼び出し費用を集計した。評価時点以外も含む費用は、保存した状態から入力を組み立てて試算する。好みの記録を作る費用を共通処理・追加分・解釈全額と置き分け、短い入力にする利益を回収できるかを見る。新たな方式の対話実験ではない。
+・結果：全提案基準の最後の時点：共通処理 +$0.050〜0.051、追加部分の配分 −$0.017〜−0.021、全額 −$0.16〜−0.19（3 系列）
+・限界：閉ループで全系列を各方式で実行した実測の総費用ではない。単一候補の呼び出しの省略は反実仮想で実装の変更ではない</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A28-2">コピー</button></header><div id="copy-A28-2" class="copy"><pre>保存記録の再分析（追加 API 0 または再取得のみ）。長系列 3 本の全提案時点（各 22）
+採点分母：系列ごとの累積。反復：—（実験の反復を利用回数に数えない）。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A28-3">コピー</button></header><div id="copy-A28-3" class="copy"><pre>元実験ID：E28、旧付録：A28。
+版：nextver-compress-long-v1（prefix_costs）
+固有機会：全 66 提案時点（保守的な基準では 9〜11／系列）
+手番：F 1〜70 項目（提案時点ごと）
+窓・上限：E27 と同じ
+再利用：実際の推定状態と推定 payload（補正比 K 1.066・履歴 0.914・メモリ 0.855）
+費用：評価時点以外は推定 payload によるモデル試算。解釈費用は実測を発話番号で対応付け。抽出費用は 3 つの配分の感度分析。キャッシュは未確認の仮定
+出典：doc/research/nextver_v15/compress_long_v1/compress_long_results_2026-12-04.md §5・README.md §4
+これは保存済み実験の説明であり、この手動原稿の作成時に再実験していません。</pre></div></section></article>
+<article id="A29"><h2>A29 技術確認と人手確認</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A29-0">コピー</button></header><div id="copy-A29-0" class="copy"><pre>機構の動作確認と、研究上の有効性を分ける</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A29-1">コピー</button></header><div id="copy-A29-1" class="copy"><pre>・実装経路、保存・復元、二重採用、入力一致、凍結などの技術確認を実施した。
+・v12の手順1〜19は利用者申告で確認済み。現行distance版の確認とは別。
+・現方式の人への有効性、閉ループの訂正負担は未検証。
+・各版の人手ラベル確認は別管理。未確認のhuman_checksを確認済みに変更しない。
+・請求実績、実運用のキャッシュ割引、PowerPointアプリでの表示は別途確認する。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A29-2">コピー</button></header><div id="copy-A29-2" class="copy"><pre>自動テスト・モック・人手操作・実LLMの有効性評価を同じ件数へ合算しない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A29-3">コピー</button></header><div id="copy-A29-3" class="copy"><pre>旧実験索引T04の「人による手動確認は未実施」はv12手順について誤記でした。copy_ready版A30の訂正を優先し、この別版に反映します。記録欄が空ということだけで、利用者申告で確認した操作を未実施へ戻しません。
+技術確認の詳細T01〜T11はdoc/presentations/2026-12-08_materials/ledger/technical_checks.csv、訂正はdoc/presentations/2026-12-08_copy_ready/manuscript_appendix.md A30。
+この手動版自体はPPTXを生成していないため、PowerPointの描画確認は行っていません。</pre></div></section></article>
+<article id="A30"><h2>A30 記号と分母の辞書</h2><p class="origin">manuscript_appendix.md</p><section><header><strong>タイトル</strong><button data-copy="copy-A30-0">コピー</button></header><div id="copy-A30-0" class="copy"><pre>同じ記号でも、実験ごとに意味が違う</pre></div></section><section><header><strong>本文</strong><button data-copy="copy-A30-1">コピー</button></header><div id="copy-A30-1" class="copy"><pre>・旧D1/D2：なし・履歴・差分・直接。gapは候補集合内の最良との差。
+・距離数理：Sは提案、Fは固定区間、Pは範囲をまとめる、Rは反復の区別なし。
+・v15：Aは履歴、Bは履歴＋推定状態、Dは診断専用の正解状態。
+・圧縮：Fは全履歴、Rは直近、Cは直近＋メモリ。
+・2反復は同じ機会への2回の選択であり、2人・2系列ではない。</pre></div></section><section><header><strong>条件・出典</strong><button data-copy="copy-A30-2">コピー</button></header><div id="copy-A30-2" class="copy"><pre>方式名は画面上でも日本語を添え、F/Rだけで意味を説明しない。</pre></div></section><section><header><strong>発表者ノート</strong><button data-copy="copy-A30-3">コピー</button></header><div id="copy-A30-3" class="copy"><pre>手番数は主に選択入力のdialogue_history項目数で、LLM利用者役の意思決定ターン数とは別です。固定履歴上の選択数、距離採点できる機会数、独立の系列数を分けます。
+「全履歴」は上限内の全履歴です。初期は上限30、v14以降は80。短/長圧縮は必要な過去情報が上限内に残っています。</pre></div></section></article></main><div id="status" role="status"></div>
+<script>
+function tell(s){let n=document.getElementById('status');n.textContent=s;n.style.display='block';setTimeout(()=>n.style.display='none',2400)}
+function fallback(n){let t=document.createElement('textarea');t.value=n.innerText;t.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();if(!ok)throw Error('copy failed')}
+document.addEventListener('click',async e=>{let b=e.target.closest('button[data-copy]');if(!b)return;let n=document.getElementById(b.dataset.copy);try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(n.innerText);else fallback(n);tell('コピーしました')}catch(err){try{fallback(n);tell('コピーしました')}catch(e){tell('この欄の文章を選択してコピーしてください')}}});
+</script></html>

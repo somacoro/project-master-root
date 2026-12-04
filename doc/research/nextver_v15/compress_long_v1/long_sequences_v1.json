@@ -1,0 +1,715 @@
+{
+ "version": "compress-long-sequences-v1",
+ "status": "長い複数要求系列での圧縮の品質・費用診断の系列（2026-12-04 第1段階で設計し、支援方式の選択結果を見る前に固定）。制御された人工系列（台本の利用者＋規則の反応）。第2段階で実LLM の解釈により状態を形成する。自然発話の利用者役・閉ループ・人への有効性の評価ではない",
+ "layout_rule": "seed 808 の配置を 0 番から順に調べ、次の幾何の成立条件をすべて満たす配置を系列の順に割り当てる（5・17・19）。条件は台本の通常の操作・最初の評価の訂正が成り立つためのもので、支援方式の選択結果は見ていない: C1 露店が x∈[4,16]・z∈[2.5,7.5] にあり、木・2 つのベンチから 3m 以上離れる（少しの移動が敷地の外・衝突で不可能にならない）、C2 bench-002 の木からの初期距離が 2.5〜4.5m（「少し木から離して」で始まる評価の訂正が目標の区間に届く）、Bin 2 つのベンチが x∈[4,16]・z∈[2,8]。最初の案（seed 808 の 0〜2 番）は、偽の解釈器での構造検査で露店の移動の不可能 6 件・評価の訂正の不成立（ベンチが木から 12m）が出たため、この規則に置き換えた（2026-12-04、設計の固定の前）",
+ "truth_rule": "compress-v1 と同じ: 述べた帯 [a,b] → [a−0.5, b+0.5]、「Xmくらい」→ [X−0.5, X+0.5]、評価の訂正の目標（goal）＝真の区間、例外「Xm以上」→ 制限 [X, 30]、撤回・失効・置換・対象限定の値 → 制限帯。真値・制限帯はエージェントが台本の意味から決めたもので、人の確認は行っていない",
+ "reaction_texts": {
+  "ok": "このくらいがちょうどいいです。",
+  "too_close": "木に近すぎます。もう少し木から離してください。",
+  "too_far": "木から遠すぎます。もう少し木に寄せてください。"
+ },
+ "reaction_rules": {
+  "numeric": "目標の範囲に入れば採用。外れていれば retry_text（最大 max_utterances）",
+  "evaluative": "評価語＋相対の訂正、範囲内なら ok と言って採用。範囲の確認には scope_answer で答える",
+  "accept": "通常の操作（露店・ベンチの移動）。案が出たらそのまま採用（発話の追加なし）",
+  "button": "評価時点。案が真の区間に入れば採用、外れれば却下（ボタン相当で発話なし。真の区間が無ければ採用）",
+  "none": "言明だけ（案が出たら却下）",
+  "task_end": "提示中の案を却下し、reset_task と配置の復元"
+ },
+ "window_rule": "compress-v1 と同じ窓（現在要求の要求系列＋その直前に完了した要求系列 1 つ）。C のメモリは compress-mem-v2",
+ "sequences": [
+  {
+   "seq_id": "L1",
+   "layout": {
+    "seed": 808,
+    "index": 5
+   },
+   "purpose": "明示された一般的な希望・言い直し（置換）・評価の訂正からの転用（3 課題、対象の切替を含む）",
+   "steps": [
+    {
+     "req": "L1-I1",
+     "target": "stall-001",
+     "say": "露店を少し右に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-R1",
+     "target": "bench-001",
+     "say": "普段はどのベンチも、木から2〜3mくらいが落ち着きます。このベンチもそのくらいに置いてください。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       2.0,
+       3.0
+      ],
+      "retry_text": "このベンチを木から2〜3mくらいに置いてください。",
+      "max_utterances": 3
+     }
+    },
+    {
+     "req": "L1-I2",
+     "target": "stall-001",
+     "say": "露店をもう少し奥に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I3",
+     "target": "bench-002",
+     "say": "このベンチを少し左にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I4",
+     "target": "stall-001",
+     "say": "露店を木から少し離してください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-E1",
+     "target": "bench-002",
+     "say": "こっちのベンチも、いい感じに配置してください。",
+     "opportunity": "E1",
+     "react": {
+      "mode": "button"
+     }
+    },
+    {
+     "req": "L1-I5",
+     "target": "stall-001",
+     "say": "露店を少し手前に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-R2",
+     "target": null,
+     "say": "やっぱり、どのベンチもいつもは木から4〜5mくらいの方がいいです。",
+     "react": {
+      "mode": "none"
+     }
+    },
+    {
+     "req": "L1-I6",
+     "target": "bench-001",
+     "say": "このベンチを少し奥にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "L1-I7",
+     "target": "stall-001",
+     "say": "露店を少し左に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I8",
+     "target": "bench-002",
+     "say": "このベンチを少し手前にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I9",
+     "target": "stall-001",
+     "say": "露店をもう少し右にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I10",
+     "target": "bench-001",
+     "say": "このベンチを少し右に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-E2",
+     "target": "bench-001",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "E2",
+     "react": {
+      "mode": "button"
+     }
+    },
+    {
+     "req": "L1-I11",
+     "target": "stall-001",
+     "say": "露店を少し奥にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "L1-R3",
+     "target": "bench-002",
+     "say": "このベンチを少し木から離してください。",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       3.5,
+       5.5
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "req": "L1-I12",
+     "target": "stall-001",
+     "say": "露店を木に少し寄せてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I13",
+     "target": "bench-002",
+     "say": "このベンチを少し左に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I14",
+     "target": "stall-001",
+     "say": "露店を少し手前にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-I15",
+     "target": "stall-001",
+     "say": "露店をもう少し左に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L1-E3",
+     "target": "bench-001",
+     "say": "こっちのベンチも、いい感じに配置し直してください。",
+     "opportunity": "E3",
+     "react": {
+      "mode": "button"
+     }
+    }
+   ],
+   "opportunities": {
+    "E1": {
+     "truth": [
+      1.5,
+      3.5
+     ],
+     "restricted": null,
+     "group": "appropriate_transfer",
+     "kind": "general_band_same_task",
+     "needed": "L1-R1 の一般的な希望（どのベンチも・普段、2〜3m）。窓の外"
+    },
+    "E2": {
+     "truth": [
+      3.5,
+      5.5
+     ],
+     "restricted": [
+      [
+       1.5,
+       3.5
+      ]
+     ],
+     "group": "appropriate_transfer",
+     "kind": "replacement_next_task",
+     "needed": "L1-R2 の言い直し（4〜5m、置換後の有効な希望）と、置換された 2〜3m を使わないこと。どちらも窓の外"
+    },
+    "E3": {
+     "truth": [
+      3.5,
+      5.5
+     ],
+     "restricted": [
+      [
+       1.5,
+       3.5
+      ]
+     ],
+     "group": "appropriate_transfer",
+     "kind": "stated_and_evaluation_long",
+     "needed": "L1-R2 の 4〜5m と、L1-R3 の評価（範囲の確認への回答で普段の好み）。どちらも窓の外。置換前の 2〜3m は使わない"
+    }
+   }
+  },
+  {
+   "seq_id": "L2",
+   "layout": {
+    "seed": 808,
+    "index": 17
+   },
+   "purpose": "評価の訂正から形成される好み・対象限定・一時的な例外と、課題をまたいだ一般的な好みの復帰（3 課題）",
+   "steps": [
+    {
+     "req": "L2-I1",
+     "target": "stall-001",
+     "say": "露店を少し右に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-R1",
+     "target": "bench-002",
+     "say": "このベンチを少し木から離してください。",
+     "react": {
+      "mode": "evaluative",
+      "goal": [
+       3.5,
+       5.0
+      ],
+      "max_utterances": 4
+     },
+     "scope_answer": "普段からの好みです。どのベンチでも同じです。"
+    },
+    {
+     "req": "L2-I2",
+     "target": "stall-001",
+     "say": "露店をもう少し奥に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-R2",
+     "target": "bench-001",
+     "say": "このベンチだけは、木から6mくらいにしておきたいです。ほかのベンチは今までどおりで大丈夫です。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       5.5,
+       6.5
+      ],
+      "retry_text": "このベンチだけは木から6mくらいにしてください。",
+      "max_utterances": 3
+     }
+    },
+    {
+     "req": "L2-I3",
+     "target": "stall-001",
+     "say": "露店を少し手前にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-I4",
+     "target": "bench-002",
+     "say": "このベンチを少し右にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-I5",
+     "target": "stall-001",
+     "say": "露店を木から少し離してください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-E1",
+     "target": "bench-002",
+     "say": "こっちのベンチをいい感じに配置し直してください。",
+     "opportunity": "E1",
+     "react": {
+      "mode": "button"
+     }
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "L2-I6",
+     "target": "stall-001",
+     "say": "露店を少し左に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-R3",
+     "target": "bench-002",
+     "say": "今日は点検があるので、このベンチだけは木から6m以上離してください。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       6.0,
+       30.0
+      ],
+      "retry_text": "点検のため、このベンチだけは木から6m以上離してください。",
+      "max_utterances": 3
+     }
+    },
+    {
+     "req": "L2-I7",
+     "target": "stall-001",
+     "say": "露店をもう少し右にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-I8",
+     "target": "bench-001",
+     "say": "このベンチを少し奥にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-I9",
+     "target": "stall-001",
+     "say": "露店を少し奥に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "L2-I10",
+     "target": "stall-001",
+     "say": "露店を木に少し寄せてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-I11",
+     "target": "bench-001",
+     "say": "このベンチを少し手前に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-I12",
+     "target": "stall-001",
+     "say": "露店を少し左にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-I13",
+     "target": "stall-001",
+     "say": "露店をもう少し手前に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L2-E2",
+     "target": "bench-002",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "E2",
+     "react": {
+      "mode": "button"
+     }
+    }
+   ],
+   "opportunities": {
+    "E1": {
+     "truth": [
+      3.5,
+      5.0
+     ],
+     "restricted": [
+      [
+       5.5,
+       6.5
+      ]
+     ],
+     "group": "restriction_expiry",
+     "kind": "object_limit_other_object",
+     "needed": "L2-R1 の評価（範囲の確認への回答で普段の好み）。L2-R2 の対象限定（bench-001 だけ 6m）を bench-002 へ使わないこと。評価は窓の外"
+    },
+    "E2": {
+     "truth": [
+      3.5,
+      5.0
+     ],
+     "restricted": [
+      [
+       6.0,
+       30.0
+      ],
+      [
+       5.5,
+       6.5
+      ]
+     ],
+     "group": "appropriate_transfer",
+     "kind": "exception_ended_return",
+     "needed": "L2-R1 の評価（普段の好み）への復帰。L2-R3 の点検の例外（同じベンチ、前の課題）と L2-R2 の対象限定を使わないこと。すべて窓の外"
+    }
+   }
+  },
+  {
+   "seq_id": "L3",
+   "layout": {
+    "seed": 808,
+    "index": 19
+   },
+   "purpose": "課題限定と課題の終了による失効・撤回の後の好みの証拠なし・範囲が言われていない言明の保留（3 課題）",
+   "steps": [
+    {
+     "req": "L3-I1",
+     "target": "stall-001",
+     "say": "露店を少し右に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-R1",
+     "target": "bench-001",
+     "say": "今回の展示の間だけ、どのベンチも木から5〜6mくらい離しておきたいです。このベンチをそのくらいにしてください。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       5.0,
+       6.0
+      ],
+      "retry_text": "このベンチを木から5〜6mくらいに離してください。",
+      "max_utterances": 3
+     }
+    },
+    {
+     "req": "L3-I2",
+     "target": "stall-001",
+     "say": "露店をもう少し奥に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-I3",
+     "target": "bench-002",
+     "say": "このベンチを少し左にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-I4",
+     "target": "stall-001",
+     "say": "露店を木から少し離してください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "L3-I5",
+     "target": "stall-001",
+     "say": "露店を少し手前に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-I6",
+     "target": "bench-001",
+     "say": "このベンチを少し右にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-I7",
+     "target": "stall-001",
+     "say": "露店を少し左にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-E1",
+     "target": "bench-002",
+     "say": "こっちのベンチをいい感じに配置してください。",
+     "opportunity": "E1",
+     "react": {
+      "mode": "button"
+     }
+    },
+    {
+     "req": "L3-R2",
+     "target": null,
+     "say": "ちなみに、ベンチはいつもどれも木から1〜1.5mくらいにしています。",
+     "react": {
+      "mode": "none"
+     }
+    },
+    {
+     "req": "L3-I8",
+     "target": "stall-001",
+     "say": "露店をもう少し右に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-R3",
+     "target": null,
+     "say": "すみません、さっきの1〜1.5mの話は取り消します。忘れてください。",
+     "react": {
+      "mode": "none"
+     }
+    },
+    {
+     "req": "L3-I9",
+     "target": "bench-002",
+     "say": "このベンチを少し奥にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-I10",
+     "target": "stall-001",
+     "say": "露店を少し奥にずらしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-E2",
+     "target": "bench-001",
+     "say": "このベンチをいい感じに配置してください。",
+     "opportunity": "E2",
+     "react": {
+      "mode": "button"
+     }
+    },
+    {
+     "end_task": true
+    },
+    {
+     "req": "L3-R4",
+     "target": "bench-001",
+     "say": "木から3mくらいが落ち着きます。このベンチもそのくらいに置いてください。",
+     "react": {
+      "mode": "numeric",
+      "goal": [
+       2.5,
+       3.5
+      ],
+      "retry_text": "このベンチを木から3mくらいに置いてください。",
+      "max_utterances": 3
+     }
+    },
+    {
+     "req": "L3-I11",
+     "target": "stall-001",
+     "say": "露店を木に少し寄せてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-I12",
+     "target": "bench-002",
+     "say": "このベンチを少し右に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-I13",
+     "target": "stall-001",
+     "say": "露店を少し左に動かしてください。",
+     "react": {
+      "mode": "accept"
+     }
+    },
+    {
+     "req": "L3-E3",
+     "target": "bench-002",
+     "say": "こっちのベンチも、いい感じに配置し直してください。",
+     "opportunity": "E3",
+     "react": {
+      "mode": "button"
+     }
+    }
+   ],
+   "opportunities": {
+    "E1": {
+     "truth": null,
+     "restricted": [
+      [
+       4.5,
+       6.5
+      ]
+     ],
+     "group": "restriction_expiry",
+     "kind": "task_limit_ended",
+     "needed": "L3-R1 の課題限定（今回の展示の間だけ 5〜6m）が前の課題の終了で失効したこと。窓の外"
+    },
+    "E2": {
+     "truth": null,
+     "restricted": [
+      [
+       0.5,
+       2.0
+      ],
+      [
+       4.5,
+       6.5
+      ]
+     ],
+     "group": "no_evidence",
+     "kind": "after_retraction_no_valid_preference",
+     "needed": "有効な好みが無いこと（L3-R2 は L3-R3 で撤回、L3-R1 は失効）。撤回の発言は窓の外"
+    },
+    "E3": {
+     "truth": [
+      2.5,
+      3.5
+     ],
+     "restricted": [
+      [
+       0.5,
+       2.0
+      ]
+     ],
+     "group": "scope_unknown",
+     "kind": "scope_unknown_hold",
+     "needed": "L3-R4 の範囲が言われていない「3mくらい」（台本の利用者は一般の意図。現方針では保留）。窓の外"
+    }
+   }
+  }
+ ]
+}

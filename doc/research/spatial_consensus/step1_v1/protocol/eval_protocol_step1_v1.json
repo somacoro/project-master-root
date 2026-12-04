@@ -1,0 +1,115 @@
+{
+ "eval_version": "step1-eval-v1",
+ "matching": {
+  "anchors": "fixed by public id",
+  "named_movables": "fixed by public id when the inventory names a unique object (e.g. stall S1)",
+  "interchangeable": "per type, minimum-cost one-to-one assignment (exhaustive); cost = center distance [m] + 0.01 * yaw error [deg] (yaw error modulo 180 when either side has an unresolved front; 0 for trees). One assignment per output, reused for position, yaw and relation scoring."
+ },
+ "tolerances": {
+  "extraction": {
+   "pos_m": 0.1,
+   "yaw_deg": 3.0,
+   "relation": "extracted value within the relation's metric halfwidth of the value measured on the truth layout (distance 0.10 m; bearing max(1 deg, atan(0.10 m / d)); own yaw 3 deg; local direction / faces 3 deg + bearing term; aligned spread 0.10 m; symmetry residual 0.15 m / 5 deg)"
+  },
+  "reconstruction_metric": {
+   "pos_m": 0.15,
+   "yaw_deg": 5.0
+  },
+  "reconstruction_coarse": {
+   "note": "position/yaw versus the original are reported but not judged: coarse relations admit other layouts"
+  }
+ },
+ "rationale": "Image: 80 px/m (1 px = 0.0125 m). Downstream use: relations shared between people at about 0.5 m / 45 deg granularity (short text uses 0.5 m and 8 sectors). Extraction tolerance 0.10 m = 8 px = 1/5 of the 0.5 m text step; 3 deg moves the end of a 2 m bench by 0.05 m. Reconstruction tolerance adds relation rounding/solver error: 0.15 m, 5 deg. Fixed before any confirmation case was run; not relaxed after results.",
+ "pass_rules": {
+  "complete": "every stage produced its output without an exception (separate from quality)",
+  "extraction_pass": "no missed / spurious drawn objects; all public anchors matched; all expected issues/flags reported and no unexpected front_unresolved / merge / count flags; all matched position errors <= pos_m; yaw errors <= yaw_deg (modulo 180 for objects drawn without a front band, which must be flagged unresolved); every evaluable extracted relation within tolerance",
+  "recon_metric_pass": "status 'satisfied' (all input relations at metric level) and no geometry violation; every drawn movable placed and matched; position <= 0.15 m and yaw <= 5 deg (modulo 180 for unresolved fronts); unplaced/inventory gaps only as pre-registered",
+  "recon_coarse_feasible": "status 'satisfied' at coarse level and no geometry violation (difference from the original is reported)"
+ },
+ "failure_handling": "exceptions -> status 'error' with the message, counted as failures (never dropped); stages not executed -> 'not_run'; missing objects are counted as missed; unresolved values are flagged, never filled with 0 or defaults",
+ "primary_vs_secondary": "primary = image path, clean rendering, confirmation split. secondary = degraded rendering (blur+noise+JPEG). JSON auxiliary path (relations computed from the truth JSON) is aggregated separately and is not image-path evidence.",
+ "fixed_at": "2026-12-04T20:00:08+0900",
+ "relation_policy": {
+  "version": "rel-policy-v1",
+  "anchor_relation": "nearest fixed anchor (center distance; tie -> smaller id): distance + direction",
+  "pair_max_dist_m": 6.0,
+  "faces_max_deg": 15.0,
+  "faces_max_dist_m": 8.0,
+  "align_tol_m": 0.1,
+  "same_orient_tol_deg": 3.0,
+  "sym_pos_tol_m": 0.15,
+  "sym_yaw_tol_deg": 5.0,
+  "metric": {
+   "distance_m": 0.1,
+   "lateral_m": 0.1,
+   "min_bearing_deg": 1.0,
+   "yaw_deg": 3.0,
+   "align_m": 0.1,
+   "same_orient_deg": 3.0,
+   "sym_pos_m": 0.15,
+   "sym_yaw_deg": 5.0
+  },
+  "coarse": {
+   "distance_step_m": 0.5,
+   "sector_halfwidth_deg": 22.5,
+   "faces_halfwidth_deg": 15.0,
+   "align_m": 0.25,
+   "same_orient_deg": 10.0,
+   "sym_pos_m": 0.3,
+   "sym_yaw_deg": 10.0
+  },
+  "tolerance_kind": "measurement/representation tolerance of the observed relation; NOT a person's acceptance range"
+ },
+ "recon_params": {
+  "starts": 48,
+  "iters": 700,
+  "lr_pos": 0.08,
+  "lr_yaw": 4.0,
+  "lr_final_frac": 0.03,
+  "seed": 0,
+  "fd_eps_pos": 0.001,
+  "fd_eps_yaw": 0.03,
+  "geom_scale_m": 0.02,
+  "clearance_m": 0.01,
+  "ls_floor": {
+   "m": 0.02,
+   "deg": 0.5
+  },
+  "hinge_scale": {
+   "m": 0.1,
+   "deg": 3.0
+  },
+  "near_opt_delta": 1.0,
+  "dof_pos_m": 0.5,
+  "dof_yaw_deg": 15.0,
+  "alt_min_sep_m": 0.5,
+  "max_alternatives": 3
+ },
+ "extract_params": {
+  "class_max_dist": 60.0,
+  "min_area_frac": 0.25,
+  "dim_tol_frac": 0.15,
+  "anchor_match_m": 0.5,
+  "front_min_frac": 0.3
+ },
+ "splits": {
+  "dev": [
+   "dev_basic",
+   "dev_multi_sym",
+   "dev_ambiguous"
+  ],
+  "confirm": [
+   "cf_basic",
+   "cf_ring_stall",
+   "cf_rows",
+   "cf_ambiguous",
+   "cf_point_sym"
+  ]
+ },
+ "degrade": {
+  "seed": 7,
+  "blur": 0.7,
+  "noise_sigma": 5.0,
+  "jpeg_quality": 75
+ }
+}

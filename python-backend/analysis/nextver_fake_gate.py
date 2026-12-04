@@ -92,6 +92,9 @@ class FakeGate(FakeV15):
         out = super().interpreter(user, fault)
         u = json.loads(user)
         t, sel = u["utterance"], u["selected_ids"]
+        m = re.search(r"(右|左|奥|手前)に(?:動かして|ずらして)", t)
+        if m and sel and not out.get("edit"):                       # 露店などの方向の移動（圧縮の系列の利用者の連絡。無料確認用）
+            out["edit"] = {"action": "move_delta", "target_ids": sel, "direction": m.group(1), "small": "少し" in t, "reference_type": None}
         sc = SCRIPT.get(t)
         if sc is not None:
             items = json.loads(json.dumps(sc["stated"]))
