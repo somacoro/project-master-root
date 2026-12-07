@@ -1,0 +1,77 @@
+{
+ "scenario": "gap_b_ledger_settle",
+ "plan": [
+  [
+   "d3_partial",
+   "FH"
+  ],
+  [
+   "d4_hard_withdraw",
+   "FH"
+  ]
+ ],
+ "processes": [
+  {
+   "process": 1,
+   "label": "crash after ledger row, before settle (send 5)",
+   "outcome": "crashed: after the shared ledger row of send 5, before the local settle",
+   "http_sends": 5,
+   "after": {
+    "local": {
+     "attempts": 5,
+     "spent_usd": 0.03431,
+     "held_usd": 0.0,
+     "output_tokens": 160,
+     "open": 1,
+     "uncertain": 0
+    },
+    "ledger": {
+     "rows": 5,
+     "cost_usd": 0.044784,
+     "reserved_usd": 0,
+     "output_tokens": 200,
+     "by_status": {
+      "ok": 5
+     }
+    },
+    "reruns_in_journal": [],
+    "rerun_decisions": [],
+    "slot_records": 0
+   }
+  },
+  {
+   "process": 2,
+   "label": "resume",
+   "outcome": "completed",
+   "http_sends": 8,
+   "after": {
+    "local": {
+     "attempts": 13,
+     "spent_usd": 0.10239,
+     "held_usd": 0.020074,
+     "output_tokens": 1480,
+     "open": 0,
+     "uncertain": 1
+    },
+    "ledger": {
+     "rows": 14,
+     "cost_usd": 0.112864,
+     "reserved_usd": 0.020074,
+     "output_tokens": 1520,
+     "by_status": {
+      "ok": 13,
+      "uncertain_interrupted": 1
+     }
+    },
+    "reruns_in_journal": [],
+    "rerun_decisions": [
+     [
+      "A2:d4_hard_withdraw_FH",
+      "not_eligible"
+     ]
+    ],
+    "slot_records": 0
+   }
+  }
+ ]
+}

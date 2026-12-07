@@ -1,0 +1,243 @@
+{
+ "status": "revised proposal (not approved, not executed). Built from the v2.2 send format measured in the fake run",
+ "source_run": "doc/research/spatial_consensus/step2_v2/v2_2/stagea_fake/stagea_fake_20261207_044450/main",
+ "model": {
+  "model": "gpt-6.2-sol",
+  "max_completion_tokens": 1000,
+  "reasoning_effort": "low"
+ },
+ "price_per_1M": {
+  "input": 2.0,
+  "output": 10.0
+ },
+ "price_source": "config/default_config.json api.pricing_per_1m (checked against the official page on 12/6; re-check at approval)",
+ "measured_tokens": {
+  "I": {
+   "est": {
+    "n": 52,
+    "max": 4342,
+    "mean": 3810
+   },
+   "bound": {
+    "n": 52,
+    "max": 10871,
+    "mean": 9540
+   }
+  },
+  "G_full_history": {
+   "est": {
+    "n": 4,
+    "max": 1532,
+    "mean": 1322
+   },
+   "bound": {
+    "n": 4,
+    "max": 3844,
+    "mean": 3320
+   }
+  },
+  "P": {
+   "est": {
+    "n": 24,
+    "max": 2136,
+    "mean": 1828
+   },
+   "bound": {
+    "n": 24,
+    "max": 5356,
+    "mean": 4585
+   }
+  }
+ },
+ "margin": {
+  "P": 1.5,
+  "I": 1.3,
+  "G_full_history": 2.0
+ },
+ "typical": {
+  "usd": 0.7526,
+  "rule": "fake-run first-attempt call counts x mean estimated input (bytes/2.5) + assumed outputs (P 250 / I 350 / FH 400 incl. reasoning). Not a bound",
+  "calls": {
+   "I": 52,
+   "G_full_history": 4,
+   "P": 24
+  }
+ },
+ "planning_input_trial": {
+  "per_attempt_usd": {
+   "I": 0.0214,
+   "G_full_history": 0.0162,
+   "P": 0.0166
+  },
+  "per_dialogue": {
+   "d3_partial_FH": {
+    "calls_max": {
+     "P": 10,
+     "I": 0,
+     "G_full_history": 4
+    },
+    "attempts_max": 28,
+    "usd": 0.4616
+   },
+   "d3_partial_RG": {
+    "calls_max": {
+     "P": 10,
+     "I": 30,
+     "G_full_history": 0
+    },
+    "attempts_max": 80,
+    "usd": 1.616
+   },
+   "d4_hard_withdraw_FH": {
+    "calls_max": {
+     "P": 8,
+     "I": 0,
+     "G_full_history": 3
+    },
+    "attempts_max": 22,
+    "usd": 0.3628
+   },
+   "d4_hard_withdraw_RG": {
+    "calls_max": {
+     "P": 8,
+     "I": 24,
+     "G_full_history": 0
+    },
+    "attempts_max": 64,
+    "usd": 1.2928
+   }
+  },
+  "A1": {
+   "attempts_max": 72,
+   "usd": 1.5408
+  },
+  "A2": {
+   "attempts_max": 194,
+   "usd": 3.7332
+  },
+  "rerun_allowance": {
+   "dialogue": "d3_partial_FH",
+   "attempts": 28,
+   "usd": 0.4616,
+   "note": "only FH dialogues can end by a generator transport failure (RG uses the numeric generator); max 1 rerun in the whole stage A"
+  },
+  "total": {
+   "attempts": 294,
+   "usd": 5.7356
+  },
+  "planning_input_tokens": {
+   "I": 5700,
+   "G_full_history": 3100,
+   "P": 3300
+  },
+  "rule": "max estimated input (bytes/2.5) x margin; every call uses 2 attempts and the full output cap. Comparable to the v2.1 figure; NOT a guaranteed bound"
+ },
+ "reservation_bound": {
+  "per_attempt_usd": {
+   "I": 0.0384,
+   "G_full_history": 0.0254,
+   "P": 0.0262
+  },
+  "per_dialogue": {
+   "d3_partial_FH": {
+    "calls_max": {
+     "P": 10,
+     "I": 0,
+     "G_full_history": 4
+    },
+    "attempts_max": 28,
+    "usd": 0.7272
+   },
+   "d3_partial_RG": {
+    "calls_max": {
+     "P": 10,
+     "I": 30,
+     "G_full_history": 0
+    },
+    "attempts_max": 80,
+    "usd": 2.828
+   },
+   "d4_hard_withdraw_FH": {
+    "calls_max": {
+     "P": 8,
+     "I": 0,
+     "G_full_history": 3
+    },
+    "attempts_max": 22,
+    "usd": 0.5716
+   },
+   "d4_hard_withdraw_RG": {
+    "calls_max": {
+     "P": 8,
+     "I": 24,
+     "G_full_history": 0
+    },
+    "attempts_max": 64,
+    "usd": 2.2624
+   }
+  },
+  "A1": {
+   "attempts_max": 72,
+   "usd": 2.7648
+  },
+  "A2": {
+   "attempts_max": 194,
+   "usd": 6.3892
+  },
+  "rerun_allowance": {
+   "dialogue": "d3_partial_FH",
+   "attempts": 28,
+   "usd": 0.7272,
+   "note": "only FH dialogues can end by a generator transport failure (RG uses the numeric generator); max 1 rerun in the whole stage A"
+  },
+  "total": {
+   "attempts": 294,
+   "usd": 9.8812
+  },
+  "planning_input_tokens": {
+   "I": 14200,
+   "G_full_history": 7700,
+   "P": 8100
+  },
+  "rule": "max measured byte upper bound (bytes + 16/message + 64) x margin; every call uses 2 attempts and the full output cap; plus one FH rerun. Each send reserves its own byte bound before sending"
+ },
+ "proposed_caps": {
+  "usd": 10.0,
+  "attempts": 294,
+  "output_tokens": 294000,
+  "per_call_output_tokens": 1000,
+  "reservation_rule": "bytes-upper-bound-v1",
+  "stop_on_bound_exceeded": true
+ },
+ "guarantee": {
+  "stop_condition": "before every send: settled actual cost + held (usage missing / billing unknown / interrupted) + this send's byte-bound reservation <= approved USD, attempts <= cap, output tokens (actual + reserved) <= cap, and ledger total + reservation <= ledger_at_approval + approved USD. Otherwise nothing is sent and the remainder is not_run",
+  "real_bill_le_cap_if": [
+   "byte-level BPE: one token covers >= 1 byte of the request text",
+   "provider-side template / hidden tokens fit in 16 per message + 64 per request",
+   "billed output <= max_completion_tokens (includes reasoning tokens)",
+   "prices as in config (gpt-6.2-sol $2.00 in / $10.00 out per 1M; checked 12/6)",
+   "a failed request is billed at most its reservation",
+   "one runner process on the ledger at a time"
+  ],
+  "remaining_uncertainty": [
+   "provider-side hidden tokens above the allowance (detected after the fact: bound_exceeded stops the run; the overshoot is limited to that one send)",
+   "price changes after 12/6",
+   "billing of failed / interrupted requests beyond their reservation",
+   "a second process writing to the ledger at the same time (not planned)"
+  ],
+  "completion": "not guaranteed: larger real requests stop the run earlier (not_run)"
+ },
+ "ledger_now_for_reference": {
+  "usd": 59.74666,
+  "calls": 7951,
+  "output_tokens": 1011227,
+  "note": "includes reserved amounts of billing-unknown failures; read again at approval. This value is NOT fixed as the approval start"
+ },
+ "replaces": "v2.1 proposal (266 + 80 = 346 attempts, $7.00; not approved; bytes/2.5 reservation)",
+ "at": "2026-12-06T19:45:20.950255+00:00",
+ "design_manifest": {
+  "path": "doc/research/spatial_consensus/step2_v2/v2_2/protocol/stage_a_design_manifest_v2.json",
+  "design_sha256_for_approval": "a09f43951552bf341d6cde5767fca17e33f4a2b614f46b18c423ca7408cd4efc",
+  "previous_manifest_kept": "doc/research/spatial_consensus/step2_v2/v2_1/protocol/stage_a_design_manifest_v1.json"
+ }
+}

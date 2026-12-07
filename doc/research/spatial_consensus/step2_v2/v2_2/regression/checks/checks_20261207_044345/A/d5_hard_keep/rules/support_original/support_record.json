@@ -1,0 +1,3104 @@
+{
+ "schema": "pub-support-snapshot-v1",
+ "boundary_version": "pub-boundary-v1.1",
+ "session_version": "consensus-session-v2.2",
+ "pref_version": "person-pref-v2.1",
+ "gen_version": "compromise-v2.1",
+ "scene_public": {
+  "spec": {
+   "spec_version": "diagram-spec-v1",
+   "image": {
+    "width_px": 1680,
+    "height_px": 880,
+    "px_per_m": 80,
+    "margin_px": 40,
+    "view": "orthographic top-down (fixed)",
+    "origin_px": [
+     40,
+     840
+    ],
+    "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+    "axes_in_image": {
+     "+x": "right",
+     "+z": "up"
+    }
+   },
+   "conventions": {
+    "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+    "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+    "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+    "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+    "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+    "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+   },
+   "plaza": {
+    "boundary": [
+     [
+      0,
+      0
+     ],
+     [
+      20.0,
+      0
+     ],
+     [
+      20.0,
+      10.0
+     ],
+     [
+      0,
+      10.0
+     ]
+    ],
+    "width_m": 20.0,
+    "depth_m": 10.0
+   },
+   "legend": {
+    "tree": {
+     "fill": [
+      46,
+      139,
+      58
+     ],
+     "shape": "circle of diameter dims.x",
+     "front_marker": null,
+     "note": "回転対称の記号として描く（向きは描かない）"
+    },
+    "bench": {
+     "fill": [
+      200,
+      120,
+      42
+     ],
+     "shape": "rectangle dims.x × dims.z rotated by yaw",
+     "front_marker": {
+      "color": [
+       31,
+       63,
+       191
+      ],
+      "band_m": 0.16,
+      "where": "ローカル +z 側（前面）の長辺に沿った帯"
+     }
+    },
+    "stall": {
+     "fill": [
+      210,
+      60,
+      60
+     ],
+     "shape": "rectangle dims.x × dims.z rotated by yaw",
+     "front_marker": {
+      "color": [
+       31,
+       63,
+       191
+      ],
+      "band_m": 0.3,
+      "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+     }
+    },
+    "outline": [
+     80,
+     80,
+     80
+    ],
+    "boundary": [
+     0,
+     0,
+     0
+    ],
+    "ground": [
+     233,
+     230,
+     223
+    ],
+    "grid": [
+     214,
+     210,
+     200
+    ]
+   },
+   "types": {
+    "tree": {
+     "display_name": "樹木",
+     "dims_m": {
+      "x": 1.0,
+      "y": 5.0,
+      "z": 1.0
+     }
+    },
+    "bench": {
+     "display_name": "ベンチ",
+     "dims_m": {
+      "x": 2.0,
+      "y": 1.0,
+      "z": 0.8
+     }
+    },
+    "stall": {
+     "display_name": "露店",
+     "dims_m": {
+      "x": 2.0,
+      "y": 2.5,
+      "z": 2.0
+     }
+    }
+   },
+   "fixed_anchors": [
+    {
+     "id": "T1",
+     "type": "tree",
+     "x": 6.0,
+     "z": 5.0
+    },
+    {
+     "id": "T2",
+     "type": "tree",
+     "x": 14.0,
+     "z": 5.0
+    }
+   ],
+   "movable_inventory": [
+    {
+     "type": "bench",
+     "count": 2,
+     "interchangeable": true
+    }
+   ],
+   "public_axes": [
+    {
+     "id": "plaza_ns_center",
+     "kind": "line_x",
+     "value": 10.0,
+     "label": "広場の南北中心線"
+    },
+    {
+     "id": "plaza_ew_center",
+     "kind": "line_z",
+     "value": 5.0,
+     "label": "広場の東西中心線"
+    },
+    {
+     "id": "T1_ns",
+     "kind": "line_x",
+     "value": 6.0,
+     "label": "T1を通る南北線"
+    },
+    {
+     "id": "T1_ew",
+     "kind": "line_z",
+     "value": 5.0,
+     "label": "T1を通る東西線"
+    },
+    {
+     "id": "T2_ns",
+     "kind": "line_x",
+     "value": 14.0,
+     "label": "T2を通る南北線"
+    },
+    {
+     "id": "T2_ew",
+     "kind": "line_z",
+     "value": 5.0,
+     "label": "T2を通る東西線"
+    }
+   ],
+   "public_points": [
+    {
+     "id": "plaza_center",
+     "x": 10.0,
+     "z": 5.0,
+     "label": "広場中心"
+    }
+   ]
+  },
+  "initial_layout": [
+   {
+    "id": "bench#1",
+    "type": "bench",
+    "x": 10.0,
+    "z": 8.0,
+    "yaw_deg": 180.0
+   },
+   {
+    "id": "bench#2",
+    "type": "bench",
+    "x": 10.0,
+    "z": 2.0,
+    "yaw_deg": 0.0
+   }
+  ],
+  "persons": [
+   "A",
+   "B"
+  ]
+ },
+ "persons": [
+  "A",
+  "B"
+ ],
+ "max_rounds": 2,
+ "gen_params": {},
+ "status": "ended",
+ "end": {
+  "proposal_id": "P002",
+  "last_proposal_status": "confirmed_contradiction",
+  "reactions": {
+   "A": "hold",
+   "B": "no_response"
+  },
+  "end_status": "round_limit",
+  "rounds": 2,
+  "max_rounds": 2
+ },
+ "round_no": 2,
+ "last_layout": [
+  {
+   "id": "bench#1",
+   "type": "bench",
+   "x": 10.0,
+   "z": 8.0,
+   "yaw_deg": 180.0
+  },
+  {
+   "id": "bench#2",
+   "type": "bench",
+   "x": 10.0,
+   "z": 2.0,
+   "yaw_deg": 0.0
+  }
+ ],
+ "last_layout_pid": null,
+ "proposals": [
+  {
+   "proposal_id": "P001",
+   "round": 1,
+   "based_on": null,
+   "status": "confirmed_contradiction",
+   "layout": null,
+   "search_state": {
+    "searched": false,
+    "precheck": {
+     "status": "confirmed_contradiction",
+     "reason": "hard_limit_intervals_disjoint",
+     "relation": {
+      "type": "distance",
+      "subject": "bench#1",
+      "reference": "T1"
+     },
+     "items": [
+      {
+       "id": "B:h001",
+       "owner": "B",
+       "lo": 5.0,
+       "hi": null,
+       "binding": "lower bound"
+      },
+      {
+       "id": "A:h001",
+       "owner": "A",
+       "lo": null,
+       "hi": 2.0,
+       "binding": "upper bound"
+      }
+     ],
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+     }
+    }
+   },
+   "ask": {
+    "to": [
+     "A",
+     "B"
+    ],
+    "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+   },
+   "validation_problems": [],
+   "generator": "numeric_compromise",
+   "gen_version": "compromise-v2.1",
+   "params_hash": "18db7ba85227",
+   "versions": {
+    "store_version": 2,
+    "wishes": {},
+    "hard_limits": {
+     "A:h001": 1,
+     "B:h001": 1
+    },
+    "accept_conds": {},
+    "op_targets": []
+   },
+   "op_targets_used": []
+  },
+  {
+   "proposal_id": "P002",
+   "round": 2,
+   "based_on": null,
+   "status": "confirmed_contradiction",
+   "layout": null,
+   "search_state": {
+    "searched": false,
+    "precheck": {
+     "status": "confirmed_contradiction",
+     "reason": "hard_limit_intervals_disjoint",
+     "relation": {
+      "type": "distance",
+      "subject": "bench#1",
+      "reference": "T1"
+     },
+     "items": [
+      {
+       "id": "B:h001",
+       "owner": "B",
+       "lo": 5.0,
+       "hi": null,
+       "binding": "lower bound"
+      },
+      {
+       "id": "A:h001",
+       "owner": "A",
+       "lo": null,
+       "hi": 2.0,
+       "binding": "upper bound"
+      }
+     ],
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+     }
+    }
+   },
+   "ask": {
+    "to": [
+     "A",
+     "B"
+    ],
+    "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+   },
+   "validation_problems": [],
+   "generator": "numeric_compromise",
+   "gen_version": "compromise-v2.1",
+   "params_hash": "18db7ba85227",
+   "versions": {
+    "store_version": 2,
+    "wishes": {},
+    "hard_limits": {
+     "A:h001": 1,
+     "B:h001": 1
+    },
+    "accept_conds": {},
+    "op_targets": []
+   },
+   "op_targets_used": []
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "confirmed_contradiction",
+   "reactions": {
+    "A": "hold",
+    "B": "no_response"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": false
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "confirmed_contradiction",
+   "reactions": {
+    "A": "hold",
+    "B": "no_response"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": false
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-in-1",
+    "utterance_id": "A-in-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "ベンチ1を木1から2m以上は絶対に離さないで"
+   },
+   "results": [
+    {
+     "created": [
+      "A:h001"
+     ],
+     "classification": "new",
+     "status": "applied",
+     "tx": "interpretation"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "status": "ok",
+    "rules": [
+     "H2"
+    ],
+    "notes": [
+     "shared bench by number"
+    ],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "output_issues": [],
+    "n_ops": 1,
+    "applied_ops": [
+     "add_hard_limit"
+    ],
+    "outcome": "ok"
+   },
+   "transactions": [
+    {
+     "label": "interpretation",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 1
+  },
+  {
+   "seq": 2,
+   "event": {
+    "kind": "utterance",
+    "event_id": "B-in-1",
+    "utterance_id": "B-in-1",
+    "speaker": "B",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "ベンチ1が木1から5m未満なのは絶対に嫌"
+   },
+   "results": [
+    {
+     "created": [
+      "B:h001"
+     ],
+     "classification": "new",
+     "status": "applied",
+     "tx": "interpretation"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "status": "ok",
+    "rules": [
+     "H1"
+    ],
+    "notes": [
+     "shared bench by number"
+    ],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "output_issues": [],
+    "n_ops": 1,
+    "applied_ops": [
+     "add_hard_limit"
+    ],
+    "outcome": "ok"
+   },
+   "transactions": [
+    {
+     "label": "interpretation",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 2
+  },
+  {
+   "seq": 3,
+   "event": {
+    "kind": "note",
+    "event_id": "S-in-end",
+    "boundary_version": "pub-boundary-v1.1",
+    "what": "input_phase_end"
+   },
+   "results": [
+    {
+     "status": "noted"
+    }
+   ],
+   "published": true,
+   "store_version_after": 2
+  },
+  {
+   "seq": 4,
+   "event": {
+    "kind": "propose",
+    "event_id": "S-r1-propose",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "status": "confirmed_contradiction",
+     "proposal_id": "P001"
+    }
+   ],
+   "published": true,
+   "store_version_after": 2
+  },
+  {
+   "seq": 5,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-r1-1",
+    "utterance_id": "A-r1-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "考えさせて"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "interpretation"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "status": "ok",
+    "rules": [
+     "R2"
+    ],
+    "notes": [],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "output_issues": [],
+    "n_ops": 1,
+    "applied_ops": [
+     "reaction"
+    ],
+    "outcome": "ok"
+   },
+   "transactions": [
+    {
+     "label": "interpretation",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 2
+  },
+  {
+   "seq": 6,
+   "event": {
+    "kind": "close_round",
+    "event_id": "S-r1-close",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "round": 1,
+     "proposal_id": "P001",
+     "proposal_status": "confirmed_contradiction",
+     "reactions": {
+      "A": "hold",
+      "B": "no_response"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": false,
+     "session_status": "open"
+    }
+   ],
+   "published": true,
+   "store_version_after": 2
+  },
+  {
+   "seq": 7,
+   "event": {
+    "kind": "propose",
+    "event_id": "S-r2-propose",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "status": "confirmed_contradiction",
+     "proposal_id": "P002"
+    }
+   ],
+   "published": true,
+   "store_version_after": 2
+  },
+  {
+   "seq": 8,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-r2-1",
+    "utterance_id": "A-r2-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "考えさせて"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "interpretation"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "status": "ok",
+    "rules": [
+     "R2"
+    ],
+    "notes": [],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "output_issues": [],
+    "n_ops": 1,
+    "applied_ops": [
+     "reaction"
+    ],
+    "outcome": "ok"
+   },
+   "transactions": [
+    {
+     "label": "interpretation",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 2
+  },
+  {
+   "seq": 9,
+   "event": {
+    "kind": "close_round",
+    "event_id": "S-r2-close",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "round": 2,
+     "proposal_id": "P002",
+     "proposal_status": "confirmed_contradiction",
+     "reactions": {
+      "A": "hold",
+      "B": "no_response"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": false,
+     "session_status": "ended"
+    }
+   ],
+   "published": true,
+   "store_version_after": 2
+  }
+ ],
+ "store": {
+  "pref_version": "person-pref-v2.1",
+  "persons": [
+   "A",
+   "B"
+  ],
+  "version": 2,
+  "wishes": {},
+  "hard_limits": {
+   "A:h001": {
+    "limit_id": "A:h001",
+    "owner": "A",
+    "version": 1,
+    "status": "active",
+    "components": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": null,
+        "hi": 2.0,
+        "unit": "m",
+        "source": "stated"
+       }
+      }
+     }
+    ],
+    "origin": {
+     "event_id": "A-in-1",
+     "utterance_id": "A-in-1",
+     "parse_rule": "ja-rules-v1:H2",
+     "kind": "public_utterance",
+     "text": "ベンチ1を木1から2m以上は絶対に離さないで",
+     "intent": "unspecified"
+    },
+    "history": [
+     {
+      "event_id": "A-in-1",
+      "utterance_id": "A-in-1",
+      "parse_rule": "ja-rules-v1:H2",
+      "version": 1,
+      "action": "create",
+      "by": "A"
+     }
+    ]
+   },
+   "B:h001": {
+    "limit_id": "B:h001",
+    "owner": "B",
+    "version": 1,
+    "status": "active",
+    "components": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": 5.0,
+        "hi": null,
+        "unit": "m",
+        "source": "stated"
+       }
+      }
+     }
+    ],
+    "origin": {
+     "event_id": "B-in-1",
+     "utterance_id": "B-in-1",
+     "parse_rule": "ja-rules-v1:H1",
+     "kind": "public_utterance",
+     "text": "ベンチ1が木1から5m未満なのは絶対に嫌",
+     "intent": "unspecified"
+    },
+    "history": [
+     {
+      "event_id": "B-in-1",
+      "utterance_id": "B-in-1",
+      "parse_rule": "ja-rules-v1:H1",
+      "version": 1,
+      "action": "create",
+      "by": "B"
+     }
+    ]
+   }
+  },
+  "accept_conds": {},
+  "importance": {},
+  "op_targets": {},
+  "unsupported": [],
+  "clarifications": [],
+  "reactions": [
+   {
+    "event_id": "A-r1-1",
+    "utterance_id": "A-r1-1",
+    "parse_rule": "ja-rules-v1:R2",
+    "person_id": "A",
+    "proposal_id": "P001",
+    "response": "hold",
+    "text": "考えさせて",
+    "store_version": 2,
+    "person_digest": "35eb7ed309d72e43",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "person_id": "B",
+    "proposal_id": "P001",
+    "response": "no_response",
+    "recorded_by": "system",
+    "store_version": 2,
+    "person_digest": "ed71e30ca6ad75a9",
+    "note": "no reaction before the round closed; not acceptance"
+   },
+   {
+    "event_id": "A-r2-1",
+    "utterance_id": "A-r2-1",
+    "parse_rule": "ja-rules-v1:R2",
+    "person_id": "A",
+    "proposal_id": "P002",
+    "response": "hold",
+    "text": "考えさせて",
+    "store_version": 2,
+    "person_digest": "35eb7ed309d72e43",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "person_id": "B",
+    "proposal_id": "P002",
+    "response": "no_response",
+    "recorded_by": "system",
+    "store_version": 2,
+    "person_digest": "ed71e30ca6ad75a9",
+    "note": "no reaction before the round closed; not acceptance"
+   }
+  ],
+  "log": [
+   {
+    "seq": 1,
+    "store_version_after": 1,
+    "op": {
+     "op": "add_hard_limit",
+     "actor": "A",
+     "payload": {
+      "components": [
+       {
+        "rel": {
+         "type": "distance",
+         "subject": {
+          "kind": "object",
+          "id": "bench#1"
+         },
+         "reference": {
+          "kind": "object",
+          "id": "T1"
+         }
+        },
+        "bands": {
+         "distance_m": {
+          "lo": null,
+          "hi": 2.0,
+          "unit": "m",
+          "source": "stated"
+         }
+        }
+       }
+      ]
+     },
+     "parse_rule": "ja-rules-v1:H2",
+     "event_id": "A-in-1",
+     "utterance_id": "A-in-1",
+     "text": "ベンチ1を木1から2m以上は絶対に離さないで"
+    },
+    "result": {
+     "created": [
+      "A:h001"
+     ],
+     "classification": "new",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 2,
+    "store_version_after": 2,
+    "op": {
+     "op": "add_hard_limit",
+     "actor": "B",
+     "payload": {
+      "components": [
+       {
+        "rel": {
+         "type": "distance",
+         "subject": {
+          "kind": "object",
+          "id": "bench#1"
+         },
+         "reference": {
+          "kind": "object",
+          "id": "T1"
+         }
+        },
+        "bands": {
+         "distance_m": {
+          "lo": 5.0,
+          "hi": null,
+          "unit": "m",
+          "source": "stated"
+         }
+        }
+       }
+      ]
+     },
+     "parse_rule": "ja-rules-v1:H1",
+     "event_id": "B-in-1",
+     "utterance_id": "B-in-1",
+     "text": "ベンチ1が木1から5m未満なのは絶対に嫌"
+    },
+    "result": {
+     "created": [
+      "B:h001"
+     ],
+     "classification": "new",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 3,
+    "store_version_after": 2,
+    "op": {
+     "op": "reaction",
+     "actor": "A",
+     "payload": {
+      "response": "hold",
+      "proposal_id": "P001"
+     },
+     "parse_rule": "ja-rules-v1:R2",
+     "event_id": "A-r1-1",
+     "utterance_id": "A-r1-1",
+     "text": "考えさせて"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 4,
+    "store_version_after": 2,
+    "op": {
+     "op": "reaction",
+     "actor": "A",
+     "payload": {
+      "response": "hold",
+      "proposal_id": "P002"
+     },
+     "parse_rule": "ja-rules-v1:R2",
+     "event_id": "A-r2-1",
+     "utterance_id": "A-r2-1",
+     "text": "考えさせて"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   }
+  ],
+  "classifications": [
+   {
+    "event_id": "A-in-1",
+    "utterance_id": "A-in-1",
+    "parse_rule": "ja-rules-v1:H2",
+    "actor": "A",
+    "op": "add_hard_limit",
+    "classification": "new",
+    "target": "A:h001"
+   },
+   {
+    "event_id": "B-in-1",
+    "utterance_id": "B-in-1",
+    "parse_rule": "ja-rules-v1:H1",
+    "actor": "B",
+    "op": "add_hard_limit",
+    "classification": "new",
+    "target": "B:h001"
+   }
+  ],
+  "counters": {
+   "A|h": 1,
+   "B|h": 1
+  }
+ },
+ "role_io": [
+  {
+   "role": "I",
+   "event_id": "A-in-1",
+   "input_digest": "cc09490e5c5fb3e596256be79cb3656161a2da5f322ce509e9e59ee9231f1d14",
+   "input": {
+    "role": "I",
+    "contract": "roles-contract-v1.1",
+    "event": {
+     "kind": "utterance",
+     "event_id": "A-in-1",
+     "utterance_id": "A-in-1",
+     "speaker": "A",
+     "boundary_version": "pub-boundary-v1.1",
+     "text": "ベンチ1を木1から2m以上は絶対に離さないで"
+    },
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 2,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.0,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "current_proposal": null,
+    "speaker_records": {
+     "wishes": [],
+     "hard_limits": [],
+     "accept_conds": []
+    },
+    "issued_proposal_ids": []
+   },
+   "output": {
+    "status": "ok",
+    "ops": [
+     {
+      "actor": "A",
+      "utterance_id": "A-in-1",
+      "event_id": "A-in-1",
+      "text": "ベンチ1を木1から2m以上は絶対に離さないで",
+      "op": "add_hard_limit",
+      "payload": {
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": null,
+           "hi": 2.0,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ]
+      },
+      "parse_rule": "ja-rules-v1:H2"
+     }
+    ],
+    "notes": [
+     "shared bench by number"
+    ],
+    "rules": [
+     "H2"
+    ],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "normalized": "ベンチ1を木1から2m以上は絶対に離さないで"
+   }
+  },
+  {
+   "role": "I",
+   "event_id": "B-in-1",
+   "input_digest": "319f77651c2adf3f3504f7db961e24c7b54871372baf3a3e65bb747f162f2c95",
+   "input": {
+    "role": "I",
+    "contract": "roles-contract-v1.1",
+    "event": {
+     "kind": "utterance",
+     "event_id": "B-in-1",
+     "utterance_id": "B-in-1",
+     "speaker": "B",
+     "boundary_version": "pub-boundary-v1.1",
+     "text": "ベンチ1が木1から5m未満なのは絶対に嫌"
+    },
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 2,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.0,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "current_proposal": null,
+    "speaker_records": {
+     "wishes": [],
+     "hard_limits": [],
+     "accept_conds": []
+    },
+    "issued_proposal_ids": []
+   },
+   "output": {
+    "status": "ok",
+    "ops": [
+     {
+      "actor": "B",
+      "utterance_id": "B-in-1",
+      "event_id": "B-in-1",
+      "text": "ベンチ1が木1から5m未満なのは絶対に嫌",
+      "op": "add_hard_limit",
+      "payload": {
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 5.0,
+           "hi": null,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ]
+      },
+      "parse_rule": "ja-rules-v1:H1"
+     }
+    ],
+    "notes": [
+     "shared bench by number"
+    ],
+    "rules": [
+     "H1"
+    ],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "normalized": "ベンチ1が木1から5m未満なのは絶対に嫌"
+   }
+  },
+  {
+   "role": "G",
+   "event_id": "S-r1-propose",
+   "input_digest": "44992d1d4cba72ef3437360a3bd395270f7e977044625102633faea545839b2c",
+   "input": {
+    "role": "G",
+    "contract": "roles-contract-v1.1",
+    "proposal_id": "P001",
+    "round": 1,
+    "based_on": null,
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 2,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.0,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "base_layout": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 10.0,
+      "z": 8.0,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 10.0,
+      "z": 2.0,
+      "yaw_deg": 0.0
+     }
+    ],
+    "state_view": {
+     "wishes": [],
+     "hard_limits": [
+      {
+       "limit_id": "A:h001",
+       "owner": "A",
+       "version": 1,
+       "status": "active",
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": null,
+           "hi": 2.0,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "origin": {
+        "event_id": "A-in-1",
+        "utterance_id": "A-in-1",
+        "parse_rule": "ja-rules-v1:H2",
+        "kind": "public_utterance",
+        "text": "ベンチ1を木1から2m以上は絶対に離さないで",
+        "intent": "unspecified"
+       },
+       "history": [
+        {
+         "event_id": "A-in-1",
+         "utterance_id": "A-in-1",
+         "parse_rule": "ja-rules-v1:H2",
+         "version": 1,
+         "action": "create",
+         "by": "A"
+        }
+       ]
+      },
+      {
+       "limit_id": "B:h001",
+       "owner": "B",
+       "version": 1,
+       "status": "active",
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 5.0,
+           "hi": null,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "origin": {
+        "event_id": "B-in-1",
+        "utterance_id": "B-in-1",
+        "parse_rule": "ja-rules-v1:H1",
+        "kind": "public_utterance",
+        "text": "ベンチ1が木1から5m未満なのは絶対に嫌",
+        "intent": "unspecified"
+       },
+       "history": [
+        {
+         "event_id": "B-in-1",
+         "utterance_id": "B-in-1",
+         "parse_rule": "ja-rules-v1:H1",
+         "version": 1,
+         "action": "create",
+         "by": "B"
+        }
+       ]
+      }
+     ],
+     "accept_conds": [],
+     "op_targets": [],
+     "importance": {}
+    },
+    "params": {}
+   },
+   "output": {
+    "gen_version": "compromise-v2.1",
+    "objective": "compromise-v1 (F+T+H+A+G+M)",
+    "params_hash": "18db7ba85227",
+    "move_reference": null,
+    "status": "confirmed_contradiction",
+    "layout": null,
+    "search_state": {
+     "searched": false,
+     "precheck": {
+      "status": "confirmed_contradiction",
+      "reason": "hard_limit_intervals_disjoint",
+      "relation": {
+       "type": "distance",
+       "subject": "bench#1",
+       "reference": "T1"
+      },
+      "items": [
+       {
+        "id": "B:h001",
+        "owner": "B",
+        "lo": 5.0,
+        "hi": null,
+        "binding": "lower bound"
+       },
+       {
+        "id": "A:h001",
+        "owner": "A",
+        "lo": null,
+        "hi": 2.0,
+        "binding": "upper bound"
+       }
+      ],
+      "ask": {
+       "to": [
+        "A",
+        "B"
+       ],
+       "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+      }
+     }
+    },
+    "ask": {
+     "to": [
+      "A",
+      "B"
+     ],
+     "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+    }
+   }
+  },
+  {
+   "role": "I",
+   "event_id": "A-r1-1",
+   "input_digest": "ecbdf532b3c54d7439c1000be7f2cf9cd2807b466c07e4936575eeca516af273",
+   "input": {
+    "role": "I",
+    "contract": "roles-contract-v1.1",
+    "event": {
+     "kind": "utterance",
+     "event_id": "A-r1-1",
+     "utterance_id": "A-r1-1",
+     "speaker": "A",
+     "boundary_version": "pub-boundary-v1.1",
+     "text": "考えさせて"
+    },
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 2,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.0,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "current_proposal": {
+     "proposal_id": "P001",
+     "status": "confirmed_contradiction",
+     "layout": null
+    },
+    "speaker_records": {
+     "wishes": [],
+     "hard_limits": [
+      {
+       "limit_id": "A:h001",
+       "owner": "A",
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": null,
+           "hi": 2.0,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "origin_text": "ベンチ1を木1から2m以上は絶対に離さないで"
+      }
+     ],
+     "accept_conds": []
+    },
+    "issued_proposal_ids": [
+     "P001"
+    ]
+   },
+   "output": {
+    "status": "ok",
+    "ops": [
+     {
+      "actor": "A",
+      "utterance_id": "A-r1-1",
+      "event_id": "A-r1-1",
+      "text": "考えさせて",
+      "op": "reaction",
+      "payload": {
+       "proposal_id": "P001",
+       "response": "hold"
+      },
+      "parse_rule": "ja-rules-v1:R2"
+     }
+    ],
+    "notes": [],
+    "rules": [
+     "R2"
+    ],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "normalized": "考えさせて"
+   }
+  },
+  {
+   "role": "G",
+   "event_id": "S-r2-propose",
+   "input_digest": "7b236983d7134b51869cef7c098ccde467fb942b638266f3b1791ebf255c8183",
+   "input": {
+    "role": "G",
+    "contract": "roles-contract-v1.1",
+    "proposal_id": "P002",
+    "round": 2,
+    "based_on": null,
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 2,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.0,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "base_layout": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 10.0,
+      "z": 8.0,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 10.0,
+      "z": 2.0,
+      "yaw_deg": 0.0
+     }
+    ],
+    "state_view": {
+     "wishes": [],
+     "hard_limits": [
+      {
+       "limit_id": "A:h001",
+       "owner": "A",
+       "version": 1,
+       "status": "active",
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": null,
+           "hi": 2.0,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "origin": {
+        "event_id": "A-in-1",
+        "utterance_id": "A-in-1",
+        "parse_rule": "ja-rules-v1:H2",
+        "kind": "public_utterance",
+        "text": "ベンチ1を木1から2m以上は絶対に離さないで",
+        "intent": "unspecified"
+       },
+       "history": [
+        {
+         "event_id": "A-in-1",
+         "utterance_id": "A-in-1",
+         "parse_rule": "ja-rules-v1:H2",
+         "version": 1,
+         "action": "create",
+         "by": "A"
+        }
+       ]
+      },
+      {
+       "limit_id": "B:h001",
+       "owner": "B",
+       "version": 1,
+       "status": "active",
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 5.0,
+           "hi": null,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "origin": {
+        "event_id": "B-in-1",
+        "utterance_id": "B-in-1",
+        "parse_rule": "ja-rules-v1:H1",
+        "kind": "public_utterance",
+        "text": "ベンチ1が木1から5m未満なのは絶対に嫌",
+        "intent": "unspecified"
+       },
+       "history": [
+        {
+         "event_id": "B-in-1",
+         "utterance_id": "B-in-1",
+         "parse_rule": "ja-rules-v1:H1",
+         "version": 1,
+         "action": "create",
+         "by": "B"
+        }
+       ]
+      }
+     ],
+     "accept_conds": [],
+     "op_targets": [],
+     "importance": {}
+    },
+    "params": {}
+   },
+   "output": {
+    "gen_version": "compromise-v2.1",
+    "objective": "compromise-v1 (F+T+H+A+G+M)",
+    "params_hash": "18db7ba85227",
+    "move_reference": null,
+    "status": "confirmed_contradiction",
+    "layout": null,
+    "search_state": {
+     "searched": false,
+     "precheck": {
+      "status": "confirmed_contradiction",
+      "reason": "hard_limit_intervals_disjoint",
+      "relation": {
+       "type": "distance",
+       "subject": "bench#1",
+       "reference": "T1"
+      },
+      "items": [
+       {
+        "id": "B:h001",
+        "owner": "B",
+        "lo": 5.0,
+        "hi": null,
+        "binding": "lower bound"
+       },
+       {
+        "id": "A:h001",
+        "owner": "A",
+        "lo": null,
+        "hi": 2.0,
+        "binding": "upper bound"
+       }
+      ],
+      "ask": {
+       "to": [
+        "A",
+        "B"
+       ],
+       "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+      }
+     }
+    },
+    "ask": {
+     "to": [
+      "A",
+      "B"
+     ],
+     "what": "これらの『絶対』の条件は同時には満たせません（区間が重なりません）。確認・変更してください。"
+    }
+   }
+  },
+  {
+   "role": "I",
+   "event_id": "A-r2-1",
+   "input_digest": "7db03d2c594f53342dfff91920123371aa708f2d38e461bd7ceaad7d9123209d",
+   "input": {
+    "role": "I",
+    "contract": "roles-contract-v1.1",
+    "event": {
+     "kind": "utterance",
+     "event_id": "A-r2-1",
+     "utterance_id": "A-r2-1",
+     "speaker": "A",
+     "boundary_version": "pub-boundary-v1.1",
+     "text": "考えさせて"
+    },
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 2,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.0,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "current_proposal": {
+     "proposal_id": "P002",
+     "status": "confirmed_contradiction",
+     "layout": null
+    },
+    "speaker_records": {
+     "wishes": [],
+     "hard_limits": [
+      {
+       "limit_id": "A:h001",
+       "owner": "A",
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": null,
+           "hi": 2.0,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "origin_text": "ベンチ1を木1から2m以上は絶対に離さないで"
+      }
+     ],
+     "accept_conds": []
+    },
+    "issued_proposal_ids": [
+     "P001",
+     "P002"
+    ]
+   },
+   "output": {
+    "status": "ok",
+    "ops": [
+     {
+      "actor": "A",
+      "utterance_id": "A-r2-1",
+      "event_id": "A-r2-1",
+      "text": "考えさせて",
+      "op": "reaction",
+      "payload": {
+       "proposal_id": "P002",
+       "response": "hold"
+      },
+      "parse_rule": "ja-rules-v1:R2"
+     }
+    ],
+    "notes": [],
+    "rules": [
+     "R2"
+    ],
+    "clarification": null,
+    "interpreter": "ja-rules-v1+change-marker-v1",
+    "normalized": "考えさせて"
+   }
+  }
+ ],
+ "reaction_mark": 4,
+ "seen_events": {
+  "A-in-1": {
+   "digest": "60ab9785efc5825d3be8e8feea8de9edf899e71d61b6204ceeb47e5a3a0747d3",
+   "seq": 1
+  },
+  "B-in-1": {
+   "digest": "00ca8d2b90c72f8c1f07e371a440c0f051b64787a64cd49eed7202c3ecd68808",
+   "seq": 2
+  },
+  "S-in-end": {
+   "digest": "11ddcd355aee472002d3c7c0308d9b3267e8124e2049804a91a798f9c3dc0a7f",
+   "seq": 3
+  },
+  "S-r1-propose": {
+   "digest": "5d603079fa26e1dba7dd3e2af4c4c25bf7d6846ab5cd13a3de6bd31a92b92e04",
+   "seq": 4
+  },
+  "A-r1-1": {
+   "digest": "12a9664597f51ec2260857d1a42ba67353e4b293b46b90a41a4cf6ccee4d34e3",
+   "seq": 5
+  },
+  "S-r1-close": {
+   "digest": "996060041376adaefd1975a79c2428fc06874732de7e7415b80e6ef37c805533",
+   "seq": 6
+  },
+  "S-r2-propose": {
+   "digest": "e9f1b4b4efa238498453bed2cb5e39a0dbde2001265cc80a639f809ba1fdeea3",
+   "seq": 7
+  },
+  "A-r2-1": {
+   "digest": "3bda129b8828024ecc1758d620fcad14a1ad659ed4765818bd84027922e13f53",
+   "seq": 8
+  },
+  "S-r2-close": {
+   "digest": "1bc1019edf7326033e0786d36ade8719ef54a17b89bc5e1315c7a4bd49c13cf7",
+   "seq": 9
+  }
+ },
+ "fail_next": false
+}

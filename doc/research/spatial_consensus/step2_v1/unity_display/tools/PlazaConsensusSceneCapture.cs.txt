@@ -1,0 +1,122 @@
+// ステップ2の表示確認用（一時プロジェクトの複製にだけ置く PlayMode テスト。本体の Assets には入れない）。
+// 研究用の通信・研究 API・保存 JSON・既存スクリプトを使わず/変えずに、配置JSON（SceneDto と同じ項目）を表示する専用の経路。
+// 入力: 環境変数 PLAZA_S2_SCENES（*.json のフォルダ）、出力: PLAZA_S2_OUT（画像と report.txt）。
+// 手順: PlazaMVP を読み込む → 種類ごとに既存の確定物体を雛形として複製し、JSON の ID・位置・向きで置く → 雛形を消す
+//       → Collect() で読み戻して JSON と照合 → 俯瞰（従来・新表示）と斜め（新表示）をカメラ画像で保存。
+// 新表示への切替は PlazaPrimitiveVisuals.SetMode（コード）。実際の F8 キー入力は使っていない。
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using NUnit.Framework;
+using Plaza.Visuals;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Plaza.Tests
+{
+    public class PlazaConsensusSceneCapture
+    {
+        static string F(float v) => v.ToString("F4", CultureInfo.InvariantCulture);
+
+        static void Shot(Camera cam, string dir, string name, int w = 1600, int h = 900)
+        {
+            var rt = new RenderTexture(w, h, 24);
+            var prev = cam.targetTexture;
+            cam.targetTexture = rt;
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            cam.targetTexture = prev;
+            RenderTexture.active = null;
+            File.WriteAllBytes(Path.Combine(dir, name + ".png"), tex.EncodeToPNG());
+            UnityEngine.Object.Destroy(rt);
+            UnityEngine.Object.Destroy(tex);
+        }
+
+        [UnityTest]
+        public IEnumerator CaptureScenes()
+        {
+            LogAssert.ignoreFailingMessages = true;   // サーバ未接続の警告などで止めない（ログは report に数を残す）
+            int errors = 0;
+            Application.logMessageReceived += (c, s, t) => { if (t == LogType.Error || t == LogType.Exception) errors++; };
+            var inDir = Environment.GetEnvironmentVariable("PLAZA_S2_SCENES");
+            var outDir = Environment.GetEnvironmentVariable("PLAZA_S2_OUT");
+            Assert.IsFalse(string.IsNullOrEmpty(inDir) || string.IsNullOrEmpty(outDir), "PLAZA_S2_SCENES と PLAZA_S2_OUT が必要");
+            Directory.CreateDirectory(outDir);
+            var report = new StringBuilder();
+            bool allOk = true;
+            foreach (var file in Directory.GetFiles(inDir, "*.json").OrderBy(f => f, StringComparer.Ordinal))
+            {
+                var name = Path.GetFileNameWithoutExtension(file);
+                yield return SceneManager.LoadSceneAsync("PlazaMVP");
+                yield return null;
+                yield return null;
+                PlazaPrimitiveVisuals.SetMode(PlazaVisualMode.Classic);
+                var app = UnityEngine.Object.FindFirstObjectByType<PlazaApp>();
+                var cam = app.viewCamera;
+                var dto = JsonUtility.FromJson<SceneDto>(File.ReadAllText(file));
+                var orig = PlazaSceneIO.FindObjects().Values.ToList();
+                var templates = new Dictionary<string, PlazaObject>();
+                foreach (var o in orig) if (!templates.ContainsKey(o.typeId)) templates[o.typeId] = o;
+                var parent = orig[0].transform.parent;
+                int created = 0;
+                var missingType = new List<string>();
+                foreach (var o in dto.objects)
+                {
+                    if (!templates.TryGetValue(o.type_id, out var t)) { missingType.Add(o.object_id + ":" + o.type_id); continue; }
+                    var go = UnityEngine.Object.Instantiate(t.gameObject, parent);
+                    foreach (var d in go.GetComponentsInChildren<PlazaPrimitiveDecor>(true)) UnityEngine.Object.DestroyImmediate(d.gameObject);
+                    var po = go.GetComponent<PlazaObject>();
+                    po.objectId = o.object_id;
+                    go.name = o.object_id;
+                    PlazaSceneIO.PlaceTransform(go.transform, o);
+                    created++;
+                }
+                foreach (var o in orig) UnityEngine.Object.DestroyImmediate(o.gameObject);
+                yield return null;
+
+                // 読み戻しの照合（位置 x,z・yaw・寸法）
+                var back = PlazaSceneIO.Collect().objects.ToDictionary(o => o.object_id);
+                float maxPos = 0f, maxYaw = 0f, maxDim = 0f;
+                var missing = new List<string>();
+                foreach (var o in dto.objects)
+                {
+                    if (!back.TryGetValue(o.object_id, out var b)) { missing.Add(o.object_id); continue; }
+                    maxPos = Mathf.Max(maxPos, Mathf.Sqrt((b.position_m.x - o.position_m.x) * (b.position_m.x - o.position_m.x) + (b.position_m.z - o.position_m.z) * (b.position_m.z - o.position_m.z)));
+                    maxYaw = Mathf.Max(maxYaw, Mathf.Abs(Mathf.DeltaAngle(b.yaw_deg, o.yaw_deg)));
+                    maxDim = Mathf.Max(maxDim, Mathf.Abs(b.dimensions_m.x - o.dimensions_m.x), Mathf.Abs(b.dimensions_m.y - o.dimensions_m.y), Mathf.Abs(b.dimensions_m.z - o.dimensions_m.z));
+                }
+                bool ok = missing.Count == 0 && missingType.Count == 0 && back.Count == dto.objects.Length && maxPos < 1e-3f && maxYaw < 0.01f && maxDim < 1e-4f;
+                allOk &= ok;
+
+                app.view.SetMode(PlazaViewController.ViewMode.TopDown);
+                PlazaPrimitiveVisuals.SetMode(PlazaVisualMode.Classic);
+                yield return null;
+                Shot(cam, outDir, name + "_classic_topdown");
+                PlazaPrimitiveVisuals.SetMode(PlazaVisualMode.Primitive);
+                yield return null;
+                int decor = UnityEngine.Object.FindObjectsByType<PlazaPrimitiveDecor>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+                Shot(cam, outDir, name + "_primitive_topdown");
+                app.view.SetMode(PlazaViewController.ViewMode.Oblique);
+                yield return null;
+                Shot(cam, outDir, name + "_primitive_oblique");
+                PlazaPrimitiveVisuals.SetMode(PlazaVisualMode.Classic);
+                app.view.SetMode(PlazaViewController.ViewMode.TopDown);
+                yield return null;
+
+                report.Append($"scene {name} json_objects={dto.objects.Length} created={created} collected={back.Count} missing_type=[{string.Join(",", missingType)}] missing=[{string.Join(",", missing)}] " +
+                              $"max_pos_err_m={F(maxPos)} max_yaw_err_deg={F(maxYaw)} max_dim_err_m={F(maxDim)} decor_after_primitive={decor} ok={ok}\n");
+            }
+            report.Append($"errors_logged={errors}\n");
+            File.WriteAllText(Path.Combine(outDir, "report.txt"), report.ToString());
+            Assert.IsTrue(allOk, report.ToString());
+        }
+    }
+}

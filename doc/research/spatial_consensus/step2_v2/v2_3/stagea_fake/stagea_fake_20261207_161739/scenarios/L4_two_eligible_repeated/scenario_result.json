@@ -1,0 +1,467 @@
+{
+ "scenario": "L4_two_eligible_repeated",
+ "plan": [
+  [
+   "d3_partial",
+   "FH"
+  ],
+  [
+   "d4_hard_withdraw",
+   "FH"
+  ]
+ ],
+ "processes": [
+  {
+   "process": 1,
+   "label": "P1: d3 FH ends transient; crash between decision and slot",
+   "outcome": "crashed: injected interruption at checkpoint between_decision_and_slot:d3_partial_FH",
+   "http_sends": 4,
+   "sends_by_role": {
+    "P": 2,
+    "G_full_history": 2
+   },
+   "elapsed_sec": 1.25,
+   "after": {
+    "local": {
+     "attempts": 4,
+     "spent_usd": 0.007394,
+     "held_usd": 0.0327,
+     "output_tokens": 2080,
+     "open": 0,
+     "uncertain": 0
+    },
+    "ledger": {
+     "rows": 4,
+     "cost_usd": 0.007394,
+     "reserved_usd": 0.0327,
+     "output_tokens": 2080,
+     "by_status": {
+      "error": 2,
+      "ok": 2
+     }
+    },
+    "reruns_in_journal": [],
+    "rerun_decisions": [
+     [
+      "A2:d3_partial_FH",
+      "rerun"
+     ]
+    ],
+    "slot_records": 0
+   },
+   "reconciliation_checks": {
+    "attempt_rows_equal_budget_attempts": true,
+    "sum_local_usd_equals_budget": true,
+    "sum_local_output_equals_budget": true,
+    "no_duplicate_send_records": true,
+    "send_record_missing_only_for_recovered_or_in_flight": true,
+    "no_open_reservations": true,
+    "each_attempt_exactly_one_ledger_row": true,
+    "no_ledger_row_without_local_attempt": true,
+    "per_attempt_usd_and_output_match": true,
+    "totals_attempts_equal": true,
+    "totals_usd_equal": true,
+    "totals_output_equal": true,
+    "all": true
+   },
+   "reconciliation_totals": {
+    "local": {
+     "attempts": 4,
+     "spent_usd": 0.007394,
+     "held_usd": 0.0327,
+     "usd": 0.040094,
+     "output_tokens": 2080,
+     "open": 0,
+     "uncertain": 0,
+     "by_kind": {
+      "actual": 2,
+      "held": 2
+     }
+    },
+    "remaining_caps": {
+     "usd": 9.959906,
+     "attempts": 290,
+     "output_tokens": 291920
+    },
+    "ledger": {
+     "rows": 4,
+     "rows_without_attempt_id": 0,
+     "cost_usd": 0.007394,
+     "reserved_usd": 0.0327,
+     "usd": 0.040094,
+     "output_tokens": 2080,
+     "by_status": {
+      "ok": 2,
+      "error": 2
+     }
+    }
+   },
+   "recovered_now": null,
+   "uncertain_now": null,
+   "ledger_reflection_now": null,
+   "interrupted": null,
+   "not_run": null,
+   "rerun_slot_check": null
+  },
+  {
+   "process": 2,
+   "label": "P2: resume; the d3 rerun is interrupted after its 3rd ledger row (before the local settle)",
+   "outcome": "crashed: injected interruption after the ledger row of attempt 38ce4722354d (before the local settle)",
+   "http_sends": 3,
+   "sends_by_role": {
+    "P": 2,
+    "G_full_history": 1
+   },
+   "elapsed_sec": 1.38,
+   "after": {
+    "local": {
+     "attempts": 7,
+     "spent_usd": 0.014788,
+     "held_usd": 0.0327,
+     "output_tokens": 2160,
+     "open": 1,
+     "uncertain": 0
+    },
+    "ledger": {
+     "rows": 7,
+     "cost_usd": 0.017716,
+     "reserved_usd": 0.0327,
+     "output_tokens": 2200,
+     "by_status": {
+      "error": 2,
+      "ok": 5
+     }
+    },
+    "reruns_in_journal": [
+     "A2:d3_partial_FH_rerun1"
+    ],
+    "rerun_decisions": [
+     [
+      "A2:d3_partial_FH",
+      "rerun"
+     ]
+    ],
+    "slot_records": 1
+   },
+   "reconciliation_checks": {
+    "attempt_rows_equal_budget_attempts": true,
+    "sum_local_usd_equals_budget": true,
+    "sum_local_output_equals_budget": true,
+    "no_duplicate_send_records": true,
+    "send_record_missing_only_for_recovered_or_in_flight": false,
+    "no_open_reservations": false,
+    "each_attempt_exactly_one_ledger_row": true,
+    "no_ledger_row_without_local_attempt": true,
+    "per_attempt_usd_and_output_match": false,
+    "totals_attempts_equal": true,
+    "totals_usd_equal": false,
+    "totals_output_equal": false,
+    "all": false
+   },
+   "reconciliation_totals": {
+    "local": {
+     "attempts": 7,
+     "spent_usd": 0.014788,
+     "held_usd": 0.0327,
+     "usd": 0.047488,
+     "output_tokens": 2160,
+     "open": 1,
+     "uncertain": 0,
+     "by_kind": {
+      "actual": 4,
+      "held": 2,
+      "open": 1
+     }
+    },
+    "remaining_caps": {
+     "usd": 9.936162,
+     "attempts": 287,
+     "output_tokens": 291840
+    },
+    "ledger": {
+     "rows": 7,
+     "rows_without_attempt_id": 0,
+     "cost_usd": 0.017716,
+     "reserved_usd": 0.0327,
+     "usd": 0.050416,
+     "output_tokens": 2200,
+     "by_status": {
+      "ok": 5,
+      "error": 2
+     }
+    }
+   },
+   "recovered_now": null,
+   "uncertain_now": null,
+   "ledger_reflection_now": null,
+   "interrupted": null,
+   "not_run": null,
+   "rerun_slot_check": null
+  },
+  {
+   "process": 3,
+   "label": "P3: resume (d4 FH runs, ends transient)",
+   "outcome": "completed",
+   "http_sends": 4,
+   "sends_by_role": {
+    "P": 2,
+    "G_full_history": 2
+   },
+   "elapsed_sec": 1.12,
+   "after": {
+    "local": {
+     "attempts": 11,
+     "spent_usd": 0.024756,
+     "held_usd": 0.064068,
+     "output_tokens": 4280,
+     "open": 0,
+     "uncertain": 0
+    },
+    "ledger": {
+     "rows": 11,
+     "cost_usd": 0.024756,
+     "reserved_usd": 0.064068,
+     "output_tokens": 4280,
+     "by_status": {
+      "error": 4,
+      "ok": 7
+     }
+    },
+    "reruns_in_journal": [
+     "A2:d3_partial_FH_rerun1"
+    ],
+    "rerun_decisions": [
+     [
+      "A2:d3_partial_FH",
+      "rerun"
+     ],
+     [
+      "A2:d4_hard_withdraw_FH",
+      "eligible_but_slot_used"
+     ]
+    ],
+    "slot_records": 1
+   },
+   "reconciliation_checks": {
+    "attempt_rows_equal_budget_attempts": true,
+    "sum_local_usd_equals_budget": true,
+    "sum_local_output_equals_budget": true,
+    "no_duplicate_send_records": true,
+    "send_record_missing_only_for_recovered_or_in_flight": true,
+    "no_open_reservations": true,
+    "each_attempt_exactly_one_ledger_row": true,
+    "no_ledger_row_without_local_attempt": true,
+    "per_attempt_usd_and_output_match": true,
+    "totals_attempts_equal": true,
+    "totals_usd_equal": true,
+    "totals_output_equal": true,
+    "all": true
+   },
+   "reconciliation_totals": {
+    "local": {
+     "attempts": 11,
+     "spent_usd": 0.024756,
+     "held_usd": 0.064068,
+     "usd": 0.088824,
+     "output_tokens": 4280,
+     "open": 0,
+     "uncertain": 0,
+     "by_kind": {
+      "actual": 6,
+      "held": 4,
+      "recovered_actual": 1
+     }
+    },
+    "remaining_caps": {
+     "usd": 9.911176,
+     "attempts": 283,
+     "output_tokens": 289720
+    },
+    "ledger": {
+     "rows": 11,
+     "rows_without_attempt_id": 0,
+     "cost_usd": 0.024756,
+     "reserved_usd": 0.064068,
+     "usd": 0.088824,
+     "output_tokens": 4280,
+     "by_status": {
+      "ok": 7,
+      "error": 4
+     }
+    },
+    "not_run": {
+     "n": 1,
+     "by_kind": {
+      "dialogue_remainder_after_interruption": 1
+     }
+    }
+   },
+   "recovered_now": [
+    {
+     "reserved_usd": 0.01635,
+     "cost_usd": 0.002928,
+     "held_usd": 0.0,
+     "prompt_tokens": 1264,
+     "completion_tokens": 40,
+     "attempt_id": "38ce4722354d",
+     "source_row": {
+      "line": 7,
+      "status": "ok",
+      "n_rows_for_attempt": 1
+     }
+    }
+   ],
+   "uncertain_now": [],
+   "ledger_reflection_now": [],
+   "interrupted": [
+    {
+     "stage": "A2",
+     "unit": "A2:d3_partial_FH_rerun1",
+     "dialogue": "d3_partial_FH_rerun1",
+     "kind": "rerun",
+     "partial_dir": "A2/d3_partial_FH_rerun1"
+    }
+   ],
+   "not_run": [
+    {
+     "stage": "A2",
+     "unit": "A2:d3_partial_FH_rerun1",
+     "dialogue": "d3_partial_FH_rerun1",
+     "kind": "dialogue_remainder_after_interruption"
+    }
+   ],
+   "rerun_slot_check": {
+    "rerun_decisions_with_rerun": 1,
+    "rerun_units_started": [
+     "A2:d3_partial_FH_rerun1"
+    ]
+   }
+  },
+  {
+   "process": 4,
+   "label": "P4: resume again (no-op)",
+   "outcome": "completed",
+   "http_sends": 0,
+   "sends_by_role": {},
+   "elapsed_sec": 0.53,
+   "after": {
+    "local": {
+     "attempts": 11,
+     "spent_usd": 0.024756,
+     "held_usd": 0.064068,
+     "output_tokens": 4280,
+     "open": 0,
+     "uncertain": 0
+    },
+    "ledger": {
+     "rows": 11,
+     "cost_usd": 0.024756,
+     "reserved_usd": 0.064068,
+     "output_tokens": 4280,
+     "by_status": {
+      "error": 4,
+      "ok": 7
+     }
+    },
+    "reruns_in_journal": [
+     "A2:d3_partial_FH_rerun1"
+    ],
+    "rerun_decisions": [
+     [
+      "A2:d3_partial_FH",
+      "rerun"
+     ],
+     [
+      "A2:d4_hard_withdraw_FH",
+      "eligible_but_slot_used"
+     ]
+    ],
+    "slot_records": 1
+   },
+   "reconciliation_checks": {
+    "attempt_rows_equal_budget_attempts": true,
+    "sum_local_usd_equals_budget": true,
+    "sum_local_output_equals_budget": true,
+    "no_duplicate_send_records": true,
+    "send_record_missing_only_for_recovered_or_in_flight": true,
+    "no_open_reservations": true,
+    "each_attempt_exactly_one_ledger_row": true,
+    "no_ledger_row_without_local_attempt": true,
+    "per_attempt_usd_and_output_match": true,
+    "totals_attempts_equal": true,
+    "totals_usd_equal": true,
+    "totals_output_equal": true,
+    "all": true
+   },
+   "reconciliation_totals": {
+    "local": {
+     "attempts": 11,
+     "spent_usd": 0.024756,
+     "held_usd": 0.064068,
+     "usd": 0.088824,
+     "output_tokens": 4280,
+     "open": 0,
+     "uncertain": 0,
+     "by_kind": {
+      "actual": 6,
+      "held": 4,
+      "recovered_actual": 1
+     }
+    },
+    "remaining_caps": {
+     "usd": 9.911176,
+     "attempts": 283,
+     "output_tokens": 289720
+    },
+    "ledger": {
+     "rows": 11,
+     "rows_without_attempt_id": 0,
+     "cost_usd": 0.024756,
+     "reserved_usd": 0.064068,
+     "usd": 0.088824,
+     "output_tokens": 4280,
+     "by_status": {
+      "ok": 7,
+      "error": 4
+     }
+    },
+    "not_run": {
+     "n": 1,
+     "by_kind": {
+      "dialogue_remainder_after_interruption": 1
+     }
+    }
+   },
+   "recovered_now": [],
+   "uncertain_now": [],
+   "ledger_reflection_now": [],
+   "interrupted": [
+    {
+     "stage": "A2",
+     "unit": "A2:d3_partial_FH_rerun1",
+     "dialogue": "d3_partial_FH_rerun1",
+     "kind": "rerun",
+     "partial_dir": "A2/d3_partial_FH_rerun1"
+    }
+   ],
+   "not_run": [
+    {
+     "stage": "A2",
+     "unit": "A2:d3_partial_FH_rerun1",
+     "dialogue": "d3_partial_FH_rerun1",
+     "kind": "dialogue_remainder_after_interruption"
+    }
+   ],
+   "rerun_slot_check": {
+    "rerun_decisions_with_rerun": 1,
+    "rerun_units_started": [
+     "A2:d3_partial_FH_rerun1"
+    ]
+   }
+  }
+ ],
+ "dir": "stagea_fake/stagea_fake_20261207_161739/scenarios/L4_two_eligible_repeated",
+ "abs_dir": "/Users/coro/project-master-root/doc/research/spatial_consensus/step2_v2/v2_3/stagea_fake/stagea_fake_20261207_161739/scenarios/L4_two_eligible_repeated",
+ "run_id": "s2v23-fake-L4_two_eligible_repeated",
+ "note": "real-branch runner (run_stage_a_real23 + LedgerTransport23) with a fake HTTP function and a temporary ledger; no real API"
+}

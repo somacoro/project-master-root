@@ -1,0 +1,2991 @@
+{
+ "rel_version": "spatial-rel-v1",
+ "policy": {
+  "version": "rel-policy-v1",
+  "anchor_relation": "nearest fixed anchor (center distance; tie -> smaller id): distance + direction",
+  "pair_max_dist_m": 6.0,
+  "faces_max_deg": 15.0,
+  "faces_max_dist_m": 8.0,
+  "align_tol_m": 0.1,
+  "same_orient_tol_deg": 3.0,
+  "sym_pos_tol_m": 0.15,
+  "sym_yaw_tol_deg": 5.0,
+  "metric": {
+   "distance_m": 0.1,
+   "lateral_m": 0.1,
+   "min_bearing_deg": 1.0,
+   "yaw_deg": 3.0,
+   "align_m": 0.1,
+   "same_orient_deg": 3.0,
+   "sym_pos_m": 0.15,
+   "sym_yaw_deg": 5.0
+  },
+  "coarse": {
+   "distance_step_m": 0.5,
+   "sector_halfwidth_deg": 22.5,
+   "faces_halfwidth_deg": 15.0,
+   "align_m": 0.25,
+   "same_orient_deg": 10.0,
+   "sym_pos_m": 0.3,
+   "sym_yaw_deg": 10.0
+  },
+  "tolerance_kind": "measurement/representation tolerance of the observed relation; NOT a person's acceptance range"
+ },
+ "frame": {
+  "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+  "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+  "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+  "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+  "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+  "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+ },
+ "source": {
+  "kind": "image"
+ },
+ "objects": [
+  {
+   "id": "T1",
+   "type": "tree",
+   "role": "anchor",
+   "dims_m": {
+    "x": 1.0,
+    "y": 5.0,
+    "z": 1.0
+   },
+   "front_status": "not_applicable"
+  },
+  {
+   "id": "T2",
+   "type": "tree",
+   "role": "anchor",
+   "dims_m": {
+    "x": 1.0,
+    "y": 5.0,
+    "z": 1.0
+   },
+   "front_status": "not_applicable"
+  },
+  {
+   "id": "T3",
+   "type": "tree",
+   "role": "anchor",
+   "dims_m": {
+    "x": 1.0,
+    "y": 5.0,
+    "z": 1.0
+   },
+   "front_status": "not_applicable"
+  },
+  {
+   "id": "S1",
+   "type": "stall",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 2.5,
+    "z": 2.0
+   },
+   "front_status": "resolved"
+  },
+  {
+   "id": "bench#1",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  },
+  {
+   "id": "bench#2",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  },
+  {
+   "id": "bench#3",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  },
+  {
+   "id": "bench#4",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  },
+  {
+   "id": "bench#5",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  },
+  {
+   "id": "bench#6",
+   "type": "bench",
+   "role": "movable",
+   "dims_m": {
+    "x": 2.0,
+    "y": 1.0,
+    "z": 0.8
+   },
+   "front_status": "resolved"
+  }
+ ],
+ "relations": [
+  {
+   "type": "distance",
+   "subject": "S1",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 5.9363,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 5.9363,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 6.0,
+      "halfwidth": 0.25,
+      "label": "約6.0m"
+     }
+    }
+   },
+   "rid": "r001",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "S1",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 122.6192,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 122.6192,
+      "halfwidth": 1.0
+     },
+     "coarse": {
+      "center": 135.0,
+      "halfwidth": 22.5,
+      "label": "南東"
+     }
+    }
+   },
+   "rid": "r002",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#1",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 4.5343,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 4.5343,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 4.5,
+      "halfwidth": 0.25,
+      "label": "約4.5m"
+     }
+    }
+   },
+   "rid": "r003",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#1",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 221.4237,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 221.4237,
+      "halfwidth": 1.2634
+     },
+     "coarse": {
+      "center": 225.0,
+      "halfwidth": 22.5,
+      "label": "南西"
+     }
+    }
+   },
+   "rid": "r004",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 1.6125,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 1.6125,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 1.5,
+      "halfwidth": 0.25,
+      "label": "約1.5m"
+     }
+    }
+   },
+   "rid": "r005",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 187.125,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 187.125,
+      "halfwidth": 3.5488
+     },
+     "coarse": {
+      "center": 180.0,
+      "halfwidth": 22.5,
+      "label": "南"
+     }
+    }
+   },
+   "rid": "r006",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 4.2802,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 4.2802,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 4.5,
+      "halfwidth": 0.25,
+      "label": "約4.5m"
+     }
+    }
+   },
+   "rid": "r007",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "T1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 142.5946,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 142.5946,
+      "halfwidth": 1.3384
+     },
+     "coarse": {
+      "center": 135.0,
+      "halfwidth": 22.5,
+      "label": "南東"
+     }
+    }
+   },
+   "rid": "r008",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "T1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 4.2802,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 4.2802,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 4.5,
+      "halfwidth": 0.25,
+      "label": "約4.5m"
+     }
+    }
+   },
+   "rid": "r009",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 217.4054,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 217.4054,
+      "halfwidth": 1.3384
+     },
+     "coarse": {
+      "center": 225.0,
+      "halfwidth": 22.5,
+      "label": "南西"
+     }
+    }
+   },
+   "rid": "r010",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 1.6125,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 1.6125,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 1.5,
+      "halfwidth": 0.25,
+      "label": "約1.5m"
+     }
+    }
+   },
+   "rid": "r011",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 172.875,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 172.875,
+      "halfwidth": 3.5488
+     },
+     "coarse": {
+      "center": 180.0,
+      "halfwidth": 22.5,
+      "label": "南"
+     }
+    }
+   },
+   "rid": "r012",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 4.5343,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 4.5343,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 4.5,
+      "halfwidth": 0.25,
+      "label": "約4.5m"
+     }
+    }
+   },
+   "rid": "r013",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "T2"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 138.5763,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 138.5763,
+      "halfwidth": 1.2634
+     },
+     "coarse": {
+      "center": 135.0,
+      "halfwidth": 22.5,
+      "label": "南東"
+     }
+    }
+   },
+   "rid": "r014",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "T2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 5.4406,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 5.4406,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 5.5,
+      "halfwidth": 0.25,
+      "label": "約5.5m"
+     }
+    }
+   },
+   "rid": "r015",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 287.1027,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 287.1027,
+      "halfwidth": 1.053
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "西"
+     }
+    }
+   },
+   "rid": "r016",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 2.4083,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 2.4083,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 2.5,
+      "halfwidth": 0.25,
+      "label": "約2.5m"
+     }
+    }
+   },
+   "rid": "r017",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 265.2364,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 265.2364,
+      "halfwidth": 2.3777
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "西"
+     }
+    }
+   },
+   "rid": "r018",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 2.4083,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 2.4083,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 2.5,
+      "halfwidth": 0.25,
+      "label": "約2.5m"
+     }
+    }
+   },
+   "rid": "r019",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 94.7636,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 94.7636,
+      "halfwidth": 2.3777
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "東"
+     }
+    }
+   },
+   "rid": "r020",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 5.4406,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 5.4406,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 5.5,
+      "halfwidth": 0.25,
+      "label": "約5.5m"
+     }
+    }
+   },
+   "rid": "r021",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 72.8973,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 72.8973,
+      "halfwidth": 1.053
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "東"
+     }
+    }
+   },
+   "rid": "r022",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "bench#1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 3.3287,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 3.3287,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 3.5,
+      "halfwidth": 0.25,
+      "label": "約3.5m"
+     }
+    }
+   },
+   "rid": "r023",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "bench#1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 57.2648,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 57.2648,
+      "halfwidth": 1.7208
+     },
+     "coarse": {
+      "center": 45.0,
+      "halfwidth": 22.5,
+      "label": "北東"
+     }
+    }
+   },
+   "rid": "r024",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "bench#1"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 5.6,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 5.6,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 5.5,
+      "halfwidth": 0.25,
+      "label": "約5.5m"
+     }
+    }
+   },
+   "rid": "r025",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "bench#1"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 90.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 90.0,
+      "halfwidth": 1.023
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "東"
+     }
+    }
+   },
+   "rid": "r026",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "bench#2"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 3.3287,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 3.3287,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 3.5,
+      "halfwidth": 0.25,
+      "label": "約3.5m"
+     }
+    }
+   },
+   "rid": "r027",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "bench#2"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 122.7352,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 122.7352,
+      "halfwidth": 1.7208
+     },
+     "coarse": {
+      "center": 135.0,
+      "halfwidth": 22.5,
+      "label": "南東"
+     }
+    }
+   },
+   "rid": "r028",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "bench#3"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 4.8,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 4.8,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 5.0,
+      "halfwidth": 0.25,
+      "label": "約5.0m"
+     }
+    }
+   },
+   "rid": "r029",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "bench#3"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 90.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 90.0,
+      "halfwidth": 1.1935
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "東"
+     }
+    }
+   },
+   "rid": "r030",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 3.3287,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 3.3287,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 3.5,
+      "halfwidth": 0.25,
+      "label": "約3.5m"
+     }
+    }
+   },
+   "rid": "r031",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 57.2648,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 57.2648,
+      "halfwidth": 1.7208
+     },
+     "coarse": {
+      "center": 45.0,
+      "halfwidth": 22.5,
+      "label": "北東"
+     }
+    }
+   },
+   "rid": "r032",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 5.6,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 5.6,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 5.5,
+      "halfwidth": 0.25,
+      "label": "約5.5m"
+     }
+    }
+   },
+   "rid": "r033",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 90.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 90.0,
+      "halfwidth": 1.023
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "東"
+     }
+    }
+   },
+   "rid": "r034",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "distance",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "bench#5"
+   },
+   "definition": "center_to_center",
+   "quantities": {
+    "distance_m": {
+     "value": 3.3287,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 3.3287,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 3.5,
+      "halfwidth": 0.25,
+      "label": "約3.5m"
+     }
+    }
+   },
+   "rid": "r035",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "bench#5"
+   },
+   "definition": "bearing of subject seen from reference (world frame)",
+   "quantities": {
+    "bearing_deg": {
+     "value": 122.7352,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 122.7352,
+      "halfwidth": 1.7208
+     },
+     "coarse": {
+      "center": 135.0,
+      "halfwidth": 22.5,
+      "label": "南東"
+     }
+    }
+   },
+   "rid": "r036",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "S1",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 22.5,
+      "label": "北"
+     }
+    }
+   },
+   "rid": "r037",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#1",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 22.5,
+      "label": "北"
+     }
+    }
+   },
+   "rid": "r038",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#2",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 180.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 180.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 180.0,
+      "halfwidth": 22.5,
+      "label": "南"
+     }
+    }
+   },
+   "rid": "r039",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#3",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 22.5,
+      "label": "北"
+     }
+    }
+   },
+   "rid": "r040",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#4",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 22.5,
+      "label": "北"
+     }
+    }
+   },
+   "rid": "r041",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#5",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 180.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 180.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 180.0,
+      "halfwidth": 22.5,
+      "label": "南"
+     }
+    }
+   },
+   "rid": "r042",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "orientation",
+   "subject": "bench#6",
+   "definition": "own yaw (front = local +z)",
+   "quantities": {
+    "yaw_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 22.5,
+      "label": "北"
+     }
+    }
+   },
+   "rid": "r043",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 287.1027,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 287.1027,
+      "halfwidth": 4.053
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "左"
+     }
+    }
+   },
+   "rid": "r044",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "S1",
+   "reference": {
+    "kind": "object",
+    "id": "bench#2"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 287.1027,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 287.1027,
+      "halfwidth": 4.053
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "左"
+     }
+    }
+   },
+   "rid": "r045",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1",
+     "bench#2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 265.2364,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 265.2364,
+      "halfwidth": 5.3777
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "左"
+     }
+    }
+   },
+   "rid": "r046",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "S1",
+   "reference": {
+    "kind": "object",
+    "id": "bench#3"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 85.2364,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 85.2364,
+      "halfwidth": 5.3777
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "右"
+     }
+    }
+   },
+   "rid": "r047",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1",
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 94.7636,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 94.7636,
+      "halfwidth": 5.3777
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "右"
+     }
+    }
+   },
+   "rid": "r048",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "S1",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 274.7636,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 274.7636,
+      "halfwidth": 5.3777
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "左"
+     }
+    }
+   },
+   "rid": "r049",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "S1"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 72.8973,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 72.8973,
+      "halfwidth": 4.053
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "右"
+     }
+    }
+   },
+   "rid": "r050",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "S1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "S1",
+   "reference": {
+    "kind": "object",
+    "id": "bench#5"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 72.8973,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 72.8973,
+      "halfwidth": 4.053
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "右"
+     }
+    }
+   },
+   "rid": "r051",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "bench#1"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 57.2648,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 57.2648,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 45.0,
+      "halfwidth": 22.5,
+      "label": "右前"
+     }
+    }
+   },
+   "rid": "r052",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#1",
+   "reference": {
+    "kind": "object",
+    "id": "bench#2"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 57.2648,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 57.2648,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 45.0,
+      "halfwidth": 22.5,
+      "label": "右前"
+     }
+    }
+   },
+   "rid": "r053",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "bench#2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "bench#1"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 90.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 90.0,
+      "halfwidth": 4.023
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "右"
+     }
+    }
+   },
+   "rid": "r054",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#1"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#1",
+   "reference": {
+    "kind": "object",
+    "id": "bench#3"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 270.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 270.0,
+      "halfwidth": 4.023
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "左"
+     }
+    }
+   },
+   "rid": "r055",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "bench#2"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 302.7352,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 302.7352,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 315.0,
+      "halfwidth": 22.5,
+      "label": "左前"
+     }
+    }
+   },
+   "rid": "r056",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#2"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#2",
+   "reference": {
+    "kind": "object",
+    "id": "bench#3"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 302.7352,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 302.7352,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 315.0,
+      "halfwidth": 22.5,
+      "label": "左前"
+     }
+    }
+   },
+   "rid": "r057",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "bench#3"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 90.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 90.0,
+      "halfwidth": 4.1935
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "右"
+     }
+    }
+   },
+   "rid": "r058",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#3",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 270.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 270.0,
+      "halfwidth": 4.1935
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "左"
+     }
+    }
+   },
+   "rid": "r059",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 57.2648,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 57.2648,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 45.0,
+      "halfwidth": 22.5,
+      "label": "右前"
+     }
+    }
+   },
+   "rid": "r060",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "bench#5"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 57.2648,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 57.2648,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 45.0,
+      "halfwidth": 22.5,
+      "label": "右前"
+     }
+    }
+   },
+   "rid": "r061",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "bench#4"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 90.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 90.0,
+      "halfwidth": 4.023
+     },
+     "coarse": {
+      "center": 90.0,
+      "halfwidth": 22.5,
+      "label": "右"
+     }
+    }
+   },
+   "rid": "r062",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#4",
+   "reference": {
+    "kind": "object",
+    "id": "bench#6"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 270.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 270.0,
+      "halfwidth": 4.023
+     },
+     "coarse": {
+      "center": 270.0,
+      "halfwidth": 22.5,
+      "label": "左"
+     }
+    }
+   },
+   "rid": "r063",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#6",
+   "reference": {
+    "kind": "object",
+    "id": "bench#5"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 302.7352,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 302.7352,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 315.0,
+      "halfwidth": 22.5,
+      "label": "左前"
+     }
+    }
+   },
+   "rid": "r064",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#6",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "direction_local",
+   "subject": "bench#5",
+   "reference": {
+    "kind": "object",
+    "id": "bench#6"
+   },
+   "definition": "subject seen from reference, clockwise from reference's front",
+   "quantities": {
+    "local_deg": {
+     "value": 302.7352,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 302.7352,
+      "halfwidth": 4.7208
+     },
+     "coarse": {
+      "center": 315.0,
+      "halfwidth": 22.5,
+      "label": "左前"
+     }
+    }
+   },
+   "rid": "r065",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#5",
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "faces",
+   "subject": "S1",
+   "reference": {
+    "kind": "object",
+    "id": "T3"
+   },
+   "definition": "subject's front points toward reference",
+   "quantities": {
+    "offset_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 4.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 15.0,
+      "label": "15°以内"
+     }
+    }
+   },
+   "rid": "r066",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "S1",
+     "T3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "aligned",
+   "members": [
+    "bench#1",
+    "bench#3",
+    "bench#4",
+    "bench#6"
+   ],
+   "axis": "line_z",
+   "definition": "members share the same x (line_x: north-south line) or z (line_z: east-west line)",
+   "quantities": {
+    "spread_m": {
+     "value": 0.0,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 0.25,
+      "label": "0.25m以内"
+     }
+    }
+   },
+   "rid": "r067",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "bench#3",
+     "bench#4",
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "aligned",
+   "members": [
+    "bench#2",
+    "bench#5"
+   ],
+   "axis": "line_z",
+   "definition": "members share the same x (line_x: north-south line) or z (line_z: east-west line)",
+   "quantities": {
+    "spread_m": {
+     "value": 0.0,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 0.1
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 0.25,
+      "label": "0.25m以内"
+     }
+    }
+   },
+   "rid": "r068",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "same_orientation",
+   "members": [
+    "bench#1",
+    "bench#3"
+   ],
+   "definition": "same own yaw",
+   "quantities": {
+    "diff_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r069",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "bench#3"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "same_orientation",
+   "members": [
+    "bench#1",
+    "bench#4"
+   ],
+   "definition": "same own yaw",
+   "quantities": {
+    "diff_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r070",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "same_orientation",
+   "members": [
+    "bench#1",
+    "bench#6"
+   ],
+   "definition": "same own yaw",
+   "quantities": {
+    "diff_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r071",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "same_orientation",
+   "members": [
+    "bench#2",
+    "bench#5"
+   ],
+   "definition": "same own yaw",
+   "quantities": {
+    "diff_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r072",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "same_orientation",
+   "members": [
+    "bench#3",
+    "bench#4"
+   ],
+   "definition": "same own yaw",
+   "quantities": {
+    "diff_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r073",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "same_orientation",
+   "members": [
+    "bench#3",
+    "bench#6"
+   ],
+   "definition": "same own yaw",
+   "quantities": {
+    "diff_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r074",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "same_orientation",
+   "members": [
+    "bench#4",
+    "bench#6"
+   ],
+   "definition": "same own yaw",
+   "quantities": {
+    "diff_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 3.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r075",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#4",
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "mirror_symmetric",
+   "members": [
+    "bench#1",
+    "bench#6"
+   ],
+   "axis": {
+    "kind": "line_x",
+    "value": 10.0,
+    "id": "plaza_ns_center",
+    "label": "広場の南北中心線"
+   },
+   "definition": "b = mirror image of a across the public axis line (position and own yaw)",
+   "quantities": {
+    "pos_residual_m": {
+     "value": 0.0,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 0.15
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 0.3,
+      "label": "0.30m以内"
+     }
+    },
+    "yaw_residual_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 5.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r076",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#1",
+     "bench#6"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "mirror_symmetric",
+   "members": [
+    "bench#2",
+    "bench#5"
+   ],
+   "axis": {
+    "kind": "line_x",
+    "value": 10.0,
+    "id": "plaza_ns_center",
+    "label": "広場の南北中心線"
+   },
+   "definition": "b = mirror image of a across the public axis line (position and own yaw)",
+   "quantities": {
+    "pos_residual_m": {
+     "value": 0.0,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 0.15
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 0.3,
+      "label": "0.30m以内"
+     }
+    },
+    "yaw_residual_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 5.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r077",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#2",
+     "bench#5"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  },
+  {
+   "type": "mirror_symmetric",
+   "members": [
+    "bench#3",
+    "bench#4"
+   ],
+   "axis": {
+    "kind": "line_x",
+    "value": 10.0,
+    "id": "plaza_ns_center",
+    "label": "広場の南北中心線"
+   },
+   "definition": "b = mirror image of a across the public axis line (position and own yaw)",
+   "quantities": {
+    "pos_residual_m": {
+     "value": 0.0,
+     "unit": "m",
+     "period": null,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 0.15
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 0.3,
+      "label": "0.30m以内"
+     }
+    },
+    "yaw_residual_deg": {
+     "value": 0.0,
+     "unit": "deg",
+     "period": 360.0,
+     "metric": {
+      "center": 0.0,
+      "halfwidth": 5.0
+     },
+     "coarse": {
+      "center": 0.0,
+      "halfwidth": 10.0,
+      "label": "10°以内"
+     }
+    }
+   },
+   "rid": "r078",
+   "provenance": {
+    "source": "image",
+    "derived_from": [
+     "bench#3",
+     "bench#4"
+    ],
+    "method": "geometry on grounded objects",
+    "pos_unc_m": 0.0063
+   },
+   "status": "observed"
+  }
+ ],
+ "unresolved": [],
+ "notes": [
+  "tolerances are measurement/representation tolerances, not acceptance ranges",
+  "movable coordinates are intentionally not included; anchors are public (see public spec)"
+ ]
+}

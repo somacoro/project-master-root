@@ -1,0 +1,535 @@
+{
+ "base_layout": [
+  {
+   "id": "S1",
+   "type": "stall",
+   "x": 10.0,
+   "z": 8.0,
+   "yaw_deg": 180.0
+  },
+  {
+   "id": "bench#1",
+   "type": "bench",
+   "x": 4.0,
+   "z": 1.5,
+   "yaw_deg": 0.0
+  },
+  {
+   "id": "bench#2",
+   "type": "bench",
+   "x": 16.0,
+   "z": 1.5,
+   "yaw_deg": 0.0
+  }
+ ],
+ "rows": [
+  {
+   "id": "px_between",
+   "text": "ベンチ1台を木1と木2の間に置きたい",
+   "selected": null,
+   "expect": "ok",
+   "status": "ok",
+   "ok": true,
+   "rules": [
+    "Q5",
+    "R-change"
+   ],
+   "notes": [
+    "1 of the benches (any; existential slots for this wish)"
+   ],
+   "clarification": null,
+   "ops": [
+    {
+     "actor": "A",
+     "utterance_id": "px_between",
+     "event_id": "px_between",
+     "text": "ベンチ1台を木1と木2の間に置きたい",
+     "op": "add_wish",
+     "payload": {
+      "components": [
+       {
+        "rel": {
+         "type": "between",
+         "subject": {
+          "kind": "slot",
+          "id": "A:px_between:s1",
+          "type": "bench"
+         },
+         "ends": [
+          {
+           "kind": "object",
+           "id": "T1"
+          },
+          {
+           "kind": "object",
+           "id": "T2"
+          }
+         ]
+        },
+        "bands": {
+         "lateral_m": {
+          "lo": null,
+          "hi": 1.0,
+          "unit": "m",
+          "source": "system_criterion"
+         },
+         "t_frac": {
+          "lo": 0.2,
+          "hi": 0.8,
+          "unit": "frac",
+          "source": "system_criterion"
+         }
+        }
+       }
+      ],
+      "scope": {
+       "status": "stated",
+       "objects": [
+        "A:px_between:s1"
+       ],
+       "rule_note": "1 of the benches (any; existential slots for this wish)"
+      },
+      "durability": "task"
+     },
+     "parse_rule": "ja-rules-v1:Q5"
+    },
+    {
+     "actor": "A",
+     "utterance_id": "px_between",
+     "event_id": "px_between",
+     "text": "ベンチ1台を木1と木2の間に置きたい",
+     "op": "reaction",
+     "payload": {
+      "proposal_id": "P001",
+      "response": "request_change"
+     },
+     "parse_rule": "ja-rules-v1:R-change"
+    }
+   ],
+   "note": "三者関係の代表例（between）"
+  },
+  {
+   "id": "px_tree_ambiguous",
+   "text": "ベンチを木から3mにしたい",
+   "selected": null,
+   "expect": "clarification",
+   "status": "clarification",
+   "ok": true,
+   "rules": [],
+   "notes": [],
+   "clarification": {
+    "reason": "ambiguous_bench",
+    "question": "どのベンチですか？（選択するか、ベンチ1・どのベンチも・ベンチ1台 のように指定してください）"
+   },
+   "ops": [
+    {
+     "actor": "A",
+     "utterance_id": "px_tree_ambiguous",
+     "event_id": "px_tree_ambiguous",
+     "text": "ベンチを木から3mにしたい",
+     "op": "record_clarification",
+     "payload": {
+      "reason": "ambiguous_bench",
+      "question": "どのベンチですか？（選択するか、ベンチ1・どのベンチも・ベンチ1台 のように指定してください）"
+     },
+     "parse_rule": "ja-rules-v1:clarify"
+    }
+   ],
+   "note": "木が2本・ベンチが複数で、どちらも決まらない"
+  },
+  {
+   "id": "px_rel_far_nearest",
+   "text": "木からもう少し離して",
+   "selected": "bench#1",
+   "expect": "ok",
+   "status": "ok",
+   "ok": true,
+   "rules": [
+    "D1",
+    "R-change"
+   ],
+   "notes": [
+    "nearest tree to bench#1 in the base proposal (unique by >= 1.0 m)",
+    "selected object",
+    "operation target for the next proposal only (not a lasting wish)"
+   ],
+   "clarification": null,
+   "ops": [
+    {
+     "actor": "B",
+     "utterance_id": "px_rel_far_nearest",
+     "event_id": "px_rel_far_nearest",
+     "text": "木からもう少し離して",
+     "op": "add_op_target",
+     "payload": {
+      "components": [
+       {
+        "rel": {
+         "type": "distance",
+         "subject": {
+          "kind": "object",
+          "id": "bench#1"
+         },
+         "reference": {
+          "kind": "object",
+          "id": "T1"
+         }
+        },
+        "bands": {
+         "distance_m": {
+          "lo": 4.2811,
+          "hi": 5.0311,
+          "unit": "m",
+          "source": "system_step_rule"
+         }
+        }
+       }
+      ],
+      "base": {
+       "proposal_id": "P001",
+       "values": {
+        "distance_m": 4.0311
+       }
+      },
+      "direction": {
+       "word": "離す",
+       "quantity": "distance_m",
+       "sign": 1
+      },
+      "magnitude": {
+       "status": "unspecified",
+       "system_rule": {
+        "id": "relative-step-v1",
+        "position_m": [
+         0.25,
+         1.0
+        ],
+        "distance_m": [
+         0.25,
+         1.0
+        ],
+        "note": "unspecified amount for 'もう少し'; system choice, not the person's stated distance or tolerance"
+       }
+      }
+     },
+     "parse_rule": "ja-rules-v1:D1"
+    },
+    {
+     "actor": "B",
+     "utterance_id": "px_rel_far_nearest",
+     "event_id": "px_rel_far_nearest",
+     "text": "木からもう少し離して",
+     "op": "reaction",
+     "payload": {
+      "proposal_id": "P001",
+      "response": "request_change"
+     },
+     "parse_rule": "ja-rules-v1:R-change"
+    }
+   ],
+   "note": "選択中のベンチの基準案で最寄りの木が1.0m以上の差で一意 → その木（規則を記録）"
+  },
+  {
+   "id": "px_rel_no_target",
+   "text": "もう少し右",
+   "selected": null,
+   "expect": "clarification",
+   "status": "clarification",
+   "ok": true,
+   "rules": [],
+   "notes": [],
+   "clarification": {
+    "reason": "no_target",
+    "question": "どの物体を動かしますか？画面で選択してください。"
+   },
+   "ops": [
+    {
+     "actor": "B",
+     "utterance_id": "px_rel_no_target",
+     "event_id": "px_rel_no_target",
+     "text": "もう少し右",
+     "op": "record_clarification",
+     "payload": {
+      "reason": "no_target",
+      "question": "どの物体を動かしますか？画面で選択してください。"
+     },
+     "parse_rule": "ja-rules-v1:clarify"
+    }
+   ],
+   "note": "対象が選ばれていない"
+  },
+  {
+   "id": "px_rel_left",
+   "text": "ベンチ2をもう少し左へ",
+   "selected": null,
+   "expect": "ok",
+   "status": "ok",
+   "ok": true,
+   "rules": [
+    "P1",
+    "R-change"
+   ],
+   "notes": [
+    "shared bench by number",
+    "operation target for the next proposal only (not a lasting wish)"
+   ],
+   "clarification": null,
+   "ops": [
+    {
+     "actor": "A",
+     "utterance_id": "px_rel_left",
+     "event_id": "px_rel_left",
+     "text": "ベンチ2をもう少し左へ",
+     "op": "add_op_target",
+     "payload": {
+      "components": [
+       {
+        "rel": {
+         "type": "coord",
+         "subject": {
+          "kind": "object",
+          "id": "bench#2"
+         },
+         "axis": "x"
+        },
+        "bands": {
+         "x_m": {
+          "lo": 15.0,
+          "hi": 15.75,
+          "unit": "m",
+          "source": "system_step_rule"
+         }
+        }
+       }
+      ],
+      "base": {
+       "proposal_id": "P001",
+       "values": {
+        "x_m": 16.0
+       }
+      },
+      "direction": {
+       "word": "左",
+       "axis": "x",
+       "sign": -1,
+       "frame": "shared top-down view, north up: 右=東(+x)、左=西(-x)、上=北(+z)、下=南(-z)"
+      },
+      "magnitude": {
+       "status": "unspecified",
+       "system_rule": {
+        "id": "relative-step-v1",
+        "position_m": [
+         0.25,
+         1.0
+        ],
+        "distance_m": [
+         0.25,
+         1.0
+        ],
+        "note": "unspecified amount for 'もう少し'; system choice, not the person's stated distance or tolerance"
+       }
+      }
+     },
+     "parse_rule": "ja-rules-v1:P1"
+    },
+    {
+     "actor": "A",
+     "utterance_id": "px_rel_left",
+     "event_id": "px_rel_left",
+     "text": "ベンチ2をもう少し左へ",
+     "op": "reaction",
+     "payload": {
+      "proposal_id": "P001",
+      "response": "request_change"
+     },
+     "parse_rule": "ja-rules-v1:R-change"
+    }
+   ],
+   "note": "番号で指定"
+  },
+  {
+   "id": "px_importance",
+   "text": "さっきの希望が一番大事",
+   "selected": null,
+   "expect": "ok",
+   "status": "ok",
+   "ok": true,
+   "rules": [
+    "I1"
+   ],
+   "notes": [
+    "importance of the speaker's most recent wish (A:w001)"
+   ],
+   "clarification": null,
+   "ops": [
+    {
+     "actor": "A",
+     "utterance_id": "px_importance",
+     "event_id": "px_importance",
+     "text": "さっきの希望が一番大事",
+     "op": "set_importance",
+     "payload": {
+      "level": "high"
+     },
+     "parse_rule": "ja-rules-v1:I1",
+     "wish_id": "A:w001"
+    }
+   ],
+   "note": "直前の希望の重要度"
+  },
+  {
+   "id": "px_accept_cond",
+   "text": "露店は木1から4mまでなら受け入れられる",
+   "selected": null,
+   "expect": "ok",
+   "status": "ok",
+   "ok": true,
+   "rules": [
+    "A1"
+   ],
+   "notes": [
+    "the only stall"
+   ],
+   "clarification": null,
+   "ops": [
+    {
+     "actor": "B",
+     "utterance_id": "px_accept_cond",
+     "event_id": "px_accept_cond",
+     "text": "露店は木1から4mまでなら受け入れられる",
+     "op": "add_accept_cond",
+     "payload": {
+      "components": [
+       {
+        "rel": {
+         "type": "distance",
+         "subject": {
+          "kind": "object",
+          "id": "S1"
+         },
+         "reference": {
+          "kind": "object",
+          "id": "T1"
+         }
+        },
+        "bands": {
+         "distance_m": {
+          "lo": null,
+          "hi": 4.0,
+          "unit": "m",
+          "source": "stated"
+         }
+        }
+       }
+      ]
+     },
+     "parse_rule": "ja-rules-v1:A1"
+    }
+   ],
+   "note": "許容条件（希望帯とは別の記録）"
+  },
+  {
+   "id": "px_unknown",
+   "text": "なんかいい感じにして",
+   "selected": null,
+   "expect": "no_match",
+   "status": "no_match",
+   "ok": true,
+   "rules": [],
+   "notes": [
+    "no ja-rules-v1 pattern matched; state not updated"
+   ],
+   "clarification": null,
+   "ops": [],
+   "note": "対応外 → 状態を更新しない"
+  },
+  {
+   "id": "px_negation_band",
+   "text": "露店は木1から2m以内は嫌",
+   "selected": null,
+   "expect": "clarification",
+   "status": "clarification",
+   "ok": true,
+   "rules": [],
+   "notes": [],
+   "clarification": {
+    "reason": "negation_not_supported",
+    "question": "否定の言い方（〜は嫌・〜しないで・〜じゃなくていい）は、この規則では範囲や関係に変換しません。望む範囲・配置で言い換えてください（例:「ベンチ1は木1から3m以内がいい」）。絶対に避けたい条件なら「…が木1から3m未満なのは絶対に嫌」の形で言ってください。"
+   },
+   "ops": [
+    {
+     "actor": "B",
+     "utterance_id": "px_negation_band",
+     "event_id": "px_negation_band",
+     "text": "露店は木1から2m以内は嫌",
+     "op": "record_clarification",
+     "payload": {
+      "reason": "negation_not_supported",
+      "question": "否定の言い方（〜は嫌・〜しないで・〜じゃなくていい）は、この規則では範囲や関係に変換しません。望む範囲・配置で言い換えてください（例:「ベンチ1は木1から3m以内がいい」）。絶対に避けたい条件なら「…が木1から3m未満なのは絶対に嫌」の形で言ってください。"
+     },
+     "parse_rule": "ja-rules-v1:clarify"
+    }
+   ],
+   "note": "否定 → 補集合（2m超）や不可条件へ読み替えず確認（修正前は「2m以内の希望」と逆に解釈していた）"
+  },
+  {
+   "id": "px_negation_symmetry",
+   "text": "ベンチは左右対称じゃなくていい",
+   "selected": null,
+   "expect": "clarification",
+   "status": "clarification",
+   "ok": true,
+   "rules": [],
+   "notes": [],
+   "clarification": {
+    "reason": "negation_not_supported",
+    "question": "否定の言い方（〜は嫌・〜しないで・〜じゃなくていい）は、この規則では範囲や関係に変換しません。望む範囲・配置で言い換えてください（例:「ベンチ1は木1から3m以内がいい」）。絶対に避けたい条件なら「…が木1から3m未満なのは絶対に嫌」の形で言ってください。"
+   },
+   "ops": [
+    {
+     "actor": "A",
+     "utterance_id": "px_negation_symmetry",
+     "event_id": "px_negation_symmetry",
+     "text": "ベンチは左右対称じゃなくていい",
+     "op": "record_clarification",
+     "payload": {
+      "reason": "negation_not_supported",
+      "question": "否定の言い方（〜は嫌・〜しないで・〜じゃなくていい）は、この規則では範囲や関係に変換しません。望む範囲・配置で言い換えてください（例:「ベンチ1は木1から3m以内がいい」）。絶対に避けたい条件なら「…が木1から3m未満なのは絶対に嫌」の形で言ってください。"
+     },
+     "parse_rule": "ja-rules-v1:clarify"
+    }
+   ],
+   "note": "否定 → 確認（修正前は「左右対称の希望」と逆に解釈していた）"
+  },
+  {
+   "id": "px_rotate_relative",
+   "text": "ベンチ1をもう少し右に向けて",
+   "selected": null,
+   "expect": "unsupported",
+   "status": "unsupported",
+   "ok": true,
+   "rules": [
+    "U2"
+   ],
+   "notes": [],
+   "clarification": null,
+   "ops": [
+    {
+     "actor": "A",
+     "utterance_id": "px_rotate_relative",
+     "event_id": "px_rotate_relative",
+     "text": "ベンチ1をもう少し右に向けて",
+     "op": "record_unsupported",
+     "payload": {
+      "meaning": "relative rotation of an object (turn it a little toward a side/direction)",
+      "needed": "an orientation operation target (yaw band from the base proposal with a system step rule) and a rule for which way 'right' turns in the shared view; not converted into a move"
+     },
+     "parse_rule": "ja-rules-v1:U2"
+    }
+   ],
+   "note": "向きの相対訂正は未対応として記録し、移動に読み替えない（修正前は +x の移動と解釈していた）"
+  }
+ ],
+ "n_ok": 11,
+ "n": 11
+}

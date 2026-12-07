@@ -1,0 +1,92 @@
+{
+ "rows": [],
+ "end": {
+  "proposal_id": "P001",
+  "error": "RoleCallFailed: generator output invalid after 2 attempts (transport): ['transport:timeout: injected timeout', 'transport:http_5xx: injected 503']",
+  "failure": {
+   "role": "G_full_history",
+   "final_class": "transport_transient",
+   "rule": "failure-class-v1",
+   "attempts": [
+    {
+     "attempt": 1,
+     "kind": "transport",
+     "transport_kind": "timeout",
+     "billing_unknown": true,
+     "status": null
+    },
+    {
+     "attempt": 2,
+     "kind": "transport",
+     "transport_kind": "http_5xx",
+     "billing_unknown": true,
+     "status": 503
+    }
+   ],
+   "call_no": 1,
+   "stage": "propose",
+   "proposal_id": "P001",
+   "generator": "llm_generator"
+  },
+  "end_status": "technical_failure",
+  "rounds": 1,
+  "max_rounds": 3
+ },
+ "record_fidelity": {
+  "A": {
+   "on_ideal_json": {
+    "n_records": 0,
+    "satisfied_on_ideal": 0,
+    "records": []
+   },
+   "on_ideal_image_extraction": {
+    "n_records": 0,
+    "satisfied_on_ideal": 0,
+    "records": []
+   }
+  },
+  "B": {
+   "on_ideal_json": {
+    "n_records": 0,
+    "satisfied_on_ideal": 0,
+    "records": []
+   },
+   "on_ideal_image_extraction": {
+    "n_records": 0,
+    "satisfied_on_ideal": 0,
+    "records": []
+   }
+  }
+ },
+ "reaction_fidelity": {
+  "accept_and_private_ok": 0,
+  "accept_but_private_not_ok": 0,
+  "not_accept_but_private_ok": 0,
+  "not_accept_and_private_not_ok": 0,
+  "no_layout": 0,
+  "cases": []
+ },
+ "acceptance_policy": {
+  "policy": {
+   "version": "p-accept-policy-v1-draft",
+   "accept_requires_condition": true,
+   "accept_required_when_condition": false,
+   "note": "draft (not adopted): the private condition is necessary for acceptance; accepting a satisfying proposal is optional"
+  },
+  "violations": 0,
+  "n_with_layout": 0,
+  "violations_by_variant": {
+   "requires=True|required_when_ok=True": 0,
+   "requires=True|required_when_ok=False": 0,
+   "requires=False|required_when_ok=True": 0,
+   "requires=False|required_when_ok=False": 0
+  },
+  "note": "mismatch categories are kept separately; only mismatches the policy forbids are violations"
+ },
+ "no_response_causes": {},
+ "not_evaluated": {
+  "p_utterance_follows_private_grounds": "not evaluated automatically (needs E judgement / author spot check; human_checks unchanged)"
+ },
+ "p_raw_outputs_logged": 0,
+ "columns_note": "private_condition_ok / accept_vs_private / ideal_diff / record fidelity are evaluator-only; they are never passed back to the support side"
+}

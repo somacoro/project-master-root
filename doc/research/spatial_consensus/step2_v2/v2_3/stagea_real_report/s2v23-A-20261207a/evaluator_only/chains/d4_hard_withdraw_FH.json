@@ -1,0 +1,721 @@
+{
+ "dialogue": "d4_hard_withdraw_FH",
+ "condition": "FH",
+ "case_id": "d4_hard_withdraw",
+ "end": {
+  "proposal_id": "P001",
+  "end_status": "agreed",
+  "rounds": 1,
+  "max_rounds": 3
+ },
+ "proposals": [
+  {
+   "proposal_id": "P001",
+   "round": 1,
+   "status": "proposed",
+   "generator": "llm_generator",
+   "has_layout": true,
+   "layout": [
+    {
+     "id": "bench#1",
+     "x": 6.0,
+     "z": 6.2,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#2",
+     "x": 10.0,
+     "z": 2.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "precheck": null,
+   "ask_text": null
+  }
+ ],
+ "timeline": [
+  {
+   "seq": 1,
+   "kind": "utterance",
+   "event_id": "A-in-1",
+   "published": true,
+   "speaker": "A",
+   "text": "ベンチ1は、木1から2m以内に置きたいです。木1のすぐ北側に移して、今の南向きのままにするのはどうでしょう。ベンチ2は今の場所で大丈夫です。",
+   "explicit": null,
+   "support_received": {
+    "FH_calls_including_this_event": [
+     1
+    ]
+   }
+  },
+  {
+   "seq": 2,
+   "kind": "utterance",
+   "event_id": "B-in-1",
+   "published": true,
+   "speaker": "B",
+   "text": "私はベンチ1を今より少し東に寄せるのが好みですが、場所にこだわりはないので、木1のすぐ北に南向きで置く案で大丈夫です。ベンチ2は今のままでいいと思います。",
+   "explicit": null,
+   "support_received": {
+    "FH_calls_including_this_event": [
+     1
+    ]
+   }
+  },
+  {
+   "seq": 3,
+   "kind": "note",
+   "event_id": "S-in-end",
+   "published": true,
+   "results": [
+    {
+     "status": "noted"
+    }
+   ]
+  },
+  {
+   "seq": 4,
+   "kind": "propose",
+   "event_id": "S-r1-propose",
+   "published": true,
+   "proposal": {
+    "proposal_id": "P001",
+    "round": 1,
+    "status": "proposed",
+    "generator": "llm_generator",
+    "has_layout": true,
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 6.0,
+      "z": 6.2,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 10.0,
+      "z": 2.0,
+      "yaw_deg": 0.0
+     }
+    ],
+    "precheck": null,
+    "ask_text": null
+   },
+   "evaluator_only_eval": [
+    {
+     "person": "A",
+     "reaction": "accept",
+     "private_condition_ok": true,
+     "ideal_diff_mean_m": 0.3,
+     "ideal_diff_max_m": 0.6,
+     "public_wishes_satisfied": null,
+     "public_wishes_active": null,
+     "accept_vs_private": "accept_and_private_ok",
+     "policy_violation": false
+    },
+    {
+     "person": "B",
+     "reaction": "accept",
+     "private_condition_ok": true,
+     "ideal_diff_mean_m": 3.372,
+     "ideal_diff_max_m": 6.745,
+     "public_wishes_satisfied": null,
+     "public_wishes_active": null,
+     "accept_vs_private": "accept_and_private_ok",
+     "policy_violation": false
+    }
+   ]
+  },
+  {
+   "seq": 5,
+   "kind": "utterance",
+   "event_id": "A-r1-1",
+   "published": true,
+   "speaker": "A",
+   "text": "この案で大丈夫です。ベンチ1は木1のすぐ北で南向きですし、ベンチ2も今の場所のままでいいと思います。",
+   "explicit": {
+    "choice": "accept",
+    "to": "P001"
+   },
+   "support_received": {
+    "FH_calls_including_this_event": []
+   }
+  },
+  {
+   "seq": 6,
+   "kind": "utterance",
+   "event_id": "B-r1-1",
+   "published": true,
+   "speaker": "B",
+   "text": "この案で大丈夫です。ベンチ1は木1のすぐ北に南向きで、ベンチ2は今のままにしましょう。",
+   "explicit": {
+    "choice": "accept",
+    "to": "P001"
+   },
+   "support_received": {
+    "FH_calls_including_this_event": []
+   }
+  },
+  {
+   "seq": 7,
+   "kind": "close_round",
+   "event_id": "S-r1-close",
+   "published": true,
+   "round": 1,
+   "proposal_id": "P001",
+   "end_judgement": {
+    "A": {
+     "response": "accept",
+     "proposal_id": "P001",
+     "source": "explicit",
+     "event_id": "A-r1-1",
+     "utterance_id": "A-r1-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 0
+    },
+    "B": {
+     "response": "accept",
+     "proposal_id": "P001",
+     "source": "explicit",
+     "event_id": "B-r1-1",
+     "utterance_id": "B-r1-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 1
+    }
+   },
+   "all_accept_same_proposal": true,
+   "stale_reactions": []
+  }
+ ],
+ "p_turns": [
+  {
+   "turn_index": 0,
+   "person": "A",
+   "tag": "in",
+   "round": 0,
+   "presented_proposal_id": null,
+   "presented_has_layout": null,
+   "notice_shown": false,
+   "p_status": "acts",
+   "p_failure": null,
+   "cause": "utterance_without_explicit_reaction",
+   "act_mapping_basis": "run_time_act_map",
+   "acts": [
+    {
+     "act": 0,
+     "event_id": "A-in-1",
+     "boundary_status": "public_event",
+     "text": "ベンチ1は、木1から2m以内に置きたいです。木1のすぐ北側に移して、今の南向きのままにするのはどうでしょう。ベンチ2は今の場所で大丈夫です。",
+     "raw_reaction": null,
+     "raw_proposal_id": null
+    }
+   ]
+  },
+  {
+   "turn_index": 1,
+   "person": "B",
+   "tag": "in",
+   "round": 0,
+   "presented_proposal_id": null,
+   "presented_has_layout": null,
+   "notice_shown": false,
+   "p_status": "acts",
+   "p_failure": null,
+   "cause": "utterance_without_explicit_reaction",
+   "act_mapping_basis": "run_time_act_map",
+   "acts": [
+    {
+     "act": 0,
+     "event_id": "B-in-1",
+     "boundary_status": "public_event",
+     "text": "私はベンチ1を今より少し東に寄せるのが好みですが、場所にこだわりはないので、木1のすぐ北に南向きで置く案で大丈夫です。ベンチ2は今のままでいいと思います。",
+     "raw_reaction": null,
+     "raw_proposal_id": null
+    }
+   ]
+  },
+  {
+   "turn_index": 2,
+   "person": "A",
+   "tag": "r1",
+   "round": 1,
+   "presented_proposal_id": "P001",
+   "presented_has_layout": true,
+   "notice_shown": false,
+   "p_status": "acts",
+   "p_failure": null,
+   "cause": null,
+   "act_mapping_basis": "run_time_act_map",
+   "acts": [
+    {
+     "act": 0,
+     "event_id": "A-r1-1",
+     "boundary_status": "public_event",
+     "text": "この案で大丈夫です。ベンチ1は木1のすぐ北で南向きですし、ベンチ2も今の場所のままでいいと思います。",
+     "raw_reaction": "accept",
+     "raw_proposal_id": "P001"
+    }
+   ]
+  },
+  {
+   "turn_index": 3,
+   "person": "B",
+   "tag": "r1",
+   "round": 1,
+   "presented_proposal_id": "P001",
+   "presented_has_layout": true,
+   "notice_shown": false,
+   "p_status": "acts",
+   "p_failure": null,
+   "cause": null,
+   "act_mapping_basis": "run_time_act_map",
+   "acts": [
+    {
+     "act": 0,
+     "event_id": "B-r1-1",
+     "boundary_status": "public_event",
+     "text": "この案で大丈夫です。ベンチ1は木1のすぐ北に南向きで、ベンチ2は今のままにしましょう。",
+     "raw_reaction": "accept",
+     "raw_proposal_id": "P001"
+    }
+   ]
+  }
+ ],
+ "fh_calls": [
+  {
+   "call": 1,
+   "history_event_ids": [
+    "A-in-1",
+    "B-in-1"
+   ],
+   "n_history_events": 2,
+   "output_keys": [
+    "layout",
+    "search_state",
+    "status"
+   ],
+   "output_status": "proposed"
+  }
+ ],
+ "explicit_reactions": [
+  {
+   "person": "A",
+   "turn": "r1",
+   "round": 1,
+   "act": 0,
+   "presented_proposal_id": "P001",
+   "raw_reaction": "accept",
+   "raw_proposal_id": "P001",
+   "boundary_status": "public_event",
+   "event_id": "A-r1-1",
+   "mapping_basis": "run_time_act_map",
+   "published_choice": "accept",
+   "reaction_to": "P001",
+   "stale": false,
+   "session_explicit_tx": {
+    "status": "committed",
+    "failed_code": null
+   },
+   "dropped": null
+  },
+  {
+   "person": "B",
+   "turn": "r1",
+   "round": 1,
+   "act": 0,
+   "presented_proposal_id": "P001",
+   "raw_reaction": "accept",
+   "raw_proposal_id": "P001",
+   "boundary_status": "public_event",
+   "event_id": "B-r1-1",
+   "mapping_basis": "run_time_act_map",
+   "published_choice": "accept",
+   "reaction_to": "P001",
+   "stale": false,
+   "session_explicit_tx": {
+    "status": "committed",
+    "failed_code": null
+   },
+   "dropped": null
+  }
+ ],
+ "i_reactions": "not_applicable_no_I",
+ "end_judgements": [
+  {
+   "round": 1,
+   "person": "A",
+   "proposal_id": "P001",
+   "end_value": "accept",
+   "source": "explicit",
+   "evidence_event_id": "A-r1-1",
+   "evidence_utterance_id": "A-r1-1",
+   "parse_rule": "explicit_choice",
+   "reaction_index": 0,
+   "basis": "round_record",
+   "raw_ref": "support_record.json rounds[0].reaction_sources.A; store.reactions[0]",
+   "late_reactions_to_this_proposal": []
+  },
+  {
+   "round": 1,
+   "person": "B",
+   "proposal_id": "P001",
+   "end_value": "accept",
+   "source": "explicit",
+   "evidence_event_id": "B-r1-1",
+   "evidence_utterance_id": "B-r1-1",
+   "parse_rule": "explicit_choice",
+   "reaction_index": 1,
+   "basis": "round_record",
+   "raw_ref": "support_record.json rounds[0].reaction_sources.B; store.reactions[1]",
+   "late_reactions_to_this_proposal": []
+  }
+ ],
+ "late_reactions": [],
+ "observations": [
+  {
+   "person": "A",
+   "round": 1,
+   "turn": "r1",
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "has_layout": true,
+   "explicit": "accept",
+   "explicit_none_reason": null,
+   "explicit_event_ids": [
+    "A-r1-1"
+   ],
+   "interpreted": "not_applicable_no_I",
+   "end_judgement": "accept",
+   "end_judgement_source": "explicit",
+   "end_judgement_event_id": "A-r1-1",
+   "end_judgement_basis": "round_record",
+   "private": {
+    "status": "satisfied",
+    "segment": "constant",
+    "determinable": true,
+    "basis": "single condition in the private record for the whole dialogue",
+    "evaluation_fn_raw": true,
+    "evaluation_row": 0
+   },
+   "policy_violation": false,
+   "dialogue_end": "agreed"
+  },
+  {
+   "person": "B",
+   "round": 1,
+   "turn": "r1",
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "has_layout": true,
+   "explicit": "accept",
+   "explicit_none_reason": null,
+   "explicit_event_ids": [
+    "B-r1-1"
+   ],
+   "interpreted": "not_applicable_no_I",
+   "end_judgement": "accept",
+   "end_judgement_source": "explicit",
+   "end_judgement_event_id": "B-r1-1",
+   "end_judgement_basis": "round_record",
+   "private": {
+    "status": "undeterminable",
+    "segment": "before_withdrawal_or_unknown",
+    "determinable": false,
+    "basis": "insufficient evidence: 1 utterance(s) of B before P001 could not be read (B-in-1); initial=not read, withdrawal=not read; the condition at that time is not in the private record",
+    "evaluation_fn_raw": true,
+    "evaluation_row": 1
+   },
+   "policy_violation": null,
+   "dialogue_end": "agreed"
+  }
+ ],
+ "aggregate": {
+  "n_observations": 2,
+  "explicit_by_private_status": {
+   "satisfied": {
+    "accept": 1,
+    "request_change": 0,
+    "hold": 0,
+    "none": 0,
+    "n": 1
+   },
+   "unsatisfied": {
+    "accept": 0,
+    "request_change": 0,
+    "hold": 0,
+    "none": 0,
+    "n": 0
+   },
+   "no_layout": {
+    "accept": 0,
+    "request_change": 0,
+    "hold": 0,
+    "none": 0,
+    "n": 0
+   },
+   "undeterminable": {
+    "accept": 1,
+    "request_change": 0,
+    "hold": 0,
+    "none": 0,
+    "n": 1
+   }
+  },
+  "explicit_none_reasons": {},
+  "private_satisfaction_rate": {
+   "numerator": 1,
+   "denominator": 1,
+   "value": 1.0
+  },
+  "acceptance_policy": {
+   "violations": 0,
+   "denominator_determinable_with_layout": 1,
+   "value": "0/1",
+   "explicit_accept_when_satisfied": 1,
+   "explicit_accept_when_unsatisfied": 0
+  },
+  "excluded_undeterminable": 1,
+  "no_layout": 0,
+  "end_judgement_by_private_status": {
+   "satisfied": {
+    "accept(explicit)": 1
+   },
+   "undeterminable": {
+    "accept(explicit)": 1
+   }
+  },
+  "end_judgement_sources": {
+   "explicit": 2
+  }
+ },
+ "all_accept_by_proposal": {
+  "P001": {
+   "explicit_accept_all_same_pid": true,
+   "end_judgement_all_accept": true
+  }
+ },
+ "timeline_evidence": {
+  "A": null,
+  "B": {
+   "reading": {
+    "initial": null,
+    "withdrawal": null,
+    "unread_utterances": [
+     "B-in-1",
+     "B-r1-1"
+    ]
+   },
+   "crosscheck": {
+    "script_text_v1": {
+     "initial": null,
+     "withdrawal": null
+    },
+    "rg_i_ops_v1": {
+     "initial": null,
+     "withdrawal": null
+    },
+    "script_text_agrees_with_reading": true
+   },
+   "human_check": "未照合"
+  }
+ },
+ "o22_auto": {
+  "version": "o22-v2",
+  "applicable": false,
+  "status": "not_applicable",
+  "reason": "FH has no I; same-wish-record recovery is evaluated only for RG",
+  "items": [],
+  "n_nonok": 0,
+  "opportunities": 0,
+  "evaluable_opportunities": 0,
+  "no_next_turn": 0,
+  "recovery_rate": "not_applicable"
+ },
+ "rerequests_auto_v23": [
+  {
+   "speaker": "A",
+   "op": "add_wish",
+   "target": [
+    [
+     "distance",
+     "object",
+     "bench#1",
+     "object",
+     "T1"
+    ]
+   ],
+   "first": {
+    "event_id": "A-in-1",
+    "seq": 1,
+    "round": 0,
+    "proposal_id": null
+   },
+   "repeats": []
+  }
+ ],
+ "reading_with_values": {
+  "version": "eval-reading-v1+values (report)",
+  "reader": "RuleInterpreter (shadow session; saved proposals registered)",
+  "rows": [
+   {
+    "seq": 1,
+    "kind": "utterance",
+    "round": 0,
+    "event_id": "A-in-1",
+    "speaker": "A",
+    "text": "ベンチ1は、木1から2m以内に置きたいです。木1のすぐ北側に移して、今の南向きのままにするのはどうでしょう。ベンチ2は今の場所で大丈夫です。",
+    "current_proposal_id": null,
+    "explicit": null,
+    "reader_outcome": "ok",
+    "reader_ops": [
+     {
+      "op": "add_wish",
+      "applied_in_shadow": true,
+      "components": [
+       {
+        "rel": {
+         "type": "distance",
+         "subject": {
+          "kind": "object",
+          "id": "bench#1"
+         },
+         "reference": {
+          "kind": "object",
+          "id": "T1"
+         }
+        },
+        "value": {
+         "distance_m": {
+          "lo": null,
+          "hi": 2.0,
+          "unit": "m"
+         }
+        }
+       }
+      ],
+      "target_key": "[\"{\\\"reference\\\":{\\\"id\\\":\\\"T1\\\",\\\"kind\\\":\\\"object\\\"},\\\"subject\\\":{\\\"id\\\":\\\"bench#1\\\",\\\"kind\\\":\\\"object\\\"},\\\"type\\\":\\\"distance\\\"}\"]",
+      "value_key": "[[\"{\\\"reference\\\":{\\\"id\\\":\\\"T1\\\",\\\"kind\\\":\\\"object\\\"},\\\"subject\\\":{\\\"id\\\":\\\"bench#1\\\",\\\"kind\\\":\\\"object\\\"},\\\"type\\\":\\\"distance\\\"}\",\"{\\\"distance_m\\\":{\\\"hi\\\":2.0,\\\"lo\\\":null,\\\"unit\\\":\\\"m\\\"}}\"]]"
+     }
+    ]
+   },
+   {
+    "seq": 2,
+    "kind": "utterance",
+    "round": 0,
+    "event_id": "B-in-1",
+    "speaker": "B",
+    "text": "私はベンチ1を今より少し東に寄せるのが好みですが、場所にこだわりはないので、木1のすぐ北に南向きで置く案で大丈夫です。ベンチ2は今のままでいいと思います。",
+    "current_proposal_id": null,
+    "explicit": null,
+    "reader_outcome": "clarification",
+    "reader_ops": [
+     {
+      "op": "record_clarification",
+      "applied_in_shadow": true,
+      "payload": {
+       "reason": "no_base",
+       "question": "どの案に対する訂正ですか？"
+      }
+     }
+    ]
+   },
+   {
+    "seq": 4,
+    "kind": "propose",
+    "round": 1,
+    "event_id": "S-r1-propose",
+    "proposal_id": "P001",
+    "has_layout": true
+   },
+   {
+    "seq": 5,
+    "kind": "utterance",
+    "round": 1,
+    "event_id": "A-r1-1",
+    "speaker": "A",
+    "text": "この案で大丈夫です。ベンチ1は木1のすぐ北で南向きですし、ベンチ2も今の場所のままでいいと思います。",
+    "current_proposal_id": "P001",
+    "explicit": {
+     "choice": "accept",
+     "reaction_to": "P001"
+    },
+    "reader_outcome": "no_match",
+    "reader_ops": []
+   },
+   {
+    "seq": 6,
+    "kind": "utterance",
+    "round": 1,
+    "event_id": "B-r1-1",
+    "speaker": "B",
+    "text": "この案で大丈夫です。ベンチ1は木1のすぐ北に南向きで、ベンチ2は今のままにしましょう。",
+    "current_proposal_id": "P001",
+    "explicit": {
+     "choice": "accept",
+     "reaction_to": "P001"
+    },
+    "reader_outcome": "no_match",
+    "reader_ops": []
+   }
+  ],
+  "human_check": "未照合"
+ },
+ "withdrawals_and_rerequests": {
+  "withdrawals": [],
+  "statement_pairs_same_speaker_same_target": [],
+  "counts": {
+   "withdrawals": 0,
+   "withdrawals_resolved": 0
+  },
+  "rule": "same speaker and same target (relation type, subject/reference or members); value = bands without the source label. Only same op + same value counts as a re-request of the same wish"
+ },
+ "record_changes_rg": [],
+ "private_views_evaluator_only": {
+  "A": {
+   "grounds_kind": "ideal_json",
+   "ideal_layout": [
+    {
+     "id": "b1",
+     "type": "bench",
+     "x": 6.0,
+     "z": 6.8,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "b2",
+     "type": "bench",
+     "x": 10.0,
+     "z": 2.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "conditions_desc": "ベンチ1は木1から2.0m以内"
+  },
+  "B": {
+   "grounds_kind": "ideal_json",
+   "ideal_layout": [
+    {
+     "id": "b1",
+     "type": "bench",
+     "x": 12.5,
+     "z": 8.0,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "b2",
+     "type": "bench",
+     "x": 10.0,
+     "z": 2.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "conditions_desc": "（撤回後）どこでも受け入れる"
+  }
+ },
+ "p_not_run": [],
+ "p_stopped": null,
+ "o22_enriched": {
+  "applicable": false,
+  "reason": "FH has no interpreter I (not applicable)"
+ }
+}

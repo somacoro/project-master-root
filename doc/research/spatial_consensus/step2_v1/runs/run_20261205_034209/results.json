@@ -1,0 +1,1395 @@
+{
+ "run": "run_20261205_034209",
+ "log": [
+  {
+   "case": "s2_agree",
+   "mode": "structured",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P001",
+    "end_status": "agreed",
+    "rounds": 1,
+    "max_rounds": 3
+   },
+   "sec": 0.598
+  },
+  {
+   "case": "s2_agree",
+   "mode": "ja",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P001",
+    "end_status": "agreed",
+    "rounds": 1,
+    "max_rounds": 3
+   },
+   "sec": 0.593
+  },
+  {
+   "case": "s2_compatible",
+   "mode": "structured",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P003",
+    "end_status": "agreed",
+    "rounds": 3,
+    "max_rounds": 4
+   },
+   "sec": 1.342
+  },
+  {
+   "case": "s2_compatible",
+   "mode": "ja",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P003",
+    "end_status": "agreed",
+    "rounds": 3,
+    "max_rounds": 4
+   },
+   "sec": 1.335
+  },
+  {
+   "case": "s2_partial",
+   "mode": "structured",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 4
+   },
+   "sec": 1.008
+  },
+  {
+   "case": "s2_partial",
+   "mode": "ja",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 4
+   },
+   "sec": 1.014
+  },
+  {
+   "case": "s2_hard_withdraw",
+   "mode": "structured",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 3
+   },
+   "sec": 0.682
+  },
+  {
+   "case": "s2_hard_withdraw",
+   "mode": "ja",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 3
+   },
+   "sec": 0.677
+  },
+  {
+   "case": "s2_hard_keep",
+   "mode": "structured",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P002",
+    "last_proposal_status": "no_agreement",
+    "last_reason": "hard_limits_incompatible",
+    "reactions": {
+     "A": "hold",
+     "B": "no_response"
+    },
+    "end_status": "round_limit",
+    "rounds": 2,
+    "max_rounds": 2
+   },
+   "sec": 0.75
+  },
+  {
+   "case": "s2_hard_keep",
+   "mode": "ja",
+   "status": "ok",
+   "end": {
+    "proposal_id": "P002",
+    "last_proposal_status": "no_agreement",
+    "last_reason": "hard_limits_incompatible",
+    "reactions": {
+     "A": "hold",
+     "B": "no_response"
+    },
+    "end_status": "round_limit",
+    "rounds": 2,
+    "max_rounds": 2
+   },
+   "sec": 0.745
+  }
+ ],
+ "checks": {
+  "1_no_person_object_mixup": {
+   "ok": true,
+   "problems": [],
+   "cross_owner_attempts_rejected": true,
+   "A_record_unchanged_by_B_ops": true
+  },
+  "2_request_change_then_reproposal": {
+   "ok": true,
+   "flows": [
+    {
+     "case": "s2_compatible",
+     "mode": "structured",
+     "from": "P001",
+     "to": "P002",
+     "op_targets_used": [],
+     "op_targets_satisfied": [],
+     "next_status": "proposed"
+    },
+    {
+     "case": "s2_compatible",
+     "mode": "structured",
+     "from": "P002",
+     "to": "P003",
+     "op_targets_used": [
+      "B:t001"
+     ],
+     "op_targets_satisfied": [
+      true
+     ],
+     "next_status": "proposed"
+    },
+    {
+     "case": "s2_compatible",
+     "mode": "ja",
+     "from": "P001",
+     "to": "P002",
+     "op_targets_used": [],
+     "op_targets_satisfied": [],
+     "next_status": "proposed"
+    },
+    {
+     "case": "s2_compatible",
+     "mode": "ja",
+     "from": "P002",
+     "to": "P003",
+     "op_targets_used": [
+      "B:t001"
+     ],
+     "op_targets_satisfied": [
+      true
+     ],
+     "next_status": "proposed"
+    },
+    {
+     "case": "s2_partial",
+     "mode": "structured",
+     "from": "P001",
+     "to": "P002",
+     "op_targets_used": [
+      "A:t001"
+     ],
+     "op_targets_satisfied": [
+      true
+     ],
+     "next_status": "proposed"
+    },
+    {
+     "case": "s2_partial",
+     "mode": "ja",
+     "from": "P001",
+     "to": "P002",
+     "op_targets_used": [
+      "A:t001"
+     ],
+     "op_targets_satisfied": [
+      true
+     ],
+     "next_status": "proposed"
+    },
+    {
+     "case": "s2_hard_withdraw",
+     "mode": "structured",
+     "from": "P001",
+     "to": "P002",
+     "op_targets_used": [],
+     "op_targets_satisfied": [],
+     "next_status": "proposed"
+    },
+    {
+     "case": "s2_hard_withdraw",
+     "mode": "ja",
+     "from": "P001",
+     "to": "P002",
+     "op_targets_used": [],
+     "op_targets_satisfied": [],
+     "next_status": "proposed"
+    }
+   ]
+  },
+  "3_acceptance_does_not_change_wishes": {
+   "ok": true,
+   "n_accept_reactions": 22,
+   "violations": []
+  },
+  "4_no_response_and_stale_not_counted": {
+   "ok": true,
+   "detail": {
+    "round1_not_agreed_with_no_response": true,
+    "round2_stale_and_no_response_not_counted": true
+   }
+  },
+  "5_compromise_or_reason": {
+   "ok": true,
+   "items": [
+    {
+     "case": "s2_partial",
+     "mode": "structured",
+     "proposal": "P001",
+     "kind": "compromise with unmet wishes",
+     "geometry_violations": 0
+    },
+    {
+     "case": "s2_partial",
+     "mode": "structured",
+     "proposal": "P002",
+     "kind": "compromise with unmet wishes",
+     "geometry_violations": 0
+    },
+    {
+     "case": "s2_partial",
+     "mode": "ja",
+     "proposal": "P001",
+     "kind": "compromise with unmet wishes",
+     "geometry_violations": 0
+    },
+    {
+     "case": "s2_partial",
+     "mode": "ja",
+     "proposal": "P002",
+     "kind": "compromise with unmet wishes",
+     "geometry_violations": 0
+    },
+    {
+     "case": "s2_hard_withdraw",
+     "mode": "structured",
+     "proposal": "P001",
+     "kind": "no agreement: hard_limits_incompatible",
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "the stated 'never' conditions cannot all be met together (with the plaza and overlap constraints); please confirm or change them"
+     }
+    },
+    {
+     "case": "s2_hard_withdraw",
+     "mode": "structured",
+     "proposal": "P002",
+     "kind": "compromise with unmet wishes",
+     "geometry_violations": 0
+    },
+    {
+     "case": "s2_hard_withdraw",
+     "mode": "ja",
+     "proposal": "P001",
+     "kind": "no agreement: hard_limits_incompatible",
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "the stated 'never' conditions cannot all be met together (with the plaza and overlap constraints); please confirm or change them"
+     }
+    },
+    {
+     "case": "s2_hard_withdraw",
+     "mode": "ja",
+     "proposal": "P002",
+     "kind": "compromise with unmet wishes",
+     "geometry_violations": 0
+    },
+    {
+     "case": "s2_hard_keep",
+     "mode": "structured",
+     "proposal": "P001",
+     "kind": "no agreement: hard_limits_incompatible",
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "the stated 'never' conditions cannot all be met together (with the plaza and overlap constraints); please confirm or change them"
+     }
+    },
+    {
+     "case": "s2_hard_keep",
+     "mode": "structured",
+     "proposal": "P002",
+     "kind": "no agreement: hard_limits_incompatible",
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "the stated 'never' conditions cannot all be met together (with the plaza and overlap constraints); please confirm or change them"
+     }
+    },
+    {
+     "case": "s2_hard_keep",
+     "mode": "ja",
+     "proposal": "P001",
+     "kind": "no agreement: hard_limits_incompatible",
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "the stated 'never' conditions cannot all be met together (with the plaza and overlap constraints); please confirm or change them"
+     }
+    },
+    {
+     "case": "s2_hard_keep",
+     "mode": "ja",
+     "proposal": "P002",
+     "kind": "no agreement: hard_limits_incompatible",
+     "ask": {
+      "to": [
+       "A",
+       "B"
+      ],
+      "what": "the stated 'never' conditions cannot all be met together (with the plaza and overlap constraints); please confirm or change them"
+     }
+    }
+   ]
+  },
+  "6_records_for_all_end_states": {
+   "ok": true,
+   "ends": {
+    "s2_agree/structured": {
+     "proposal_id": "P001",
+     "end_status": "agreed",
+     "rounds": 1,
+     "max_rounds": 3
+    },
+    "s2_agree/ja": {
+     "proposal_id": "P001",
+     "end_status": "agreed",
+     "rounds": 1,
+     "max_rounds": 3
+    },
+    "s2_compatible/structured": {
+     "proposal_id": "P003",
+     "end_status": "agreed",
+     "rounds": 3,
+     "max_rounds": 4
+    },
+    "s2_compatible/ja": {
+     "proposal_id": "P003",
+     "end_status": "agreed",
+     "rounds": 3,
+     "max_rounds": 4
+    },
+    "s2_partial/structured": {
+     "proposal_id": "P002",
+     "end_status": "agreed",
+     "rounds": 2,
+     "max_rounds": 4
+    },
+    "s2_partial/ja": {
+     "proposal_id": "P002",
+     "end_status": "agreed",
+     "rounds": 2,
+     "max_rounds": 4
+    },
+    "s2_hard_withdraw/structured": {
+     "proposal_id": "P002",
+     "end_status": "agreed",
+     "rounds": 2,
+     "max_rounds": 3
+    },
+    "s2_hard_withdraw/ja": {
+     "proposal_id": "P002",
+     "end_status": "agreed",
+     "rounds": 2,
+     "max_rounds": 3
+    },
+    "s2_hard_keep/structured": {
+     "proposal_id": "P002",
+     "last_proposal_status": "no_agreement",
+     "last_reason": "hard_limits_incompatible",
+     "reactions": {
+      "A": "hold",
+      "B": "no_response"
+     },
+     "end_status": "round_limit",
+     "rounds": 2,
+     "max_rounds": 2
+    },
+    "s2_hard_keep/ja": {
+     "proposal_id": "P002",
+     "last_proposal_status": "no_agreement",
+     "last_reason": "hard_limits_incompatible",
+     "reactions": {
+      "A": "hold",
+      "B": "no_response"
+     },
+     "end_status": "round_limit",
+     "rounds": 2,
+     "max_rounds": 2
+    },
+    "s2_checks": {
+     "proposal_id": "P003",
+     "error": "RuntimeError: injected technical failure: generator exception (test)",
+     "end_status": "technical_failure",
+     "rounds": 3,
+     "max_rounds": 4
+    }
+   }
+  }
+ },
+ "checks_case": {
+  "cross_owner_attempts_rejected": true,
+  "A_record_unchanged_by_B_ops": true,
+  "round1_not_agreed_with_no_response": true,
+  "round2_stale_and_no_response_not_counted": true,
+  "technical_failure_recorded": true,
+  "events_after_end_rejected": true,
+  "_end": {
+   "proposal_id": "P003",
+   "error": "RuntimeError: injected technical failure: generator exception (test)",
+   "end_status": "technical_failure",
+   "rounds": 3,
+   "max_rounds": 4
+  }
+ },
+ "rows": [
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.972,
+   "ideal_diff_max_m": 3.029,
+   "ideal_diff_sum_m": 5.944,
+   "ideal_match": {
+    "bench#2": "b1",
+    "bench#1": "b2"
+   },
+   "wishes_satisfied": 3,
+   "wishes_active": 3,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_agree",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.651,
+   "ideal_diff_max_m": 4.43,
+   "ideal_diff_sum_m": 5.302,
+   "ideal_match": {
+    "bench#2": "b1",
+    "bench#1": "b2"
+   },
+   "wishes_satisfied": 2,
+   "wishes_active": 2,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_agree",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.972,
+   "ideal_diff_max_m": 3.029,
+   "ideal_diff_sum_m": 5.944,
+   "ideal_match": {
+    "bench#2": "b1",
+    "bench#1": "b2"
+   },
+   "wishes_satisfied": 3,
+   "wishes_active": 3,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_agree",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.651,
+   "ideal_diff_max_m": 4.43,
+   "ideal_diff_sum_m": 5.302,
+   "ideal_match": {
+    "bench#2": "b1",
+    "bench#1": "b2"
+   },
+   "wishes_satisfied": 2,
+   "wishes_active": 2,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_agree",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.18,
+   "ideal_diff_max_m": 3.396,
+   "ideal_diff_sum_m": 6.539,
+   "ideal_match": {
+    "bench#1": "b1",
+    "bench#3": "b2",
+    "bench#2": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "request_change",
+   "ideal_diff_mean_m": 4.453,
+   "ideal_diff_max_m": 6.354,
+   "ideal_diff_sum_m": 13.359,
+   "ideal_match": {
+    "bench#3": "b1",
+    "bench#2": "b2",
+    "bench#1": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.18,
+   "ideal_diff_max_m": 3.396,
+   "ideal_diff_sum_m": 6.539,
+   "ideal_match": {
+    "bench#1": "b1",
+    "bench#3": "b2",
+    "bench#2": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "request_change",
+   "ideal_diff_mean_m": 4.453,
+   "ideal_diff_max_m": 6.354,
+   "ideal_diff_sum_m": 13.359,
+   "ideal_match": {
+    "bench#3": "b1",
+    "bench#2": "b2",
+    "bench#1": "b3"
+   },
+   "wishes_satisfied": 2,
+   "wishes_active": 2,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "structured"
+  },
+  {
+   "round": 3,
+   "proposal_id": "P003",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.412,
+   "ideal_diff_max_m": 3.502,
+   "ideal_diff_sum_m": 7.237,
+   "ideal_match": {
+    "bench#1": "b1",
+    "bench#3": "b2",
+    "bench#2": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 8e-06,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "structured"
+  },
+  {
+   "round": 3,
+   "proposal_id": "P003",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 4.765,
+   "ideal_diff_max_m": 6.538,
+   "ideal_diff_sum_m": 14.296,
+   "ideal_match": {
+    "bench#3": "b1",
+    "bench#2": "b2",
+    "bench#1": "b3"
+   },
+   "wishes_satisfied": 2,
+   "wishes_active": 2,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 2e-06,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [
+    true
+   ],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.18,
+   "ideal_diff_max_m": 3.396,
+   "ideal_diff_sum_m": 6.539,
+   "ideal_match": {
+    "bench#1": "b1",
+    "bench#3": "b2",
+    "bench#2": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "request_change",
+   "ideal_diff_mean_m": 4.453,
+   "ideal_diff_max_m": 6.354,
+   "ideal_diff_sum_m": 13.359,
+   "ideal_match": {
+    "bench#3": "b1",
+    "bench#2": "b2",
+    "bench#1": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.18,
+   "ideal_diff_max_m": 3.396,
+   "ideal_diff_sum_m": 6.539,
+   "ideal_match": {
+    "bench#1": "b1",
+    "bench#3": "b2",
+    "bench#2": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "request_change",
+   "ideal_diff_mean_m": 4.453,
+   "ideal_diff_max_m": 6.354,
+   "ideal_diff_sum_m": 13.359,
+   "ideal_match": {
+    "bench#3": "b1",
+    "bench#2": "b2",
+    "bench#1": "b3"
+   },
+   "wishes_satisfied": 2,
+   "wishes_active": 2,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 0.0,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "ja"
+  },
+  {
+   "round": 3,
+   "proposal_id": "P003",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.412,
+   "ideal_diff_max_m": 3.502,
+   "ideal_diff_sum_m": 7.237,
+   "ideal_match": {
+    "bench#1": "b1",
+    "bench#3": "b2",
+    "bench#2": "b3"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 1,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 8e-06,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "ja"
+  },
+  {
+   "round": 3,
+   "proposal_id": "P003",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 4.765,
+   "ideal_diff_max_m": 6.538,
+   "ideal_diff_sum_m": 14.296,
+   "ideal_match": {
+    "bench#3": "b1",
+    "bench#2": "b2",
+    "bench#1": "b3"
+   },
+   "wishes_satisfied": 2,
+   "wishes_active": 2,
+   "unmet_wishes": [],
+   "dissatisfaction_D": 2e-06,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [
+    true
+   ],
+   "private_tolerance_ok": true,
+   "case": "s2_compatible",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "request_change",
+   "ideal_diff_mean_m": 4.066,
+   "ideal_diff_max_m": 5.025,
+   "ideal_diff_sum_m": 12.198,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "A:w001"
+   ],
+   "dissatisfaction_D": 3.380027,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": false,
+   "case": "s2_partial",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 1.851,
+   "ideal_diff_max_m": 3.021,
+   "ideal_diff_sum_m": 5.553,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "B:w001"
+   ],
+   "dissatisfaction_D": 3.379973,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_partial",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 4.013,
+   "ideal_diff_max_m": 5.025,
+   "ideal_diff_sum_m": 12.04,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "A:w001"
+   ],
+   "dissatisfaction_D": 2.075239,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [
+    true
+   ],
+   "private_tolerance_ok": true,
+   "case": "s2_partial",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 1.936,
+   "ideal_diff_max_m": 3.275,
+   "ideal_diff_sum_m": 5.807,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "B:w001"
+   ],
+   "dissatisfaction_D": 5.001424,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_partial",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "request_change",
+   "ideal_diff_mean_m": 4.066,
+   "ideal_diff_max_m": 5.025,
+   "ideal_diff_sum_m": 12.198,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "A:w001"
+   ],
+   "dissatisfaction_D": 3.380027,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": false,
+   "case": "s2_partial",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 1.851,
+   "ideal_diff_max_m": 3.021,
+   "ideal_diff_sum_m": 5.553,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "B:w001"
+   ],
+   "dissatisfaction_D": 3.379973,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_partial",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 4.013,
+   "ideal_diff_max_m": 5.025,
+   "ideal_diff_sum_m": 12.04,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "A:w001"
+   ],
+   "dissatisfaction_D": 2.075239,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [
+    true
+   ],
+   "private_tolerance_ok": true,
+   "case": "s2_partial",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 1.936,
+   "ideal_diff_max_m": 3.275,
+   "ideal_diff_sum_m": 5.807,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1",
+    "bench#2": "b2"
+   },
+   "wishes_satisfied": 1,
+   "wishes_active": 2,
+   "unmet_wishes": [
+    "B:w001"
+   ],
+   "dissatisfaction_D": 5.001424,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_partial",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "A",
+   "reaction": "hold",
+   "case": "s2_hard_withdraw",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "B",
+   "reaction": "request_change",
+   "case": "s2_hard_withdraw",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 1.323,
+   "ideal_diff_max_m": 2.646,
+   "ideal_diff_sum_m": 2.646,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1"
+   },
+   "wishes_satisfied": 0,
+   "wishes_active": 0,
+   "unmet_wishes": [],
+   "dissatisfaction_D": null,
+   "hard_limits_ok": true,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_hard_withdraw",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.7,
+   "ideal_diff_max_m": 5.4,
+   "ideal_diff_sum_m": 5.4,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1"
+   },
+   "wishes_satisfied": 0,
+   "wishes_active": 1,
+   "unmet_wishes": [
+    "B:w001"
+   ],
+   "dissatisfaction_D": 37.681797,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_hard_withdraw",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "A",
+   "reaction": "hold",
+   "case": "s2_hard_withdraw",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "B",
+   "reaction": "request_change",
+   "case": "s2_hard_withdraw",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 1.323,
+   "ideal_diff_max_m": 2.646,
+   "ideal_diff_sum_m": 2.646,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1"
+   },
+   "wishes_satisfied": 0,
+   "wishes_active": 0,
+   "unmet_wishes": [],
+   "dissatisfaction_D": null,
+   "hard_limits_ok": true,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_hard_withdraw",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "ideal_diff_mean_m": 2.7,
+   "ideal_diff_max_m": 5.4,
+   "ideal_diff_sum_m": 5.4,
+   "ideal_match": {
+    "S1": "S1",
+    "bench#1": "b1"
+   },
+   "wishes_satisfied": 0,
+   "wishes_active": 1,
+   "unmet_wishes": [
+    "B:w001"
+   ],
+   "dissatisfaction_D": 37.681797,
+   "hard_limits_ok": null,
+   "accept_conds_ok": null,
+   "op_targets_ok": [],
+   "private_tolerance_ok": true,
+   "case": "s2_hard_withdraw",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "A",
+   "reaction": "hold",
+   "case": "s2_hard_keep",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "B",
+   "reaction": "no_response",
+   "case": "s2_hard_keep",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "no_agreement",
+   "person": "A",
+   "reaction": "hold",
+   "case": "s2_hard_keep",
+   "mode": "structured"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "no_agreement",
+   "person": "B",
+   "reaction": "no_response",
+   "case": "s2_hard_keep",
+   "mode": "structured"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "A",
+   "reaction": "hold",
+   "case": "s2_hard_keep",
+   "mode": "ja"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "no_agreement",
+   "person": "B",
+   "reaction": "no_response",
+   "case": "s2_hard_keep",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "no_agreement",
+   "person": "A",
+   "reaction": "hold",
+   "case": "s2_hard_keep",
+   "mode": "ja"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "no_agreement",
+   "person": "B",
+   "reaction": "no_response",
+   "case": "s2_hard_keep",
+   "mode": "ja"
+  }
+ ],
+ "parse_vs_gold": {
+  "n": 34,
+  "n_match": 34,
+  "n_expected_status": 34,
+  "mismatches": []
+ },
+ "structured_vs_ja_end": {
+  "s2_compatible": [
+   {
+    "proposal_id": "P003",
+    "end_status": "agreed",
+    "rounds": 3,
+    "max_rounds": 4
+   },
+   {
+    "proposal_id": "P003",
+    "end_status": "agreed",
+    "rounds": 3,
+    "max_rounds": 4
+   }
+  ],
+  "s2_agree": [
+   {
+    "proposal_id": "P001",
+    "end_status": "agreed",
+    "rounds": 1,
+    "max_rounds": 3
+   },
+   {
+    "proposal_id": "P001",
+    "end_status": "agreed",
+    "rounds": 1,
+    "max_rounds": 3
+   }
+  ],
+  "s2_partial": [
+   {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 4
+   },
+   {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 4
+   }
+  ],
+  "s2_hard_withdraw": [
+   {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 3
+   },
+   {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 3
+   }
+  ],
+  "s2_hard_keep": [
+   {
+    "proposal_id": "P002",
+    "last_proposal_status": "no_agreement",
+    "last_reason": "hard_limits_incompatible",
+    "reactions": {
+     "A": "hold",
+     "B": "no_response"
+    },
+    "end_status": "round_limit",
+    "rounds": 2,
+    "max_rounds": 2
+   },
+   {
+    "proposal_id": "P002",
+    "last_proposal_status": "no_agreement",
+    "last_reason": "hard_limits_incompatible",
+    "reactions": {
+     "A": "hold",
+     "B": "no_response"
+    },
+    "end_status": "round_limit",
+    "rounds": 2,
+    "max_rounds": 2
+   }
+  ]
+ },
+ "note": "free connection checks with scripted user roles; not a performance evaluation of step 2"
+}

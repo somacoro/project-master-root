@@ -1,0 +1,1130 @@
+{
+ "case_id": "d5_hard_keep",
+ "mode": "rules",
+ "purpose": "不可条件を変えない → 確認できた矛盾として案を出さず、上限で終了（不能の断定は区間の矛盾に限る）",
+ "private": {
+  "A": {
+   "ideal": [
+    {
+     "id": "b1",
+     "type": "bench",
+     "x": 6.0,
+     "z": 6.8,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "b2",
+     "type": "bench",
+     "x": 10.0,
+     "z": 2.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "conditions_desc": "ベンチ1は木1から2.0m以内",
+   "conditions_fn": "bench1_T1_le_2.0",
+   "image": {
+    "path": "doc/research/spatial_consensus/step2_v2/runs/run_20261206_184423/d5_hard_keep/rules/user_role_and_evaluator_only/ideal_A.png",
+    "sha256": "215140d0b70fe3abdf95cd8de0201800ac097461697cf6fd3ab24cda22463d7c",
+    "n_relations": 8,
+    "image_layout": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 6.0,
+      "z": 6.8,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 10.0,
+      "z": 2.0,
+      "yaw_deg": 0.0
+     }
+    ],
+    "extraction_issues": []
+   },
+   "relations": {
+    "rel_version": "spatial-rel-v1",
+    "policy": {
+     "version": "rel-policy-v1",
+     "anchor_relation": "nearest fixed anchor (center distance; tie -> smaller id): distance + direction",
+     "pair_max_dist_m": 6.0,
+     "faces_max_deg": 15.0,
+     "faces_max_dist_m": 8.0,
+     "align_tol_m": 0.1,
+     "same_orient_tol_deg": 3.0,
+     "sym_pos_tol_m": 0.15,
+     "sym_yaw_tol_deg": 5.0,
+     "metric": {
+      "distance_m": 0.1,
+      "lateral_m": 0.1,
+      "min_bearing_deg": 1.0,
+      "yaw_deg": 3.0,
+      "align_m": 0.1,
+      "same_orient_deg": 3.0,
+      "sym_pos_m": 0.15,
+      "sym_yaw_deg": 5.0
+     },
+     "coarse": {
+      "distance_step_m": 0.5,
+      "sector_halfwidth_deg": 22.5,
+      "faces_halfwidth_deg": 15.0,
+      "align_m": 0.25,
+      "same_orient_deg": 10.0,
+      "sym_pos_m": 0.3,
+      "sym_yaw_deg": 10.0
+     },
+     "tolerance_kind": "measurement/representation tolerance of the observed relation; NOT a person's acceptance range"
+    },
+    "frame": {
+     "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+     "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+     "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+     "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+     "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+     "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+    },
+    "source": {
+     "kind": "image",
+     "image_sha256": "215140d0b70fe3abdf95cd8de0201800ac097461697cf6fd3ab24cda22463d7c",
+     "obs_version": "diagram-obs-v1",
+     "spec_version": "diagram-spec-v1",
+     "extraction_issues": []
+    },
+    "objects": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "role": "anchor",
+      "dims_m": {
+       "x": 1.0,
+       "y": 5.0,
+       "z": 1.0
+      },
+      "front_status": "not_applicable"
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "role": "anchor",
+      "dims_m": {
+       "x": 1.0,
+       "y": 5.0,
+       "z": 1.0
+      },
+      "front_status": "not_applicable"
+     },
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "role": "movable",
+      "dims_m": {
+       "x": 2.0,
+       "y": 1.0,
+       "z": 0.8
+      },
+      "front_status": "resolved"
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "role": "movable",
+      "dims_m": {
+       "x": 2.0,
+       "y": 1.0,
+       "z": 0.8
+      },
+      "front_status": "resolved"
+     }
+    ],
+    "relations": [
+     {
+      "type": "distance",
+      "subject": "bench#1",
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      },
+      "definition": "center_to_center",
+      "quantities": {
+       "distance_m": {
+        "value": 1.8,
+        "unit": "m",
+        "period": null,
+        "metric": {
+         "center": 1.8,
+         "halfwidth": 0.1
+        },
+        "coarse": {
+         "center": 2.0,
+         "halfwidth": 0.25,
+         "label": "約2.0m"
+        }
+       }
+      },
+      "rid": "r001",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1",
+        "T1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "direction",
+      "subject": "bench#1",
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      },
+      "definition": "bearing of subject seen from reference (world frame)",
+      "quantities": {
+       "bearing_deg": {
+        "value": 0.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 0.0,
+         "halfwidth": 3.1798
+        },
+        "coarse": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "label": "北"
+        }
+       }
+      },
+      "rid": "r002",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1",
+        "T1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "distance",
+      "subject": "bench#2",
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      },
+      "definition": "center_to_center",
+      "quantities": {
+       "distance_m": {
+        "value": 5.0,
+        "unit": "m",
+        "period": null,
+        "metric": {
+         "center": 5.0,
+         "halfwidth": 0.1
+        },
+        "coarse": {
+         "center": 5.0,
+         "halfwidth": 0.25,
+         "label": "約5.0m"
+        }
+       }
+      },
+      "rid": "r003",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#2",
+        "T1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "direction",
+      "subject": "bench#2",
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      },
+      "definition": "bearing of subject seen from reference (world frame)",
+      "quantities": {
+       "bearing_deg": {
+        "value": 126.8699,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 126.8699,
+         "halfwidth": 1.1458
+        },
+        "coarse": {
+         "center": 135.0,
+         "halfwidth": 22.5,
+         "label": "南東"
+        }
+       }
+      },
+      "rid": "r004",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#2",
+        "T1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "orientation",
+      "subject": "bench#1",
+      "definition": "own yaw (front = local +z)",
+      "quantities": {
+       "yaw_deg": {
+        "value": 180.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 180.0,
+         "halfwidth": 3.0
+        },
+        "coarse": {
+         "center": 180.0,
+         "halfwidth": 22.5,
+         "label": "南"
+        }
+       }
+      },
+      "rid": "r005",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "orientation",
+      "subject": "bench#2",
+      "definition": "own yaw (front = local +z)",
+      "quantities": {
+       "yaw_deg": {
+        "value": 0.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "coarse": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "label": "北"
+        }
+       }
+      },
+      "rid": "r006",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#2"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "faces",
+      "subject": "bench#1",
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      },
+      "definition": "subject's front points toward reference",
+      "quantities": {
+       "offset_deg": {
+        "value": 0.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 0.0,
+         "halfwidth": 6.1798
+        },
+        "coarse": {
+         "center": 0.0,
+         "halfwidth": 15.0,
+         "label": "15°以内"
+        }
+       }
+      },
+      "rid": "r007",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1",
+        "T1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "faces",
+      "subject": "bench#2",
+      "reference": {
+       "kind": "point",
+       "id": "plaza_center",
+       "x": 10.0,
+       "z": 5.0,
+       "label": "広場中心"
+      },
+      "definition": "subject's front points toward reference",
+      "quantities": {
+       "offset_deg": {
+        "value": 0.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 0.0,
+         "halfwidth": 4.9092
+        },
+        "coarse": {
+         "center": 0.0,
+         "halfwidth": 15.0,
+         "label": "15°以内"
+        }
+       }
+      },
+      "rid": "r008",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#2"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     }
+    ],
+    "unresolved": [],
+    "notes": [
+     "tolerances are measurement/representation tolerances, not acceptance ranges",
+     "movable coordinates are intentionally not included; anchors are public (see public spec)"
+    ]
+   }
+  },
+  "B": {
+   "ideal": [
+    {
+     "id": "b1",
+     "type": "bench",
+     "x": 12.5,
+     "z": 8.0,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "b2",
+     "type": "bench",
+     "x": 10.0,
+     "z": 2.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "conditions_desc": "ベンチ1は木1から5.0m以上",
+   "conditions_fn": "bench1_T1_ge_5.0",
+   "image": {
+    "path": "doc/research/spatial_consensus/step2_v2/runs/run_20261206_184423/d5_hard_keep/rules/user_role_and_evaluator_only/ideal_B.png",
+    "sha256": "e73e3e1b1dde03552bb9c246ec554e6ef0b82f5f3104e56cfc3bd95412188b3f",
+    "n_relations": 7,
+    "image_layout": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 10.0,
+      "z": 2.0,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 12.5,
+      "z": 8.0,
+      "yaw_deg": 180.0
+     }
+    ],
+    "extraction_issues": []
+   },
+   "relations": {
+    "rel_version": "spatial-rel-v1",
+    "policy": {
+     "version": "rel-policy-v1",
+     "anchor_relation": "nearest fixed anchor (center distance; tie -> smaller id): distance + direction",
+     "pair_max_dist_m": 6.0,
+     "faces_max_deg": 15.0,
+     "faces_max_dist_m": 8.0,
+     "align_tol_m": 0.1,
+     "same_orient_tol_deg": 3.0,
+     "sym_pos_tol_m": 0.15,
+     "sym_yaw_tol_deg": 5.0,
+     "metric": {
+      "distance_m": 0.1,
+      "lateral_m": 0.1,
+      "min_bearing_deg": 1.0,
+      "yaw_deg": 3.0,
+      "align_m": 0.1,
+      "same_orient_deg": 3.0,
+      "sym_pos_m": 0.15,
+      "sym_yaw_deg": 5.0
+     },
+     "coarse": {
+      "distance_step_m": 0.5,
+      "sector_halfwidth_deg": 22.5,
+      "faces_halfwidth_deg": 15.0,
+      "align_m": 0.25,
+      "same_orient_deg": 10.0,
+      "sym_pos_m": 0.3,
+      "sym_yaw_deg": 10.0
+     },
+     "tolerance_kind": "measurement/representation tolerance of the observed relation; NOT a person's acceptance range"
+    },
+    "frame": {
+     "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+     "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+     "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+     "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+     "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+     "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+    },
+    "source": {
+     "kind": "image",
+     "image_sha256": "e73e3e1b1dde03552bb9c246ec554e6ef0b82f5f3104e56cfc3bd95412188b3f",
+     "obs_version": "diagram-obs-v1",
+     "spec_version": "diagram-spec-v1",
+     "extraction_issues": []
+    },
+    "objects": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "role": "anchor",
+      "dims_m": {
+       "x": 1.0,
+       "y": 5.0,
+       "z": 1.0
+      },
+      "front_status": "not_applicable"
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "role": "anchor",
+      "dims_m": {
+       "x": 1.0,
+       "y": 5.0,
+       "z": 1.0
+      },
+      "front_status": "not_applicable"
+     },
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "role": "movable",
+      "dims_m": {
+       "x": 2.0,
+       "y": 1.0,
+       "z": 0.8
+      },
+      "front_status": "resolved"
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "role": "movable",
+      "dims_m": {
+       "x": 2.0,
+       "y": 1.0,
+       "z": 0.8
+      },
+      "front_status": "resolved"
+     }
+    ],
+    "relations": [
+     {
+      "type": "distance",
+      "subject": "bench#1",
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      },
+      "definition": "center_to_center",
+      "quantities": {
+       "distance_m": {
+        "value": 5.0,
+        "unit": "m",
+        "period": null,
+        "metric": {
+         "center": 5.0,
+         "halfwidth": 0.1
+        },
+        "coarse": {
+         "center": 5.0,
+         "halfwidth": 0.25,
+         "label": "約5.0m"
+        }
+       }
+      },
+      "rid": "r001",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1",
+        "T1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "direction",
+      "subject": "bench#1",
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      },
+      "definition": "bearing of subject seen from reference (world frame)",
+      "quantities": {
+       "bearing_deg": {
+        "value": 126.8699,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 126.8699,
+         "halfwidth": 1.1458
+        },
+        "coarse": {
+         "center": 135.0,
+         "halfwidth": 22.5,
+         "label": "南東"
+        }
+       }
+      },
+      "rid": "r002",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1",
+        "T1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "distance",
+      "subject": "bench#2",
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      },
+      "definition": "center_to_center",
+      "quantities": {
+       "distance_m": {
+        "value": 3.3541,
+        "unit": "m",
+        "period": null,
+        "metric": {
+         "center": 3.3541,
+         "halfwidth": 0.1
+        },
+        "coarse": {
+         "center": 3.5,
+         "halfwidth": 0.25,
+         "label": "約3.5m"
+        }
+       }
+      },
+      "rid": "r003",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#2",
+        "T2"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "direction",
+      "subject": "bench#2",
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      },
+      "definition": "bearing of subject seen from reference (world frame)",
+      "quantities": {
+       "bearing_deg": {
+        "value": 333.4349,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 333.4349,
+         "halfwidth": 1.7077
+        },
+        "coarse": {
+         "center": 315.0,
+         "halfwidth": 22.5,
+         "label": "北西"
+        }
+       }
+      },
+      "rid": "r004",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#2",
+        "T2"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "orientation",
+      "subject": "bench#1",
+      "definition": "own yaw (front = local +z)",
+      "quantities": {
+       "yaw_deg": {
+        "value": 0.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "coarse": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "label": "北"
+        }
+       }
+      },
+      "rid": "r005",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "orientation",
+      "subject": "bench#2",
+      "definition": "own yaw (front = local +z)",
+      "quantities": {
+       "yaw_deg": {
+        "value": 180.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 180.0,
+         "halfwidth": 3.0
+        },
+        "coarse": {
+         "center": 180.0,
+         "halfwidth": 22.5,
+         "label": "南"
+        }
+       }
+      },
+      "rid": "r006",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#2"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     },
+     {
+      "type": "faces",
+      "subject": "bench#1",
+      "reference": {
+       "kind": "point",
+       "id": "plaza_center",
+       "x": 10.0,
+       "z": 5.0,
+       "label": "広場中心"
+      },
+      "definition": "subject's front points toward reference",
+      "quantities": {
+       "offset_deg": {
+        "value": 0.0,
+        "unit": "deg",
+        "period": 360.0,
+        "metric": {
+         "center": 0.0,
+         "halfwidth": 4.9092
+        },
+        "coarse": {
+         "center": 0.0,
+         "halfwidth": 15.0,
+         "label": "15°以内"
+        }
+       }
+      },
+      "rid": "r007",
+      "provenance": {
+       "source": "image",
+       "derived_from": [
+        "bench#1"
+       ],
+       "method": "geometry on grounded objects",
+       "pos_unc_m": 0.0063
+      },
+      "status": "observed"
+     }
+    ],
+    "unresolved": [],
+    "notes": [
+     "tolerances are measurement/representation tolerances, not acceptance ranges",
+     "movable coordinates are intentionally not included; anchors are public (see public spec)"
+    ]
+   }
+  }
+ },
+ "p_calls": [
+  {
+   "person": "A",
+   "tag": "in",
+   "p_input_digest": "268759db5ed43546a45efd75d91bcd9855c82e371738941bf0f6f9bae93d734d",
+   "raw": {
+    "acts": [
+     {
+      "text": "ベンチ1を木1から2m以上は絶対に離さないで",
+      "selected": null,
+      "ops": [
+       {
+        "op": "add_hard_limit",
+        "actor": "A",
+        "payload": {
+         "components": [
+          {
+           "rel": {
+            "type": "distance",
+            "subject": {
+             "kind": "object",
+             "id": "bench#1"
+            },
+            "reference": {
+             "kind": "object",
+             "id": "T1"
+            }
+           },
+           "bands": {
+            "distance_m": {
+             "lo": null,
+             "hi": 2.0,
+             "unit": "m",
+             "source": "stated"
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "private_note": "[private] condition=ベンチ1は木1から2.0m以内 ok=None"
+   },
+   "audit": {
+    "person": "A",
+    "boundary_version": "pub-boundary-v1",
+    "dropped_top_keys": [
+     "private_note"
+    ],
+    "act_issues": [
+     {
+      "act": 0,
+      "issues": [
+       {
+        "where": "ops",
+        "issue": "ops_not_allowed_in_this_mode"
+       }
+      ]
+     }
+    ],
+    "n_acts": 1,
+    "n_events": 1
+   },
+   "event_ids": [
+    "A-in-1"
+   ]
+  },
+  {
+   "person": "B",
+   "tag": "in",
+   "p_input_digest": "d5e7205a90bd92ef4870b13e4879cec4c79b603da58a094eff4ee6fef1291a55",
+   "raw": {
+    "acts": [
+     {
+      "text": "ベンチ1が木1から5m未満なのは絶対に嫌",
+      "selected": null,
+      "ops": [
+       {
+        "op": "add_hard_limit",
+        "actor": "B",
+        "payload": {
+         "components": [
+          {
+           "rel": {
+            "type": "distance",
+            "subject": {
+             "kind": "object",
+             "id": "bench#1"
+            },
+            "reference": {
+             "kind": "object",
+             "id": "T1"
+            }
+           },
+           "bands": {
+            "distance_m": {
+             "lo": 5.0,
+             "hi": null,
+             "unit": "m",
+             "source": "stated"
+            }
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "private_note": "[private] condition=ベンチ1は木1から5.0m以上 ok=None"
+   },
+   "audit": {
+    "person": "B",
+    "boundary_version": "pub-boundary-v1",
+    "dropped_top_keys": [
+     "private_note"
+    ],
+    "act_issues": [
+     {
+      "act": 0,
+      "issues": [
+       {
+        "where": "ops",
+        "issue": "ops_not_allowed_in_this_mode"
+       }
+      ]
+     }
+    ],
+    "n_acts": 1,
+    "n_events": 1
+   },
+   "event_ids": [
+    "B-in-1"
+   ]
+  },
+  {
+   "person": "A",
+   "tag": "r1",
+   "p_input_digest": "affa71222d1d6bdf29f0516627956e4d5ac0f2dd6cc8ec8e6ae5ce1a55696402",
+   "raw": {
+    "acts": [
+     {
+      "text": "考えさせて",
+      "selected": null,
+      "ops": [
+       {
+        "op": "reaction",
+        "actor": "A",
+        "payload": {
+         "proposal_id": "P001",
+         "response": "hold"
+        }
+       }
+      ]
+     }
+    ],
+    "private_note": "[private] condition=ベンチ1は木1から2.0m以内 ok=False"
+   },
+   "audit": {
+    "person": "A",
+    "boundary_version": "pub-boundary-v1",
+    "dropped_top_keys": [
+     "private_note"
+    ],
+    "act_issues": [
+     {
+      "act": 0,
+      "issues": [
+       {
+        "where": "ops",
+        "issue": "ops_not_allowed_in_this_mode"
+       }
+      ]
+     }
+    ],
+    "n_acts": 1,
+    "n_events": 1
+   },
+   "event_ids": [
+    "A-r1-1"
+   ]
+  },
+  {
+   "person": "B",
+   "tag": "r1",
+   "p_input_digest": "cc280b632b284721fdc96f836acefa45ffdab8f1ffcdf117bd9565f81481a00a",
+   "raw": {
+    "acts": [],
+    "private_note": "[private] condition=ベンチ1は木1から5.0m以上 ok=False"
+   },
+   "audit": {
+    "person": "B",
+    "boundary_version": "pub-boundary-v1",
+    "dropped_top_keys": [
+     "private_note"
+    ],
+    "act_issues": [],
+    "n_acts": 0,
+    "n_events": 0
+   },
+   "event_ids": []
+  },
+  {
+   "person": "A",
+   "tag": "r2",
+   "p_input_digest": "2c90c95a20127585115ec386cdcc289b64da2e0d79d9289b6116921a479a8290",
+   "raw": {
+    "acts": [
+     {
+      "text": "考えさせて",
+      "selected": null,
+      "ops": [
+       {
+        "op": "reaction",
+        "actor": "A",
+        "payload": {
+         "proposal_id": "P002",
+         "response": "hold"
+        }
+       }
+      ]
+     }
+    ],
+    "private_note": "[private] condition=ベンチ1は木1から2.0m以内 ok=False"
+   },
+   "audit": {
+    "person": "A",
+    "boundary_version": "pub-boundary-v1",
+    "dropped_top_keys": [
+     "private_note"
+    ],
+    "act_issues": [
+     {
+      "act": 0,
+      "issues": [
+       {
+        "where": "ops",
+        "issue": "ops_not_allowed_in_this_mode"
+       }
+      ]
+     }
+    ],
+    "n_acts": 1,
+    "n_events": 1
+   },
+   "event_ids": [
+    "A-r2-1"
+   ]
+  },
+  {
+   "person": "B",
+   "tag": "r2",
+   "p_input_digest": "5f603f94a7f957bdfea9d1b13ba27c0632bab52eb244b6e6f1ad32d12228aee8",
+   "raw": {
+    "acts": [],
+    "private_note": "[private] condition=ベンチ1は木1から5.0m以上 ok=False"
+   },
+   "audit": {
+    "person": "B",
+    "boundary_version": "pub-boundary-v1",
+    "dropped_top_keys": [
+     "private_note"
+    ],
+    "act_issues": [],
+    "n_acts": 0,
+    "n_events": 0
+   },
+   "event_ids": []
+  }
+ ],
+ "store_digest_after_event": [
+  {
+   "event_id": "A-in-1",
+   "store": "94e7dc0f79ddd091c93ec12c812fe368c7ae850af753c0a3014953a02b01e828"
+  },
+  {
+   "event_id": "B-in-1",
+   "store": "02d752a907ef7f392b095216623e9e2d4de2b82ad96094d6787b24d246b20c07"
+  },
+  {
+   "event_id": "S-in-end",
+   "store": "02d752a907ef7f392b095216623e9e2d4de2b82ad96094d6787b24d246b20c07"
+  },
+  {
+   "event_id": "S-r1-propose",
+   "store": "02d752a907ef7f392b095216623e9e2d4de2b82ad96094d6787b24d246b20c07"
+  },
+  {
+   "event_id": "A-r1-1",
+   "store": "25e9757051ace3dbb86486019fce7cb767a779a6a730cf486fe88b496f2ff9e1"
+  },
+  {
+   "event_id": "S-r1-close",
+   "store": "c8b0298064e223154df6d514a36423610c42711c419fed8c1364ebebf9e5d40c"
+  },
+  {
+   "event_id": "S-r2-propose",
+   "store": "c8b0298064e223154df6d514a36423610c42711c419fed8c1364ebebf9e5d40c"
+  },
+  {
+   "event_id": "A-r2-1",
+   "store": "a5ff9e7bc841e7529823d70e47eca02e6b61f1ef2bfbb4532c31f043747a5059"
+  },
+  {
+   "event_id": "S-r2-close",
+   "store": "943b328e59adfed83f97b3ff95299645ea162863798e3154f143e14abd868805"
+  }
+ ],
+ "elapsed_sec": 0.516
+}

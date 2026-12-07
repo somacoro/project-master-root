@@ -1,0 +1,135 @@
+{
+ "status": "proposal for approval (not approved, not executed). Based on the actual send format (build_chat_request with prompts v1) measured in the fake run; tokens are the conservative byte estimate (UTF-8 bytes/2.5 + 16 per message), not real usage",
+ "source_run": "doc/research/spatial_consensus/step2_v2/v2_1/stagea_fake/stagea_fake_20261207_023718",
+ "model": {
+  "model": "gpt-6.2-sol",
+  "max_completion_tokens": 1000,
+  "reasoning_effort": "low"
+ },
+ "price_per_1M": {
+  "input": 2.0,
+  "output": 10.0
+ },
+ "price_source": "config/default_config.json api.pricing_per_1m（2026-11-21 確認、12/6 に公式ページで同値を確認）",
+ "measured_input_tokens_est": {
+  "I": {
+   "n": 52,
+   "max": 4342,
+   "mean": 3810,
+   "median": 3740
+  },
+  "G_full_history": {
+   "n": 4,
+   "max": 1532,
+   "mean": 1322,
+   "median": 1361
+  },
+  "P": {
+   "n": 24,
+   "max": 2136,
+   "mean": 1824,
+   "median": 1872
+  }
+ },
+ "planning_input_tokens": {
+  "I": 5700,
+  "G_full_history": 3100,
+  "P": 3300
+ },
+ "margin": {
+  "P": 1.5,
+  "I": 1.3,
+  "G_full_history": 2.0
+ },
+ "planning_rule": "max measured over A1+A2 fake calls x margin (P 1.5 / I 1.3 / FH 2.0: LLM utterances and history may be longer than the scripted ones), rounded up to 100",
+ "output_cap_per_call": 1000,
+ "worst_usd_per_attempt": {
+  "I": 0.0214,
+  "G_full_history": 0.0162,
+  "P": 0.0166
+ },
+ "per_dialogue": {
+  "d3_partial_FH": {
+   "calls_max": {
+    "P": 10,
+    "I": 0,
+    "G_full_history": 4
+   },
+   "attempts_max": 28,
+   "usd_worst": 0.462
+  },
+  "d3_partial_RG": {
+   "calls_max": {
+    "P": 10,
+    "I": 30,
+    "G_full_history": 0
+   },
+   "attempts_max": 80,
+   "usd_worst": 1.616
+  },
+  "d4_hard_withdraw_FH": {
+   "calls_max": {
+    "P": 8,
+    "I": 0,
+    "G_full_history": 3
+   },
+   "attempts_max": 22,
+   "usd_worst": 0.363
+  },
+  "d4_hard_withdraw_RG": {
+   "calls_max": {
+    "P": 8,
+    "I": 24,
+    "G_full_history": 0
+   },
+   "attempts_max": 64,
+   "usd_worst": 1.293
+  }
+ },
+ "A1": {
+  "targets": 36,
+  "calls": 36,
+  "attempts_max": 72,
+  "usd_worst": 1.541
+ },
+ "A2": {
+  "dialogues": 4,
+  "attempts_max": 194,
+  "usd_worst": 3.734
+ },
+ "total_without_rerun": {
+  "attempts_max": 266,
+  "usd_worst": 5.275
+ },
+ "rerun_allowance": {
+  "rule": "one rerun of a dialogue ended by transport failure; counted in the same caps",
+  "largest_dialogue_attempts": 80,
+  "largest_dialogue_usd_worst": 1.616
+ },
+ "expected_usd_typical": 0.752,
+ "expected_rule": "fake-run call counts (no retries) x mean measured input + assumed outputs (P 250, I 350, FH 400 tokens incl. reasoning)",
+ "proposed_caps": {
+  "usd": 7.0,
+  "attempts": 346,
+  "output_tokens": 346000,
+  "per_call_output_tokens": 1000,
+  "note": "stop caps enforced before sending (reservation = est input x input price + output cap x output price); not a completion guarantee; a stop records the remainder as not_run"
+ },
+ "ledger_now": {
+  "usd": 59.74666,
+  "calls": 7951,
+  "output_tokens": 1011227
+ },
+ "existing_cumulative_caps": {
+  "config_budget_usd_total": 8.0,
+  "config_max_calls_total": 4000,
+  "config_max_output_tokens_total": 700000,
+  "finding": "the ledger already exceeds the default config caps (usd and calls), so the existing LLMClient would refuse every call with the default config. Past runs set a per-run absolute cap = ledger at approval + approved amount in memory (e.g. nextver_v15/budget_nextver.json). This plan does the same and does not edit config."
+ },
+ "at": "2026-12-07T02:37:33+0900",
+ "design_manifest": {
+  "path": "doc/research/spatial_consensus/step2_v2/v2_1/protocol/stage_a_design_manifest_v1.json",
+  "design_sha256_for_approval": "85d87ee7ce68d55d7740dffbdf44dbae3797c6f382ad3f3b8c07326d97e3c81b",
+  "rule": "stagea-real recomputes the manifest from the current files and refuses to start when it differs"
+ }
+}

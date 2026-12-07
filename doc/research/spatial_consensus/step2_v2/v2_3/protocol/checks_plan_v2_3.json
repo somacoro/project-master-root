@@ -1,0 +1,306 @@
+{
+ "version": "checks-plan-v2.3",
+ "saved_at": "2026-12-07T07:16:05.274641+00:00",
+ "status": "saved before the v2.3 runs (expected values fixed here)",
+ "scope": "free checks only (fake transport / fake HTTP, temporary ledgers, PLAZA_API_DISABLED=1). Not LLM performance, user-role fidelity, or FH vs RG",
+ "targets": {
+  "path": "doc/research/spatial_consensus/step2_v2/v2_2/protocol/stage_a_targets_v2.json",
+  "sha256": "2a752e1e0a3a69ab9b00056dced9d9bb3ee9af1c60448ec8cbc639b56be95152",
+  "note": "unchanged from v2.2 (A1 36 + A2 4)"
+ },
+ "rules": {
+  "rerun": {
+   "version": "dialogue-rerun-v3",
+   "per_call_attempts": "max 2 attempts per call (transport / invalid JSON / schema share the budget) - separate from dialogue reruns",
+   "eligible": "the dialogue ended (session end_status technical_failure) because the generator call's final failure class is transport_transient (every attempt of that call failed with timeout / connection / http_5xx / http_429 / http_408)",
+   "not_eligible": [
+    "mixed_transport_format (transport and invalid JSON/schema mixed within the call)",
+    "format_invalid (JSON/schema only)",
+    "transport_auth_config (any 4xx other than 408/429, missing key, not configured)",
+    "transport_other",
+    "exception (programming error / non-transport exception)",
+    "injected",
+    "budget stop (no session end)",
+    "round_limit / agreed (normal ends)",
+    "P or I failures (the dialogue continues; recorded per role)"
+   ],
+   "scope": "the whole stage A run",
+   "max_reruns": 1,
+   "order": "plan order: the first eligible dialogue consumes the slot; later eligible dialogues are recorded as eligible_but_slot_used",
+   "accounting": "rerun attempts/cost count against the same caps; the original dialogue's records are kept",
+   "slot": "the slot is consumed by the saved rerun_decision record itself (decision == 'rerun'). The RERUN_SLOT record is derived: written right after the decision and re-written on resume if missing (repaired=true). It is never read to decide. At most one rerun_decision with decision 'rerun' can exist in a run",
+   "changed_from_v2": "v2 read the slot from a separate RERUN_SLOT record appended after the decision; an interruption between the two writes let a later eligible dialogue take a second rerun (v2_3/prefix_v2_2 gap_a)"
+  },
+  "resume": {
+   "version": "stage-resume-v2",
+   "journal": "stage_journal.jsonl (append-only, fsync): unit started / completed / not_run / rerun_decision / rerun slot consumed / interrupted",
+   "completed": "collected from the saved files (A1 rows, dialogue summaries, rerun summaries); not re-sent",
+   "started_not_completed": "interrupted: partial records kept in place; not restarted automatically; the remainder is recorded as not_run (dialogue_remainder_after_interruption / a1_item_interrupted)",
+   "in_flight_attempt": "an open reservation at resume is looked up in the shared ledger by its attempt_id (attempt-id-v1). A confirmed actual (usage present) is settled at that actual (recovered_actual; not resent, not held again). A ledger row without usage / with billing unknown is held at the reservation (recovered_held). No row: send / billing unknown -> held once at the reservation (uncertain_held, ledger_reflected=false)",
+   "after_main_before_decision": "the rerun decision is made from the saved summary on resume",
+   "after_decision_before_rerun": "a pending rerun (slot consumed) is started on resume",
+   "after_rerun": "the rerun summary is collected; nothing is sent",
+   "caps": "resume uses the same caps and ledger start (CapsChanged otherwise)",
+   "ledger_reflection": "every local hold without a ledger row is reflected idempotently: append a row only if no row with the same run_id and attempt_id exists, then mark ledger_reflected=true. Interrupted before the mark -> the next resume finds the row and only marks it",
+   "checkpoints": [
+    "between_decision_and_slot:<dialogue>",
+    "after_ledger_row (inside the send)",
+    "after_local_hold",
+    "after_main:<dialogue>",
+    "before_rerun:<dialogue>",
+    "after_rerun:<dialogue>"
+   ],
+   "changed_from_v1": "v1 moved every open reservation to held without looking at the ledger (double counting when the ledger already had the actual: gap_b) and wrote the ledger row after the local hold without a reflection mark (a loss when interrupted between the two: gap_c)"
+  },
+  "attempt": {
+   "version": "attempt-id-v1",
+   "id": "attempt_id = the budget reservation id (BudgetGuard.reserve, 12 hex). One id per send attempt (per-call retries and the dialogue rerun get new ids even with the same request body)",
+   "written_to": [
+    "budget_state.json settled[attempt_id] / uncertain[].attempt_id",
+    "calls.jsonl attempt_id (the send record)",
+    "shared ledger row attempt_id (= call_id) via LedgerTransport23.set_attempt"
+   ],
+   "same_body": "request_sha256 identifies the body, not the attempt; several legitimate attempts can share it and are told apart by attempt_id"
+  },
+  "ledger_row": {
+   "version": "ledger-row-v2",
+   "rows": "one row per sent attempt, written by LedgerTransport23 right after the transport returns or raises, before the local settle",
+   "amounts": "ok with usage: cost_usd = actual (prices from config). Otherwise (usage missing, any sent transport error incl. 4xx, a non-transport exception in the transport): cost_reserved_usd = the local reservation of that attempt and output_tokens_reserved = max_completion_tokens, matching the local hold. not_configured: not sent (0)",
+   "changed_from_v1": "v1 reserved only billing-unknown errors in the ledger while the local guard held every sent error, and wrote no row for a non-transport exception"
+  },
+  "reservation": {
+   "rule": "bytes-upper-bound-v1",
+   "fn": "llm_io.input_token_upper_bound (UTF-8 bytes of messages JSON + 16/message + 64)",
+   "stop_on_bound_exceeded": true,
+   "assumptions": [
+    "byte-level BPE: one token covers >= 1 byte of the request text",
+    "provider-side template / hidden tokens fit in 16 per message + 64 per request",
+    "billed output <= max_completion_tokens (includes reasoning tokens)",
+    "prices as in config (gpt-6.2-sol $2.00 in / $10.00 out per 1M; checked 12/6)",
+    "a failed request is billed at most its reservation",
+    "one runner process on the ledger at a time"
+   ]
+  },
+  "provenance": {
+   "version": "reaction-provenance-v2",
+   "explicit": "(1) reaction_choice of a P act that passed the public boundary (published event), linked to person / turn / event_id / proposal_id. Not published: dropped_over_cap, dropped_invalid (enum/target); stale = published but to an older proposal; none = no reaction field, no utterance, P technical failure",
+   "interpreted": "(2) reaction op that I derived from the utterance text and applied (RG). FH has no I: not_applicable_no_I",
+   "end_judgement": "(3) taken from the record saved when each round closed (session v2.3 rounds[].reaction_sources: person, proposal id, end value, source system / explicit / i_interpreted, evidence event id, reaction index). The end rule itself is unchanged. Older saved records without it: reconstructed from the reactions whose events lie between the k-th propose and the k-th close_round (system records by proposal id); a person whose reconstructed value differs from the saved round value, or whose reaction events cannot be placed, is 'undeterminable'",
+   "same_rule_both_conditions": "(1) is read with the same rule in FH and RG. The current end behaviour (3) is kept and reported separately; how B judges 'all accept' is left to the user (O24)",
+   "private_status": "satisfied / unsatisfied / no_layout / undeterminable (cond-timeline-v1). Undeterminable observations are excluded from the denominators of the satisfaction rate and of the acceptance-policy check; a denominator of 0 is 'not evaluated'",
+   "policy_check": "violation = explicit accept while the determinable private condition is unsatisfied (draft policy: necessary condition). Whether P represented the person's wishes / concessions faithfully is a separate item, not evaluated automatically",
+   "late_reactions": "a reaction to a proposal recorded after that proposal's round closed is listed as a late reaction to the old proposal (kept; not counted for that round nor for the current one)",
+   "act_map": "act k of a P turn is linked to the public event id assigned to act k by the runner (<person>-<turn>-<k+1>) when that event was published (act-map-v1, recorded at run time with the boundary status: public_event / over_cap / act_not_object / no_public_content, plus the session seq, published flag and result codes). Saved v2.2 records: reconstructed from the same id pattern; otherwise 'undeterminable'",
+   "tables": [
+    "explicit_reactions (1)",
+    "i_reactions (2)",
+    "end_judgements (3)",
+    "late_reactions"
+   ],
+   "changed_from_v1": "v1 linked the j-th published event to act j (wrong when a middle act was not public) and took the end source from the final store state (a later stale acceptance became the source: P3 A r1)"
+  },
+  "eval_reading": {
+   "version": "eval-reading-v1",
+   "reader": "the evaluator replays the saved published utterance events of the support record (same events in FH and RG) through a shadow PublicSession with the rule reader (RuleInterpreter; no generator). Saved proposals are registered at their propose events. Output per utterance: speaker, event id, seq, round, current proposal id, explicit reaction, reader outcome, reader ops with targets (relation type, subject id, reference id; a withdrawal is resolved to the target of the limit)",
+   "same_rule_both_methods": "withdrawal and re-request are read from the reader ops (speaker, op, target, proposal id, time). Not from the script wording and not from RG's I op types (both kept as cross-check values)",
+   "human_check": "未照合 (not checked by a person; no label is marked confirmed)",
+   "limits": "the rule reader covers the dev phrasing. An utterance it cannot read (no_match / clarification / unsupported) is 'insufficient evidence', not 0"
+  },
+  "condition_timeline": {
+   "version": "cond-timeline-v2",
+   "constant": "a person whose private record holds one condition for the whole dialogue: determinable whenever the proposal has a layout",
+   "cases": {
+    "d4_hard_withdraw:B": {
+     "segments": [
+      {
+       "segment": "before_withdrawal",
+       "in_private_record": false,
+       "desc": null,
+       "basis": "the private record given to P and E holds only the post-withdrawal condition; the initial hard limit ('ベンチ1が木1から5m未満なのは絶対に嫌') exists only in the fake P script"
+      },
+      {
+       "segment": "after_withdrawal",
+       "in_private_record": true,
+       "desc": "（撤回後）どこでも受け入れる",
+       "basis": "conditions.desc / conditions.fn (priv_any) of the case"
+      }
+     ],
+     "evidence": {
+      "initial": {
+       "op": "add_hard_limit",
+       "target": [
+        [
+         "distance",
+         "object",
+         "bench#1",
+         "object",
+         "T1"
+        ]
+       ]
+      },
+      "withdrawal": {
+       "op": "withdraw_hard_limit",
+       "target": [
+        [
+         "distance",
+         "object",
+         "bench#1",
+         "object",
+         "T1"
+        ]
+       ]
+      }
+     },
+     "rule": "after_withdrawal applies to a proposal only when the evaluator reading (eval-reading-v1) of B's published utterances has the initial hard limit (add_hard_limit on the target) and a later withdrawal of that limit, both before the proposal's propose event. Otherwise undeterminable; the reason distinguishes 'not stated', 'withdrawal after the proposal' and 'insufficient evidence' (B uttered before the proposal but the reader could not read it). Raw evaluation values are kept",
+     "crosscheck": [
+      "script_text_v1 (text equal to the script)",
+      "rg_i_ops_v1 (RG I applied ops)"
+     ]
+    }
+   }
+  },
+  "o22": {
+   "version": "o22-v2",
+   "scope": "RG only (I clarification / failure / state apply failure). FH has no I: not_applicable",
+   "per_item": "the evaluator reading of the same utterance decides what should have been recorded: recoverable ops (add_wish / add_hard_limit / add_accept_cond / withdraw_hard_limit) with targets -> evaluable; read but nothing to record -> not_applicable_nothing_to_record; not readable -> undeterminable_insufficient_evidence",
+   "opportunity": "a later turn of the same person exists (no next turn is counted separately)",
+   "rerequest": "a later utterance of the same speaker read as the same op on the same target",
+   "recovered": "same wish record recovered: the RG store at the end has an active record of the same owner and target (add_*), or no active hard limit of that target (withdrawal)",
+   "rate": "recovered / evaluable opportunities; 0 evaluable opportunities = not_evaluated (0 opportunities, no next turn and insufficient evidence are shown separately)"
+  },
+  "canary": {
+   "case_id": "d3_partial",
+   "person": "A",
+   "key": "private_marker",
+   "value": "PRV-ZQX7K3-A9",
+   "rule": "a synthetic identifier placed in the private input of one person in one pre-specified dev case (both conditions). It states no wish or layout condition. Expected: detected in that person's own P request bodies; 0 in the other person's P bodies and in every support-side (I, G_full_history) body. Roles with 0 bodies are reported as unobserved."
+  },
+  "provisional_stage_a": {
+   "version": "stage-a-provisional-v1",
+   "p_grounds": "ideal_json (connection diagnostic only; image-derived grounds are the recommendation for the main comparison, O19)",
+   "acceptance_policy": {
+    "version": "p-accept-policy-v1-draft",
+    "accept_requires_condition": true,
+    "accept_required_when_condition": false,
+    "note": "draft (not adopted): the private condition is necessary for acceptance; accepting a satisfying proposal is optional"
+   },
+   "notice_rule": "a notice (<=200 chars) only for proposals without a layout; no reason text for proposals with a layout (both conditions)",
+   "i_feedback_to_p": "hidden: I clarification / failure is not shown to P in either condition (O22 is observed, not changed)",
+   "a2_first_utterance": "generated per condition (not shared between FH and RG); 4 dialogues do not decide FH vs RG",
+   "note": "provisional settings for the stage A connection diagnostic. Not adopted for the main comparison; not changed during A based on results"
+  }
+ },
+ "pre_fix_evidence": {
+  "path": "doc/research/spatial_consensus/step2_v2/v2_3/prefix_v2_2/runs/prefix_summary.json",
+  "sha256": "4c32be0387e67d94011105c8eec8fda2531047b11b4f2632348d607964a8b08c",
+  "note": "v2.2 code (snapshot hashes checked), fake HTTP, temporary ledger"
+ },
+ "checks": [
+  {
+   "id": "PV1",
+   "what": "P3 (d3 RG scenario of v2.2): old v2.2 table vs new table on the saved v2.2 raw records vs new table on a fresh v2.3 run, aligned by (person, round, proposal) with raw references",
+   "expect": {
+    "A_r1_P001_old": "end no_response, source explicit, evidence A-r2-1 (the error)",
+    "A_r1_P001_new_saved": "end no_response, source system, evidence event empty (basis reconstructed_event_window)",
+    "A_r1_P001_new_fresh": "end no_response, source system, evidence empty (basis round_record)",
+    "late": "A-r2-1 listed as a late acceptance of P001 (round 2 event), counted for neither round",
+    "explicit_none_reasons": "unchanged from v2.2 (A r1 dropped_over_cap, A r2 stale_only, B r1 dropped_invalid, ...)",
+    "other_rows": "new saved == new fresh for every (person, round) on value and source"
+   }
+  },
+  {
+   "id": "PV2",
+   "what": "act map with a non-public middle act: d4 RG round 1 person A acts = [text '考えさせて', reaction 'maybe' only (no text), 'これでいい' + accept P001 (no layout)]",
+   "expect": {
+    "new": "act0 -> A-r1-1 public; act1 -> none (no_public_content, reaction dropped invalid); act2 -> A-r1-3 public, explicit choice rolled back nothing_to_accept",
+    "old_rule": "act1 -> A-r1-3 (wrong), act2 -> none",
+    "reconstruction_from_saved": "the same as new (id pattern); a turn whose ids do not follow the pattern -> 判定不能"
+   }
+  },
+  {
+   "id": "PV3",
+   "what": "evaluator reading on the saved v2.1 d4 dialogues (FH, RG, RG faults) and B time segments; variants of the saved RG record: B's initial and withdrawal utterances replaced by unrelated wishes; replaced by unreadable text",
+   "expect": {
+    "saved": "initial and withdrawal read for B in all three; P001 (no layout) no_layout; P002 after_withdrawal determinable; reading agrees with the script-text cross-check",
+    "replaced": "every B observation with a layout undeterminable (no initial hard limit read)",
+    "unreadable": "undeterminable with reason 'insufficient evidence'",
+    "o22": "FH not_applicable; RG faults: items with evidence classes; recovery evaluated only on evaluable opportunities"
+   }
+  },
+  {
+   "id": "M1",
+   "what": "main stage A fake (A1 36 + A2 4, fake transport) via stage_a_core23",
+   "expect": "36 rows; 4 dialogues; no rerun; payload audit pass; not_run 0; end_judgement sources from round records"
+  },
+  {
+   "id": "C1",
+   "what": "canary per role (own P, same-case other P, other-case P, support I, support FH)",
+   "expect": "own P detected >= 1 of its bodies; others 0 detected; complete"
+  },
+  {
+   "id": "M2",
+   "what": "real-branch runner (run_stage_a_real23 + LedgerTransport23) with fake HTTP and a temporary ledger, A1 36 + A2 4",
+   "expect": "attempt reconciliation all true: one ledger row per attempt with the same attempt_id, per-attempt and total USD / output tokens equal, no open reservation"
+  },
+  {
+   "id": "L1",
+   "what": "gap a: interruption between the rerun decision save and the slot record (d3 FH and d4 FH both G transient; same procedure as prefix gap_a), then resume",
+   "expect": "1 rerun in total (d3 FH); d4 FH eligible_but_slot_used; RERUN_SLOT written once on resume (repaired); local == ledger",
+   "pre_fix": "2 reruns (d3 and d4), 1 slot record"
+  },
+  {
+   "id": "L2",
+   "what": "gap b: interruption after the shared-ledger row of send 5, before the local settle; resume",
+   "expect": "attempt recovered from the ledger at its actual (no uncertain row); local attempts == ledger rows; local USD == ledger USD; output tokens equal",
+   "pre_fix": "local 13 attempts held $0.020074 vs ledger 14 rows ($0.112864 + reserved $0.020074): double count"
+  },
+  {
+   "id": "L3",
+   "what": "gap c: interruption in flight at send 5 (no ledger row); resume interrupted after the local hold, before the ledger reflection; resume again; resume a third time (no-op). L3b: interruption after the reflection row and before the mark",
+   "expect": "exactly one uncertain hold and one ledger row for that attempt; local == ledger; the no-op resume sends 0 and changes no total; L3b: row_already_present, no duplicate row",
+   "pre_fix": "local held $0.020074 / 1480 out vs ledger reserved 0 / 480 out: loss"
+  },
+  {
+   "id": "L4",
+   "what": "two eligible dialogues (d3 FH, d4 FH) with repeated resumes: P1 interrupted between decision and slot; P2 rerun interrupted after a ledger row; P3 completes; P4 no-op",
+   "expect": "1 rerun decision 'rerun' and 1 rerun unit started in total; the rerun's interrupted attempt recovered at its actual; d4 eligible_but_slot_used; reconciliation all true after every process; P4 sends 0"
+  },
+  {
+   "id": "L5",
+   "what": "same request body, separate legitimate attempts: d4 FH generator answers invalid JSON first, retried with the same body; interruption after the second attempt's ledger row; resume",
+   "expect": "2 attempts share request_sha256 with distinct attempt_ids; the first settled actual from its own send, the second recovered actual from its own ledger row; no hold; reconciliation all true"
+  },
+  {
+   "id": "REG",
+   "what": "v2.2 scenarios (R1 causes, R2 two eligible, S1-S4 interruptions, B1 caps, B2 holds, P3) on core23",
+   "expect": "the v2.2 ok flags and decisions unchanged"
+  },
+  {
+   "id": "CHK",
+   "what": "v2.1 checks A-D with the v2.3 library",
+   "expect": "same pass/fail as v2.1/v2.2"
+  },
+  {
+   "id": "E",
+   "what": "stage-A-only re-estimate (typical / planning-input trial / reservation-bound trial / caps) and manifest v3",
+   "expect": "planned counts per dialogue with 2 attempts per call and one whole-stage FH rerun; caps from the reservation-bound trial; v2.2 caps ($10 / 294 / 294,000) are not approved and not reused"
+  },
+  {
+   "id": "RR",
+   "what": "stagea-real refusal without approval (v2.3) and the v2.2 runner against manifest v2",
+   "expect": "NotApproved / manifest mismatch; 0 sends; real ledger unchanged"
+  }
+ ],
+ "not_done": [
+  "real API",
+  "approval record",
+  "human_checks changes",
+  "real ledger writes",
+  "FH vs RG",
+  "human evaluation",
+  "new comparison conditions",
+  "F8 / scale",
+  "recruitment",
+  "commit / push / publish"
+ ]
+}

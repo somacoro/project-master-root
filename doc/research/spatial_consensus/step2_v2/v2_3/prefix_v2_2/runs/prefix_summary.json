@@ -1,0 +1,283 @@
+{
+ "note": "v2.2 code (before the v2.3 fixes); fake HTTP + temporary ledger; no real API; the real ledger is not used",
+ "source_sha256": {
+  "analysis/spatial_step2_pub22.py": "0beab9f038c9b6e4a6433c4e2603a6dc6ede1aa788ac27e34f0ab94e847171a5",
+  "analysis/spatial_step2_pub21.py": "615fc515ad65969330a782d5a4bc39f04cea56719183d7160f6b39df274fcce9",
+  "plaza_backend/consensus_pub/llm_io.py": "6f65569c37c06cadc248302a92c0fa325331be17c2f0219cc59019d9f5996be8",
+  "plaza_backend/consensus_pub/roles.py": "3266343fb24e46c3f1cd1e07fd75ea63a52e82ea64e139b552d8cebf14c8fdee",
+  "plaza_backend/consensus_pub/session_pub.py": "eb969beb3d3c47f71f86269e381da9224694c8b0b65a1baac30011f254055588"
+ },
+ "scenarios": [
+  {
+   "scenario": "gap_a_decision_slot",
+   "plan": [
+    [
+     "d3_partial",
+     "FH"
+    ],
+    [
+     "d4_hard_withdraw",
+     "FH"
+    ]
+   ],
+   "processes": [
+    {
+     "process": 1,
+     "label": "crash after rerun decision (d3 FH)",
+     "outcome": "crashed: after the rerun decision was saved, before the slot was consumed",
+     "http_sends": 4,
+     "after": {
+      "local": {
+       "attempts": 4,
+       "spent_usd": 0.017346,
+       "held_usd": 0.0327,
+       "output_tokens": 2080,
+       "open": 0,
+       "uncertain": 0
+      },
+      "ledger": {
+       "rows": 4,
+       "cost_usd": 0.017346,
+       "reserved_usd": 0.0327,
+       "output_tokens": 2080,
+       "by_status": {
+        "error": 2,
+        "ok": 2
+       }
+      },
+      "reruns_in_journal": [],
+      "rerun_decisions": [
+       [
+        "A2:d3_partial_FH",
+        "rerun"
+       ]
+      ],
+      "slot_records": 0
+     }
+    },
+    {
+     "process": 2,
+     "label": "resume",
+     "outcome": "completed",
+     "http_sends": 16,
+     "after": {
+      "local": {
+       "attempts": 20,
+       "spent_usd": 0.11923,
+       "held_usd": 0.096768,
+       "output_tokens": 6560,
+       "open": 0,
+       "uncertain": 0
+      },
+      "ledger": {
+       "rows": 20,
+       "cost_usd": 0.11923,
+       "reserved_usd": 0.096768,
+       "output_tokens": 6560,
+       "by_status": {
+        "error": 6,
+        "ok": 14
+       }
+      },
+      "reruns_in_journal": [
+       "A2:d3_partial_FH_rerun1",
+       "A2:d4_hard_withdraw_FH_rerun1"
+      ],
+      "rerun_decisions": [
+       [
+        "A2:d3_partial_FH",
+        "rerun"
+       ],
+       [
+        "A2:d4_hard_withdraw_FH",
+        "rerun"
+       ]
+      ],
+      "slot_records": 1
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "gap_b_ledger_settle",
+   "plan": [
+    [
+     "d3_partial",
+     "FH"
+    ],
+    [
+     "d4_hard_withdraw",
+     "FH"
+    ]
+   ],
+   "processes": [
+    {
+     "process": 1,
+     "label": "crash after ledger row, before settle (send 5)",
+     "outcome": "crashed: after the shared ledger row of send 5, before the local settle",
+     "http_sends": 5,
+     "after": {
+      "local": {
+       "attempts": 5,
+       "spent_usd": 0.03431,
+       "held_usd": 0.0,
+       "output_tokens": 160,
+       "open": 1,
+       "uncertain": 0
+      },
+      "ledger": {
+       "rows": 5,
+       "cost_usd": 0.044784,
+       "reserved_usd": 0,
+       "output_tokens": 200,
+       "by_status": {
+        "ok": 5
+       }
+      },
+      "reruns_in_journal": [],
+      "rerun_decisions": [],
+      "slot_records": 0
+     }
+    },
+    {
+     "process": 2,
+     "label": "resume",
+     "outcome": "completed",
+     "http_sends": 8,
+     "after": {
+      "local": {
+       "attempts": 13,
+       "spent_usd": 0.10239,
+       "held_usd": 0.020074,
+       "output_tokens": 1480,
+       "open": 0,
+       "uncertain": 1
+      },
+      "ledger": {
+       "rows": 14,
+       "cost_usd": 0.112864,
+       "reserved_usd": 0.020074,
+       "output_tokens": 1520,
+       "by_status": {
+        "ok": 13,
+        "uncertain_interrupted": 1
+       }
+      },
+      "reruns_in_journal": [],
+      "rerun_decisions": [
+       [
+        "A2:d4_hard_withdraw_FH",
+        "not_eligible"
+       ]
+      ],
+      "slot_records": 0
+     }
+    }
+   ]
+  },
+  {
+   "scenario": "gap_c_hold_ledger",
+   "plan": [
+    [
+     "d3_partial",
+     "FH"
+    ],
+    [
+     "d4_hard_withdraw",
+     "FH"
+    ]
+   ],
+   "processes": [
+    {
+     "process": 1,
+     "label": "crash in flight (send 5)",
+     "outcome": "crashed: in flight at send 5 (before any ledger write)",
+     "http_sends": 5,
+     "after": {
+      "local": {
+       "attempts": 5,
+       "spent_usd": 0.03431,
+       "held_usd": 0.0,
+       "output_tokens": 160,
+       "open": 1,
+       "uncertain": 0
+      },
+      "ledger": {
+       "rows": 4,
+       "cost_usd": 0.03431,
+       "reserved_usd": 0,
+       "output_tokens": 160,
+       "by_status": {
+        "ok": 4
+       }
+      },
+      "reruns_in_journal": [],
+      "rerun_decisions": [],
+      "slot_records": 0
+     }
+    },
+    {
+     "process": 2,
+     "label": "resume: crash after local hold, before ledger row",
+     "outcome": "crashed: after the local hold was saved, before the shared ledger row",
+     "http_sends": 0,
+     "after": {
+      "local": {
+       "attempts": 5,
+       "spent_usd": 0.03431,
+       "held_usd": 0.020074,
+       "output_tokens": 1160,
+       "open": 0,
+       "uncertain": 1
+      },
+      "ledger": {
+       "rows": 4,
+       "cost_usd": 0.03431,
+       "reserved_usd": 0,
+       "output_tokens": 160,
+       "by_status": {
+        "ok": 4
+       }
+      },
+      "reruns_in_journal": [],
+      "rerun_decisions": [],
+      "slot_records": 0
+     }
+    },
+    {
+     "process": 3,
+     "label": "resume again",
+     "outcome": "completed",
+     "http_sends": 8,
+     "after": {
+      "local": {
+       "attempts": 13,
+       "spent_usd": 0.10239,
+       "held_usd": 0.020074,
+       "output_tokens": 1480,
+       "open": 0,
+       "uncertain": 1
+      },
+      "ledger": {
+       "rows": 12,
+       "cost_usd": 0.10239,
+       "reserved_usd": 0,
+       "output_tokens": 480,
+       "by_status": {
+        "ok": 12
+       }
+      },
+      "reruns_in_journal": [],
+      "rerun_decisions": [
+       [
+        "A2:d4_hard_withdraw_FH",
+        "not_eligible"
+       ]
+      ],
+      "slot_records": 0
+     }
+    }
+   ]
+  }
+ ]
+}

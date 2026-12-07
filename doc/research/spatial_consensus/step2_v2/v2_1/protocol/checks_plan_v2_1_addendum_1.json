@@ -1,0 +1,49 @@
+{
+ "addendum_to": "doc/research/spatial_consensus/step2_v2/v2_1/protocol/checks_plan_v2_1.json",
+ "plan_sha256_unchanged": "c3e3762335e1eaec264c97c5e990020301602daffdf369fa9f6a3adc05219748",
+ "created_at": "2026-12-07T02:29:11+0900",
+ "why": "最初の実行（checks_20261207_021702・021735、stagea_fake_20261207_022032・022232・022622）で見つかった点への対応。計画ファイル本体は変更せず、変更をここへ追記する。旧実行の出力は削除・上書きしない",
+ "changes": [
+  {
+   "id": "AD1",
+   "what": "checks の A21: v2.0 ランナーの対話記録（p_calls）に P へ渡った公開の状況が無いため KeyError で停止（checks_20261207_021702、結果なし）。v2.0 の利用者役を包んで public 部分を記録する _ViewRecorder を追加",
+   "kind": "runner bug (no library change)"
+  },
+  {
+   "id": "AD2",
+   "what": "checks の D1: v2.1 では他人の記録 ID を境界（check_record_ref）で record_not_owned_by_speaker として落とすため、v2.0 の判定（店の not_owner）が届かず不成立（checks_20261207_021735）。D1 を v2.1 版（境界での拒否＋境界を通さない直接の適用で店の not_owner）に置き換え、v2.0 の判定は D1_v2_0_criterion として結果に残す",
+   "kind": "intended behaviour change; criterion updated, old criterion kept and reported"
+  },
+  {
+   "id": "AD3",
+   "what": "偽の P（台本）が round で反応を付けず、偽の FH が過去の案の発行を再生しなかったため、FH の偽の対話が受容に至らず受容の経路を通らなかった（stagea_fake_20261207_022032）。偽の P を P の出力契約（round では現在の案への反応を入れる）に合わせ、偽の FH は公開履歴を案の発行・明示の反応も含めて順に再生する",
+   "kind": "fake responder fidelity to the contract (not LLM performance)"
+  },
+  {
+   "id": "AD4",
+   "what": "実 API の分岐が承認後も『未配線』で止まる作りだった。偽・実で同じ stage_a_core（A1→A2、上限停止の not_run、通信失敗で終わった対話の1回の再実行、再開）を使い、実 API は承認済みの送信口を共有台帳への試行ごとの記録（LedgerTransport）と計数で包む形に変更。stagea-fake の主部・上限停止・再実行の場面も stage_a_core を通す",
+   "kind": "same-runner requirement"
+  },
+  {
+   "id": "AD5",
+   "what": "承認の対象を設計の写し（stage_a_design_manifest_v1.json: 計画・対象・プロンプト・モデル設定・act 上限・試行予算・ソースと依存のハッシュ）にし、承認記録の design_sha256 はこのファイルのハッシュとする。実行時に現在のファイルから作り直して一致しなければ始めない（承認後のコード変更は再承認）",
+   "kind": "approval binding"
+  },
+  {
+   "id": "AD6",
+   "what": "再開時に env.json・source/ を上書きしないよう、再開の記録は env_resume_<時刻>.json・source_resume_<時刻>/ に分ける",
+   "kind": "reproducibility"
+  },
+  {
+   "id": "AD7",
+   "what": "ApprovalGatedChatTransport に headers_fn を追加（試験で .env を読まないため。既定は従来どおり送信のたびに環境から読む）",
+   "kind": "test isolation"
+  },
+  {
+   "id": "AD8",
+   "what": "送信本文の自動監査（payload_audit）を stage_a_core に追加し、偽・実の両方で A1・A2 の保存した呼び出しの記録を走査する: 支援側の送信本文の私的な欄名・状態由来のキー・P の private_note の文字列、P の送信本文の他者の私的条件の説明。負の対照のテストを追加",
+   "kind": "比較計画§5 の payload 監査を実送信でも自動で行うため"
+  }
+ ],
+ "final_runs": "AD8 の後に checks・stagea-fake・estimate を最終のコードで再実行し、その実行を結果として報告する（それ以前の実行は経過として保存し、結果の文書に状態を記す）"
+}

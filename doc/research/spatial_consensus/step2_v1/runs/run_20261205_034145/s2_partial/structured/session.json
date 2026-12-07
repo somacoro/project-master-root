@@ -1,0 +1,5903 @@
+{
+ "session_version": "consensus-session-v1",
+ "status": "ended",
+ "end": {
+  "proposal_id": "P002",
+  "end_status": "agreed",
+  "rounds": 2,
+  "max_rounds": 4
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "reactions": {
+    "A": "request_change",
+    "B": "accept"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": false
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "reactions": {
+    "A": "accept",
+    "B": "accept"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": true
+  }
+ ],
+ "proposals": [
+  {
+   "proposal_id": "P001",
+   "round": 1,
+   "based_on": null,
+   "gen_version": "compromise-v1",
+   "params": {
+    "starts": 32,
+    "iters": 500,
+    "lr_pos": 0.08,
+    "lr_yaw": 4.0,
+    "lr_final_frac": 0.03,
+    "seed": 0,
+    "fd_eps_pos": 0.001,
+    "fd_eps_yaw": 0.03,
+    "importance_weight": {
+     "high": 2.0,
+     "normal": 1.0,
+     "low": 0.5,
+     "unknown": 1.0
+    },
+    "op_target_weight": 50.0,
+    "aggregation": {
+     "mean_weight": 1.0,
+     "max_weight": 1.0,
+     "softmax_tau": 0.05
+    },
+    "hard_weight": 200.0,
+    "accept_weight": 5.0,
+    "geom_scale_m": 0.02,
+    "clearance_m": 0.01,
+    "move": {
+     "lambda_pos_per_m2": 0.02,
+     "lambda_yaw_per_90deg2": 0.02,
+     "reference": "previous proposal (none in round 1)"
+    },
+    "sat_tol": {
+     "m": 0.001,
+     "deg": 0.05,
+     "frac": 0.001
+    },
+    "solve_margin": {
+     "m": 0.05,
+     "deg": 1.0,
+     "frac": 0.02,
+     "note": "bands are shrunk by this margin only while solving (penalty methods stop slightly outside a band edge); satisfaction is always judged on the original bands"
+    },
+    "slot_option_cap": 720,
+    "unconstrained_objects": "kept at the base layout (initial layout in round 1)"
+   },
+   "params_hash": "18db7ba85227",
+   "reasons": {
+    "aggregation": "Bakker et al. 2022 (NeurIPS) select among candidates by a welfare function of per-person predicted agreement (utilitarian..Rawlsian); they report no reliable difference between welfare functions. Here: mean + smooth max of per-person dissatisfaction so that one person is not sacrificed entirely; not claimed optimal.",
+    "per_person_mean": "each person's dissatisfaction is a weighted mean over their own wishes, so stating more or redundant relations does not increase that person's influence",
+    "importance_unknown": "unknown importance uses a system default weight 1.0 recorded here; it is not written into the person's record",
+    "move": "squared L2 from the previous proposal, small weight: tie-breaking toward small changes between rounds so that people can see what changed; separate from fit to ideals; not applied in round 1",
+    "hard": "explicit 'never' statements are constraints; if they cannot be met together, no proposal is issued and the conflicting conditions are returned for confirmation",
+    "norm": "NORM (0.5 m, 15 deg, 0.25) only puts metres and degrees on one scale; it is not anyone's tolerance",
+    "op_target": "a relative correction is the person's explicit instruction for the next proposal: a separate strong term (not averaged into the person's wishes, which would dilute it), applied within physical and hard-limit constraints; others' resulting dissatisfaction is shown so that they can respond in the next round"
+   },
+   "versions": {
+    "store_version": 6,
+    "wishes": {
+     "A:w001": 1,
+     "A:w002": 1,
+     "B:w001": 1,
+     "B:w002": 1
+    },
+    "hard_limits": {},
+    "accept_conds": {},
+    "op_targets": []
+   },
+   "op_targets_used": [],
+   "variables": [
+    "S1",
+    "bench#1",
+    "bench#2"
+   ],
+   "fixed": [],
+   "move_reference": null,
+   "solver": {
+    "starts": 32,
+    "iters": 500,
+    "best_start": 0,
+    "n_geometry_ok": 32,
+    "n_geometry_and_hard_ok": 32,
+    "terms": {
+     "F": 6.794657,
+     "T": 0.0,
+     "H": 0.0,
+     "A": 0.0,
+     "G": 0.0,
+     "M": 0.0
+    },
+    "tie_rule": "sort by (geometry violations, hard-limit violations, total objective rounded 1e-6, max D, start index)"
+   },
+   "status": "proposed",
+   "layout": [
+    {
+     "id": "S1",
+     "type": "stall",
+     "x": 9.125,
+     "z": 7.0729,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 4.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 16.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    }
+   ],
+   "geometry_violations": [],
+   "per_person": {
+    "A": {
+     "dissatisfaction_D": 3.380027,
+     "wishes_satisfied": 1,
+     "wishes_active": 2,
+     "unmet_wishes": [
+      {
+       "id": "A:w001",
+       "kind": "wish",
+       "satisfied": false,
+       "components": [
+        {
+         "distance_m": {
+          "value": 3.75,
+          "excess": 1.25,
+          "unit": "m",
+          "band": {
+           "lo": null,
+           "hi": 2.5,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "binding": {},
+       "weight": 1.0
+      }
+     ],
+     "met_wishes": [
+      "A:w002"
+     ],
+     "op_targets": [],
+     "hard_limits": [],
+     "accept_conds": [],
+     "bindings": {}
+    },
+    "B": {
+     "dissatisfaction_D": 3.379973,
+     "wishes_satisfied": 1,
+     "wishes_active": 2,
+     "unmet_wishes": [
+      {
+       "id": "B:w001",
+       "kind": "wish",
+       "satisfied": false,
+       "components": [
+        {
+         "distance_m": {
+          "value": 3.75,
+          "excess": 1.25,
+          "unit": "m",
+          "band": {
+           "lo": 5.0,
+           "hi": null,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "binding": {},
+       "weight": 1.0
+      }
+     ],
+     "met_wishes": [
+      "B:w002"
+     ],
+     "op_targets": [],
+     "hard_limits": [],
+     "accept_conds": [],
+     "bindings": {}
+    }
+   },
+   "moved_from_base": {
+    "S1": {
+     "dist_m": 1.275,
+     "dyaw_deg": 0.0
+    },
+    "bench#1": {
+     "dist_m": 0.0,
+     "dyaw_deg": 0.0
+    },
+    "bench#2": {
+     "dist_m": 0.0,
+     "dyaw_deg": 0.0
+    }
+   }
+  },
+  {
+   "proposal_id": "P002",
+   "round": 2,
+   "based_on": "P001",
+   "gen_version": "compromise-v1",
+   "params": {
+    "starts": 32,
+    "iters": 500,
+    "lr_pos": 0.08,
+    "lr_yaw": 4.0,
+    "lr_final_frac": 0.03,
+    "seed": 0,
+    "fd_eps_pos": 0.001,
+    "fd_eps_yaw": 0.03,
+    "importance_weight": {
+     "high": 2.0,
+     "normal": 1.0,
+     "low": 0.5,
+     "unknown": 1.0
+    },
+    "op_target_weight": 50.0,
+    "aggregation": {
+     "mean_weight": 1.0,
+     "max_weight": 1.0,
+     "softmax_tau": 0.05
+    },
+    "hard_weight": 200.0,
+    "accept_weight": 5.0,
+    "geom_scale_m": 0.02,
+    "clearance_m": 0.01,
+    "move": {
+     "lambda_pos_per_m2": 0.02,
+     "lambda_yaw_per_90deg2": 0.02,
+     "reference": "previous proposal (none in round 1)"
+    },
+    "sat_tol": {
+     "m": 0.001,
+     "deg": 0.05,
+     "frac": 0.001
+    },
+    "solve_margin": {
+     "m": 0.05,
+     "deg": 1.0,
+     "frac": 0.02,
+     "note": "bands are shrunk by this margin only while solving (penalty methods stop slightly outside a band edge); satisfaction is always judged on the original bands"
+    },
+    "slot_option_cap": 720,
+    "unconstrained_objects": "kept at the base layout (initial layout in round 1)"
+   },
+   "params_hash": "18db7ba85227",
+   "reasons": {
+    "aggregation": "Bakker et al. 2022 (NeurIPS) select among candidates by a welfare function of per-person predicted agreement (utilitarian..Rawlsian); they report no reliable difference between welfare functions. Here: mean + smooth max of per-person dissatisfaction so that one person is not sacrificed entirely; not claimed optimal.",
+    "per_person_mean": "each person's dissatisfaction is a weighted mean over their own wishes, so stating more or redundant relations does not increase that person's influence",
+    "importance_unknown": "unknown importance uses a system default weight 1.0 recorded here; it is not written into the person's record",
+    "move": "squared L2 from the previous proposal, small weight: tie-breaking toward small changes between rounds so that people can see what changed; separate from fit to ideals; not applied in round 1",
+    "hard": "explicit 'never' statements are constraints; if they cannot be met together, no proposal is issued and the conflicting conditions are returned for confirmation",
+    "norm": "NORM (0.5 m, 15 deg, 0.25) only puts metres and degrees on one scale; it is not anyone's tolerance",
+    "op_target": "a relative correction is the person's explicit instruction for the next proposal: a separate strong term (not averaged into the person's wishes, which would dilute it), applied within physical and hard-limit constraints; others' resulting dissatisfaction is shown so that they can respond in the next round"
+   },
+   "versions": {
+    "store_version": 7,
+    "wishes": {
+     "A:w001": 1,
+     "A:w002": 1,
+     "B:w001": 1,
+     "B:w002": 1
+    },
+    "hard_limits": {},
+    "accept_conds": {},
+    "op_targets": [
+     "A:t001"
+    ]
+   },
+   "op_targets_used": [
+    "A:t001"
+   ],
+   "variables": [
+    "S1",
+    "bench#1",
+    "bench#2"
+   ],
+   "fixed": [],
+   "move_reference": "P001",
+   "solver": {
+    "starts": 32,
+    "iters": 500,
+    "best_start": 0,
+    "n_geometry_ok": 30,
+    "n_geometry_and_hard_ok": 30,
+    "terms": {
+     "F": 8.539602,
+     "T": 0.069614,
+     "H": 0.0,
+     "A": 0.0,
+     "G": 0.0,
+     "M": 0.001715
+    },
+    "tie_rule": "sort by (geometry violations, hard-limit violations, total objective rounded 1e-6, max D, start index)"
+   },
+   "status": "proposed",
+   "layout": [
+    {
+     "id": "S1",
+     "type": "stall",
+     "x": 8.9329,
+     "z": 6.8519,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 4.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 16.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    }
+   ],
+   "geometry_violations": [],
+   "per_person": {
+    "A": {
+     "dissatisfaction_D": 2.075239,
+     "wishes_satisfied": 1,
+     "wishes_active": 2,
+     "unmet_wishes": [
+      {
+       "id": "A:w001",
+       "kind": "wish",
+       "satisfied": false,
+       "components": [
+        {
+         "distance_m": {
+          "value": 3.4686,
+          "excess": 0.9686,
+          "unit": "m",
+          "band": {
+           "lo": null,
+           "hi": 2.5,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "binding": {},
+       "weight": 1.0
+      }
+     ],
+     "met_wishes": [
+      "A:w002"
+     ],
+     "op_targets": [
+      {
+       "id": "A:t001",
+       "kind": "op_target",
+       "satisfied": true,
+       "components": [
+        {
+         "distance_m": {
+          "value": 3.4686,
+          "excess": 0.0,
+          "unit": "m",
+          "band": {
+           "lo": 2.75,
+           "hi": 3.5,
+           "unit": "m",
+           "source": "system_step_rule"
+          }
+         }
+        }
+       ],
+       "binding": {},
+       "weight": 1.0
+      }
+     ],
+     "hard_limits": [],
+     "accept_conds": [],
+     "bindings": {}
+    },
+    "B": {
+     "dissatisfaction_D": 5.001424,
+     "wishes_satisfied": 1,
+     "wishes_active": 2,
+     "unmet_wishes": [
+      {
+       "id": "B:w001",
+       "kind": "wish",
+       "satisfied": false,
+       "components": [
+        {
+         "distance_m": {
+          "value": 3.4686,
+          "excess": 1.5314,
+          "unit": "m",
+          "band": {
+           "lo": 5.0,
+           "hi": null,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ],
+       "binding": {},
+       "weight": 1.0
+      }
+     ],
+     "met_wishes": [
+      "B:w002"
+     ],
+     "op_targets": [],
+     "hard_limits": [],
+     "accept_conds": [],
+     "bindings": {}
+    }
+   },
+   "moved_from_base": {
+    "S1": {
+     "dist_m": 0.293,
+     "dyaw_deg": 0.0
+    },
+    "bench#1": {
+     "dist_m": 0.0,
+     "dyaw_deg": 0.0
+    },
+    "bench#2": {
+     "dist_m": 0.0,
+     "dyaw_deg": 0.0
+    }
+   }
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "event": {
+    "kind": "system_ops",
+    "ops": [
+     {
+      "op": "add_candidates",
+      "actor": "system",
+      "owner": "A",
+      "candidates": [
+       {
+        "candidate_id": "A:c001",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r001",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "distance",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 2.25,
+           "hi": 2.75,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "約2.5m"
+          }
+         }
+        },
+        "short_text": "露店S1は樹木T1から見て北、中心間で約2.5mの位置にある。",
+        "observation": {
+         "distance_m": {
+          "value": 2.4,
+          "metric_interval": {
+           "center": 2.4,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c002",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r002",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "bearing_deg": {
+           "center": 0.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "北"
+          }
+         }
+        },
+        "short_text": "露店S1は樹木T1から見て北、中心間で約2.5mの位置にある。",
+        "observation": {
+         "bearing_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 2.3859
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c003",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r003",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "distance",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#1",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 3.75,
+           "hi": 4.25,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "約4.0m"
+          }
+         }
+        },
+        "short_text": "ベンチ#1は樹木T1から見て南東、中心間で約4.0mの位置にある。",
+        "observation": {
+         "distance_m": {
+          "value": 4.2426,
+          "metric_interval": {
+           "center": 4.2426,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c004",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r004",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#1",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "bearing_deg": {
+           "center": 135.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "南東"
+          }
+         }
+        },
+        "short_text": "ベンチ#1は樹木T1から見て南東、中心間で約4.0mの位置にある。",
+        "observation": {
+         "bearing_deg": {
+          "value": 135.0,
+          "metric_interval": {
+           "center": 135.0,
+           "halfwidth": 1.3502
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c005",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r005",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "distance",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#2",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T2"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 3.25,
+           "hi": 3.75,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "約3.5m"
+          }
+         }
+        },
+        "short_text": "ベンチ#2は樹木T2から見て南西、中心間で約3.5mの位置にある。",
+        "observation": {
+         "distance_m": {
+          "value": 3.6056,
+          "metric_interval": {
+           "center": 3.6056,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c006",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r006",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#2",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T2"
+          }
+         },
+         "bands": {
+          "bearing_deg": {
+           "center": 225.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "南西"
+          }
+         }
+        },
+        "short_text": "ベンチ#2は樹木T2から見て南西、中心間で約3.5mの位置にある。",
+        "observation": {
+         "bearing_deg": {
+          "value": 213.6901,
+          "metric_interval": {
+           "center": 213.6901,
+           "halfwidth": 1.5887
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c007",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r007",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "distance",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#2",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "slot",
+           "id": "A:img:bench#1",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 2.75,
+           "hi": 3.25,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "約3.0m"
+          }
+         }
+        },
+        "short_text": "ベンチ#2はベンチ#1から見て東、中心間で約3.0mの位置にある。",
+        "observation": {
+         "distance_m": {
+          "value": 3.0,
+          "metric_interval": {
+           "center": 3.0,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c008",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r008",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#2",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "slot",
+           "id": "A:img:bench#1",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "bearing_deg": {
+           "center": 90.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "東"
+          }
+         }
+        },
+        "short_text": "ベンチ#2はベンチ#1から見て東、中心間で約3.0mの位置にある。",
+        "observation": {
+         "bearing_deg": {
+          "value": 90.0,
+          "metric_interval": {
+           "center": 90.0,
+           "halfwidth": 1.9092
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c009",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r009",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 180.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "南"
+          }
+         }
+        },
+        "short_text": "露店S1は南を向く。",
+        "observation": {
+         "yaw_deg": {
+          "value": 180.0,
+          "metric_interval": {
+           "center": 180.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c010",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r010",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#1",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 0.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "北"
+          }
+         }
+        },
+        "short_text": "ベンチ#1は北を向く。",
+        "observation": {
+         "yaw_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c011",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r011",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#2",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 0.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "北"
+          }
+         }
+        },
+        "short_text": "ベンチ#2は北を向く。",
+        "observation": {
+         "yaw_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c012",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r012",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction_local",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction_local",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#2",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "slot",
+           "id": "A:img:bench#1",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "local_deg": {
+           "center": 90.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "右"
+          }
+         }
+        },
+        "short_text": "ベンチ#2はベンチ#1の右にある。",
+        "observation": {
+         "local_deg": {
+          "value": 90.0,
+          "metric_interval": {
+           "center": 90.0,
+           "halfwidth": 4.9092
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c013",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r013",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction_local",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction_local",
+          "subject": {
+           "kind": "slot",
+           "id": "A:img:bench#1",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "slot",
+           "id": "A:img:bench#2",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "local_deg": {
+           "center": 270.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "左"
+          }
+         }
+        },
+        "short_text": "ベンチ#1はベンチ#2の左にある。",
+        "observation": {
+         "local_deg": {
+          "value": 270.0,
+          "metric_interval": {
+           "center": 270.0,
+           "halfwidth": 4.9092
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c014",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r014",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "faces",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "faces",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "offset_deg": {
+           "center": 0.0,
+           "halfwidth": 15.0,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "15°以内"
+          }
+         }
+        },
+        "short_text": "露店S1の前面は樹木T1の方を向く（ずれ15°以内）。",
+        "observation": {
+         "offset_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 5.3859
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c015",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r015",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "aligned",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "aligned",
+          "members": [
+           {
+            "kind": "slot",
+            "id": "A:img:bench#1",
+            "type": "bench"
+           },
+           {
+            "kind": "slot",
+            "id": "A:img:bench#2",
+            "type": "bench"
+           }
+          ],
+          "axis": "line_z"
+         },
+         "bands": {
+          "spread_m": {
+           "lo": null,
+           "hi": 0.25,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "0.25m以内"
+          }
+         }
+        },
+        "short_text": "ベンチ#1・ベンチ#2は東西方向にほぼ一列に並ぶ（南北のずれ0.25m以内）。",
+        "observation": {
+         "spread_m": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "A:c016",
+        "owner": "A",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_A.png",
+         "rid": "r016",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "same_orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "same_orientation",
+          "members": [
+           {
+            "kind": "slot",
+            "id": "A:img:bench#1",
+            "type": "bench"
+           },
+           {
+            "kind": "slot",
+            "id": "A:img:bench#2",
+            "type": "bench"
+           }
+          ]
+         },
+         "bands": {
+          "diff_deg": {
+           "center": 0.0,
+           "halfwidth": 10.0,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "10°以内"
+          }
+         }
+        },
+        "short_text": "ベンチ#1とベンチ#2は同じ向き（差10°以内）。",
+        "observation": {
+         "diff_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "event_id": "e001"
+   },
+   "results": [
+    {
+     "created": [
+      "A:c001",
+      "A:c002",
+      "A:c003",
+      "A:c004",
+      "A:c005",
+      "A:c006",
+      "A:c007",
+      "A:c008",
+      "A:c009",
+      "A:c010",
+      "A:c011",
+      "A:c012",
+      "A:c013",
+      "A:c014",
+      "A:c015",
+      "A:c016"
+     ],
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 1
+  },
+  {
+   "seq": 2,
+   "event": {
+    "kind": "system_ops",
+    "ops": [
+     {
+      "op": "add_candidates",
+      "actor": "system",
+      "owner": "B",
+      "candidates": [
+       {
+        "candidate_id": "B:c001",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r001",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "distance",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T2"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 3.25,
+           "hi": 3.75,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "約3.5m"
+          }
+         }
+        },
+        "short_text": "露店S1は樹木T2から見て北西、中心間で約3.5mの位置にある。",
+        "observation": {
+         "distance_m": {
+          "value": 3.6056,
+          "metric_interval": {
+           "center": 3.6056,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c002",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r002",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T2"
+          }
+         },
+         "bands": {
+          "bearing_deg": {
+           "center": 315.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "北西"
+          }
+         }
+        },
+        "short_text": "露店S1は樹木T2から見て北西、中心間で約3.5mの位置にある。",
+        "observation": {
+         "bearing_deg": {
+          "value": 326.3099,
+          "metric_interval": {
+           "center": 326.3099,
+           "halfwidth": 1.5887
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c003",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r003",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "distance",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "slot",
+           "id": "B:img:bench#1",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 3.75,
+           "hi": 4.25,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "約4.0m"
+          }
+         }
+        },
+        "short_text": "ベンチ#1は樹木T1から見て南西、中心間で約4.0mの位置にある。",
+        "observation": {
+         "distance_m": {
+          "value": 3.9051,
+          "metric_interval": {
+           "center": 3.9051,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c004",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r004",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction",
+          "subject": {
+           "kind": "slot",
+           "id": "B:img:bench#1",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "bearing_deg": {
+           "center": 225.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "南西"
+          }
+         }
+        },
+        "short_text": "ベンチ#1は樹木T1から見て南西、中心間で約4.0mの位置にある。",
+        "observation": {
+         "bearing_deg": {
+          "value": 230.1944,
+          "metric_interval": {
+           "center": 230.1944,
+           "halfwidth": 1.4669
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c005",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r005",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "distance",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "slot",
+           "id": "B:img:bench#2",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T2"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 3.75,
+           "hi": 4.25,
+           "unit": "m",
+           "source": "short_text_granularity",
+           "label": "約4.0m"
+          }
+         }
+        },
+        "short_text": "ベンチ#2は樹木T2から見て南東、中心間で約4.0mの位置にある。",
+        "observation": {
+         "distance_m": {
+          "value": 4.2426,
+          "metric_interval": {
+           "center": 4.2426,
+           "halfwidth": 0.1
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c006",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r006",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "direction",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "direction",
+          "subject": {
+           "kind": "slot",
+           "id": "B:img:bench#2",
+           "type": "bench"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T2"
+          }
+         },
+         "bands": {
+          "bearing_deg": {
+           "center": 135.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "南東"
+          }
+         }
+        },
+        "short_text": "ベンチ#2は樹木T2から見て南東、中心間で約4.0mの位置にある。",
+        "observation": {
+         "bearing_deg": {
+          "value": 135.0,
+          "metric_interval": {
+           "center": 135.0,
+           "halfwidth": 1.3502
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c007",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r007",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 180.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "南"
+          }
+         }
+        },
+        "short_text": "露店S1は南を向く。",
+        "observation": {
+         "yaw_deg": {
+          "value": 180.0,
+          "metric_interval": {
+           "center": 180.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c008",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r008",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "slot",
+           "id": "B:img:bench#1",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 0.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "北"
+          }
+         }
+        },
+        "short_text": "ベンチ#1は北を向く。",
+        "observation": {
+         "yaw_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c009",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r009",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "slot",
+           "id": "B:img:bench#2",
+           "type": "bench"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 0.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "北"
+          }
+         }
+        },
+        "short_text": "ベンチ#2は北を向く。",
+        "observation": {
+         "yaw_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       },
+       {
+        "candidate_id": "B:c010",
+        "owner": "B",
+        "status": "observed_unconfirmed",
+        "source": {
+         "kind": "ideal_image_observation",
+         "ideal_image_id": "ideal_B.png",
+         "rid": "r010",
+         "rel_version": "spatial-rel-v1",
+         "relation_type_v1": "same_orientation",
+         "observation_status": "observed"
+        },
+        "component": {
+         "rel": {
+          "type": "same_orientation",
+          "members": [
+           {
+            "kind": "slot",
+            "id": "B:img:bench#1",
+            "type": "bench"
+           },
+           {
+            "kind": "slot",
+            "id": "B:img:bench#2",
+            "type": "bench"
+           }
+          ]
+         },
+         "bands": {
+          "diff_deg": {
+           "center": 0.0,
+           "halfwidth": 10.0,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "short_text_granularity",
+           "label": "10°以内"
+          }
+         }
+        },
+        "short_text": "ベンチ#1とベンチ#2は同じ向き（差10°以内）。",
+        "observation": {
+         "diff_deg": {
+          "value": 0.0,
+          "metric_interval": {
+           "center": 0.0,
+           "halfwidth": 3.0
+          },
+          "note": "measurement/representation tolerance, not the person's acceptance range"
+         }
+        }
+       }
+      ]
+     }
+    ],
+    "event_id": "e002"
+   },
+   "results": [
+    {
+     "created": [
+      "B:c001",
+      "B:c002",
+      "B:c003",
+      "B:c004",
+      "B:c005",
+      "B:c006",
+      "B:c007",
+      "B:c008",
+      "B:c009",
+      "B:c010"
+     ],
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 2
+  },
+  {
+   "seq": 3,
+   "event": {
+    "kind": "ops",
+    "speaker": "A",
+    "ops": [
+     {
+      "op": "add_wish",
+      "actor": "A",
+      "payload": {
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": null,
+           "hi": 2.5,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ]
+      },
+      "utterance_id": "uA1"
+     }
+    ],
+    "utterance_id": "uA1",
+    "text": "露店は木1から2.5m以内がいい",
+    "event_id": "e003"
+   },
+   "results": [
+    {
+     "created": [
+      "A:w001"
+     ],
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 3
+  },
+  {
+   "seq": 4,
+   "event": {
+    "kind": "ops",
+    "speaker": "A",
+    "ops": [
+     {
+      "op": "add_wish",
+      "actor": "A",
+      "payload": {
+       "components": [
+        {
+         "rel": {
+          "type": "aligned",
+          "members": [
+           {
+            "kind": "object",
+            "id": "bench#1"
+           },
+           {
+            "kind": "object",
+            "id": "bench#2"
+           }
+          ],
+          "axis": "line_z"
+         },
+         "bands": {
+          "spread_m": {
+           "lo": null,
+           "hi": 0.25,
+           "unit": "m",
+           "source": "system_criterion"
+          }
+         }
+        }
+       ]
+      },
+      "utterance_id": "uA2"
+     }
+    ],
+    "utterance_id": "uA2",
+    "text": "ベンチを東西に一列に並べたい",
+    "event_id": "e004"
+   },
+   "results": [
+    {
+     "created": [
+      "A:w002"
+     ],
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 4
+  },
+  {
+   "seq": 5,
+   "event": {
+    "kind": "ops",
+    "speaker": "B",
+    "ops": [
+     {
+      "op": "add_wish",
+      "actor": "B",
+      "payload": {
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 5.0,
+           "hi": null,
+           "unit": "m",
+           "source": "stated"
+          }
+         }
+        }
+       ]
+      },
+      "utterance_id": "uB1"
+     }
+    ],
+    "utterance_id": "uB1",
+    "text": "露店を木1から5m以上離したい",
+    "event_id": "e005"
+   },
+   "results": [
+    {
+     "created": [
+      "B:w001"
+     ],
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 5
+  },
+  {
+   "seq": 6,
+   "event": {
+    "kind": "ops",
+    "speaker": "B",
+    "ops": [
+     {
+      "op": "record_clarification",
+      "actor": "B",
+      "payload": {
+       "reason": "ambiguous_bench"
+      },
+      "utterance_id": "uB2"
+     }
+    ],
+    "utterance_id": "uB2",
+    "text": "ベンチは北向きがいい",
+    "event_id": "e006"
+   },
+   "results": [
+    {
+     "recorded": "clarification",
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 5
+  },
+  {
+   "seq": 7,
+   "event": {
+    "kind": "ops",
+    "speaker": "B",
+    "ops": [
+     {
+      "op": "add_wish",
+      "actor": "B",
+      "payload": {
+       "components": [
+        {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "object",
+           "id": "bench#1"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 0.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "word_sector"
+          }
+         }
+        },
+        {
+         "rel": {
+          "type": "orientation",
+          "subject": {
+           "kind": "object",
+           "id": "bench#2"
+          }
+         },
+         "bands": {
+          "yaw_deg": {
+           "center": 0.0,
+           "halfwidth": 22.5,
+           "period": 360.0,
+           "unit": "deg",
+           "source": "word_sector"
+          }
+         }
+        }
+       ]
+      },
+      "utterance_id": "uB3"
+     }
+    ],
+    "utterance_id": "uB3",
+    "text": "どのベンチも北向きがいい",
+    "event_id": "e007"
+   },
+   "results": [
+    {
+     "created": [
+      "B:w002"
+     ],
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 6
+  },
+  {
+   "seq": 8,
+   "event": {
+    "kind": "ops",
+    "speaker": "B",
+    "ops": [
+     {
+      "op": "record_unsupported",
+      "actor": "B",
+      "payload": {},
+      "utterance_id": "uB4"
+     }
+    ],
+    "utterance_id": "uB4",
+    "text": "ベンチの並びは不規則がよい",
+    "event_id": "e008"
+   },
+   "results": [
+    {
+     "recorded": "unsupported",
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 6
+  },
+  {
+   "seq": 9,
+   "event": {
+    "kind": "propose",
+    "event_id": "e009"
+   },
+   "results": [
+    {
+     "status": "proposed",
+     "proposal_id": "P001",
+     "reason": null
+    }
+   ],
+   "store_version_after": 6
+  },
+  {
+   "seq": 10,
+   "event": {
+    "kind": "ops",
+    "speaker": "A",
+    "ops": [
+     {
+      "op": "add_op_target",
+      "actor": "A",
+      "payload": {
+       "components": [
+        {
+         "rel": {
+          "type": "distance",
+          "subject": {
+           "kind": "object",
+           "id": "S1"
+          },
+          "reference": {
+           "kind": "object",
+           "id": "T1"
+          }
+         },
+         "bands": {
+          "distance_m": {
+           "lo": 2.75,
+           "hi": 3.5,
+           "unit": "m",
+           "source": "system_step_rule"
+          }
+         }
+        }
+       ],
+       "base": {
+        "proposal_id": "P001",
+        "values": {
+         "distance_m": 3.75
+        }
+       }
+      },
+      "utterance_id": "uAr1"
+     },
+     {
+      "op": "reaction",
+      "actor": "A",
+      "payload": {
+       "proposal_id": "P001",
+       "response": "request_change"
+      },
+      "utterance_id": "uAr1"
+     }
+    ],
+    "utterance_id": "uAr1",
+    "text": "露店を木1にもう少し近づけて",
+    "event_id": "e010"
+   },
+   "results": [
+    {
+     "created": [
+      "A:t001"
+     ],
+     "status": "applied"
+    },
+    {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 7
+  },
+  {
+   "seq": 11,
+   "event": {
+    "kind": "ops",
+    "speaker": "B",
+    "ops": [
+     {
+      "op": "reaction",
+      "actor": "B",
+      "payload": {
+       "proposal_id": "P001",
+       "response": "accept"
+      },
+      "utterance_id": "uBr1"
+     }
+    ],
+    "utterance_id": "uBr1",
+    "text": "これでいい",
+    "event_id": "e011"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 7
+  },
+  {
+   "seq": 12,
+   "event": {
+    "kind": "close_round",
+    "event_id": "e012"
+   },
+   "results": [
+    {
+     "round": 1,
+     "proposal_id": "P001",
+     "proposal_status": "proposed",
+     "reactions": {
+      "A": "request_change",
+      "B": "accept"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": false,
+     "session_status": "open"
+    }
+   ],
+   "store_version_after": 7
+  },
+  {
+   "seq": 13,
+   "event": {
+    "kind": "propose",
+    "event_id": "e013"
+   },
+   "results": [
+    {
+     "status": "proposed",
+     "proposal_id": "P002",
+     "reason": null
+    }
+   ],
+   "store_version_after": 7
+  },
+  {
+   "seq": 14,
+   "event": {
+    "kind": "ops",
+    "speaker": "A",
+    "ops": [
+     {
+      "op": "reaction",
+      "actor": "A",
+      "payload": {
+       "proposal_id": "P002",
+       "response": "accept"
+      },
+      "utterance_id": "uAr2"
+     }
+    ],
+    "utterance_id": "uAr2",
+    "text": "これでいい",
+    "event_id": "e014"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 7
+  },
+  {
+   "seq": 15,
+   "event": {
+    "kind": "ops",
+    "speaker": "B",
+    "ops": [
+     {
+      "op": "reaction",
+      "actor": "B",
+      "payload": {
+       "proposal_id": "P002",
+       "response": "accept"
+      },
+      "utterance_id": "uBr2"
+     }
+    ],
+    "utterance_id": "uBr2",
+    "text": "これでいい",
+    "event_id": "e015"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   ],
+   "store_version_after": 7
+  },
+  {
+   "seq": 16,
+   "event": {
+    "kind": "close_round",
+    "event_id": "e016"
+   },
+   "results": [
+    {
+     "round": 2,
+     "proposal_id": "P002",
+     "proposal_status": "proposed",
+     "reactions": {
+      "A": "accept",
+      "B": "accept"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": true,
+     "session_status": "ended"
+    }
+   ],
+   "store_version_after": 7
+  }
+ ],
+ "store": {
+  "pref_version": "person-pref-v1",
+  "store_version": 7,
+  "persons": [
+   "A",
+   "B"
+  ],
+  "candidates": {
+   "A:c001": {
+    "candidate_id": "A:c001",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r001",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "distance",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "distance",
+      "subject": {
+       "kind": "object",
+       "id": "S1"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      }
+     },
+     "bands": {
+      "distance_m": {
+       "lo": 2.25,
+       "hi": 2.75,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "約2.5m"
+      }
+     }
+    },
+    "short_text": "露店S1は樹木T1から見て北、中心間で約2.5mの位置にある。",
+    "observation": {
+     "distance_m": {
+      "value": 2.4,
+      "metric_interval": {
+       "center": 2.4,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c002": {
+    "candidate_id": "A:c002",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r002",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction",
+      "subject": {
+       "kind": "object",
+       "id": "S1"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      }
+     },
+     "bands": {
+      "bearing_deg": {
+       "center": 0.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "北"
+      }
+     }
+    },
+    "short_text": "露店S1は樹木T1から見て北、中心間で約2.5mの位置にある。",
+    "observation": {
+     "bearing_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 2.3859
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c003": {
+    "candidate_id": "A:c003",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r003",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "distance",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "distance",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#1",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      }
+     },
+     "bands": {
+      "distance_m": {
+       "lo": 3.75,
+       "hi": 4.25,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "約4.0m"
+      }
+     }
+    },
+    "short_text": "ベンチ#1は樹木T1から見て南東、中心間で約4.0mの位置にある。",
+    "observation": {
+     "distance_m": {
+      "value": 4.2426,
+      "metric_interval": {
+       "center": 4.2426,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c004": {
+    "candidate_id": "A:c004",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r004",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#1",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      }
+     },
+     "bands": {
+      "bearing_deg": {
+       "center": 135.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "南東"
+      }
+     }
+    },
+    "short_text": "ベンチ#1は樹木T1から見て南東、中心間で約4.0mの位置にある。",
+    "observation": {
+     "bearing_deg": {
+      "value": 135.0,
+      "metric_interval": {
+       "center": 135.0,
+       "halfwidth": 1.3502
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c005": {
+    "candidate_id": "A:c005",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r005",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "distance",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "distance",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#2",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      }
+     },
+     "bands": {
+      "distance_m": {
+       "lo": 3.25,
+       "hi": 3.75,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "約3.5m"
+      }
+     }
+    },
+    "short_text": "ベンチ#2は樹木T2から見て南西、中心間で約3.5mの位置にある。",
+    "observation": {
+     "distance_m": {
+      "value": 3.6056,
+      "metric_interval": {
+       "center": 3.6056,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c006": {
+    "candidate_id": "A:c006",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r006",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#2",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      }
+     },
+     "bands": {
+      "bearing_deg": {
+       "center": 225.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "南西"
+      }
+     }
+    },
+    "short_text": "ベンチ#2は樹木T2から見て南西、中心間で約3.5mの位置にある。",
+    "observation": {
+     "bearing_deg": {
+      "value": 213.6901,
+      "metric_interval": {
+       "center": 213.6901,
+       "halfwidth": 1.5887
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c007": {
+    "candidate_id": "A:c007",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r007",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "distance",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "distance",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#2",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "slot",
+       "id": "A:img:bench#1",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "distance_m": {
+       "lo": 2.75,
+       "hi": 3.25,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "約3.0m"
+      }
+     }
+    },
+    "short_text": "ベンチ#2はベンチ#1から見て東、中心間で約3.0mの位置にある。",
+    "observation": {
+     "distance_m": {
+      "value": 3.0,
+      "metric_interval": {
+       "center": 3.0,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c008": {
+    "candidate_id": "A:c008",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r008",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#2",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "slot",
+       "id": "A:img:bench#1",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "bearing_deg": {
+       "center": 90.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "東"
+      }
+     }
+    },
+    "short_text": "ベンチ#2はベンチ#1から見て東、中心間で約3.0mの位置にある。",
+    "observation": {
+     "bearing_deg": {
+      "value": 90.0,
+      "metric_interval": {
+       "center": 90.0,
+       "halfwidth": 1.9092
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c009": {
+    "candidate_id": "A:c009",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r009",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "orientation",
+      "subject": {
+       "kind": "object",
+       "id": "S1"
+      }
+     },
+     "bands": {
+      "yaw_deg": {
+       "center": 180.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "南"
+      }
+     }
+    },
+    "short_text": "露店S1は南を向く。",
+    "observation": {
+     "yaw_deg": {
+      "value": 180.0,
+      "metric_interval": {
+       "center": 180.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c010": {
+    "candidate_id": "A:c010",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r010",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "orientation",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#1",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "yaw_deg": {
+       "center": 0.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "北"
+      }
+     }
+    },
+    "short_text": "ベンチ#1は北を向く。",
+    "observation": {
+     "yaw_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c011": {
+    "candidate_id": "A:c011",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r011",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "orientation",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#2",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "yaw_deg": {
+       "center": 0.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "北"
+      }
+     }
+    },
+    "short_text": "ベンチ#2は北を向く。",
+    "observation": {
+     "yaw_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c012": {
+    "candidate_id": "A:c012",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r012",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction_local",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction_local",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#2",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "slot",
+       "id": "A:img:bench#1",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "local_deg": {
+       "center": 90.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "右"
+      }
+     }
+    },
+    "short_text": "ベンチ#2はベンチ#1の右にある。",
+    "observation": {
+     "local_deg": {
+      "value": 90.0,
+      "metric_interval": {
+       "center": 90.0,
+       "halfwidth": 4.9092
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c013": {
+    "candidate_id": "A:c013",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r013",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction_local",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction_local",
+      "subject": {
+       "kind": "slot",
+       "id": "A:img:bench#1",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "slot",
+       "id": "A:img:bench#2",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "local_deg": {
+       "center": 270.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "左"
+      }
+     }
+    },
+    "short_text": "ベンチ#1はベンチ#2の左にある。",
+    "observation": {
+     "local_deg": {
+      "value": 270.0,
+      "metric_interval": {
+       "center": 270.0,
+       "halfwidth": 4.9092
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c014": {
+    "candidate_id": "A:c014",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r014",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "faces",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "faces",
+      "subject": {
+       "kind": "object",
+       "id": "S1"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      }
+     },
+     "bands": {
+      "offset_deg": {
+       "center": 0.0,
+       "halfwidth": 15.0,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "15°以内"
+      }
+     }
+    },
+    "short_text": "露店S1の前面は樹木T1の方を向く（ずれ15°以内）。",
+    "observation": {
+     "offset_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 5.3859
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c015": {
+    "candidate_id": "A:c015",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r015",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "aligned",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "aligned",
+      "members": [
+       {
+        "kind": "slot",
+        "id": "A:img:bench#1",
+        "type": "bench"
+       },
+       {
+        "kind": "slot",
+        "id": "A:img:bench#2",
+        "type": "bench"
+       }
+      ],
+      "axis": "line_z"
+     },
+     "bands": {
+      "spread_m": {
+       "lo": null,
+       "hi": 0.25,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "0.25m以内"
+      }
+     }
+    },
+    "short_text": "ベンチ#1・ベンチ#2は東西方向にほぼ一列に並ぶ（南北のずれ0.25m以内）。",
+    "observation": {
+     "spread_m": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "A:c016": {
+    "candidate_id": "A:c016",
+    "owner": "A",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_A.png",
+     "rid": "r016",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "same_orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "same_orientation",
+      "members": [
+       {
+        "kind": "slot",
+        "id": "A:img:bench#1",
+        "type": "bench"
+       },
+       {
+        "kind": "slot",
+        "id": "A:img:bench#2",
+        "type": "bench"
+       }
+      ]
+     },
+     "bands": {
+      "diff_deg": {
+       "center": 0.0,
+       "halfwidth": 10.0,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "10°以内"
+      }
+     }
+    },
+    "short_text": "ベンチ#1とベンチ#2は同じ向き（差10°以内）。",
+    "observation": {
+     "diff_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c001": {
+    "candidate_id": "B:c001",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r001",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "distance",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "distance",
+      "subject": {
+       "kind": "object",
+       "id": "S1"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      }
+     },
+     "bands": {
+      "distance_m": {
+       "lo": 3.25,
+       "hi": 3.75,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "約3.5m"
+      }
+     }
+    },
+    "short_text": "露店S1は樹木T2から見て北西、中心間で約3.5mの位置にある。",
+    "observation": {
+     "distance_m": {
+      "value": 3.6056,
+      "metric_interval": {
+       "center": 3.6056,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c002": {
+    "candidate_id": "B:c002",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r002",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction",
+      "subject": {
+       "kind": "object",
+       "id": "S1"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      }
+     },
+     "bands": {
+      "bearing_deg": {
+       "center": 315.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "北西"
+      }
+     }
+    },
+    "short_text": "露店S1は樹木T2から見て北西、中心間で約3.5mの位置にある。",
+    "observation": {
+     "bearing_deg": {
+      "value": 326.3099,
+      "metric_interval": {
+       "center": 326.3099,
+       "halfwidth": 1.5887
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c003": {
+    "candidate_id": "B:c003",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r003",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "distance",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "distance",
+      "subject": {
+       "kind": "slot",
+       "id": "B:img:bench#1",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      }
+     },
+     "bands": {
+      "distance_m": {
+       "lo": 3.75,
+       "hi": 4.25,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "約4.0m"
+      }
+     }
+    },
+    "short_text": "ベンチ#1は樹木T1から見て南西、中心間で約4.0mの位置にある。",
+    "observation": {
+     "distance_m": {
+      "value": 3.9051,
+      "metric_interval": {
+       "center": 3.9051,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c004": {
+    "candidate_id": "B:c004",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r004",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction",
+      "subject": {
+       "kind": "slot",
+       "id": "B:img:bench#1",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T1"
+      }
+     },
+     "bands": {
+      "bearing_deg": {
+       "center": 225.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "南西"
+      }
+     }
+    },
+    "short_text": "ベンチ#1は樹木T1から見て南西、中心間で約4.0mの位置にある。",
+    "observation": {
+     "bearing_deg": {
+      "value": 230.1944,
+      "metric_interval": {
+       "center": 230.1944,
+       "halfwidth": 1.4669
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c005": {
+    "candidate_id": "B:c005",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r005",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "distance",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "distance",
+      "subject": {
+       "kind": "slot",
+       "id": "B:img:bench#2",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      }
+     },
+     "bands": {
+      "distance_m": {
+       "lo": 3.75,
+       "hi": 4.25,
+       "unit": "m",
+       "source": "short_text_granularity",
+       "label": "約4.0m"
+      }
+     }
+    },
+    "short_text": "ベンチ#2は樹木T2から見て南東、中心間で約4.0mの位置にある。",
+    "observation": {
+     "distance_m": {
+      "value": 4.2426,
+      "metric_interval": {
+       "center": 4.2426,
+       "halfwidth": 0.1
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c006": {
+    "candidate_id": "B:c006",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r006",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "direction",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "direction",
+      "subject": {
+       "kind": "slot",
+       "id": "B:img:bench#2",
+       "type": "bench"
+      },
+      "reference": {
+       "kind": "object",
+       "id": "T2"
+      }
+     },
+     "bands": {
+      "bearing_deg": {
+       "center": 135.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "南東"
+      }
+     }
+    },
+    "short_text": "ベンチ#2は樹木T2から見て南東、中心間で約4.0mの位置にある。",
+    "observation": {
+     "bearing_deg": {
+      "value": 135.0,
+      "metric_interval": {
+       "center": 135.0,
+       "halfwidth": 1.3502
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c007": {
+    "candidate_id": "B:c007",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r007",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "orientation",
+      "subject": {
+       "kind": "object",
+       "id": "S1"
+      }
+     },
+     "bands": {
+      "yaw_deg": {
+       "center": 180.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "南"
+      }
+     }
+    },
+    "short_text": "露店S1は南を向く。",
+    "observation": {
+     "yaw_deg": {
+      "value": 180.0,
+      "metric_interval": {
+       "center": 180.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c008": {
+    "candidate_id": "B:c008",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r008",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "orientation",
+      "subject": {
+       "kind": "slot",
+       "id": "B:img:bench#1",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "yaw_deg": {
+       "center": 0.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "北"
+      }
+     }
+    },
+    "short_text": "ベンチ#1は北を向く。",
+    "observation": {
+     "yaw_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c009": {
+    "candidate_id": "B:c009",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r009",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "orientation",
+      "subject": {
+       "kind": "slot",
+       "id": "B:img:bench#2",
+       "type": "bench"
+      }
+     },
+     "bands": {
+      "yaw_deg": {
+       "center": 0.0,
+       "halfwidth": 22.5,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "北"
+      }
+     }
+    },
+    "short_text": "ベンチ#2は北を向く。",
+    "observation": {
+     "yaw_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   },
+   "B:c010": {
+    "candidate_id": "B:c010",
+    "owner": "B",
+    "status": "observed_unconfirmed",
+    "source": {
+     "kind": "ideal_image_observation",
+     "ideal_image_id": "ideal_B.png",
+     "rid": "r010",
+     "rel_version": "spatial-rel-v1",
+     "relation_type_v1": "same_orientation",
+     "observation_status": "observed"
+    },
+    "component": {
+     "rel": {
+      "type": "same_orientation",
+      "members": [
+       {
+        "kind": "slot",
+        "id": "B:img:bench#1",
+        "type": "bench"
+       },
+       {
+        "kind": "slot",
+        "id": "B:img:bench#2",
+        "type": "bench"
+       }
+      ]
+     },
+     "bands": {
+      "diff_deg": {
+       "center": 0.0,
+       "halfwidth": 10.0,
+       "period": 360.0,
+       "unit": "deg",
+       "source": "short_text_granularity",
+       "label": "10°以内"
+      }
+     }
+    },
+    "short_text": "ベンチ#1とベンチ#2は同じ向き（差10°以内）。",
+    "observation": {
+     "diff_deg": {
+      "value": 0.0,
+      "metric_interval": {
+       "center": 0.0,
+       "halfwidth": 3.0
+      },
+      "note": "measurement/representation tolerance, not the person's acceptance range"
+     }
+    }
+   }
+  },
+  "wishes": {
+   "A:w001": {
+    "wish_id": "A:w001",
+    "owner": "A",
+    "version": 1,
+    "status": "active",
+    "components": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "S1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": null,
+        "hi": 2.5,
+        "unit": "m",
+        "source": "stated"
+       }
+      }
+     }
+    ],
+    "scope": {
+     "status": "unknown"
+    },
+    "durability": "task",
+    "origin": {
+     "event_id": "e003",
+     "utterance_id": "uA1",
+     "parse_rule": null,
+     "kind": "utterance",
+     "text": null
+    },
+    "fields": {
+     "band": [
+      "stated"
+     ],
+     "importance": "unknown",
+     "tolerance": "unknown",
+     "concession": "unknown",
+     "scope": "unknown"
+    },
+    "history": [
+     {
+      "event_id": "e003",
+      "utterance_id": "uA1",
+      "parse_rule": null,
+      "version": 1,
+      "action": "create",
+      "by": "A"
+     }
+    ]
+   },
+   "A:w002": {
+    "wish_id": "A:w002",
+    "owner": "A",
+    "version": 1,
+    "status": "active",
+    "components": [
+     {
+      "rel": {
+       "type": "aligned",
+       "members": [
+        {
+         "kind": "object",
+         "id": "bench#1"
+        },
+        {
+         "kind": "object",
+         "id": "bench#2"
+        }
+       ],
+       "axis": "line_z"
+      },
+      "bands": {
+       "spread_m": {
+        "lo": null,
+        "hi": 0.25,
+        "unit": "m",
+        "source": "system_criterion"
+       }
+      }
+     }
+    ],
+    "scope": {
+     "status": "unknown"
+    },
+    "durability": "task",
+    "origin": {
+     "event_id": "e004",
+     "utterance_id": "uA2",
+     "parse_rule": null,
+     "kind": "utterance",
+     "text": null
+    },
+    "fields": {
+     "band": [
+      "system_criterion"
+     ],
+     "importance": "unknown",
+     "tolerance": "unknown",
+     "concession": "unknown",
+     "scope": "unknown"
+    },
+    "history": [
+     {
+      "event_id": "e004",
+      "utterance_id": "uA2",
+      "parse_rule": null,
+      "version": 1,
+      "action": "create",
+      "by": "A"
+     }
+    ]
+   },
+   "B:w001": {
+    "wish_id": "B:w001",
+    "owner": "B",
+    "version": 1,
+    "status": "active",
+    "components": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "S1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": 5.0,
+        "hi": null,
+        "unit": "m",
+        "source": "stated"
+       }
+      }
+     }
+    ],
+    "scope": {
+     "status": "unknown"
+    },
+    "durability": "task",
+    "origin": {
+     "event_id": "e005",
+     "utterance_id": "uB1",
+     "parse_rule": null,
+     "kind": "utterance",
+     "text": null
+    },
+    "fields": {
+     "band": [
+      "stated"
+     ],
+     "importance": "unknown",
+     "tolerance": "unknown",
+     "concession": "unknown",
+     "scope": "unknown"
+    },
+    "history": [
+     {
+      "event_id": "e005",
+      "utterance_id": "uB1",
+      "parse_rule": null,
+      "version": 1,
+      "action": "create",
+      "by": "B"
+     }
+    ]
+   },
+   "B:w002": {
+    "wish_id": "B:w002",
+    "owner": "B",
+    "version": 1,
+    "status": "active",
+    "components": [
+     {
+      "rel": {
+       "type": "orientation",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       }
+      },
+      "bands": {
+       "yaw_deg": {
+        "center": 0.0,
+        "halfwidth": 22.5,
+        "period": 360.0,
+        "unit": "deg",
+        "source": "word_sector"
+       }
+      }
+     },
+     {
+      "rel": {
+       "type": "orientation",
+       "subject": {
+        "kind": "object",
+        "id": "bench#2"
+       }
+      },
+      "bands": {
+       "yaw_deg": {
+        "center": 0.0,
+        "halfwidth": 22.5,
+        "period": 360.0,
+        "unit": "deg",
+        "source": "word_sector"
+       }
+      }
+     }
+    ],
+    "scope": {
+     "status": "unknown"
+    },
+    "durability": "task",
+    "origin": {
+     "event_id": "e007",
+     "utterance_id": "uB3",
+     "parse_rule": null,
+     "kind": "utterance",
+     "text": null
+    },
+    "fields": {
+     "band": [
+      "word_sector"
+     ],
+     "importance": "unknown",
+     "tolerance": "unknown",
+     "concession": "unknown",
+     "scope": "unknown"
+    },
+    "history": [
+     {
+      "event_id": "e007",
+      "utterance_id": "uB3",
+      "parse_rule": null,
+      "version": 1,
+      "action": "create",
+      "by": "B"
+     }
+    ]
+   }
+  },
+  "hard_limits": {},
+  "accept_conds": {},
+  "importance": {},
+  "op_targets": {
+   "A:t001": {
+    "target_id": "A:t001",
+    "owner": "A",
+    "status": "used",
+    "components": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "S1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": 2.75,
+        "hi": 3.5,
+        "unit": "m",
+        "source": "system_step_rule"
+       }
+      }
+     }
+    ],
+    "base": {
+     "proposal_id": "P001",
+     "values": {
+      "distance_m": 3.75
+     }
+    },
+    "direction": null,
+    "magnitude": null,
+    "durability": "this_request",
+    "origin": {
+     "event_id": "e010",
+     "utterance_id": "uAr1",
+     "parse_rule": null,
+     "text": null
+    },
+    "note": "relative correction: used for the next proposal only; not stored as a lasting wish or tolerance",
+    "used_by": "P002"
+   }
+  },
+  "unsupported": [
+   {
+    "event_id": "e008",
+    "utterance_id": "uB4",
+    "parse_rule": null,
+    "owner": "B",
+    "text": null,
+    "meaning": null,
+    "needed": null,
+    "state_changed": false
+   }
+  ],
+  "clarifications": [
+   {
+    "event_id": "e006",
+    "utterance_id": "uB2",
+    "parse_rule": null,
+    "owner": "B",
+    "text": null,
+    "reason": "ambiguous_bench",
+    "question": null,
+    "state_changed": false
+   }
+  ],
+  "reactions": [
+   {
+    "event_id": "e010",
+    "utterance_id": "uAr1",
+    "parse_rule": null,
+    "person_id": "A",
+    "proposal_id": "P001",
+    "response": "request_change",
+    "text": null,
+    "store_version": 7,
+    "person_digest": "f0b24174bf2008de",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "e011",
+    "utterance_id": "uBr1",
+    "parse_rule": null,
+    "person_id": "B",
+    "proposal_id": "P001",
+    "response": "accept",
+    "text": null,
+    "store_version": 7,
+    "person_digest": "3ab475b3e3a1d04c",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "e014",
+    "utterance_id": "uAr2",
+    "parse_rule": null,
+    "person_id": "A",
+    "proposal_id": "P002",
+    "response": "accept",
+    "text": null,
+    "store_version": 7,
+    "person_digest": "f0b24174bf2008de",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "e015",
+    "utterance_id": "uBr2",
+    "parse_rule": null,
+    "person_id": "B",
+    "proposal_id": "P002",
+    "response": "accept",
+    "text": null,
+    "store_version": 7,
+    "person_digest": "3ab475b3e3a1d04c",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   }
+  ]
+ },
+ "store_log": [
+  {
+   "seq": 1,
+   "store_version_after": 1,
+   "op": {
+    "op": "add_candidates",
+    "actor": "system",
+    "owner": "A",
+    "candidates": [
+     {
+      "candidate_id": "A:c001",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r001",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "distance",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 2.25,
+         "hi": 2.75,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "約2.5m"
+        }
+       }
+      },
+      "short_text": "露店S1は樹木T1から見て北、中心間で約2.5mの位置にある。",
+      "observation": {
+       "distance_m": {
+        "value": 2.4,
+        "metric_interval": {
+         "center": 2.4,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c002",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r002",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "bearing_deg": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "北"
+        }
+       }
+      },
+      "short_text": "露店S1は樹木T1から見て北、中心間で約2.5mの位置にある。",
+      "observation": {
+       "bearing_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 2.3859
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c003",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r003",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "distance",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#1",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 3.75,
+         "hi": 4.25,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "約4.0m"
+        }
+       }
+      },
+      "short_text": "ベンチ#1は樹木T1から見て南東、中心間で約4.0mの位置にある。",
+      "observation": {
+       "distance_m": {
+        "value": 4.2426,
+        "metric_interval": {
+         "center": 4.2426,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c004",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r004",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#1",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "bearing_deg": {
+         "center": 135.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "南東"
+        }
+       }
+      },
+      "short_text": "ベンチ#1は樹木T1から見て南東、中心間で約4.0mの位置にある。",
+      "observation": {
+       "bearing_deg": {
+        "value": 135.0,
+        "metric_interval": {
+         "center": 135.0,
+         "halfwidth": 1.3502
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c005",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r005",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "distance",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#2",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 3.25,
+         "hi": 3.75,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "約3.5m"
+        }
+       }
+      },
+      "short_text": "ベンチ#2は樹木T2から見て南西、中心間で約3.5mの位置にある。",
+      "observation": {
+       "distance_m": {
+        "value": 3.6056,
+        "metric_interval": {
+         "center": 3.6056,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c006",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r006",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#2",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "bands": {
+        "bearing_deg": {
+         "center": 225.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "南西"
+        }
+       }
+      },
+      "short_text": "ベンチ#2は樹木T2から見て南西、中心間で約3.5mの位置にある。",
+      "observation": {
+       "bearing_deg": {
+        "value": 213.6901,
+        "metric_interval": {
+         "center": 213.6901,
+         "halfwidth": 1.5887
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c007",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r007",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "distance",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#2",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "slot",
+         "id": "A:img:bench#1",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 2.75,
+         "hi": 3.25,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "約3.0m"
+        }
+       }
+      },
+      "short_text": "ベンチ#2はベンチ#1から見て東、中心間で約3.0mの位置にある。",
+      "observation": {
+       "distance_m": {
+        "value": 3.0,
+        "metric_interval": {
+         "center": 3.0,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c008",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r008",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#2",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "slot",
+         "id": "A:img:bench#1",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "bearing_deg": {
+         "center": 90.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "東"
+        }
+       }
+      },
+      "short_text": "ベンチ#2はベンチ#1から見て東、中心間で約3.0mの位置にある。",
+      "observation": {
+       "bearing_deg": {
+        "value": 90.0,
+        "metric_interval": {
+         "center": 90.0,
+         "halfwidth": 1.9092
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c009",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r009",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 180.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "南"
+        }
+       }
+      },
+      "short_text": "露店S1は南を向く。",
+      "observation": {
+       "yaw_deg": {
+        "value": 180.0,
+        "metric_interval": {
+         "center": 180.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c010",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r010",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#1",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "北"
+        }
+       }
+      },
+      "short_text": "ベンチ#1は北を向く。",
+      "observation": {
+       "yaw_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c011",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r011",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#2",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "北"
+        }
+       }
+      },
+      "short_text": "ベンチ#2は北を向く。",
+      "observation": {
+       "yaw_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c012",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r012",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction_local",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction_local",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#2",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "slot",
+         "id": "A:img:bench#1",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "local_deg": {
+         "center": 90.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "右"
+        }
+       }
+      },
+      "short_text": "ベンチ#2はベンチ#1の右にある。",
+      "observation": {
+       "local_deg": {
+        "value": 90.0,
+        "metric_interval": {
+         "center": 90.0,
+         "halfwidth": 4.9092
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c013",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r013",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction_local",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction_local",
+        "subject": {
+         "kind": "slot",
+         "id": "A:img:bench#1",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "slot",
+         "id": "A:img:bench#2",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "local_deg": {
+         "center": 270.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "左"
+        }
+       }
+      },
+      "short_text": "ベンチ#1はベンチ#2の左にある。",
+      "observation": {
+       "local_deg": {
+        "value": 270.0,
+        "metric_interval": {
+         "center": 270.0,
+         "halfwidth": 4.9092
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c014",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r014",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "faces",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "faces",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "offset_deg": {
+         "center": 0.0,
+         "halfwidth": 15.0,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "15°以内"
+        }
+       }
+      },
+      "short_text": "露店S1の前面は樹木T1の方を向く（ずれ15°以内）。",
+      "observation": {
+       "offset_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 5.3859
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c015",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r015",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "aligned",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "aligned",
+        "members": [
+         {
+          "kind": "slot",
+          "id": "A:img:bench#1",
+          "type": "bench"
+         },
+         {
+          "kind": "slot",
+          "id": "A:img:bench#2",
+          "type": "bench"
+         }
+        ],
+        "axis": "line_z"
+       },
+       "bands": {
+        "spread_m": {
+         "lo": null,
+         "hi": 0.25,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "0.25m以内"
+        }
+       }
+      },
+      "short_text": "ベンチ#1・ベンチ#2は東西方向にほぼ一列に並ぶ（南北のずれ0.25m以内）。",
+      "observation": {
+       "spread_m": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "A:c016",
+      "owner": "A",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_A.png",
+       "rid": "r016",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "same_orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "same_orientation",
+        "members": [
+         {
+          "kind": "slot",
+          "id": "A:img:bench#1",
+          "type": "bench"
+         },
+         {
+          "kind": "slot",
+          "id": "A:img:bench#2",
+          "type": "bench"
+         }
+        ]
+       },
+       "bands": {
+        "diff_deg": {
+         "center": 0.0,
+         "halfwidth": 10.0,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "10°以内"
+        }
+       }
+      },
+      "short_text": "ベンチ#1とベンチ#2は同じ向き（差10°以内）。",
+      "observation": {
+       "diff_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     }
+    ],
+    "event_id": "e001"
+   },
+   "result": {
+    "created": [
+     "A:c001",
+     "A:c002",
+     "A:c003",
+     "A:c004",
+     "A:c005",
+     "A:c006",
+     "A:c007",
+     "A:c008",
+     "A:c009",
+     "A:c010",
+     "A:c011",
+     "A:c012",
+     "A:c013",
+     "A:c014",
+     "A:c015",
+     "A:c016"
+    ],
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 2,
+   "store_version_after": 2,
+   "op": {
+    "op": "add_candidates",
+    "actor": "system",
+    "owner": "B",
+    "candidates": [
+     {
+      "candidate_id": "B:c001",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r001",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "distance",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 3.25,
+         "hi": 3.75,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "約3.5m"
+        }
+       }
+      },
+      "short_text": "露店S1は樹木T2から見て北西、中心間で約3.5mの位置にある。",
+      "observation": {
+       "distance_m": {
+        "value": 3.6056,
+        "metric_interval": {
+         "center": 3.6056,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c002",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r002",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "bands": {
+        "bearing_deg": {
+         "center": 315.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "北西"
+        }
+       }
+      },
+      "short_text": "露店S1は樹木T2から見て北西、中心間で約3.5mの位置にある。",
+      "observation": {
+       "bearing_deg": {
+        "value": 326.3099,
+        "metric_interval": {
+         "center": 326.3099,
+         "halfwidth": 1.5887
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c003",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r003",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "distance",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "slot",
+         "id": "B:img:bench#1",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 3.75,
+         "hi": 4.25,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "約4.0m"
+        }
+       }
+      },
+      "short_text": "ベンチ#1は樹木T1から見て南西、中心間で約4.0mの位置にある。",
+      "observation": {
+       "distance_m": {
+        "value": 3.9051,
+        "metric_interval": {
+         "center": 3.9051,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c004",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r004",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction",
+        "subject": {
+         "kind": "slot",
+         "id": "B:img:bench#1",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "bearing_deg": {
+         "center": 225.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "南西"
+        }
+       }
+      },
+      "short_text": "ベンチ#1は樹木T1から見て南西、中心間で約4.0mの位置にある。",
+      "observation": {
+       "bearing_deg": {
+        "value": 230.1944,
+        "metric_interval": {
+         "center": 230.1944,
+         "halfwidth": 1.4669
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c005",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r005",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "distance",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "slot",
+         "id": "B:img:bench#2",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 3.75,
+         "hi": 4.25,
+         "unit": "m",
+         "source": "short_text_granularity",
+         "label": "約4.0m"
+        }
+       }
+      },
+      "short_text": "ベンチ#2は樹木T2から見て南東、中心間で約4.0mの位置にある。",
+      "observation": {
+       "distance_m": {
+        "value": 4.2426,
+        "metric_interval": {
+         "center": 4.2426,
+         "halfwidth": 0.1
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c006",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r006",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "direction",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "direction",
+        "subject": {
+         "kind": "slot",
+         "id": "B:img:bench#2",
+         "type": "bench"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "bands": {
+        "bearing_deg": {
+         "center": 135.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "南東"
+        }
+       }
+      },
+      "short_text": "ベンチ#2は樹木T2から見て南東、中心間で約4.0mの位置にある。",
+      "observation": {
+       "bearing_deg": {
+        "value": 135.0,
+        "metric_interval": {
+         "center": 135.0,
+         "halfwidth": 1.3502
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c007",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r007",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 180.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "南"
+        }
+       }
+      },
+      "short_text": "露店S1は南を向く。",
+      "observation": {
+       "yaw_deg": {
+        "value": 180.0,
+        "metric_interval": {
+         "center": 180.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c008",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r008",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "slot",
+         "id": "B:img:bench#1",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "北"
+        }
+       }
+      },
+      "short_text": "ベンチ#1は北を向く。",
+      "observation": {
+       "yaw_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c009",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r009",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "slot",
+         "id": "B:img:bench#2",
+         "type": "bench"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "北"
+        }
+       }
+      },
+      "short_text": "ベンチ#2は北を向く。",
+      "observation": {
+       "yaw_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     },
+     {
+      "candidate_id": "B:c010",
+      "owner": "B",
+      "status": "observed_unconfirmed",
+      "source": {
+       "kind": "ideal_image_observation",
+       "ideal_image_id": "ideal_B.png",
+       "rid": "r010",
+       "rel_version": "spatial-rel-v1",
+       "relation_type_v1": "same_orientation",
+       "observation_status": "observed"
+      },
+      "component": {
+       "rel": {
+        "type": "same_orientation",
+        "members": [
+         {
+          "kind": "slot",
+          "id": "B:img:bench#1",
+          "type": "bench"
+         },
+         {
+          "kind": "slot",
+          "id": "B:img:bench#2",
+          "type": "bench"
+         }
+        ]
+       },
+       "bands": {
+        "diff_deg": {
+         "center": 0.0,
+         "halfwidth": 10.0,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "short_text_granularity",
+         "label": "10°以内"
+        }
+       }
+      },
+      "short_text": "ベンチ#1とベンチ#2は同じ向き（差10°以内）。",
+      "observation": {
+       "diff_deg": {
+        "value": 0.0,
+        "metric_interval": {
+         "center": 0.0,
+         "halfwidth": 3.0
+        },
+        "note": "measurement/representation tolerance, not the person's acceptance range"
+       }
+      }
+     }
+    ],
+    "event_id": "e002"
+   },
+   "result": {
+    "created": [
+     "B:c001",
+     "B:c002",
+     "B:c003",
+     "B:c004",
+     "B:c005",
+     "B:c006",
+     "B:c007",
+     "B:c008",
+     "B:c009",
+     "B:c010"
+    ],
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 3,
+   "store_version_after": 3,
+   "op": {
+    "op": "add_wish",
+    "actor": "A",
+    "payload": {
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": null,
+         "hi": 2.5,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    },
+    "utterance_id": "uA1",
+    "event_id": "e003"
+   },
+   "result": {
+    "created": [
+     "A:w001"
+    ],
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 4,
+   "store_version_after": 4,
+   "op": {
+    "op": "add_wish",
+    "actor": "A",
+    "payload": {
+     "components": [
+      {
+       "rel": {
+        "type": "aligned",
+        "members": [
+         {
+          "kind": "object",
+          "id": "bench#1"
+         },
+         {
+          "kind": "object",
+          "id": "bench#2"
+         }
+        ],
+        "axis": "line_z"
+       },
+       "bands": {
+        "spread_m": {
+         "lo": null,
+         "hi": 0.25,
+         "unit": "m",
+         "source": "system_criterion"
+        }
+       }
+      }
+     ]
+    },
+    "utterance_id": "uA2",
+    "event_id": "e004"
+   },
+   "result": {
+    "created": [
+     "A:w002"
+    ],
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 5,
+   "store_version_after": 5,
+   "op": {
+    "op": "add_wish",
+    "actor": "B",
+    "payload": {
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 5.0,
+         "hi": null,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    },
+    "utterance_id": "uB1",
+    "event_id": "e005"
+   },
+   "result": {
+    "created": [
+     "B:w001"
+    ],
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 6,
+   "store_version_after": 5,
+   "op": {
+    "op": "record_clarification",
+    "actor": "B",
+    "payload": {
+     "reason": "ambiguous_bench"
+    },
+    "utterance_id": "uB2",
+    "event_id": "e006"
+   },
+   "result": {
+    "recorded": "clarification",
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 7,
+   "store_version_after": 6,
+   "op": {
+    "op": "add_wish",
+    "actor": "B",
+    "payload": {
+     "components": [
+      {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#1"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "word_sector"
+        }
+       }
+      },
+      {
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#2"
+        }
+       },
+       "bands": {
+        "yaw_deg": {
+         "center": 0.0,
+         "halfwidth": 22.5,
+         "period": 360.0,
+         "unit": "deg",
+         "source": "word_sector"
+        }
+       }
+      }
+     ]
+    },
+    "utterance_id": "uB3",
+    "event_id": "e007"
+   },
+   "result": {
+    "created": [
+     "B:w002"
+    ],
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 8,
+   "store_version_after": 6,
+   "op": {
+    "op": "record_unsupported",
+    "actor": "B",
+    "payload": {},
+    "utterance_id": "uB4",
+    "event_id": "e008"
+   },
+   "result": {
+    "recorded": "unsupported",
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 9,
+   "store_version_after": 7,
+   "op": {
+    "op": "add_op_target",
+    "actor": "A",
+    "payload": {
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "S1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 2.75,
+         "hi": 3.5,
+         "unit": "m",
+         "source": "system_step_rule"
+        }
+       }
+      }
+     ],
+     "base": {
+      "proposal_id": "P001",
+      "values": {
+       "distance_m": 3.75
+      }
+     }
+    },
+    "utterance_id": "uAr1",
+    "event_id": "e010"
+   },
+   "result": {
+    "created": [
+     "A:t001"
+    ],
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 10,
+   "store_version_after": 7,
+   "op": {
+    "op": "reaction",
+    "actor": "A",
+    "payload": {
+     "proposal_id": "P001",
+     "response": "request_change"
+    },
+    "utterance_id": "uAr1",
+    "event_id": "e010"
+   },
+   "result": {
+    "recorded": "reaction",
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 11,
+   "store_version_after": 7,
+   "op": {
+    "op": "reaction",
+    "actor": "B",
+    "payload": {
+     "proposal_id": "P001",
+     "response": "accept"
+    },
+    "utterance_id": "uBr1",
+    "event_id": "e011"
+   },
+   "result": {
+    "recorded": "reaction",
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 12,
+   "store_version_after": 7,
+   "op": {
+    "op": "reaction",
+    "actor": "A",
+    "payload": {
+     "proposal_id": "P002",
+     "response": "accept"
+    },
+    "utterance_id": "uAr2",
+    "event_id": "e014"
+   },
+   "result": {
+    "recorded": "reaction",
+    "status": "applied"
+   }
+  },
+  {
+   "seq": 13,
+   "store_version_after": 7,
+   "op": {
+    "op": "reaction",
+    "actor": "B",
+    "payload": {
+     "proposal_id": "P002",
+     "response": "accept"
+    },
+    "utterance_id": "uBr2",
+    "event_id": "e015"
+   },
+   "result": {
+    "recorded": "reaction",
+    "status": "applied"
+   }
+  }
+ ],
+ "scene": {
+  "model_version": "shared-scene-v1",
+  "corr_version": "obj-corr-v1",
+  "anchors": [
+   "T1",
+   "T2"
+  ],
+  "named_movables": [
+   "S1"
+  ],
+  "interchangeable_groups": {
+   "bench": [
+    "bench#1",
+    "bench#2"
+   ]
+  },
+  "display_names": {
+   "T1": "木1",
+   "T2": "木2",
+   "S1": "露店S1",
+   "bench#1": "ベンチ1",
+   "bench#2": "ベンチ2"
+  }
+ },
+ "case": {
+  "case_id": "s2_partial",
+  "kind": "一部競合",
+  "purpose": "露店S1の距離が対立（A 2.5m以内／B 5m以上）。妥協案→A の相対訂正→再提案→両者が受容（希望は変えない）",
+  "anchors": [
+   {
+    "id": "T1",
+    "type": "tree",
+    "x": 6.0,
+    "z": 5.0
+   },
+   {
+    "id": "T2",
+    "type": "tree",
+    "x": 14.0,
+    "z": 5.0
+   }
+  ],
+  "inventory": [
+   {
+    "type": "bench",
+    "count": 2,
+    "interchangeable": true
+   },
+   {
+    "type": "stall",
+    "count": 1,
+    "interchangeable": false,
+    "ids": [
+     "S1"
+    ]
+   }
+  ],
+  "initial": [
+   {
+    "id": "S1",
+    "type": "stall",
+    "x": 10.0,
+    "z": 8.0,
+    "yaw_deg": 180.0
+   },
+   {
+    "id": "bench#1",
+    "type": "bench",
+    "x": 4.0,
+    "z": 1.5,
+    "yaw_deg": 0.0
+   },
+   {
+    "id": "bench#2",
+    "type": "bench",
+    "x": 16.0,
+    "z": 1.5,
+    "yaw_deg": 0.0
+   }
+  ],
+  "max_rounds": 4
+ },
+ "mode": "structured",
+ "digest_log": [
+  {
+   "seq": 1,
+   "kind": "system_ops",
+   "speaker": null,
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 2,
+   "kind": "system_ops",
+   "speaker": null,
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 3,
+   "kind": "ops",
+   "speaker": "A",
+   "changed_persons": [
+    "A"
+   ],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 4,
+   "kind": "ops",
+   "speaker": "A",
+   "changed_persons": [
+    "A"
+   ],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 5,
+   "kind": "ops",
+   "speaker": "B",
+   "changed_persons": [
+    "B"
+   ],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 6,
+   "kind": "ops",
+   "speaker": "B",
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 7,
+   "kind": "ops",
+   "speaker": "B",
+   "changed_persons": [
+    "B"
+   ],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 8,
+   "kind": "ops",
+   "speaker": "B",
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 9,
+   "kind": "propose",
+   "speaker": null,
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 10,
+   "kind": "ops",
+   "speaker": "A",
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 11,
+   "kind": "ops",
+   "speaker": "B",
+   "changed_persons": [],
+   "only_reaction": true,
+   "violation": []
+  },
+  {
+   "seq": 12,
+   "kind": "close_round",
+   "speaker": null,
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 13,
+   "kind": "propose",
+   "speaker": null,
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  },
+  {
+   "seq": 14,
+   "kind": "ops",
+   "speaker": "A",
+   "changed_persons": [],
+   "only_reaction": true,
+   "violation": []
+  },
+  {
+   "seq": 15,
+   "kind": "ops",
+   "speaker": "B",
+   "changed_persons": [],
+   "only_reaction": true,
+   "violation": []
+  },
+  {
+   "seq": 16,
+   "kind": "close_round",
+   "speaker": null,
+   "changed_persons": [],
+   "only_reaction": false,
+   "violation": []
+  }
+ ],
+ "parse_comparison": [],
+ "elapsed_sec": 0.984,
+ "image_sec": {
+  "A": 0.229,
+  "B": 0.227
+ },
+ "evaluation": {
+  "rows": [
+   {
+    "round": 1,
+    "proposal_id": "P001",
+    "proposal_status": "proposed",
+    "person": "A",
+    "reaction": "request_change",
+    "ideal_diff_mean_m": 4.066,
+    "ideal_diff_max_m": 5.025,
+    "ideal_diff_sum_m": 12.198,
+    "ideal_match": {
+     "S1": "S1",
+     "bench#1": "b1",
+     "bench#2": "b2"
+    },
+    "wishes_satisfied": 1,
+    "wishes_active": 2,
+    "unmet_wishes": [
+     "A:w001"
+    ],
+    "dissatisfaction_D": 3.380027,
+    "hard_limits_ok": null,
+    "accept_conds_ok": null,
+    "op_targets_ok": [],
+    "private_tolerance_ok": false
+   },
+   {
+    "round": 1,
+    "proposal_id": "P001",
+    "proposal_status": "proposed",
+    "person": "B",
+    "reaction": "accept",
+    "ideal_diff_mean_m": 1.851,
+    "ideal_diff_max_m": 3.021,
+    "ideal_diff_sum_m": 5.553,
+    "ideal_match": {
+     "S1": "S1",
+     "bench#1": "b1",
+     "bench#2": "b2"
+    },
+    "wishes_satisfied": 1,
+    "wishes_active": 2,
+    "unmet_wishes": [
+     "B:w001"
+    ],
+    "dissatisfaction_D": 3.379973,
+    "hard_limits_ok": null,
+    "accept_conds_ok": null,
+    "op_targets_ok": [],
+    "private_tolerance_ok": true
+   },
+   {
+    "round": 2,
+    "proposal_id": "P002",
+    "proposal_status": "proposed",
+    "person": "A",
+    "reaction": "accept",
+    "ideal_diff_mean_m": 4.013,
+    "ideal_diff_max_m": 5.025,
+    "ideal_diff_sum_m": 12.04,
+    "ideal_match": {
+     "S1": "S1",
+     "bench#1": "b1",
+     "bench#2": "b2"
+    },
+    "wishes_satisfied": 1,
+    "wishes_active": 2,
+    "unmet_wishes": [
+     "A:w001"
+    ],
+    "dissatisfaction_D": 2.075239,
+    "hard_limits_ok": null,
+    "accept_conds_ok": null,
+    "op_targets_ok": [
+     true
+    ],
+    "private_tolerance_ok": true
+   },
+   {
+    "round": 2,
+    "proposal_id": "P002",
+    "proposal_status": "proposed",
+    "person": "B",
+    "reaction": "accept",
+    "ideal_diff_mean_m": 1.936,
+    "ideal_diff_max_m": 3.275,
+    "ideal_diff_sum_m": 5.807,
+    "ideal_match": {
+     "S1": "S1",
+     "bench#1": "b1",
+     "bench#2": "b2"
+    },
+    "wishes_satisfied": 1,
+    "wishes_active": 2,
+    "unmet_wishes": [
+     "B:w001"
+    ],
+    "dissatisfaction_D": 5.001424,
+    "hard_limits_ok": null,
+    "accept_conds_ok": null,
+    "op_targets_ok": [],
+    "private_tolerance_ok": true
+   }
+  ],
+  "end": {
+   "proposal_id": "P002",
+   "end_status": "agreed",
+   "rounds": 2,
+   "max_rounds": 4
+  },
+  "rounds": [
+   {
+    "round": 1,
+    "proposal_id": "P001",
+    "proposal_status": "proposed",
+    "reactions": {
+     "A": "request_change",
+     "B": "accept"
+    },
+    "stale_reactions": [],
+    "all_accept_same_proposal": false
+   },
+   {
+    "round": 2,
+    "proposal_id": "P002",
+    "proposal_status": "proposed",
+    "reactions": {
+     "A": "accept",
+     "B": "accept"
+    },
+    "stale_reactions": [],
+    "all_accept_same_proposal": true
+   }
+  ],
+  "candidate_consistency": {
+   "A": {
+    "n_candidates": 16,
+    "within_band_on_own_ideal": 16,
+    "extraction_issues": [],
+    "max_pos_err_m": 0.0
+   },
+   "B": {
+    "n_candidates": 10,
+    "within_band_on_own_ideal": 10,
+    "extraction_issues": [],
+    "max_pos_err_m": 0.0
+   }
+  },
+  "information_split": {
+   "support_side": [
+    "public/spec.json",
+    "public/shared_initial.json",
+    "public/ideal_<p>.png (image only)",
+    "utterances / UI operations"
+   ],
+   "user_role_and_evaluator_only": [
+    "evaluator_only/person_<p>.json (ideal layout JSON, private tolerance)",
+    "reaction policy (script)"
+   ]
+  },
+  "columns_note": "ideal_diff (fit to each person's ideal; sum is only a proxy), wishes_satisfied (stated/confirmed wishes), reaction (what the user-role said), private_tolerance_ok (evaluator-only condition) are separate columns"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "plan_id": "s2v21-checks-v1",
+ "created_for": "2026-12-07 段階A前の修正（IMP-02〜05・RES-04/06/07/08 の小修正）",
+ "versions": {
+  "BOUNDARY_VERSION": "pub-boundary-v1.1",
+  "CMP_INPUT_VERSION": "cmp-input-v1-draft",
+  "GEN_VERSION": "compromise-v2.1",
+  "LLM_IO_VERSION": "llm-io-v1",
+  "NOTICE_RULE_VERSION": "notice-rule-v1-draft",
+  "OP_SCHEMA_VERSION": "pub-op-schema-v1",
+  "PARSE_WRAP_VERSION": "ja-rules-v1+change-marker-v1",
+  "PERSONA_POLICY_VERSION": "p-accept-policy-v1-draft",
+  "PREF_VERSION": "person-pref-v2.1",
+  "PROMPT_DRAFT_VERSION": "llm-role-prompts-draft-v1",
+  "ROLES_VERSION": "roles-contract-v1.1",
+  "SESSION_VERSION": "consensus-session-v2.1"
+ },
+ "checks": [
+  {
+   "id": "REG",
+   "what": "回帰: tests.test_spatial_step2_pub・test_spatial_step2_pub21・test_spatial_step2・test_spatial_step1（python-backend/test.py は使わない）",
+   "pass": "全テスト OK（v2.0 の LLM 接続口2件は新契約に合わせて更新済み、更新理由を記録）"
+  },
+  {
+   "id": "RUN",
+   "what": "v2.0 と同じ開発例5×{規則, 構造化診断}の閉ループを v2.1 で再実行し、終了状態・案の状態・分類の列を v2.0 の保存結果と照合",
+   "pass": "記述（意図した変更以外の差が無いこと。差があれば理由を記録）"
+  },
+  {
+   "id": "A21",
+   "what": "私的情報の交換（10組）。v2.0 の A に加え、保存→ディスク→読込→復元を実際に行い、全比較物（I・G 入力、出力、各イベント後の状態、公開履歴、受付監査、P に見えた公開の状況、案、基準配置・設定、内部探索候補の要約ハッシュ、ディスクの保存記録）を組ごとに保存",
+   "pass": "全組で比較物が一致、E の評価に差、私的入力に差、ディスク往復が一致"
+  },
+  {
+   "id": "B",
+   "what": "識別値（v2.0 の B を v2.1 で再実行）",
+   "pass": "支援側 0・P／E 側に出現"
+  },
+  {
+   "id": "B2",
+   "what": "生の辞書",
+   "pass": "not_public_event、識別値 0"
+  },
+  {
+   "id": "C",
+   "what": "公開の正の対照（v2.0 の C を再実行）",
+   "pass": "v2.0 と同じ条件"
+  },
+  {
+   "id": "D",
+   "what": "D1〜D9 は v2.0 の項目を再実行。D10 は v2.1 版（新しい出力契約・送信形・試行予算）に置き換え",
+   "pass": "各項目の期待どおり"
+  },
+  {
+   "id": "SA-FAKE",
+   "what": "実 LLM 用ランナー（stagea-fake）を偽の送信口で通す: A1 の36件、A2 の4対話、故障の注入（通信・JSON・スキーマ・不正／混在の I 操作・必須参照の欠落・範囲外の変更番号・状態適用の失敗・P の act 上限超過・usage 無し）、上限での停止・未実行の記録・再開（上限を増やせない）、通信失敗で終わった対話の1回の再実行、LLM 経路での私的情報の交換・識別値・公開の正の対照、P の私的根拠2形式の入力長",
+   "pass": "各場面の期待どおり（results.json に場面ごとの判定と分母）。偽の応答は規則・台本で、LLM の性能・利用者役の忠実度ではない"
+  }
+ ],
+ "stage_a_targets": "doc/research/spatial_consensus/step2_v2/v2_1/protocol/stage_a_targets_v1.json",
+ "not_covered": [
+  "実 LLM の応答・実トークン・実送信（API 未承認）",
+  "利用者役の自然さ・忠実度の妥当性",
+  "Unity・UI 経由",
+  "3人以上・可動4台以上"
+ ],
+ "created_at": "2026-12-07T02:16:55+0900"
+}

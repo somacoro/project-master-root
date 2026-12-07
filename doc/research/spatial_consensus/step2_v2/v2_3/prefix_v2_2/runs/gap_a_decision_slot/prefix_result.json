@@ -1,0 +1,90 @@
+{
+ "scenario": "gap_a_decision_slot",
+ "plan": [
+  [
+   "d3_partial",
+   "FH"
+  ],
+  [
+   "d4_hard_withdraw",
+   "FH"
+  ]
+ ],
+ "processes": [
+  {
+   "process": 1,
+   "label": "crash after rerun decision (d3 FH)",
+   "outcome": "crashed: after the rerun decision was saved, before the slot was consumed",
+   "http_sends": 4,
+   "after": {
+    "local": {
+     "attempts": 4,
+     "spent_usd": 0.017346,
+     "held_usd": 0.0327,
+     "output_tokens": 2080,
+     "open": 0,
+     "uncertain": 0
+    },
+    "ledger": {
+     "rows": 4,
+     "cost_usd": 0.017346,
+     "reserved_usd": 0.0327,
+     "output_tokens": 2080,
+     "by_status": {
+      "error": 2,
+      "ok": 2
+     }
+    },
+    "reruns_in_journal": [],
+    "rerun_decisions": [
+     [
+      "A2:d3_partial_FH",
+      "rerun"
+     ]
+    ],
+    "slot_records": 0
+   }
+  },
+  {
+   "process": 2,
+   "label": "resume",
+   "outcome": "completed",
+   "http_sends": 16,
+   "after": {
+    "local": {
+     "attempts": 20,
+     "spent_usd": 0.11923,
+     "held_usd": 0.096768,
+     "output_tokens": 6560,
+     "open": 0,
+     "uncertain": 0
+    },
+    "ledger": {
+     "rows": 20,
+     "cost_usd": 0.11923,
+     "reserved_usd": 0.096768,
+     "output_tokens": 6560,
+     "by_status": {
+      "error": 6,
+      "ok": 14
+     }
+    },
+    "reruns_in_journal": [
+     "A2:d3_partial_FH_rerun1",
+     "A2:d4_hard_withdraw_FH_rerun1"
+    ],
+    "rerun_decisions": [
+     [
+      "A2:d3_partial_FH",
+      "rerun"
+     ],
+     [
+      "A2:d4_hard_withdraw_FH",
+      "rerun"
+     ]
+    ],
+    "slot_records": 1
+   }
+  }
+ ]
+}

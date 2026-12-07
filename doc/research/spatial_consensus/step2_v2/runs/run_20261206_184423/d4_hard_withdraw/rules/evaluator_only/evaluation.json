@@ -1,0 +1,409 @@
+{
+ "rows": [
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "confirmed_contradiction",
+   "person": "A",
+   "reaction": "hold"
+  },
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "confirmed_contradiction",
+   "person": "B",
+   "reaction": "request_change"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "A",
+   "reaction": "accept",
+   "private_condition_ok": true,
+   "ideal_diff_mean_m": 1.323,
+   "ideal_diff_max_m": 2.646,
+   "public_wishes_satisfied": 0,
+   "public_wishes_active": 0,
+   "accept_vs_private": "accept_and_private_ok"
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "person": "B",
+   "reaction": "accept",
+   "private_condition_ok": true,
+   "ideal_diff_mean_m": 2.7,
+   "ideal_diff_max_m": 5.4,
+   "public_wishes_satisfied": 0,
+   "public_wishes_active": 1,
+   "accept_vs_private": "accept_and_private_ok"
+  }
+ ],
+ "end": {
+  "proposal_id": "P002",
+  "end_status": "agreed",
+  "rounds": 2,
+  "max_rounds": 3
+ },
+ "record_fidelity": {
+  "A": {
+   "on_ideal_json": {
+    "n_records": 1,
+    "satisfied_on_ideal": 1,
+    "records": [
+     {
+      "id": "A:h001",
+      "kind": "hard",
+      "satisfied_on_ideal": true
+     }
+    ],
+    "note": "interchangeable objects matched to maximise the number of the person's records that hold on the ideal (evaluation-only correspondence; dialogue IDs are not changed)"
+   },
+   "on_ideal_image_extraction": {
+    "n_records": 1,
+    "satisfied_on_ideal": 1,
+    "records": [
+     {
+      "id": "A:h001",
+      "kind": "hard",
+      "satisfied_on_ideal": true
+     }
+    ],
+    "note": "interchangeable objects matched to maximise the number of the person's records that hold on the ideal (evaluation-only correspondence; dialogue IDs are not changed)"
+   }
+  },
+  "B": {
+   "on_ideal_json": {
+    "n_records": 1,
+    "satisfied_on_ideal": 1,
+    "records": [
+     {
+      "id": "B:w001",
+      "kind": "wish",
+      "satisfied_on_ideal": true
+     }
+    ],
+    "note": "interchangeable objects matched to maximise the number of the person's records that hold on the ideal (evaluation-only correspondence; dialogue IDs are not changed)"
+   },
+   "on_ideal_image_extraction": {
+    "n_records": 1,
+    "satisfied_on_ideal": 1,
+    "records": [
+     {
+      "id": "B:w001",
+      "kind": "wish",
+      "satisfied_on_ideal": true
+     }
+    ],
+    "note": "interchangeable objects matched to maximise the number of the person's records that hold on the ideal (evaluation-only correspondence; dialogue IDs are not changed)"
+   }
+  }
+ },
+ "reaction_fidelity": {
+  "accept_and_private_ok": 2,
+  "accept_but_private_not_ok": 0,
+  "not_accept_but_private_ok": 0,
+  "not_accept_and_private_not_ok": 0,
+  "no_layout": 2,
+  "cases": []
+ },
+ "p_raw_outputs_logged": 6,
+ "columns_note": "private_condition_ok / accept_vs_private / ideal_diff / record fidelity are evaluator-only; they are never passed back to the support side",
+ "parse_vs_gold": [
+  {
+   "event_id": "A-in-1",
+   "speaker": "A",
+   "text": "ベンチ1を木1から2m以上は絶対に離さないで",
+   "status": "ok",
+   "rules": [
+    "H2"
+   ],
+   "match_gold": true,
+   "got": [
+    {
+     "op": "add_hard_limit",
+     "actor": "A",
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": "bench#1",
+        "reference": "T1"
+       },
+       "bands": {
+        "distance_m": {
+         "lo": null,
+         "hi": 2.0,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "gold": [
+    {
+     "op": "add_hard_limit",
+     "actor": "A",
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": "bench#1",
+        "reference": "T1"
+       },
+       "bands": {
+        "distance_m": {
+         "lo": null,
+         "hi": 2.0,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_id": "B-in-1",
+   "speaker": "B",
+   "text": "ベンチ1が木1から5m未満なのは絶対に嫌",
+   "status": "ok",
+   "rules": [
+    "H1"
+   ],
+   "match_gold": true,
+   "got": [
+    {
+     "op": "add_hard_limit",
+     "actor": "B",
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": "bench#1",
+        "reference": "T1"
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 5.0,
+         "hi": null,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "gold": [
+    {
+     "op": "add_hard_limit",
+     "actor": "B",
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": "bench#1",
+        "reference": "T1"
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 5.0,
+         "hi": null,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "event_id": "A-r1-1",
+   "speaker": "A",
+   "text": "考えさせて",
+   "status": "ok",
+   "rules": [
+    "R2"
+   ],
+   "match_gold": true,
+   "got": [
+    {
+     "op": "reaction",
+     "actor": "A",
+     "response": "hold"
+    }
+   ],
+   "gold": [
+    {
+     "op": "reaction",
+     "actor": "A",
+     "response": "hold"
+    }
+   ]
+  },
+  {
+   "event_id": "B-r1-1",
+   "speaker": "B",
+   "text": "さっきの絶対の条件は取り消します",
+   "status": "ok",
+   "rules": [
+    "X1",
+    "R-change"
+   ],
+   "match_gold": true,
+   "got": [
+    {
+     "op": "withdraw_hard_limit",
+     "actor": "B",
+     "target": "B:h001"
+    },
+    {
+     "op": "reaction",
+     "actor": "B",
+     "response": "request_change"
+    }
+   ],
+   "gold": [
+    {
+     "op": "withdraw_hard_limit",
+     "actor": "B",
+     "target": "B:h001"
+    },
+    {
+     "op": "reaction",
+     "actor": "B",
+     "response": "request_change"
+    }
+   ]
+  },
+  {
+   "event_id": "B-r1-2",
+   "speaker": "B",
+   "text": "ベンチ1は木1から5m以上がいい",
+   "status": "ok",
+   "rules": [
+    "W3",
+    "R-change"
+   ],
+   "match_gold": true,
+   "got": [
+    {
+     "op": "add_wish",
+     "actor": "B",
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": "bench#1",
+        "reference": "T1"
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 5.0,
+         "hi": null,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "op": "reaction",
+     "actor": "B",
+     "response": "request_change"
+    }
+   ],
+   "gold": [
+    {
+     "op": "add_wish",
+     "actor": "B",
+     "components": [
+      {
+       "rel": {
+        "type": "distance",
+        "subject": "bench#1",
+        "reference": "T1"
+       },
+       "bands": {
+        "distance_m": {
+         "lo": 5.0,
+         "hi": null,
+         "unit": "m",
+         "source": "stated"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "op": "reaction",
+     "actor": "B",
+     "response": "request_change"
+    }
+   ]
+  },
+  {
+   "event_id": "A-r2-1",
+   "speaker": "A",
+   "text": "これでいい",
+   "status": "ok",
+   "rules": [
+    "R1"
+   ],
+   "match_gold": true,
+   "got": [
+    {
+     "op": "reaction",
+     "actor": "A",
+     "response": "accept"
+    }
+   ],
+   "gold": [
+    {
+     "op": "reaction",
+     "actor": "A",
+     "response": "accept"
+    }
+   ]
+  },
+  {
+   "event_id": "B-r2-1",
+   "speaker": "B",
+   "text": "これでいい",
+   "status": "ok",
+   "rules": [
+    "R1"
+   ],
+   "match_gold": true,
+   "got": [
+    {
+     "op": "reaction",
+     "actor": "B",
+     "response": "accept"
+    }
+   ],
+   "gold": [
+    {
+     "op": "reaction",
+     "actor": "B",
+     "response": "accept"
+    }
+   ]
+  }
+ ],
+ "boundary": {
+  "p_calls": 6,
+  "acts": 7,
+  "public_events": 7,
+  "dropped_top_level_keys": 6,
+  "act_issue_records": 7
+ }
+}

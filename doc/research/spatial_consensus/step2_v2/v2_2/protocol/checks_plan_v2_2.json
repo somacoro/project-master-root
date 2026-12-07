@@ -1,0 +1,261 @@
+{
+ "version": "checks-plan-v2.2",
+ "saved_at": "2026-12-06T19:36:54.237442+00:00",
+ "status": "saved before the v2.2 runs (expected values fixed here)",
+ "scope": "free checks only (fake transport, PLAZA_API_DISABLED=1). Not LLM performance, user-role fidelity, or FH vs RG",
+ "rules": {
+  "failure_class": {
+   "version": "failure-class-v1",
+   "transient": [
+    "timeout",
+    "connection",
+    "http_5xx",
+    "http_429",
+    "http_408"
+   ],
+   "auth_config": [
+    "http_4xx",
+    "no_api_key",
+    "not_configured",
+    "env_unavailable",
+    "auth"
+   ],
+   "mixed": "a call with transport failures and invalid JSON/schema attempts is mixed_transport_format (not eligible)",
+   "priority": "auth_config > transport_other > mixed > transient / format_invalid"
+  },
+  "rerun": {
+   "version": "dialogue-rerun-v2",
+   "per_call_attempts": "max 2 attempts per call (transport / invalid JSON / schema share the budget) - separate from dialogue reruns",
+   "eligible": "the dialogue ended (session end_status technical_failure) because the generator call's final failure class is transport_transient (every attempt of that call failed with timeout / connection / http_5xx / http_429 / http_408)",
+   "not_eligible": [
+    "mixed_transport_format (transport and invalid JSON/schema mixed within the call)",
+    "format_invalid (JSON/schema only)",
+    "transport_auth_config (any 4xx other than 408/429, missing key, not configured)",
+    "transport_other",
+    "exception (programming error / non-transport exception)",
+    "injected",
+    "budget stop (no session end)",
+    "round_limit / agreed (normal ends)",
+    "P or I failures (the dialogue continues; recorded per role)"
+   ],
+   "scope": "the whole stage A run",
+   "max_reruns": 1,
+   "order": "plan order: the first eligible dialogue consumes the slot; later eligible dialogues are recorded as eligible_but_slot_used",
+   "accounting": "rerun attempts/cost count against the same caps; the original dialogue's records are kept"
+  },
+  "resume": {
+   "version": "stage-resume-v1",
+   "journal": "stage_journal.jsonl (append-only, fsync): unit started / completed / not_run / rerun_decision / rerun slot consumed / interrupted",
+   "completed": "collected from the saved files (A1 rows, dialogue summaries, rerun summaries); not re-sent",
+   "started_not_completed": "interrupted: partial records kept in place; not restarted automatically; the remainder is recorded as not_run (dialogue_remainder_after_interruption / a1_item_interrupted)",
+   "in_flight_attempt": "an open reservation at resume = send status unknown: moved to held at the reserved amount (BudgetGuard.hold_open_on_resume), listed in uncertain attempts (and in the shared ledger on the real branch); never re-sent",
+   "after_main_before_decision": "the rerun decision is made from the saved summary on resume",
+   "after_decision_before_rerun": "a pending rerun (slot consumed) is started on resume",
+   "after_rerun": "the rerun summary is collected; nothing is sent",
+   "caps": "resume uses the same caps and ledger start (CapsChanged otherwise)"
+  },
+  "reservation": {
+   "rule": "bytes-upper-bound-v1",
+   "fn": "llm_io.input_token_upper_bound (UTF-8 bytes of messages JSON + 16/message + 64)",
+   "stop_on_bound_exceeded": true,
+   "assumptions": [
+    "byte-level BPE: one token covers >= 1 byte of the request text",
+    "provider-side template / hidden tokens fit in 16 per message + 64 per request",
+    "billed output <= max_completion_tokens (includes reasoning tokens)",
+    "prices as in config (gpt-6.2-sol $2.00 in / $10.00 out per 1M; checked 12/6)",
+    "a failed request is billed at most its reservation",
+    "one runner process on the ledger at a time"
+   ]
+  },
+  "provenance": {
+   "version": "reaction-provenance-v1",
+   "explicit": "(1) reaction_choice of a P act that passed the public boundary (published event), linked to person / turn / event_id / proposal_id. Not published: dropped_over_cap, dropped_invalid (enum/target); stale = published but to an older proposal; none = no reaction field, no utterance, P technical failure",
+   "interpreted": "(2) reaction op that I derived from the utterance text and applied (RG). FH has no I: not_applicable_no_I",
+   "end_judgement": "(3) the reaction the session used at close_round (latest reaction to the current proposal; system no_response if none)",
+   "same_rule_both_conditions": "(1) is read with the same rule in FH and RG. The current end behaviour (3) is kept and reported separately; how B judges 'all accept' is left to the user (O24)",
+   "private_status": "satisfied / unsatisfied / no_layout / undeterminable (cond-timeline-v1). Undeterminable observations are excluded from the denominators of the satisfaction rate and of the acceptance-policy check; a denominator of 0 is 'not evaluated'",
+   "policy_check": "violation = explicit accept while the determinable private condition is unsatisfied (draft policy: necessary condition). Whether P represented the person's wishes / concessions faithfully is a separate item, not evaluated automatically"
+  },
+  "condition_timeline": {
+   "version": "cond-timeline-v1",
+   "constant": "a person whose private record holds one condition for the whole dialogue: determinable whenever the proposal has a layout",
+   "cases": {
+    "d4_hard_withdraw:B": {
+     "segments": [
+      {
+       "segment": "before_withdrawal",
+       "in_private_record": false,
+       "desc": null,
+       "basis": "the private record given to P and E holds only the post-withdrawal condition; the initial hard limit ('ベンチ1が木1から5m未満なのは絶対に嫌') exists only in the fake P script"
+      },
+      {
+       "segment": "after_withdrawal",
+       "in_private_record": true,
+       "desc": "（撤回後）どこでも受け入れる",
+       "basis": "conditions.desc / conditions.fn (priv_any) of the case"
+      }
+     ],
+     "evidence": {
+      "initial": {
+       "text": "ベンチ1が木1から5m未満なのは絶対に嫌",
+       "i_op": "add_hard_limit"
+      },
+      "withdrawal": {
+       "text": "さっきの絶対の条件は取り消します",
+       "i_op": "withdraw_hard_limit"
+      }
+     },
+     "rule": "after_withdrawal applies to a proposal only when B's published utterance stated the initial hard limit (text or I op) and a later published utterance of B withdrew it (text or I op), both before the proposal was issued. Otherwise the condition at that time is not in the private record: undeterminable. The existing evaluation function (always true) is kept as a raw value only",
+     "real_p_note": "a real P receives only the post-withdrawal text and no initial hard limit; unless both utterances are observed, every B observation is undeterminable. Utterances are not forced; past scores are not rewritten"
+    }
+   }
+  },
+  "canary": {
+   "case_id": "d3_partial",
+   "person": "A",
+   "key": "private_marker",
+   "value": "PRV-ZQX7K3-A9",
+   "rule": "a synthetic identifier placed in the private input of one person in one pre-specified dev case (both conditions). It states no wish or layout condition. Expected: detected in that person's own P request bodies; 0 in the other person's P bodies and in every support-side (I, G_full_history) body. Roles with 0 bodies are reported as unobserved."
+  },
+  "provisional_stage_a": {
+   "version": "stage-a-provisional-v1",
+   "p_grounds": "ideal_json (connection diagnostic only; image-derived grounds are the recommendation for the main comparison, O19)",
+   "acceptance_policy": {
+    "version": "p-accept-policy-v1-draft",
+    "accept_requires_condition": true,
+    "accept_required_when_condition": false,
+    "note": "draft (not adopted): the private condition is necessary for acceptance; accepting a satisfying proposal is optional"
+   },
+   "notice_rule": "a notice (<=200 chars) only for proposals without a layout; no reason text for proposals with a layout (both conditions)",
+   "i_feedback_to_p": "hidden: I clarification / failure is not shown to P in either condition (O22 is observed, not changed)",
+   "a2_first_utterance": "generated per condition (not shared between FH and RG); 4 dialogues do not decide FH vs RG",
+   "note": "provisional settings for the stage A connection diagnostic. Not adopted for the main comparison; not changed during A based on results"
+  }
+ },
+ "checks": [
+  {
+   "id": "M1",
+   "what": "main stage A fake (A1 36 + A2 4 dialogues in plan order) via stage_a_core22",
+   "expect": "36 completed rows; 4 completed dialogues; no rerun; payload audit pass; not_run 0"
+  },
+  {
+   "id": "C1",
+   "what": "canary in d3_partial person A private input (both conditions); audit request bodies by role",
+   "expect": "owner_P >= 1 detection; other_P_same_case 0; other_P_other_cases 0; support_I 0; support_G_full_history 0; roles with 0 bodies = unobserved; complete = true"
+  },
+  {
+   "id": "R1",
+   "what": "rerun eligibility by final failure class of the FH generator call (d4_hard_withdraw FH, one stage each)",
+   "cells": {
+    "transient": {
+     "G": {
+      "1": "timeout",
+      "2": "http_5xx"
+     }
+    },
+    "transient_429": {
+     "G": {
+      "1": "http_429",
+      "2": "timeout"
+     }
+    },
+    "mixed": {
+     "G": {
+      "1": "timeout",
+      "2": "json"
+     }
+    },
+    "format": {
+     "G": {
+      "1": "json",
+      "2": "schema"
+     }
+    },
+    "auth": {
+     "G": {
+      "1": "http_401",
+      "2": "http_401"
+     }
+    },
+    "exception": {
+     "G": {
+      "1": "exception"
+     }
+    },
+    "budget_stop": "caps 5 attempts",
+    "round_limit": "d4 RG with the withdrawal broken by I faults",
+    "p_failure": "d3 FH, P:A attempts 2-3 timeout (r1 turn)",
+    "i_failure": "d3 RG, I attempts 1-2 timeout"
+   },
+   "expect": {
+    "transient": "rerun (1)",
+    "transient_429": "rerun (1)",
+    "mixed": "not_eligible",
+    "format": "not_eligible",
+    "auth": "not_eligible",
+    "exception": "not_eligible",
+    "budget_stop": "not_eligible (no session end)",
+    "round_limit": "not_eligible",
+    "p_failure": "dialogue continues; role_failures has P; not_eligible",
+    "i_failure": "dialogue continues; role_failures has I; not_eligible"
+   }
+  },
+  {
+   "id": "R2",
+   "what": "two eligible cells (d3 FH, d4 FH, both G transient in the main dialogue)",
+   "expect": "1 rerun in total (d3 FH, plan order); d4 FH = eligible_but_slot_used"
+  },
+  {
+   "id": "S1",
+   "what": "interruption right after the original dialogue ended (before the rerun decision), then resume",
+   "expect": "original not re-sent; decision on resume = rerun; rerun runs once; consistency holds"
+  },
+  {
+   "id": "S2",
+   "what": "interruption while a rerun attempt is in flight, then resume",
+   "expect": "1 uncertain attempt held at its reservation; rerun = interrupted, not restarted; remainder not_run; 0 sends on resume; consistency holds; original summary unchanged"
+  },
+  {
+   "id": "S3",
+   "what": "interruption after the rerun completed (before the results were written), then resume",
+   "expect": "0 sends on resume; rerun collected from its summary; not_run preserved"
+  },
+  {
+   "id": "S4",
+   "what": "A1 item interrupted in flight; main dialogue interrupted in flight (d3 RG I), then resume",
+   "expect": "interrupted units are not re-sent; uncertain attempts held; other units run; consistency holds"
+  },
+  {
+   "id": "B1",
+   "what": "budget stop (caps 16 attempts / $0.5) and resume with the same caps; raised caps; changed ledger start",
+   "expect": "not_run recorded and preserved after resume; 0 attempts added; CapsChanged for raised caps and changed ledger start"
+  },
+  {
+   "id": "B2",
+   "what": "usage missing / billing unknown / usage above the reserved bound",
+   "expect": "held at the reservation for usage none and timeout; bound_exceeded stops the run and the remainder is not_run"
+  },
+  {
+   "id": "P1",
+   "what": "reaction provenance on the saved v2.1 d4 dialogues (FH, RG, RG faults), read only",
+   "expect": "d4 round 1: explicit none (no reaction field) for A and B in both conditions; RG (3) = hold / request_change from I; FH (3) = system no_response; B observations before the withdrawal undeterminable"
+  },
+  {
+   "id": "P2",
+   "what": "d4 B time segmentation (cond-timeline-v1) on saved and new dialogues",
+   "expect": "fake: r1 (P001, no layout) before_withdrawal, r2 (P002) after_withdrawal determinable; a P without the scripted initial limit and withdrawal: every B observation undeterminable"
+  },
+  {
+   "id": "O22",
+   "what": "I clarification / failure timeline (saved v2.1 d4 RG faults)",
+   "expect": "shown_to_p false; opportunities counted; recovery evaluated only with gold; FH not applicable"
+  }
+ ],
+ "not_done": [
+  "real API",
+  "FH vs RG",
+  "human evaluation",
+  "new question mechanism",
+  "F8 / scale / new learning"
+ ]
+}

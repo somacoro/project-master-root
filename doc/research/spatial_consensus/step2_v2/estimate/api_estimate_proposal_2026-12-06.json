@@ -1,0 +1,120 @@
+{
+ "status": "proposal, not approved, not executed",
+ "price": {
+  "model": "gpt-6.2-sol",
+  "input_per_1M": 2.0,
+  "cached_input_per_1M": 0.1,
+  "output_per_1M": 10.0,
+  "source": "https://developers.openai.com/api/docs/pricing",
+  "checked": "2026-12-06",
+  "note": "standard tier, short context (<=272K). Batch is half price (not assumed). Same values as config/default_config.json (checked 2026-11-21)"
+ },
+ "price_alternative": {
+  "model": "gpt-6-luna",
+  "input_per_1M": 0.1,
+  "output_per_1M": 0.5
+ },
+ "planning_input_tokens": {
+  "P": 4300,
+  "I": 3000,
+  "G_full_history": 3400,
+  "G_llm": 4700
+ },
+ "planning_rule": "max measured (bytes/2.5) + system prompt (chars*1.5), times margin, rounded up to 100",
+ "margin": {
+  "P": 1.5,
+  "I": 1.5,
+  "G_full_history": 2.5,
+  "G_llm": 1.5
+ },
+ "output_cap_tokens": 1000,
+ "per_call_max_usd": {
+  "P": 0.0186,
+  "I": 0.016,
+  "G_full_history": 0.0168,
+  "G_llm": 0.0194
+ },
+ "per_call_expected_usd": {
+  "P": 0.00886,
+  "I": 0.00622,
+  "G_full_history": 0.00617,
+  "G_llm": 0.00776
+ },
+ "caps": {
+  "persons": 2,
+  "max_rounds": 4,
+  "max_acts_per_P_call": 3,
+  "attempts_per_call_max": 2
+ },
+ "per_dialogue": {
+  "FH_full_history_llm": {
+   "calls_max": 14,
+   "attempts_max": 28,
+   "usd_max": 0.506,
+   "usd_expected": 0.077
+  },
+  "RG_records_numeric_generator": {
+   "calls_max": 40,
+   "attempts_max": 80,
+   "usd_max": 1.332,
+   "usd_expected": 0.114
+  },
+  "RL_records_llm_aux": {
+   "calls_max": 44,
+   "attempts_max": 88,
+   "usd_max": 1.487,
+   "usd_expected": 0.134
+  }
+ },
+ "stage_A": {
+  "A1_I_single_shot_dev_utterances": {
+   "calls": 36,
+   "attempts_max": 72,
+   "usd_max": 1.15,
+   "usd_expected": 0.22
+  },
+  "A2_closed_loop_dev": {
+   "cases": [
+    "d3_partial",
+    "d4_hard_withdraw"
+   ],
+   "conditions": [
+    "FH",
+    "RG"
+   ],
+   "repeats": 1,
+   "dialogues": 4,
+   "attempts_max": 216,
+   "usd_max": 3.68,
+   "usd_expected": 0.38
+  },
+  "total": {
+   "attempts_max": 288,
+   "usd_max": 4.83,
+   "usd_expected": 0.6
+  }
+ },
+ "stage_B_provisional": {
+  "cases_new_confirm": 6,
+  "conditions": [
+   "FH",
+   "RG"
+  ],
+  "repeats": 2,
+  "dialogues": 24,
+  "attempts_max": 1296,
+  "usd_max": 22.06,
+  "usd_expected": 2.29,
+  "aux_RL_optional": {
+   "dialogues": 6,
+   "usd_max": 8.92,
+   "usd_expected": 0.8
+  }
+ },
+ "unpaid_roles": "numeric generator G, rule interpreter, boundary, evaluator E: 0 paid calls",
+ "risks": [
+  "reasoning tokens (if any) are billed as output and count against the output cap; measure in stage A",
+  "token estimates are byte-based; replace with measured usage from stage A",
+  "longer LLM persona utterances grow history; margins 1.5-2.5 are assumptions"
+ ]
+}
