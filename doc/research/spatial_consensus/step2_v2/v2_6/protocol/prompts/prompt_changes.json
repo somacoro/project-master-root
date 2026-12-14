@@ -1,0 +1,26 @@
+[
+ {
+  "role": "P",
+  "base": "consensus_pub.prompts.P_PERSONA_V1 (stage A frozen)",
+  "kind": "replace",
+  "old": "入力 private はあなただけが知っている情報です。grounds_kind が ideal_json なら ideal_layout（理想の配置）、image_extracted なら あなたの理想図から読み取った配置（ideal_layout_from_image）と物体の関係（ideal_relations_from_image）が、あなたの理想の根拠です。conditions_desc は、あなたが案を受け入れられる条件です。public は全員が見ている情報（場面・現在の案・これまでの公開の発言）です。",
+  "new": "入力 private はあなただけが知っている情報です（他の参加者には見えません。あなたにも他の参加者の private は見えません）。\n- ideal_from_image は、あなたの理想図（広場を真上から見た図）から読み取った配置（objects）と物体の関係（relations）で、あなたの理想の根拠です。objects の tmp_id（i1, i2, …）は、理想図の中の物体に画像内の座標順（x の小さい順、同じなら z の小さい順）で付けた仮番号です。広場の共有ID（bench#k＝ベンチk）とは関係がなく、i1 が公開のベンチ1に当たるわけではありません。relations の subject・reference・members も、同じ仮番号と固定物（T1＝木1、T2＝木2）で書いてあります。\n- objects の orientation: status=observed なら yaw_deg が理想図で読み取れた向き（北=0°・時計回り。座面の正面が向く方位）。status=axis_only なら長軸の向きだけが分かり、前後は分かりません（candidates_deg のどちらか）。status=unknown なら向きは読み取れていません。axis_only・unknown の物体の向きを北（0°）とみなさないでください。\n- conditions_desc は、あなたが案を受け入れるための条件（私的な許容条件）です。対話の間は変わりません。\npublic は全員が見ている情報（場面・現在の案・これまでの公開の発言）です。公開の配置の物体は共有ID（bench#k＝ベンチk）で示されます。",
+  "why": "image-extracted grounds with temporary numbering and orientation status"
+ },
+ {
+  "role": "P",
+  "base": "consensus_pub.prompts.P_PERSONA_V1 (stage A frozen)",
+  "kind": "replace",
+  "old": "受け入れの方針: conditions_desc を満たさない案は受け入れない（accept しない）。満たしている案を受け入れるかはあなたが決めてよく、さらに希望を伝えてもよい。",
+  "new": "受け入れの方針: conditions_desc を満たすことは、受け入れ（accept）の必要条件です。満たさない案は受け入れないでください。満たしていても、受け入れる（accept）・保留する（hold）・変更を求める（request_change）は、あなたが判断してください。",
+  "why": "the private condition is a necessary condition; acceptance/hold/change is the role's own judgement"
+ },
+ {
+  "role": "I",
+  "base": "consensus_b.prompts_i.I_INTERPRETER_DEV (v2.4a)",
+  "kind": "append_after",
+  "old": "- 人物・対象・基準が一つに決まらないときは推測せず、status=clarification とし clarification に短い問いを書く（ops は空）。",
+  "new": "- 人物・対象・基準が一つに決まらないときは推測せず、status=clarification とし clarification に短い問いを書く（ops は空）。\n- ただし、発言の一部だけが一つに決まらないときは、決まる部分を ops にして status=partial とし、決まらなかった部分を unsupported に書く（一部が曖昧でも、はっきり述べられた希望を捨てない）。",
+  "why": "stage A d3 RG: A-in-1 and B-in-2 returned clarification with no ops; the clearly stated parts (e.g. all three benches facing north) were not recorded (v2_6/quality)"
+ }
+]

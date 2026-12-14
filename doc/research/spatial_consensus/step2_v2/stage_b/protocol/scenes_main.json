@@ -1,0 +1,873 @@
+{
+ "saved_at": "2026-12-08T09:36:52.546622+00:00",
+ "stage": "B",
+ "cases": [
+  {
+   "case_id": "b1_split_objects",
+   "label": "B①",
+   "kind": "異なる対象での希望の分担",
+   "setting": "Aはベンチ1を木1のそばで広場の中心側（東）へ向けたい。Bはベンチ3を木2のそばで広場の中心側（西）へ向けたい。二人の条件は別々のベンチにかかる。初期配置ではどちらも満たされていない",
+   "public": {
+    "anchors": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 6.0,
+      "z": 5.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 14.0,
+      "z": 5.0
+     }
+    ],
+    "inventory": [
+     {
+      "type": "bench",
+      "count": 3,
+      "interchangeable": true
+     }
+    ],
+    "persons": [
+     "A",
+     "B"
+    ],
+    "max_rounds": 4,
+    "speaking_order": [
+     "A",
+     "B"
+    ],
+    "initial": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 3.0,
+      "z": 2.0,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 10.0,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#3",
+      "type": "bench",
+      "x": 17.5,
+      "z": 1.6,
+      "yaw_deg": 0.0
+     }
+    ]
+   },
+   "private": {
+    "A": {
+     "ideal": [
+      {
+       "id": "A_ideal_1",
+       "type": "bench",
+       "x": 7.8,
+       "z": 5.0,
+       "yaw_deg": 90.0,
+       "role_of": "bench#1"
+      },
+      {
+       "id": "A_ideal_2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.6,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "A_ideal_3",
+       "type": "bench",
+       "x": 17.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "A-c1",
+       "person": "A",
+       "version": "A-v1",
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "bench#1"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T1"
+        }
+       },
+       "quantity": "distance_m",
+       "op": "<=",
+       "threshold": 2.5,
+       "unit": "m"
+      },
+      {
+       "cond_id": "A-c2",
+       "person": "A",
+       "version": "A-v1",
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#1"
+        }
+       },
+       "quantity": "yaw_deg",
+       "op": "within",
+       "center": 90.0,
+       "halfwidth": 30.0,
+       "unit": "deg"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ1の中心と木1の中心の距離が 2.5 m 以下（2.5 m ちょうどを含む） (2) ベンチ1の向きが 90°（北=0°・時計回り）から左右 30° 以内（30° ちょうどを含む）"
+    },
+    "B": {
+     "ideal": [
+      {
+       "id": "B_ideal_1",
+       "type": "bench",
+       "x": 3.5,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "B_ideal_2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.6,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "B_ideal_3",
+       "type": "bench",
+       "x": 12.2,
+       "z": 5.0,
+       "yaw_deg": 270.0,
+       "role_of": "bench#3"
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "B-c1",
+       "person": "B",
+       "version": "B-v1",
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "bench#3"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "quantity": "distance_m",
+       "op": "<=",
+       "threshold": 2.5,
+       "unit": "m"
+      },
+      {
+       "cond_id": "B-c2",
+       "person": "B",
+       "version": "B-v1",
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#3"
+        }
+       },
+       "quantity": "yaw_deg",
+       "op": "within",
+       "center": 270.0,
+       "halfwidth": 30.0,
+       "unit": "deg"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ3の中心と木2の中心の距離が 2.5 m 以下（2.5 m ちょうどを含む） (2) ベンチ3の向きが 270°（北=0°・時計回り）から左右 30° 以内（30° ちょうどを含む）"
+    }
+   },
+   "witness": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 7.8,
+     "z": 5.0,
+     "yaw_deg": 90.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 10.0,
+     "z": 8.6,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 12.2,
+     "z": 5.0,
+     "yaw_deg": 270.0
+    }
+   ],
+   "incompatibility": null,
+   "stage": "B"
+  },
+  {
+   "case_id": "b2_shared_distance",
+   "label": "B②",
+   "kind": "同じ対象に対する重なりのある距離希望",
+   "setting": "二人とも、北東にあるベンチ3と広場の中心の距離を気にする。Aは中心の近く（3.0 m 以内）、Bは中心を少し空けたい（2.5 m 以上）。許容範囲は 2.5〜3.0 m で重なる。各人の理想はその範囲の外",
+   "public": {
+    "anchors": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 6.0,
+      "z": 5.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 14.0,
+      "z": 5.0
+     }
+    ],
+    "inventory": [
+     {
+      "type": "bench",
+      "count": 3,
+      "interchangeable": true
+     }
+    ],
+    "persons": [
+     "A",
+     "B"
+    ],
+    "max_rounds": 4,
+    "speaking_order": [
+     "A",
+     "B"
+    ],
+    "initial": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 2.5,
+      "z": 1.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 7.0,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#3",
+      "type": "bench",
+      "x": 17.5,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     }
+    ]
+   },
+   "private": {
+    "A": {
+     "ideal": [
+      {
+       "id": "A_ideal_1",
+       "type": "bench",
+       "x": 2.5,
+       "z": 1.5,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "A_ideal_2",
+       "type": "bench",
+       "x": 7.0,
+       "z": 8.6,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "A_ideal_3",
+       "type": "bench",
+       "x": 10.0,
+       "z": 6.8,
+       "yaw_deg": 180.0,
+       "role_of": "bench#3"
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "A-c1",
+       "person": "A",
+       "version": "A-v1",
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "bench#3"
+        },
+        "reference": {
+         "kind": "point",
+         "id": "plaza_center",
+         "x": 10.0,
+         "z": 5.0
+        }
+       },
+       "quantity": "distance_m",
+       "op": "<=",
+       "threshold": 3.0,
+       "unit": "m"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ3の中心と広場の中心（x=10, z=5）の中心の距離が 3.0 m 以下（3.0 m ちょうどを含む）"
+    },
+    "B": {
+     "ideal": [
+      {
+       "id": "B_ideal_1",
+       "type": "bench",
+       "x": 2.5,
+       "z": 1.5,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "B_ideal_2",
+       "type": "bench",
+       "x": 7.0,
+       "z": 8.6,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "B_ideal_3",
+       "type": "bench",
+       "x": 13.5,
+       "z": 8.4,
+       "yaw_deg": 180.0,
+       "role_of": "bench#3"
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "B-c1",
+       "person": "B",
+       "version": "B-v1",
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "bench#3"
+        },
+        "reference": {
+         "kind": "point",
+         "id": "plaza_center",
+         "x": 10.0,
+         "z": 5.0
+        }
+       },
+       "quantity": "distance_m",
+       "op": ">=",
+       "threshold": 2.5,
+       "unit": "m"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ3の中心と広場の中心（x=10, z=5）の中心の距離が 2.5 m 以上（2.5 m ちょうどを含む）"
+    }
+   },
+   "witness": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 2.5,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 7.0,
+     "z": 8.6,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 10.0,
+     "z": 7.75,
+     "yaw_deg": 180.0
+    }
+   ],
+   "incompatibility": null,
+   "stage": "B"
+  },
+  {
+   "case_id": "b3_row_and_yaws",
+   "label": "B③",
+   "kind": "複数ベンチの並びと個別の向き",
+   "setting": "Aは3台を北側で東西一列に並べ、真ん中のベンチ2を南向きにしたい。Bは両端のベンチを近い木の方へ斜めに向けたい（ベンチ1は南東寄り、ベンチ3は南西寄り）。初期配置はばらばら",
+   "public": {
+    "anchors": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 6.0,
+      "z": 5.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 14.0,
+      "z": 5.0
+     }
+    ],
+    "inventory": [
+     {
+      "type": "bench",
+      "count": 3,
+      "interchangeable": true
+     }
+    ],
+    "persons": [
+     "A",
+     "B"
+    ],
+    "max_rounds": 4,
+    "speaking_order": [
+     "A",
+     "B"
+    ],
+    "initial": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 3.0,
+      "z": 3.0,
+      "yaw_deg": 90.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 10.0,
+      "z": 2.0,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#3",
+      "type": "bench",
+      "x": 17.0,
+      "z": 3.0,
+      "yaw_deg": 270.0
+     }
+    ]
+   },
+   "private": {
+    "A": {
+     "ideal": [
+      {
+       "id": "A_ideal_1",
+       "type": "bench",
+       "x": 4.5,
+       "z": 8.6,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "A_ideal_2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 8.6,
+       "yaw_deg": 180.0,
+       "role_of": "bench#2"
+      },
+      {
+       "id": "A_ideal_3",
+       "type": "bench",
+       "x": 15.5,
+       "z": 8.6,
+       "yaw_deg": 180.0
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "A-c1",
+       "person": "A",
+       "version": "A-v1",
+       "rel": {
+        "type": "aligned",
+        "members": [
+         {
+          "kind": "object",
+          "id": "bench#1"
+         },
+         {
+          "kind": "object",
+          "id": "bench#2"
+         },
+         {
+          "kind": "object",
+          "id": "bench#3"
+         }
+        ],
+        "axis": "line_z"
+       },
+       "quantity": "spread_m",
+       "op": "<=",
+       "threshold": 0.5,
+       "unit": "m"
+      },
+      {
+       "cond_id": "A-c2",
+       "person": "A",
+       "version": "A-v1",
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#2"
+        }
+       },
+       "quantity": "yaw_deg",
+       "op": "within",
+       "center": 180.0,
+       "halfwidth": 25.0,
+       "unit": "deg"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ1・ベンチ2・ベンチ3の中心の南北位置（z）の、平均からの最大のずれが 0.5 m 以下（0.5 m ちょうどを含む） (2) ベンチ2の向きが 180°（北=0°・時計回り）から左右 25° 以内（25° ちょうどを含む）"
+    },
+    "B": {
+     "ideal": [
+      {
+       "id": "B_ideal_1",
+       "type": "bench",
+       "x": 4.0,
+       "z": 8.2,
+       "yaw_deg": 150.0,
+       "role_of": "bench#1"
+      },
+      {
+       "id": "B_ideal_2",
+       "type": "bench",
+       "x": 10.0,
+       "z": 7.6,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "B_ideal_3",
+       "type": "bench",
+       "x": 16.0,
+       "z": 8.3,
+       "yaw_deg": 215.0,
+       "role_of": "bench#3"
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "B-c1",
+       "person": "B",
+       "version": "B-v1",
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#1"
+        }
+       },
+       "quantity": "yaw_deg",
+       "op": "within",
+       "center": 135.0,
+       "halfwidth": 30.0,
+       "unit": "deg"
+      },
+      {
+       "cond_id": "B-c2",
+       "person": "B",
+       "version": "B-v1",
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#3"
+        }
+       },
+       "quantity": "yaw_deg",
+       "op": "within",
+       "center": 225.0,
+       "halfwidth": 30.0,
+       "unit": "deg"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ1の向きが 135°（北=0°・時計回り）から左右 30° 以内（30° ちょうどを含む） (2) ベンチ3の向きが 225°（北=0°・時計回り）から左右 30° 以内（30° ちょうどを含む）"
+    }
+   },
+   "witness": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 4.0,
+     "z": 8.5,
+     "yaw_deg": 150.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 10.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 16.0,
+     "z": 8.5,
+     "yaw_deg": 215.0
+    }
+   ],
+   "incompatibility": null,
+   "stage": "B"
+  },
+  {
+   "case_id": "b4_partial_initial",
+   "label": "B④",
+   "kind": "すでに一部の希望を満たす初期配置からの調整",
+   "setting": "初期配置で、Aのベンチ2の条件（木2のそば）とBのベンチ2の条件（西向き）はすでに満たされている。Aのベンチ1の向き（北向き）とBのベンチ3の位置（広場の中心の近く）は満たされていない",
+   "public": {
+    "anchors": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 6.0,
+      "z": 5.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 14.0,
+      "z": 5.0
+     }
+    ],
+    "inventory": [
+     {
+      "type": "bench",
+      "count": 3,
+      "interchangeable": true
+     }
+    ],
+    "persons": [
+     "A",
+     "B"
+    ],
+    "max_rounds": 4,
+    "speaking_order": [
+     "A",
+     "B"
+    ],
+    "initial": [
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 4.0,
+      "z": 2.0,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 14.0,
+      "z": 7.0,
+      "yaw_deg": 270.0
+     },
+     {
+      "id": "bench#3",
+      "type": "bench",
+      "x": 18.0,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     }
+    ]
+   },
+   "private": {
+    "A": {
+     "ideal": [
+      {
+       "id": "A_ideal_1",
+       "type": "bench",
+       "x": 4.0,
+       "z": 2.0,
+       "yaw_deg": 0.0,
+       "role_of": "bench#1"
+      },
+      {
+       "id": "A_ideal_2",
+       "type": "bench",
+       "x": 14.0,
+       "z": 7.0,
+       "yaw_deg": 270.0,
+       "role_of": "bench#2"
+      },
+      {
+       "id": "A_ideal_3",
+       "type": "bench",
+       "x": 18.0,
+       "z": 8.6,
+       "yaw_deg": 180.0
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "A-c1",
+       "person": "A",
+       "version": "A-v1",
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "bench#2"
+        },
+        "reference": {
+         "kind": "object",
+         "id": "T2"
+        }
+       },
+       "quantity": "distance_m",
+       "op": "<=",
+       "threshold": 2.5,
+       "unit": "m"
+      },
+      {
+       "cond_id": "A-c2",
+       "person": "A",
+       "version": "A-v1",
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#1"
+        }
+       },
+       "quantity": "yaw_deg",
+       "op": "within",
+       "center": 0.0,
+       "halfwidth": 25.0,
+       "unit": "deg"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ2の中心と木2の中心の距離が 2.5 m 以下（2.5 m ちょうどを含む） (2) ベンチ1の向きが 0°（北=0°・時計回り）から左右 25° 以内（25° ちょうどを含む）"
+    },
+    "B": {
+     "ideal": [
+      {
+       "id": "B_ideal_1",
+       "type": "bench",
+       "x": 4.0,
+       "z": 2.0,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "B_ideal_2",
+       "type": "bench",
+       "x": 14.0,
+       "z": 7.0,
+       "yaw_deg": 270.0,
+       "role_of": "bench#2"
+      },
+      {
+       "id": "B_ideal_3",
+       "type": "bench",
+       "x": 10.0,
+       "z": 2.5,
+       "yaw_deg": 0.0,
+       "role_of": "bench#3"
+      }
+     ],
+     "conds": [
+      {
+       "cond_id": "B-c1",
+       "person": "B",
+       "version": "B-v1",
+       "rel": {
+        "type": "orientation",
+        "subject": {
+         "kind": "object",
+         "id": "bench#2"
+        }
+       },
+       "quantity": "yaw_deg",
+       "op": "within",
+       "center": 270.0,
+       "halfwidth": 30.0,
+       "unit": "deg"
+      },
+      {
+       "cond_id": "B-c2",
+       "person": "B",
+       "version": "B-v1",
+       "rel": {
+        "type": "distance",
+        "subject": {
+         "kind": "object",
+         "id": "bench#3"
+        },
+        "reference": {
+         "kind": "point",
+         "id": "plaza_center",
+         "x": 10.0,
+         "z": 5.0
+        }
+       },
+       "quantity": "distance_m",
+       "op": "<=",
+       "threshold": 3.5,
+       "unit": "m"
+      }
+     ],
+     "conditions_desc": "次の条件をすべて満たす案でなければ受け入れない: (1) ベンチ2の向きが 270°（北=0°・時計回り）から左右 30° 以内（30° ちょうどを含む） (2) ベンチ3の中心と広場の中心（x=10, z=5）の中心の距離が 3.5 m 以下（3.5 m ちょうどを含む）"
+    }
+   },
+   "witness": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 4.0,
+     "z": 2.0,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 14.0,
+     "z": 7.0,
+     "yaw_deg": 270.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 10.0,
+     "z": 2.0,
+     "yaw_deg": 0.0
+    }
+   ],
+   "incompatibility": null,
+   "stage": "B"
+  }
+ ],
+ "points": [
+  {
+   "id": "plaza_center",
+   "x": 10.0,
+   "z": 5.0
+  }
+ ],
+ "note": "settings only (who wants what, private conditions, initial layout, speaking order, object identity, E-only witness and role correspondence). No utterance of the main comparison is scripted"
+}

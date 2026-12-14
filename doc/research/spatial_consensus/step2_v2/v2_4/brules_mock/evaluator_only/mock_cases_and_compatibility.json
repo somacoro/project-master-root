@@ -1,0 +1,457 @@
+{
+ "rule": "stage-b-rules-candidate-v0",
+ "status": "candidate (not adopted)",
+ "cases": {
+  "M1": {
+   "what": "両立可能（距離の許容が重なる）",
+   "max_rounds": 4,
+   "wishes": {
+    "A": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": null,
+        "hi": 2.5,
+        "unit": "m",
+        "source": "stated"
+       }
+      },
+      "id": "w_near2.5",
+      "unit": "m"
+     },
+     {
+      "id": "w_north",
+      "rel": {
+       "type": "direction",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "bearing_deg": {
+        "center": 0.0,
+        "halfwidth": 22.5,
+        "period": 360,
+        "unit": "deg"
+       }
+      },
+      "unit": "deg"
+     }
+    ],
+    "B": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": 4.0,
+        "hi": null,
+        "unit": "m",
+        "source": "stated"
+       }
+      },
+      "id": "w_far4",
+      "unit": "m"
+     },
+     {
+      "id": "w_east",
+      "rel": {
+       "type": "direction",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "bearing_deg": {
+        "center": 90.0,
+        "halfwidth": 45.0,
+        "period": 360,
+        "unit": "deg"
+       }
+      },
+      "unit": "deg"
+     }
+    ]
+   },
+   "witnesses": [
+    {
+     "id": "W1",
+     "layout": [
+      {
+       "id": "bench#1",
+       "x": 6.0,
+       "z": 7.5,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "bench#2",
+       "x": 14.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ]
+    }
+   ]
+  },
+  "M2": {
+   "what": "時点で変わる条件（Bが第2ラウンドから不可条件を緩める。版と発効時点をPとEで共有）",
+   "max_rounds": 4,
+   "wishes": {
+    "A": [
+     {
+      "id": "w_north",
+      "rel": {
+       "type": "direction",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "bearing_deg": {
+        "center": 0.0,
+        "halfwidth": 22.5,
+        "period": 360,
+        "unit": "deg"
+       }
+      },
+      "unit": "deg"
+     },
+     {
+      "id": "w_face_north",
+      "rel": {
+       "type": "orientation",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       }
+      },
+      "bands": {
+       "yaw_deg": {
+        "center": 0.0,
+        "halfwidth": 22.5,
+        "period": 360,
+        "unit": "deg"
+       }
+      },
+      "unit": "deg"
+     }
+    ],
+    "B": [
+     {
+      "rel": {
+       "type": "distance",
+       "subject": {
+        "kind": "object",
+        "id": "bench#1"
+       },
+       "reference": {
+        "kind": "object",
+        "id": "T1"
+       }
+      },
+      "bands": {
+       "distance_m": {
+        "lo": 4.0,
+        "hi": null,
+        "unit": "m",
+        "source": "stated"
+       }
+      },
+      "id": "w_far4",
+      "unit": "m"
+     }
+    ]
+   },
+   "witnesses": [
+    {
+     "id": "W2",
+     "layout": [
+      {
+       "id": "bench#1",
+       "x": 6.0,
+       "z": 6.6,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "bench#2",
+       "x": 14.0,
+       "z": 2.0,
+       "yaw_deg": 0.0
+      }
+     ],
+     "from_round": 2
+    }
+   ]
+  },
+  "M3": {
+   "what": "非両立（同じ距離の区間が重ならない。最後まで変わらない）",
+   "max_rounds": 3,
+   "wishes": {
+    "A": [],
+    "B": []
+   },
+   "witnesses": [],
+   "proofs": [
+    "A.c1（距離 ≤ 2.0）と B.c1（距離 ≥ 5.0）は同じ量の区間が重ならない"
+   ]
+  },
+  "M4": {
+   "what": "両立不明（見本も非両立の証明も無い。Bの第2版の発効時点が未定義）",
+   "max_rounds": 3,
+   "wishes": {
+    "A": [],
+    "B": []
+   },
+   "witnesses": []
+  }
+ },
+ "compatibility": {
+  "M1": {
+   "status": "compatible",
+   "by_round": [
+    {
+     "round": 1,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": "W1"
+    },
+    {
+     "round": 2,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": "W1"
+    },
+    {
+     "round": 3,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": "W1"
+    },
+    {
+     "round": 4,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": "W1"
+    }
+   ],
+   "proofs": []
+  },
+  "M2": {
+   "status": "compatible",
+   "by_round": [
+    {
+     "round": 1,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": null
+    },
+    {
+     "round": 2,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v2"
+     },
+     "witness": "W2"
+    },
+    {
+     "round": 3,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v2"
+     },
+     "witness": "W2"
+    },
+    {
+     "round": 4,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v2"
+     },
+     "witness": "W2"
+    }
+   ],
+   "proofs": []
+  },
+  "M3": {
+   "status": "incompatible",
+   "by_round": [
+    {
+     "round": 1,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": null
+    },
+    {
+     "round": 2,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": null
+    },
+    {
+     "round": 3,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": null
+    }
+   ],
+   "proofs": [
+    "A.c1（距離 ≤ 2.0）と B.c1（距離 ≥ 5.0）は同じ量の区間が重ならない"
+   ]
+  },
+  "M4": {
+   "status": "unknown",
+   "by_round": [
+    {
+     "round": 1,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": null
+    },
+    {
+     "round": 2,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": null
+    },
+    {
+     "round": 3,
+     "versions": {
+      "A": "A.v1",
+      "B": "B.v1"
+     },
+     "witness": null
+    }
+   ],
+   "proofs": []
+  }
+ },
+ "plan": [
+  {
+   "case_id": "M1",
+   "rep": 1,
+   "method": "FH",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M1",
+   "rep": 1,
+   "method": "RG",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M1",
+   "rep": 2,
+   "method": "FH",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M1",
+   "rep": 2,
+   "method": "RG",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M2",
+   "rep": 1,
+   "method": "FH",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M2",
+   "rep": 1,
+   "method": "RG",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M2",
+   "rep": 2,
+   "method": "FH",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M2",
+   "rep": 2,
+   "method": "RG",
+   "compatibility": "compatible"
+  },
+  {
+   "case_id": "M3",
+   "rep": 1,
+   "method": "FH",
+   "compatibility": "incompatible"
+  },
+  {
+   "case_id": "M3",
+   "rep": 1,
+   "method": "RG",
+   "compatibility": "incompatible"
+  },
+  {
+   "case_id": "M4",
+   "rep": 1,
+   "method": "FH",
+   "compatibility": "unknown"
+  },
+  {
+   "case_id": "M4",
+   "rep": 1,
+   "method": "RG",
+   "compatibility": "unknown"
+  }
+ ]
+}

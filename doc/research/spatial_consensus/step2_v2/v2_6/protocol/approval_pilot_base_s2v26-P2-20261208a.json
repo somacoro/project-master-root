@@ -1,0 +1,101 @@
+{
+ "record_type": "explicit user pre-approval for the step2 v2.6-dev RG pilot, base frame (2 persons x 5 scenes x 1 dialogue)",
+ "frame": "base",
+ "approved_usd": 16.0,
+ "max_attempts": 400,
+ "max_output_tokens_total": 400000,
+ "quote": "【利用者による事前承認・基本枠】\n\n上記の固定台数・本文入力・RG開発予備について、2人×5場面×各1対話の実API使用を承認します。P/Iともgpt-6.2-sol・low、最大4案、1応答最大3 act、1論理呼出しは初回込み最大2試行、1試行最大出力1,000トークン、対話全体の再実行なし。新規停止枠は$16.00・400試行・出力合計400,000トークンです。承認時の実台帳を起点にし、無料点検・必要な局所修正・版固定を経て条件が一致したら、再確認を待たず5対話の実行・集計・図の保存・報告まで進めてください。",
+ "run_id_prefix": "s2v26-P2-",
+ "run_id": "s2v26-P2-20261208a",
+ "absolute_ledger_cap_usd": 76.16026,
+ "scope": {
+  "dialogues": [
+   "s1_initial_partial",
+   "s2_shared_row",
+   "s3_role_split",
+   "s4_same_bench_overlap",
+   "s5_clear_conflict"
+  ],
+  "persons": 2,
+  "repeats": 1,
+  "dev_only": true,
+  "not_stage_b_cases": true
+ },
+ "model": "gpt-6.2-sol",
+ "reasoning_effort": "low",
+ "max_completion_tokens_per_call": 1000,
+ "approved_by": "the user of this research project (explicit pre-approval in the chat message, recorded verbatim in quote_file)",
+ "approved_at": "2026-12-08T10:24:01+0900",
+ "quote_file": "doc/research/spatial_consensus/step2_v2/v2_6/protocol/approval_quote_pilot_2026-12-08.txt",
+ "quote_sha256": "e9cf0c7d382c215c4196868251e4a0e9402d589245604701132c3cf0edc940ea",
+ "design_sha256": "6236e8939873ca3e6186c047ee7df5a066186e69d6bc65405df2c563758dcbfc",
+ "design_manifest": "doc/research/spatial_consensus/step2_v2/v2_6/protocol/pilot_design_manifest.json",
+ "ledger_at_approval_usd": 60.16026,
+ "ledger_at_approval_detail": {
+  "read_at": "2026-12-08T01:58:00.929409+00:00",
+  "path": "python-backend/data/api_ledger.jsonl",
+  "lines": 8019,
+  "sha256": "5002cc948170893a81f14afa0c5bafd50f3350fd387388b0434e5d92eae68398",
+  "actual_plus_held_usd": 60.16026,
+  "calls": 8019,
+  "output_tokens": 1021432,
+  "rule": "llm_client.Ledger.totals(): cost_usd + cost_reserved_usd over all rows",
+  "unchanged_since_approval_message": "same 8,019 rows / sha256 as read before the free checks on 2026-12-08 (no row added between the approval message and this record)"
+ },
+ "old_remaining_budget_used": false,
+ "transfer_between_frames": false,
+ "price_check": {
+  "checked_at": "2026-12-08T01:58:00.932392+00:00",
+  "tier": "Standard, short context (<=272K input tokens)",
+  "input_per_1m_usd": 2.0,
+  "output_per_1m_usd": 10.0,
+  "cached_input_per_1m_usd": 0.1,
+  "sources": [
+   "https://developers.openai.com/api/docs/pricing",
+   "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+  ],
+  "config_pricing_per_1m": {
+   "input": 2.0,
+   "output": 10.0
+  },
+  "match": true,
+  "note": "both pages list $2 input / $10 output per 1M (standard, short context). The model page does not list reasoning_effort values; reasoning_effort=low was accepted in stage A (s2v23-A-20261207a, same model). The runner counts completion_tokens (incl. reasoning) at the output price"
+ },
+ "existing_overall_caps": {
+  "config_caps": {
+   "budget_usd_total": 8.0,
+   "max_calls_total": 4000,
+   "max_output_tokens_total": 700000
+  },
+  "ledger_totals_now": {
+   "cost_usd": 60.16026,
+   "calls": 8019,
+   "output_tokens": 1021432
+  },
+  "status": "the config-level totals (budget_usd_total 8.0, max_calls_total 4000, max_output_tokens_total 700000) are already exceeded by earlier phases and are not enforced on the LedgerTransport23 path used since stage A; the binding stops for this pilot are the per-frame BudgetGuard caps below and the absolute ledger cap (start + frame)"
+ },
+ "consultation_1208_results": "not recorded in the decisions log at the time of this record (decisions_and_open_questions.md says the results have not been shared); no difference affecting the approval conditions",
+ "rules": {
+  "max_rounds": 4,
+  "act_cap": 3,
+  "max_attempts_per_logical_call": 2,
+  "whole_dialogue_rerun": "none",
+  "retry": "pilot-retry-v1",
+  "resume": "stage-resume-v2",
+  "termination": "pilot-termination-explicit-v0"
+ },
+ "excluded": [
+  "stage B",
+  "paid I low/high diagnosis",
+  "recruiting",
+  "commit/push/external sharing"
+ ],
+ "pre_send_checks": {
+  "free_checks_all_pass": true,
+  "design_hash_matches_manifest": true,
+  "caps_match_approval": true,
+  "price_matches_approval": true,
+  "ledger_start_fixed": 60.16026,
+  "stage_a_frozen_unchanged": true
+ }
+}

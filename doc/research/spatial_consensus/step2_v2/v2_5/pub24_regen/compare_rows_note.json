@@ -1,0 +1,22 @@
+{
+ "saved_at": "2026-12-08",
+ "what": "compare_rows.json は v2_4 の保存出力と、この再生成（pub24 all --out v2_5/pub24_regen）のファイル別比較",
+ "script": "compare_rows_script.py（比較に使ったスクリプトの写し。python3 compare_rows_script.py <v2_4> <v2_5/pub24_regen>）",
+ "ignored_keys": [
+  "saved_at",
+  "at",
+  "elapsed_sec",
+  "source_sha256",
+  "assumptions",
+  "stage_a_cost_basis"
+ ],
+ "caution": "列名 diff_paths_excluding_time_and_source_hash は、時刻・ソースハッシュに加えて assumptions と stage_a_cost_basis も除いた差である（列名より除外が広い）",
+ "estimate_differences_not_in_compare_rows": {
+  "file": "estimate/stage_b_estimate_v2_4.json",
+  "assumptions[0]": "旧: 「Aではキャッシュ入力が66%で、実請求は推計の約半分だった」→ 新: 台帳推計 $0.4136、キャッシュ単価を当てた再計算 約$0.218、実請求額は未確認（説明の訂正）",
+  "stage_a_cost_basis": "新規の欄（68試行の保存usage: 入力155,775・キャッシュ102,752・出力10,205、台帳推計 $0.4136、再計算 $0.2184、実請求 未確認）",
+  "numbers": "assumptions・stage_a_cost_basis 以外の数値はすべて v2_4 と同じ"
+ },
+ "env_differences": "env_*.json はソースハッシュだけ違う（prompts_i.py は説明の訂正、pub24 は cmd_estimate_b の説明・--out・stage_a_cost_basis）",
+ "send_prompt_unchanged": "ifix/I_INTERPRETER_DEV.txt はバイト一致（送信用の指示文は変えていない）"
+}

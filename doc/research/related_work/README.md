@@ -1,5 +1,11 @@
 # 関連研究一覧と本研究の位置付け
 
+**現行の共有配置形成研究（2026-12-08）**　3D空間での人・AI仲介、候補の集約、人物別の受容と対話過程の評価に関する一次研究16本を、v2.6の予備対話と対応づけた。[複数人で一つの配置を決めるための仲介手法と評価方法](spatial_consensus_evaluation.md)
+
+人間二人とAIによるオフィス共同設計の先例は、実験の3条件、仲介発話、修論で引用できる範囲まで誌面に沿って確認できる。[Hanらの論文別メモ](han_xr_office_mediation.md)
+
+個人の目標が重なる場合・独立な場合・競合する場合の家具配置課題と、各人の得点・本人の評定・相手による推定の区別は、[Teoらの論文別メモ](teo_facial_cue_placement.md)に整理した。
+
 > **2026-12-06の現行研究への案内**: 以下の28本とv14中心の比較表は既存調査の正本として保持する。現行研究は[共有配置形成](../spatial_consensus/README.md)。新研究の合意形成・仲介、個人メモリ、空間関係、利用者役の忠実度という比較視点の整理はRES-03／THS-02で行う。ステップ別に採用した部分は[step1手法選定](../spatial_consensus/step1_v1/method_selection.md)と[step2方法の文献節](../spatial_consensus/step2_v1/method.md)へ進む。既存メモを新研究の新規性確認済みと読み替えず、今回新たな文献調査は行っていない。
 
 更新日: 2026-12-03（既存17本は2026-12-02確認、添付から11本を追加）。修士論文の関連研究章と[12/8発表準備](../../presentations/2026-12-08/README.md)のための資料。主要会議の本会議論文を中心に、近接するプレプリント、ワークショップ論文、立場論文も区別して扱う。各メモに読んだ版・一次資料・確認範囲を記載する。
@@ -49,6 +55,7 @@ P01〜P17は[発表の出典表](../../presentations/2026-12-08/sources.md)と�
 | P26 | [Where Does the Human End?](creative_agency.md) | arXiv 2026、会議採択未確認 | AIに委任する範囲と利用者の主導権 | 背景・人評価 |
 | P27 | [AI Agents Push Humans Out of the Loop](ai_agents_human_loop.md) | arXiv v4にNeurIPS 2026 Position採択記載、会議録未照合 | 訂正負担の減少と有効な監督・意図適合の区別 | 補助 |
 | P28 | [LLM-Paired Comparisons](llm_paired_comparisons.md) | Public Opinion Quarterly 90(3)、2026 | 自由記述の対比較による尺度化と不確実性 | 補助・測定 |
+| P29 | [小西（2026）発話を尤度にした相手モデル](konishi_nl_opponent_modeling.md) | 修士論文（2026-01、未公刊・手元PDF） | 発話からの選好シグナル抽出、Luce の尤度による仮説の更新、推定の提案への利用。pw-dev-v0 の第一の参考 | 中核 |
 
 旧候補の主7本＋評価3本＋発展5本に、構造化の位置付けを点検するP16・P17を加えた17本へ、添付から優先9本（P18〜P26）と補助2本（P27・P28）を追加した計28本。P12・P13を本会議採択論文の本数へ含めない。P17はACL Anthology掲載だがACL本会議ではなく、P21はIndustry Track、P27はPosition Paper Track。公開先・採択区分と内容上の近さを分けて扱う。
 

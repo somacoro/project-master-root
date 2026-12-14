@@ -1,0 +1,38 @@
+{
+ "stageA_FH_calls": [
+  {
+   "dialogue": "d3_partial_FH",
+   "input": 974,
+   "output": 131,
+   "reasoning": 0,
+   "cached": 0
+  },
+  {
+   "dialogue": "d4_hard_withdraw_FH",
+   "input": 897,
+   "output": 70,
+   "reasoning": 0,
+   "cached": 0
+  }
+ ],
+ "stageA_P_output_mean": 155.9,
+ "fh_calls_per_dialogue_max": "最大ラウンド数（d3: 4）。P は 2人×(1+ラウンド数)、I は発話数",
+ "options": [
+  {
+   "setting": "FH=low（段階Aと同じ）",
+   "ability": "FH は数値探索なしで全体の配置を作る役割で、推論の不足が案の質を下げうる（弱い基準線になる恐れ）",
+   "cost": "段階Aの実測どおり"
+  },
+  {
+   "setting": "FH=high（候補）",
+   "ability": "全履歴から幾何の制約を満たす配置を作る推論に余裕を与え、FH を強い基準線にする",
+   "cost": "FH は1対話あたり最大ラウンド数の呼び出ししかないので、P（毎ラウンド2人）・I（発話ごと）を high にするより増分が小さい。増分 ≈ FH 呼び出し数 × 追加の推論トークン × $10/M（推論トークンは未測定）"
+  },
+  {
+   "setting": "全役割 high",
+   "ability": "-",
+   "cost": "行わない（依頼の制約）"
+  }
+ ],
+ "decision": "未決定（段階Bの条件の確定時に、修正版 I の診断と別に決める）"
+}

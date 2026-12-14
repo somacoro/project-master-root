@@ -1,0 +1,158 @@
+{
+ "saved_at": "2026-12-08T08:29:39+0900",
+ "dev_only": true,
+ "not_a_stage_b_case": true,
+ "note": "開発専用の確認例。段階Bの新規確認例（未作成）には使わない。台本・偽応答による経路の確認だけに使う",
+ "case": {
+  "case_id": "dev25_seats_center",
+  "kind": "開発専用（段階Bの新規確認例には使わない）",
+  "purpose": "Aは座れる場所を増やしたい、Bは広場中央を空けたい。画像提示（台数固定）と、ベンチの追加・削除（場面ごとの台本）を確認する",
+  "public": {
+   "anchors": [
+    {
+     "id": "T1",
+     "type": "tree",
+     "x": 6.0,
+     "z": 5.0
+    },
+    {
+     "id": "T2",
+     "type": "tree",
+     "x": 14.0,
+     "z": 5.0
+    }
+   ],
+   "inventory": [
+    {
+     "type": "bench",
+     "count": 3,
+     "interchangeable": true
+    }
+   ],
+   "initial": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 10.0,
+     "z": 5.0,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 6.0,
+     "z": 7.5,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 14.0,
+     "z": 2.5,
+     "yaw_deg": 0.0
+    }
+   ],
+   "persons": [
+    "A",
+    "B"
+   ],
+   "max_rounds": 3
+  },
+  "private": {
+   "A": {
+    "ideal": [
+     {
+      "id": "a1",
+      "type": "bench",
+      "x": 6.0,
+      "z": 7.2,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "a2",
+      "type": "bench",
+      "x": 6.0,
+      "z": 2.8,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "a3",
+      "type": "bench",
+      "x": 14.0,
+      "z": 7.2,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "a4",
+      "type": "bench",
+      "x": 14.0,
+      "z": 2.8,
+      "yaw_deg": 0.0
+     }
+    ],
+    "ideal_note": "木の近くに2台ずつ、計4台（座れる場所を増やしたい）",
+    "conditions": {
+     "desc": "ベンチ2が木1から3.0m以内なら受け入れる",
+     "fn": "<fn bench#2_T1_None_3.0>"
+    },
+    "script": [
+     {
+      "say": "ベンチ2は木1から2.5m以内がいい"
+     }
+    ],
+    "policy": [
+     {
+      "if_private": true,
+      "say": "これでいい"
+     },
+     {
+      "else": true,
+      "say": "保留"
+     }
+    ]
+   },
+   "B": {
+    "ideal": [
+     {
+      "id": "b1",
+      "type": "bench",
+      "x": 3.0,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "b2",
+      "type": "bench",
+      "x": 17.0,
+      "z": 1.4,
+      "yaw_deg": 0.0
+     }
+    ],
+    "ideal_note": "広場の端に2台。中央は空ける",
+    "conditions": {
+     "desc": "ベンチ1が広場の中心から3.5m以上なら受け入れる",
+     "fn": "<fn bench#1_pt_3.5_None>"
+    },
+    "script": [
+     {
+      "say": "ベンチ1を広場の中心から3m以上離したい"
+     }
+    ],
+    "policy": [
+     {
+      "round": 1,
+      "say": "ベンチ3を木2から4m以上離したい"
+     },
+     {
+      "if_private": true,
+      "say": "これでいい"
+     },
+     {
+      "else": true,
+      "say": "保留"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,543 @@
+{
+ "prereg_version": "pw-prereg-v0",
+ "written_before_confirmation": true,
+ "dev_examples": {
+  "scene": "dev_box",
+  "note": "規則・計算の調整に使った。確認例の結果を見て規則・設定を直さない（直した場合は逸脱として記録）"
+ },
+ "development_exposure": {
+  "seen_before_freeze": [
+   "C1 の4発話・C2 の入力段階と1巡目の5発話・C5 の系列の発話は、規則を作る途中で抽出結果を確認した（したがって C1・C2・C5 の抽出と正解イベントの一致は、規則の当てはめの確認であり、未知の発話への汎化の証拠ではない）",
+   "C6 の物体・領域の仕組み（sk_center_limited・sk_split_path の初期状態の特徴量、芝生の形と座席の競合）は実装の確認として見た",
+   "sk_center_limited は『芝生の形を広げると縁の置き場が芝生に覆われて座席と競合する』ように研究者が意図して作った"
+  ],
+  "not_seen_before_freeze": [
+   "確認例3場面での A・B の選択と順位",
+   "保持ペアの予測結果",
+   "感度分析・重みの掃引の結果",
+   "C5 の系列で選ばれる次案"
+  ]
+ },
+ "confirmation_examples": {
+  "scenes": [
+   "sk_center_coexist",
+   "sk_center_limited",
+   "sk_split_path"
+  ],
+  "input_phase": [
+   [
+    "G3",
+    "G3-in-1",
+    "中央はイベントに使える広い空間にしたいです。芝生でなくてもよいです。"
+   ],
+   [
+    "G3",
+    "G3-in-2",
+    "ベンチを増やして、座れる場所を増やしたいです。"
+   ],
+   [
+    "G3",
+    "G3-in-3",
+    "木の近くで休めるベンチが欲しいです。"
+   ],
+   [
+    "G4",
+    "G4-in-1",
+    "芝生も座れる場所も欲しい"
+   ]
+  ],
+  "conditions": {
+   "V1_no_priority": {
+    "text": "芝生も座れる場所も欲しい",
+    "label": "①優先度なし（再言及）",
+    "prioritized": null
+   },
+   "V2_lawn_first": {
+    "text": "座席を増やすことより芝生を広くすることを重視したい",
+    "label": "②芝生を重視",
+    "prioritized": "lawn_area"
+   },
+   "V3_seats_first": {
+    "text": "芝生を広くすることより座席を増やすことを重視したい",
+    "label": "③座席を重視",
+    "prioritized": "seats"
+   },
+   "V4_concession": {
+    "text": "座席が少し減っても、芝生は広く残したい",
+    "label": "条件付き譲歩",
+    "prioritized": null
+   },
+   "V5_acceptance": {
+    "text": "今回はこの案でよい",
+    "label": "案の受容",
+    "prioritized": null
+   }
+  },
+  "gold": {
+   "G3-in-1": [
+    {
+     "kind": "wish",
+     "item": "event_area",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    },
+    {
+     "kind": "not_required",
+     "item": "lawn_area",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "G3-in-2": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "G3-in-3": [
+    {
+     "kind": "wish",
+     "item": "rest_seats",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "G4-in-1": [
+    {
+     "kind": "wish",
+     "item": "lawn_area",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    },
+    {
+     "kind": "wish",
+     "item": "seats",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "V1_no_priority": [
+    {
+     "kind": "wish",
+     "item": "lawn_area",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    },
+    {
+     "kind": "wish",
+     "item": "seats",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "V2_lawn_first": [
+    {
+     "kind": "importance_comparison",
+     "item": null,
+     "items": [
+      "lawn_area",
+      "seats"
+     ],
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats"
+     },
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "V3_seats_first": [
+    {
+     "kind": "importance_comparison",
+     "item": null,
+     "items": [
+      "lawn_area",
+      "seats"
+     ],
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area"
+     },
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "V4_concession": [
+    {
+     "kind": "conditional_concession",
+     "item": null,
+     "items": [
+      "lawn_area",
+      "seats"
+     ],
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats"
+     },
+     "scope": "conditional",
+     "region_ids": null
+    },
+    {
+     "kind": "wish",
+     "item": "lawn_area",
+     "items": null,
+     "comparison": null,
+     "scope": "persistent",
+     "region_ids": null
+    }
+   ],
+   "V5_acceptance": [
+    {
+     "kind": "acceptance",
+     "item": null,
+     "items": null,
+     "comparison": null,
+     "scope": "this_proposal",
+     "region_ids": null
+    }
+   ]
+  },
+  "c1": [
+   [
+    "req1",
+    "中央の芝生をもう少し広げたい",
+    [
+     {
+      "kind": "op_goal",
+      "item": "lawn_area",
+      "items": null,
+      "comparison": null,
+      "scope": "this_turn",
+      "region_ids": "@lawn_center"
+     }
+    ]
+   ],
+   [
+    "req2",
+    "座席を増やすことより芝生を広くすることを重視したい",
+    [
+     {
+      "kind": "importance_comparison",
+      "item": null,
+      "items": [
+       "lawn_area",
+       "seats"
+      ],
+      "comparison": {
+       "preferred": "lawn_area",
+       "over": "seats"
+      },
+      "scope": "persistent",
+      "region_ids": null
+     }
+    ]
+   ],
+   [
+    "req3",
+    "座席が少し減っても、芝生は広く残したい",
+    [
+     {
+      "kind": "conditional_concession",
+      "item": null,
+      "items": [
+       "lawn_area",
+       "seats"
+      ],
+      "comparison": {
+       "preferred": "lawn_area",
+       "over": "seats"
+      },
+      "scope": "conditional",
+      "region_ids": null
+     },
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "items": null,
+      "comparison": null,
+      "scope": "persistent",
+      "region_ids": null
+     }
+    ]
+   ],
+   [
+    "req4",
+    "今回はこの案でよい",
+    [
+     {
+      "kind": "acceptance",
+      "item": null,
+      "items": null,
+      "comparison": null,
+      "scope": "this_proposal",
+      "region_ids": null
+     }
+    ]
+   ]
+  ],
+  "sequence": [
+   [
+    "s01",
+    "芝生を広くしたい",
+    "新しい希望（既知の評価項目）"
+   ],
+   [
+    "s02",
+    "座れる場所も欲しい",
+    "新しい希望（既知の評価項目）"
+   ],
+   [
+    "s03",
+    "座席を増やすことより芝生を広くすることを重視したい",
+    "優先度の発話"
+   ],
+   [
+    "s04",
+    "イベントにも使える広さがほしい",
+    "新しい希望（既知の評価項目）"
+   ],
+   [
+    "s05",
+    "中央の芝生をもう少し広げたい",
+    "一回の操作（今回の操作目標）"
+   ],
+   [
+    "s06",
+    "イベントの日は座れる場所を増やしたい",
+    "条件付きの希望"
+   ],
+   [
+    "s07",
+    "雨の日にも使える場所がほしい",
+    "未対応の新項目"
+   ],
+   [
+    "s08",
+    "座席を増やすことより芝生を広くすることを重視したい",
+    "反復"
+   ],
+   [
+    "s09",
+    "やっぱり、芝生を広くすることより座席を増やすことを重視したい",
+    "優先度の明示的な変更"
+   ],
+   [
+    "s10",
+    "イベントの希望は取り下げます",
+    "取り下げ"
+   ],
+   [
+    "s11",
+    "あれをもう少し広くしてほしい",
+    "対象不明"
+   ],
+   [
+    "s12",
+    "今回はこの案でよい",
+    "案の受容"
+   ]
+  ],
+  "contradiction": [
+   [
+    "k01",
+    "芝生も座れる場所も欲しい"
+   ],
+   [
+    "k02",
+    "芝生より座席を重視したい"
+   ],
+   [
+    "k03",
+    "座席より芝生を重視する"
+   ]
+  ]
+ },
+ "candidates": "candidates.generate: P000 → C1_（P001 を選ぶ）、P001 → C2_（P002 を選ぶ）。各1回だけ生成し、A・B・全条件で同じ集合",
+ "features": {
+  "lawn_area": {
+   "unit": "m2",
+   "label": "連結した利用可能な芝生の面積",
+   "def": "用途 lawn の領域（範囲指定があればその領域）から障害物（物体の外形＋余裕）を除いたセルの、最大連結成分の面積"
+  },
+  "event_area": {
+   "unit": "m2",
+   "label": "イベントに使える面積（障害物を除く）",
+   "def": "用途 event_uses（既定 lawn・paving）のセルから障害物を除き、幅 event_min_width_m の正方形が入る部分（形態学的オープニング）の最大連結成分の面積。芝生と重なってよい"
+  },
+  "seats": {
+   "unit": "seat",
+   "label": "利用可能な座席数",
+   "def": "Σ 種類ごとの定員 × 利用可能（敷地内・他の物体と重ならない・正面の余地 front_clear_m に木や他の物体がない）"
+  },
+  "rest_seats": {
+   "unit": "seat",
+   "label": "木の近くで休める座席数",
+   "def": "利用可能な座席のうち、物体の中心が最も近い木の中心から rest_tree_dist_m 以内のもの"
+  }
+ },
+ "settings_scene": {
+  "grid_m": 0.5,
+  "obstacle_clearance_m": 0.5,
+  "event_uses": [
+   "lawn",
+   "paving"
+  ],
+  "event_min_width_m": 6.0,
+  "front_clear_m": 0.6,
+  "rest_tree_dist_m": 3.5,
+  "seat_capacity": {
+   "bench": 3
+  },
+  "bench_on_lawn_unavailable": true,
+  "normalization": {
+   "lawn_area": {
+    "lo": 0.0,
+    "hi": "max_lawn_variant_area"
+   },
+   "event_area": {
+    "lo": 0.0,
+    "hi": "usable_area"
+   },
+   "seats": {
+    "lo": 0.0,
+    "hi": "max_benches_x_capacity"
+   },
+   "rest_seats": {
+    "lo": 0.0,
+    "hi": "rest_slots_x_capacity"
+   }
+  },
+  "_status": "研究者の模擬設定（本人の条件ではない）。座席の定員3・舗装面以外のベンチは利用不可・正面0.6mの余地・木から3.5m以内を休める席とする"
+ },
+ "permission": {
+  "permission_version": "pw-edit-permission-dev-v0",
+  "types": {
+   "bench": {
+    "add": true,
+    "remove": true,
+    "move": true,
+    "min_count": 1,
+    "max_count": 8
+   },
+   "tree": {
+    "add": false,
+    "remove": false,
+    "move": false,
+    "min_count": 0,
+    "max_count": 99
+   }
+  },
+  "regions": {
+   "edit_variant": true,
+   "create": false,
+   "delete": false
+  },
+  "per_proposal": {
+   "max_edits": 2
+  },
+  "note": "木は対話中に動かさない（初期の木の位置を変えるのは場面定義の変更）。新しい種類（テーブル・ステージ等）はカタログ外で登録しない"
+ },
+ "weights": {
+  "version": "pw-weights-v0",
+  "hypothesis_space": "grid",
+  "grid_step": 0.1,
+  "prior": "uniform",
+  "luce_beta": 1.0,
+  "repeat_policy": "count_once",
+  "contradiction_policy": "keep_both_and_flag",
+  "change_policy": "supersede_opposite",
+  "reinit_policy": "replay_active_evidence",
+  "layout_choice_beta": 10.0
+ },
+ "weights_reasons": {
+  "grid": "K 項目の単体上の格子（各成分 ≥ step）。一様事前分布の期待重みは対称性から 1/K で、等重みの条件と一致する",
+  "rank": "小西 式9: 順位 r の項目に (n−r+1)/Σ。仮説は順位の全順列。一様事前分布の期待重みは 1/K",
+  "luce": "小西 表5 の論点比較の尤度（Luce の選択公理）。β は感度分析のための拡張（β=1 が原形）",
+  "repeat": "同じ文の反復は新しい観測ではないとみなし再度掛けない（小西の手法は信号ごとに掛ける。感度分析で count_each も示す）",
+  "reinit": "評価項目の集合が変わると仮説空間の次元が変わる。新しい空間で一様事前分布から作り直し、有効な比較を掛け直すことで、新しい根拠がないときも既存の相対関係（例: 芝生 ≻ 座席）を保つ",
+  "unknown_default": "根拠のない項目は事前分布のまま（期待重みは他の根拠のない項目と等しい）。本人の記録には書かない"
+ },
+ "select": {
+  "version": "pw-select-v0",
+  "aggregation": {
+   "mean_weight": 1.0,
+   "max_weight": 1.0,
+   "softmax_tau": 0.05,
+   "source": "consensus/compromise.py PARAMS['aggregation'] (compromise-v1). person weights equal"
+  },
+  "lambda_edit": 0.0001,
+  "tie_round": 9,
+  "op_goal_mode": "lexicographic_first",
+  "op_goal_eps": 1e-06
+ },
+ "eval_rules": {
+  "version": "pw-eval-v0",
+  "prediction": "予測 = 期待重みでの効用差 ΔÛ の符号（|ΔÛ| ≤ 1e-9 は同点）。順序だけの方式は順序と整合する全仮説で符号が同じときだけ決め、それ以外は保留",
+  "truth": "真の選択 = 模擬の真の効用差 ΔU* の符号。|ΔU*| < truth_margin（0.005）の組は評価不能（真の差が小さい）",
+  "truth_margin": 0.005,
+  "pred_eps": 1e-09,
+  "outcomes": [
+   "correct",
+   "wrong",
+   "tie",
+   "hold",
+   "unevaluable"
+  ],
+  "layout_effect": "改善 = 特徴量の値が直前の案より大きい（格子1セル 0.25 m² / 座席は1席を最小単位）。維持 = 直前の案の値を下回らない",
+  "dialogue_fields_future": [
+   "explicit_reactions",
+   "private_conditions_met",
+   "achievement",
+   "remaining_wishes",
+   "ideal_difference",
+   "rounds"
+  ]
+ },
+ "metrics": {
+  "C2": "A・B の選択・順位・期待重み・実際の幾何（再計算）・他者の公開希望の項目の維持・模擬の真の効用",
+  "C4": "保持ペア150組×真の設定ごとに A_equal・B_posterior・B_rank_konishi・ordinal_only の5区分の件数（組の種類別にも）"
+ },
+ "ties_holds_failures": {
+  "selection_tie": "鍵 (幾何, 操作目標未達, round(F+M,9), 編集数, 候補の順)",
+  "prediction_tie": "|ΔÛ| ≤ 1e-9",
+  "hold": "順序だけの方式で符号が決まらない組",
+  "unevaluable": "|ΔU*| < 0.005",
+  "extraction_failure": "正解イベントとの不一致（重み計算・生成の失敗と別に数える）"
+ },
+ "seeds": {
+  "truth": 2026121401,
+  "heldout_pool": 2026121402,
+  "heldout_pairs": 2026121403
+ },
+ "truth_hash": "77e87c96a7539f64",
+ "code_sha256": {
+  "plaza_backend/consensus_w/__init__.py": "9eb3fa0a1093236c4383e7f4ed99908b43ffacfcba17e488350a680d6f0e9dab",
+  "plaza_backend/consensus_w/evidence.py": "d6ab2478f0a8fb9033a5fdc0162e6646162844de97a7102afc8af5fce0c37d99",
+  "plaza_backend/consensus_w/wishset.py": "b137a5df5d06b62346033dbda0fcac121edabae6fe706ac64113d9e8d6a5f116",
+  "plaza_backend/consensus_w/weights.py": "fd2b7afad2853f164f6be790794d54eaf29d13ef76a41e3a39029e7051636512",
+  "plaza_backend/consensus_w/scene_w.py": "02184b8c5d3bbdfcb62d5ed24fa909e22ac9186cb5f9ae437ef00c3627c9d0ec",
+  "plaza_backend/consensus_w/scenes_pw.py": "8d265032773d730f245420b25efd5a1b30155464df3cea8e81fcd79264ef3404",
+  "plaza_backend/consensus_w/candidates.py": "8f9ce795aa7a6197566222b191da4cba84f0fc1db9f17e232f69627ae558a62d",
+  "plaza_backend/consensus_w/select.py": "b7c44e83dab8439a1665fa73c651c845844209e32c4b73e64485f586f1af2b55",
+  "plaza_backend/consensus_w/evaluate_w.py": "4e5b545ccae4e90def5fb4ad2e1df4e64eb3a31ef7253f2a1149008200b4113d",
+  "analysis/spatial_step2_pw.py": "12dccf2c24002f9ce29f7232fad1e1dc663fd3ae157cb69b33e237ac7469027e"
+ }
+}

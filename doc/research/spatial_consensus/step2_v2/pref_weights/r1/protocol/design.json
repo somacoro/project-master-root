@@ -1,0 +1,2758 @@
+{
+ "version": "pw-r1-design-v1",
+ "role": "証拠抽出器 I' のみ（本人役・配置生成役・評価役なし）",
+ "model_cfg": {
+  "model": "gpt-6.2-sol",
+  "max_completion_tokens": 1000,
+  "reasoning_effort": "low"
+ },
+ "system_prompt": "広場の配置を話し合う参加者の発話から、配置の評価に使う根拠イベントを抜き出してください。案を作る・評価する・気持ちを推測することはしません。書かれていることだけを記録します。\n\n評価項目 item:\nlawn_area=芝生の広さ / seats=座れる量（座席・ベンチの席。台数ではない） / event_area=イベントや催し・にぎわいに使える広さ / rest_seats=木の近くや木陰で休める席\n4つのどれにも当たらない内容に item を作らない。\n\n種類 kind:\nwish=持続する希望（item 1つ）\nimportance_comparison=2項目のどちらを重視・優先するか（preferred=重視する側、over=劣後する側）\nop_goal=次の案に向けた一回の操作の依頼（item 1つ。量は決めない）\nconditional_concession=一方が減る・狭くなるのを条件付きで認め、他方を守る表明（preferred=守る側、over=減ってよい側）\nconditional_wish=特定の日・時期など条件つきの希望（item と condition_text）\nsufficiency=今の案の量で足りている・十分という表明（item 1つ）\nacceptance=いま示されている案を受け入れる表明\nwithdrawal=以前の希望を取り下げる・もう要らない（item 1つ）\nnot_required=必ずしも必要ではないという表明。反対ではない（item 1つ）\nobserved_relation=今の状態についての観察の陳述。希望を推測しない（item と observed）\nunsupported=意味は分かるが4つの評価項目で表せない内容（topic に短い説明。item は null）\nclarification=対象を特定できず確認が必要（reason に短い説明）\n\n規則:\n- 1つの発話から、意味ごとに複数のイベントが出ることがある。根拠のない発話（あいさつ・相づち）は events を空にする。\n- 数値がなくても比較・譲歩・十分性を読み取る。量（何席・何m2）は推定しない。\n- 話者が述べていない優先順位・重み・許容量を作らない。2つを並べて挙げただけなら wish を2つにし、比較にしない。\n- システムや他の人が出した案は、話者の好みの根拠にしない。context は指示語や「やっぱり」の理解にだけ使う。\n- 考えを変える言葉（やっぱり・考え直して等）があれば change_marker を true。\n- 場所の言葉（中央・東・西・北・南など）があれば region_label にそのまま書く。\n- span は根拠になった部分を原文のまま抜き出す。\n\nscope: wish・importance_comparison・withdrawal・not_required は persistent、op_goal は this_turn、acceptance は this_proposal、conditional_concession・conditional_wish は conditional、sufficiency は relative_to_base、ほかは none。\n\n出力は次の形の JSON だけ:\n{\"events\":[{\"kind\":\"\",\"span\":\"\",\"item\":null,\"preferred\":null,\"over\":null,\"scope\":\"\",\"region_label\":null,\"change_marker\":false,\"condition_text\":null,\"observed\":null,\"topic\":null,\"reason\":null}]}",
+ "system_prompt_sha256": "a7762cd31176abd3a0094efde245ccded53938c0c09b9f5a7ddb8b2314476b92",
+ "user_keys": [
+  "utterance",
+  "speaker",
+  "base_proposal",
+  "regions",
+  "context"
+ ],
+ "send_plan": [
+  {
+   "call_id": "c001",
+   "user": {
+    "utterance": "座れる場所をもう少しだけ増やしてもらえますか",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c002",
+   "user": {
+    "utterance": "芝生である必要はありません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c003",
+   "user": {
+    "utterance": "子どもが走り回れる場所がほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c004",
+   "user": {
+    "utterance": "芝生は今くらいの広さで十分です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c005",
+   "user": {
+    "utterance": "芝生がちょっと狭くなるとしても、座る場所は確保したいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c006",
+   "user": {
+    "utterance": "座れる場所が多少少なくなってもいいので、芝生は広いままにしてほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c007",
+   "user": {
+    "utterance": "イベントにも使える広さがほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "座席を増やすことより芝生を広くすることを重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c008",
+   "user": {
+    "utterance": "芝生についての希望は取り下げます",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c009",
+   "user": {
+    "utterance": "座れる場所はもう足りています",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c010",
+   "user": {
+    "utterance": "トイレの近くには座る場所を置かないでほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c011",
+   "user": {
+    "utterance": "西の芝生をちょっと広げてみてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c012",
+   "user": {
+    "utterance": "芝生でのんびりできる場所があるとうれしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c013",
+   "user": {
+    "utterance": "やっぱり、芝生を広くすることより座席を増やすことを重視したい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "座席を増やすことより芝生を広くすることを重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c014",
+   "user": {
+    "utterance": "座れる場所が多少少なくなってもいいので、芝生は広いままにしてほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c015",
+   "user": {
+    "utterance": "ベンチの数より、イベントに使える広さを大切にしたい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c016",
+   "user": {
+    "utterance": "考え直して、座席より芝生を優先したいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生より座席を重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c017",
+   "user": {
+    "utterance": "週末だけは芝生を広く使えるとうれしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c018",
+   "user": {
+    "utterance": "イベントに使える広さは、特になくてもかまいません",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c019",
+   "user": {
+    "utterance": "この配置なら問題ありません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c020",
+   "user": {
+    "utterance": "木陰のベンチよりも、イベントの広さを優先したいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c021",
+   "user": {
+    "utterance": "座席が少し減っても、芝生は広く残したい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生も座れる場所も欲しい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c022",
+   "user": {
+    "utterance": "なるほど、よくわかりました",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c023",
+   "user": {
+    "utterance": "今回はこの案でよい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生も座れる場所も欲しい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c024",
+   "user": {
+    "utterance": "やはり、芝生よりも座れる場所を重視することにします",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "座席を増やすことより芝生を広くすることを重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c025",
+   "user": {
+    "utterance": "なるほど、よくわかりました",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c026",
+   "user": {
+    "utterance": "イベントのときに人が集まれる広さを確保してほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c027",
+   "user": {
+    "utterance": "夏に日陰になる場所がほしいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c028",
+   "user": {
+    "utterance": "座れる場所も欲しい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生を広くしたい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c029",
+   "user": {
+    "utterance": "芝生を広げることは、ベンチを置くことほど重要ではありません",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c030",
+   "user": {
+    "utterance": "子どもが走り回れる場所がほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c031",
+   "user": {
+    "utterance": "芝生も少しはあったほうがいいかもしれません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c032",
+   "user": {
+    "utterance": "木の近くで休めるベンチが欲しいです。",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者A",
+      "text": "ベンチを増やして、座れる場所を増やしたいです。"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c033",
+   "user": {
+    "utterance": "芝生は今の広さで十分なので、座れる場所を増やしてほしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c034",
+   "user": {
+    "utterance": "座れる場所よりも、芝生の広さのほうが大事です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c035",
+   "user": {
+    "utterance": "中央の芝生を、次の案でもう少し大きくしてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c036",
+   "user": {
+    "utterance": "どちらかと言えば、芝生より座れる場所を優先してほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c037",
+   "user": {
+    "utterance": "今回の案で進めてもらって大丈夫です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c038",
+   "user": {
+    "utterance": "週末だけは芝生を広く使えるとうれしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c039",
+   "user": {
+    "utterance": "今回の案で進めてもらって大丈夫です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c040",
+   "user": {
+    "utterance": "芝生を広げることは、ベンチを置くことほど重要ではありません",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c041",
+   "user": {
+    "utterance": "東側にも座って休める場所がほしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c042",
+   "user": {
+    "utterance": "座れる場所よりも、芝生の広さのほうが大事です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c043",
+   "user": {
+    "utterance": "芝生を広くしたい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c044",
+   "user": {
+    "utterance": "あそこをもう少し何とかしてほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c045",
+   "user": {
+    "utterance": "座れる場所よりも、芝生の広さのほうが大事です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c046",
+   "user": {
+    "utterance": "どちらかと言えば、芝生より座れる場所を優先してほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c047",
+   "user": {
+    "utterance": "イベントの広さと座れる場所なら、座れる場所を取りたいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c048",
+   "user": {
+    "utterance": "今の形でいいと思います",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c049",
+   "user": {
+    "utterance": "この案でいいです。ただ、次はベンチをもう少し増やしてください",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c050",
+   "user": {
+    "utterance": "ベンチは今ある分で足ります",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c051",
+   "user": {
+    "utterance": "イベントに使える広さは、このままで十分だと思います",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c052",
+   "user": {
+    "utterance": "座席より芝生を重視します。それから、中央の芝生をもう少し広げてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c053",
+   "user": {
+    "utterance": "もう少しいい感じにしてもらえると助かります",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c054",
+   "user": {
+    "utterance": "今回の案で進めてもらって大丈夫です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c055",
+   "user": {
+    "utterance": "芝生を広くすることより座席を増やすことを重視したい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生も座れる場所も欲しい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c056",
+   "user": {
+    "utterance": "トイレの近くには座る場所を置かないでほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c057",
+   "user": {
+    "utterance": "東側にも座って休める場所がほしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c058",
+   "user": {
+    "utterance": "この配置なら問題ありません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c059",
+   "user": {
+    "utterance": "やはり、芝生よりも座れる場所を重視することにします",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "座席を増やすことより芝生を広くすることを重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c060",
+   "user": {
+    "utterance": "ベンチは今ある分で足ります",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c061",
+   "user": {
+    "utterance": "芝生は今くらいの広さで十分です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c062",
+   "user": {
+    "utterance": "考え直して、座席より芝生を優先したいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生より座席を重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c063",
+   "user": {
+    "utterance": "今の案だと、座れる場所が少ないですね",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c064",
+   "user": {
+    "utterance": "芝生も座れる場所も欲しい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c065",
+   "user": {
+    "utterance": "木の近くのベンチは、もういらないです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c066",
+   "user": {
+    "utterance": "この案でいいです。ただ、次はベンチをもう少し増やしてください",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c067",
+   "user": {
+    "utterance": "今の案だと、座れる場所が少ないですね",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c068",
+   "user": {
+    "utterance": "芝生より座席を重視したい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生も座れる場所も欲しい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c069",
+   "user": {
+    "utterance": "ベンチを増やして、座れる場所を増やしたいです。",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者A",
+      "text": "中央はイベントに使える広い空間にしたいです。芝生でなくてもよいです。"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c070",
+   "user": {
+    "utterance": "イベントの広さと座れる場所なら、座れる場所を取りたいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c071",
+   "user": {
+    "utterance": "木の近くのベンチは、もういらないです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c072",
+   "user": {
+    "utterance": "イベントに使える広さは、特になくてもかまいません",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c073",
+   "user": {
+    "utterance": "座れる場所はもう足りています",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c074",
+   "user": {
+    "utterance": "座席より芝生を重視する",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生より座席を重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c075",
+   "user": {
+    "utterance": "あそこをもう少し何とかしてほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c076",
+   "user": {
+    "utterance": "なるほど、よくわかりました",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c077",
+   "user": {
+    "utterance": "中央の芝生を、次の案でもう少し大きくしてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c078",
+   "user": {
+    "utterance": "ベンチの数より、イベントに使える広さを大切にしたい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c079",
+   "user": {
+    "utterance": "イベントのときに人が集まれる広さを確保してほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c080",
+   "user": {
+    "utterance": "どちらかと言えば、芝生より座れる場所を優先してほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c081",
+   "user": {
+    "utterance": "あれをもう少し広くしてほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "イベントの希望は取り下げます"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c082",
+   "user": {
+    "utterance": "中央の芝生を、次の案でもう少し大きくしてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c083",
+   "user": {
+    "utterance": "もう少しいい感じにしてもらえると助かります",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c084",
+   "user": {
+    "utterance": "芝生でのんびりできる場所があるとうれしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c085",
+   "user": {
+    "utterance": "イベントの日は座れる場所を増やしたい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "中央の芝生をもう少し広げたい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c086",
+   "user": {
+    "utterance": "イベントの広さが少し減るのはかまわないから、木の近くのベンチは残してほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c087",
+   "user": {
+    "utterance": "芝生を広げることは、ベンチを置くことほど重要ではありません",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c088",
+   "user": {
+    "utterance": "イベントの広さと座れる場所なら、座れる場所を取りたいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c089",
+   "user": {
+    "utterance": "座席より芝生を重視します。それから、中央の芝生をもう少し広げてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c090",
+   "user": {
+    "utterance": "座れる場所をもう少しだけ増やしてもらえますか",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c091",
+   "user": {
+    "utterance": "夏に日陰になる場所がほしいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c092",
+   "user": {
+    "utterance": "座れる場所が多少少なくなってもいいので、芝生は広いままにしてほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c093",
+   "user": {
+    "utterance": "今の案だと、座れる場所が少ないですね",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c094",
+   "user": {
+    "utterance": "芝生がちょっと狭くなるとしても、座る場所は確保したいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c095",
+   "user": {
+    "utterance": "もう少しいい感じにしてもらえると助かります",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c096",
+   "user": {
+    "utterance": "東側にも座って休める場所がほしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c097",
+   "user": {
+    "utterance": "座れる場所をもう少しだけ増やしてもらえますか",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c098",
+   "user": {
+    "utterance": "この案でいいです。ただ、次はベンチをもう少し増やしてください",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c099",
+   "user": {
+    "utterance": "今の形でいいと思います",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c100",
+   "user": {
+    "utterance": "あそこをもう少し何とかしてほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c101",
+   "user": {
+    "utterance": "芝生についての希望は取り下げます",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c102",
+   "user": {
+    "utterance": "芝生である必要はありません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c103",
+   "user": {
+    "utterance": "この配置なら問題ありません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c104",
+   "user": {
+    "utterance": "芝生である必要はありません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c105",
+   "user": {
+    "utterance": "木陰のベンチよりも、イベントの広さを優先したいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c106",
+   "user": {
+    "utterance": "芝生でのんびりできる場所があるとうれしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c107",
+   "user": {
+    "utterance": "座席より芝生を重視します。それから、中央の芝生をもう少し広げてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c108",
+   "user": {
+    "utterance": "芝生は今くらいの広さで十分です",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c109",
+   "user": {
+    "utterance": "イベントの広さが少し減るのはかまわないから、木の近くのベンチは残してほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c110",
+   "user": {
+    "utterance": "イベントに使える広さは、特になくてもかまいません",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c111",
+   "user": {
+    "utterance": "雨の日にも使える場所がほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "イベントの日は座れる場所を増やしたい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c112",
+   "user": {
+    "utterance": "子どもが走り回れる場所がほしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c113",
+   "user": {
+    "utterance": "イベントに使える広さは、このままで十分だと思います",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c114",
+   "user": {
+    "utterance": "西の芝生をちょっと広げてみてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c115",
+   "user": {
+    "utterance": "芝生も少しはあったほうがいいかもしれません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c116",
+   "user": {
+    "utterance": "芝生についての希望は取り下げます",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c117",
+   "user": {
+    "utterance": "木の近くのベンチは、もういらないです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c118",
+   "user": {
+    "utterance": "ベンチの数より、イベントに使える広さを大切にしたい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c119",
+   "user": {
+    "utterance": "イベントに使える広さは、このままで十分だと思います",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c120",
+   "user": {
+    "utterance": "考え直して、座席より芝生を優先したいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生より座席を重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c121",
+   "user": {
+    "utterance": "今の形でいいと思います",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c122",
+   "user": {
+    "utterance": "イベントのときに人が集まれる広さを確保してほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c123",
+   "user": {
+    "utterance": "芝生がちょっと狭くなるとしても、座る場所は確保したいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c124",
+   "user": {
+    "utterance": "やはり、芝生よりも座れる場所を重視することにします",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "座席を増やすことより芝生を広くすることを重視したい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c125",
+   "user": {
+    "utterance": "芝生も少しはあったほうがいいかもしれません",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c126",
+   "user": {
+    "utterance": "夏に日陰になる場所がほしいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c127",
+   "user": {
+    "utterance": "中央の芝生をもう少し広げたい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生も座れる場所も欲しい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c128",
+   "user": {
+    "utterance": "西の芝生をちょっと広げてみてください",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c129",
+   "user": {
+    "utterance": "イベントの希望は取り下げます",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "イベントにも使える広さがほしい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c130",
+   "user": {
+    "utterance": "座れる場所はもう足りています",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c131",
+   "user": {
+    "utterance": "木陰のベンチよりも、イベントの広さを優先したいです",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c132",
+   "user": {
+    "utterance": "ベンチは今ある分で足ります",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c133",
+   "user": {
+    "utterance": "芝生は今の広さで十分なので、座れる場所を増やしてほしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c134",
+   "user": {
+    "utterance": "トイレの近くには座る場所を置かないでほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "東",
+      "use": "芝生"
+     },
+     {
+      "label": "西",
+      "use": "芝生"
+     },
+     {
+      "label": "中央通路",
+      "use": "通路"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c135",
+   "user": {
+    "utterance": "芝生は今の広さで十分なので、座れる場所を増やしてほしいです",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c136",
+   "user": {
+    "utterance": "週末だけは芝生を広く使えるとうれしい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c137",
+   "user": {
+    "utterance": "座席を増やすことより芝生を広くすることを重視したい",
+    "speaker": "話者B",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": [
+     {
+      "speaker": "話者B",
+      "text": "芝生も座れる場所も欲しい"
+     }
+    ]
+   }
+  },
+  {
+   "call_id": "c138",
+   "user": {
+    "utterance": "中央はイベントに使える広い空間にしたいです。芝生でなくてもよいです。",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  },
+  {
+   "call_id": "c139",
+   "user": {
+    "utterance": "イベントの広さが少し減るのはかまわないから、木の近くのベンチは残してほしい",
+    "speaker": "話者A",
+    "base_proposal": "案X",
+    "regions": [
+     {
+      "label": "中央",
+      "use": "芝生"
+     }
+    ],
+    "context": []
+   }
+  }
+ ],
+ "send_seed": 2026121411,
+ "caps_plan": {
+  "logical_calls": 139,
+  "known_x1": 19,
+  "new_x3": 120,
+  "attempts_per_logical_call": 2,
+  "max_attempts": 278,
+  "per_call_output_cap": 1000,
+  "max_output_tokens_total": 278000,
+  "approved_usd": 7.0
+ },
+ "retry_policy": {
+  "retry_on": [
+   "transport_transient（timeout・接続断・5xx・429・408）",
+   "format_invalid（JSON でない・events が無い・種類が不明・打ち切り）"
+  ],
+  "no_retry_on": [
+   "意味上の誤答・欄の不足（採点で数える）",
+   "認証・設定の失敗",
+   "予算停止"
+  ],
+  "max_attempts_per_logical_call": 2,
+  "held": "課金不明の試行は予約額で留保して数える。再開時の未確定の試行は送り直さない"
+ },
+ "pricing_rule": {
+  "version": "r1-conservative-cachewrite-v1",
+  "official": {
+   "source": "https://developers.openai.com/api/docs/pricing ・ /models/gpt-6.2-sol ・ /guides/prompt-caching（2026-12-14 確認）",
+   "standard_short_context_per_1m": {
+    "input": 2.0,
+    "cached_input": 0.1,
+    "cache_write_30m": 2.5,
+    "output": 10.0
+   },
+   "notes": [
+    "キャッシュは既定で有効（1,024トークン以上）、既定の保持は30分で書き込みは標準入力の1.25倍",
+    "推論トークンは出力として課金",
+    "長文脈（>272K）は対象外の長さ",
+    "地域処理等の加算は既定の送信先では掛からないと読んだ"
+   ]
+  },
+  "rule": "予約・精算・停止判定とも、入力トークンはすべて30分キャッシュ書き込みの単価 $2.50/1M、出力（推論を含む）は $10/1M で数える。書き込みと通常入力・読み取りを重複して足さない（各入力トークンを1回だけ、最も高い適用単価で数える）。キャッシュ読み取りの割引は使わない",
+  "ledger_cost_usd": "共有台帳の cost_usd もこの保守的な単価で書く（参考として標準単価の額 cost_usd_standard_rate と cached_tokens も記録）"
+ },
+ "phase": "step2_pw_r1",
+ "scoring_rules": {
+  "version": "pw-r1-score-v1",
+  "core": "kind + item（単一項目）／ kind + preferred + over（比較・譲歩）／ kind（受容・未対応・確認）",
+  "secondary": [
+   "scope",
+   "region_label",
+   "change_marker",
+   "condition",
+   "span"
+  ],
+  "region_rule": "正解に領域ラベルが無いなら予測も無いこと。あれば予測がそれを含むか、それに含まれること（東／東側）",
+  "span_rule": "予測の span が発話の部分文字列で、正解の span_hint を含むか、span_hint に含まれる（重なりの判定。手掛かりが無ければ部分文字列であればよい）",
+  "matching": "必須の核一致 → 任意の核一致 → 種類だけ一致（partial）→ 余計・欠落。一対一",
+  "alternatives": "事前に列挙した解釈のどれかに一致すれば正解。採点後に追加しない",
+  "abstain": "規則抽出器の X-not-extracted（no_rule_matched）は保留として数え、イベントを出さない",
+  "precision_recall": "TP=必須の核一致。適合率の分母=予測イベント数−任意の核一致、再現率の分母=必須の正解イベント数",
+  "spurious_weight_update": "正解（採用した解釈）に importance_comparison が無いのに予測に importance_comparison がある",
+  "direction_reversal": "比較・譲歩で preferred と over が正解と逆",
+  "undeterminable": "形式は有効だが採点者がどの解釈にも対応づけられない値は判定不能として別に数え、分母から除かない"
+ },
+ "authoring_new40": {
+  "author": "開発担当（Claude）。2026-12-14、R1 の送信前に作成",
+  "process": "依頼の内訳（希望・優先関係・操作指示・条件付き譲歩・受容・十分性・変更撤回・曖昧未対応・複合）に沿って、数値を含まない日本語を書いた。既知19発話と同じ文は使っていない。正解イベント・許容解釈・期待する状態更新も同時に書いた",
+  "independence_limits": [
+   "作成者は規則抽出器・状態更新の設計者と同じで、評価項目の語彙と種類の定義を知って書いた（独立した人の発話ではない）",
+   "新規40発話は抽出規則・プロンプトの調整に使っていない（プロンプトは既知19発話の結果も見ずに固定）",
+   "模擬ペルソナ G3・G4 の公開発話の延長として書いた。実在の班の発話ではない"
+  ]
+ },
+ "category_counts_new40": {
+  "wish": 4,
+  "priority": 6,
+  "op_goal": 3,
+  "concession": 3,
+  "acceptance": 3,
+  "sufficiency": 4,
+  "change_withdraw": 4,
+  "not_required": 2,
+  "ambiguous_unsupported": 5,
+  "observed": 1,
+  "conditional_wish": 1,
+  "compound": 3,
+  "none": 1
+ },
+ "gold_sha256": "0456010cbaafa4dc79547b3d8dc23a7896aeff95d2501dcfda47401182c42fb4",
+ "call_map_sha256": "f0c74d571090d141795e2cae1f577b1b19ebcc9fc4a7e3e165cae49cf0b37cda",
+ "known_sources": {
+  "K01": [
+   "G3-in-1"
+  ],
+  "K02": [
+   "G3-in-2"
+  ],
+  "K03": [
+   "G3-in-3"
+  ],
+  "K04": [
+   "G4-in-1",
+   "V1_no_priority",
+   "k01"
+  ],
+  "K05": [
+   "V2_lawn_first",
+   "req2",
+   "s03",
+   "s08"
+  ],
+  "K06": [
+   "V3_seats_first"
+  ],
+  "K07": [
+   "V4_concession",
+   "req3"
+  ],
+  "K08": [
+   "V5_acceptance",
+   "req4",
+   "s12"
+  ],
+  "K09": [
+   "req1",
+   "s05"
+  ],
+  "K10": [
+   "s01"
+  ],
+  "K11": [
+   "s02"
+  ],
+  "K12": [
+   "s04"
+  ],
+  "K13": [
+   "s06"
+  ],
+  "K14": [
+   "s07"
+  ],
+  "K15": [
+   "s09"
+  ],
+  "K16": [
+   "s10"
+  ],
+  "K17": [
+   "s11"
+  ],
+  "K18": [
+   "k02"
+  ],
+  "K19": [
+   "k03"
+  ]
+ },
+ "code_sha256": {
+  "plaza_backend/consensus_w1/llm_extract.py": "504617c81fea90679ddbba05c8d07baaefb606414abad48ce391e81ade184860",
+  "plaza_backend/consensus_w1/r1_score.py": "4807de6651531698a0ba19d0bc1d0243c387090a2998caa22fd740ac33969e01",
+  "plaza_backend/consensus_w1/sufficiency.py": "f0e48572bb94437a91fe93d5dadd648d1ac381c725dda62487e8ccb1485062e3",
+  "plaza_backend/consensus_w1/__init__.py": "3911a4dcbe14970c547a845ae039fb380338d346cc1d6b3cd413bb99a1af14b6",
+  "plaza_backend/consensus_pub/llm_io.py": "42f94d69cd54e3da208ede6748de68de965f95e0eaa1c5c415c474a00b54de99"
+ },
+ "state_update_sequences": {
+  "SEQ_c5": [
+   [
+    "G4",
+    "芝生を広くしたい"
+   ],
+   [
+    "G4",
+    "座れる場所も欲しい"
+   ],
+   [
+    "G4",
+    "座席を増やすことより芝生を広くすることを重視したい"
+   ],
+   [
+    "G4",
+    "イベントにも使える広さがほしい"
+   ],
+   [
+    "G4",
+    "中央の芝生をもう少し広げたい"
+   ],
+   [
+    "G4",
+    "イベントの日は座れる場所を増やしたい"
+   ],
+   [
+    "G4",
+    "雨の日にも使える場所がほしい"
+   ],
+   [
+    "G4",
+    "座席を増やすことより芝生を広くすることを重視したい"
+   ],
+   [
+    "G4",
+    "やっぱり、芝生を広くすることより座席を増やすことを重視したい"
+   ],
+   [
+    "G4",
+    "イベントの希望は取り下げます"
+   ],
+   [
+    "G4",
+    "あれをもう少し広くしてほしい"
+   ],
+   [
+    "G4",
+    "今回はこの案でよい"
+   ]
+  ],
+  "SEQ_contradiction": [
+   [
+    "G4",
+    "芝生も座れる場所も欲しい"
+   ],
+   [
+    "G4",
+    "芝生より座席を重視したい"
+   ],
+   [
+    "G4",
+    "座席より芝生を重視する"
+   ]
+  ],
+  "SEQ_readd": [
+   [
+    "G4",
+    "芝生を広くしたい"
+   ],
+   [
+    "G4",
+    "座れる場所も欲しい"
+   ],
+   [
+    "G4",
+    "イベントにも使える広さがほしい"
+   ],
+   [
+    "G4",
+    "イベントの希望は取り下げます"
+   ],
+   [
+    "G4",
+    "イベントにも使える広さがほしい"
+   ]
+  ]
+ },
+ "boundary": "送信本文は system と user（発話・中立の話者ラベル・中立の基準案ラベル・公開の領域ラベル・直前の公開発話）だけ。正解・条件名・意味を示すID・私的な重み・許容条件・評価側の値は送らない（U10）"
+}

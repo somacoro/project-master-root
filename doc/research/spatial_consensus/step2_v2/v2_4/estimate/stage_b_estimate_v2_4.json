@@ -1,0 +1,701 @@
+{
+ "version": "stage-b-estimate-v2.4-dev",
+ "status": "試算（承認対象ではない。Bの例・反復・規則を固定した後に設計の写しとともに再計算）",
+ "price": {
+  "input_per_m": 2.0,
+  "output_per_m": 10.0,
+  "cached_input_per_m": 0.1,
+  "source": "比較計画§7.3・段階Aの承認記録の price_check（12/7）"
+ },
+ "params_from_stage_A": {
+  "source": "段階A run s2v23-A-20261207a の A2 31試行・A1 37試行（usage の実測）",
+  "P_input": {
+   "opening_mean": 1126.5,
+   "opening_max": 1198,
+   "round1_mean": 1419.625,
+   "round1_max": 1536,
+   "round2_mean": 1694.0,
+   "round2_max": 1729,
+   "growth_per_round_from_A": 274.4
+  },
+  "P_output": {
+   "mean": 155.88888888888889,
+   "max": 231
+  },
+  "I_input": {
+   "opening_mean": 2620.2,
+   "round1_mean": 2849.0,
+   "round2_mean": 3084.5,
+   "max": 3221,
+   "growth_per_round_from_A": 235.5
+  },
+  "I_output": {
+   "mean_A2": 267.90909090909093,
+   "max_A2": 622,
+   "mean_A1": 114.89189189189189,
+   "max_A1": 283
+  },
+  "FH_input": {
+   "round1_mean": 935.5,
+   "round1_max": 974
+  },
+  "FH_output": {
+   "mean": 100.5,
+   "max": 131
+  },
+  "acts_per_P_call": {
+   "opening": 1.25,
+   "rounds": 1.0,
+   "max_observed": 2,
+   "cap": 3
+  },
+  "rounds_observed_A": {
+   "FH": [
+    1,
+    1
+   ],
+   "RG": [
+    2,
+    1
+   ]
+  },
+  "attempts_per_call_A": 1.0149,
+  "cached_share_A": 0.66
+ },
+ "i_dev_prompt_extra_input_tokens": 967,
+ "baseline_6cases_x2reps": {
+  "n_cases": 6,
+  "reps": 2,
+  "units_case_x_rep": 12,
+  "dialogues": 24,
+  "persons": 2,
+  "shared_opening": true,
+  "rounds_typical": {
+   "FH": 1.0,
+   "RG": 1.5
+  },
+  "max_rounds": 4,
+  "i_dev_extra_tokens": 967,
+  "typical": {
+   "lines": [
+    {
+     "component": "初発のP（共有）",
+     "calls": 24,
+     "attempts": 24.4,
+     "usd": 0.0928
+    },
+    {
+     "component": "RG: 初発の act の I",
+     "calls": 30.0,
+     "attempts": 30.4,
+     "usd": 0.3
+    },
+    {
+     "component": "FH: 各ラウンドのP",
+     "calls": 24.0,
+     "attempts": 24.4,
+     "usd": 0.1071
+    },
+    {
+     "component": "FH: 生成（全履歴LLM）",
+     "calls": 12.0,
+     "attempts": 12.2,
+     "usd": 0.035
+    },
+    {
+     "component": "RG: 各ラウンドのP",
+     "calls": 36.0,
+     "attempts": 36.5,
+     "usd": 0.1674
+    },
+    {
+     "component": "RG: 各ラウンドの act の I",
+     "calls": 36.0,
+     "attempts": 36.5,
+     "usd": 0.3825
+    },
+    {
+     "component": "RG: 共有案生成器（コード）",
+     "calls": 0,
+     "attempts": 0,
+     "usd": 0.0
+    }
+   ],
+   "total": {
+    "usd": 1.085,
+    "attempts": 164.4
+   }
+  },
+  "planning": {
+   "lines": [
+    {
+     "component": "初発のP（共有）",
+     "calls": 24,
+     "attempts": 48.0,
+     "usd": 0.2259
+    },
+    {
+     "component": "RG: 初発の act の I",
+     "calls": 48,
+     "attempts": 96.0,
+     "usd": 1.4012
+    },
+    {
+     "component": "FH: 各ラウンドのP",
+     "calls": 96.0,
+     "attempts": 192.0,
+     "usd": 1.1914
+    },
+    {
+     "component": "FH: 生成（全履歴LLM）",
+     "calls": 48.0,
+     "attempts": 96.0,
+     "usd": 0.3918
+    },
+    {
+     "component": "RG: 各ラウンドのP",
+     "calls": 96.0,
+     "attempts": 192.0,
+     "usd": 1.1914
+    },
+    {
+     "component": "RG: 各ラウンドの act の I",
+     "calls": 192.0,
+     "attempts": 384.0,
+     "usd": 5.8762
+    },
+    {
+     "component": "RG: 共有案生成器（コード）",
+     "calls": 0,
+     "attempts": 0,
+     "usd": 0.0
+    },
+    {
+     "component": "対話の再実行（全体で1対話、RG 1対話分）",
+     "calls": 28.0,
+     "attempts": 56.0,
+     "usd": 0.7057
+    }
+   ],
+   "total": {
+    "usd": 10.984,
+    "attempts": 1064.0
+   }
+  },
+  "cap_guide": {
+   "lines": [
+    {
+     "component": "初発のP（共有）",
+     "calls": 24,
+     "attempts": 48.0,
+     "usd": 0.595
+    },
+    {
+     "component": "RG: 初発の act の I",
+     "calls": 72,
+     "attempts": 144.0,
+     "usd": 2.6461
+    },
+    {
+     "component": "FH: 各ラウンドのP",
+     "calls": 96.0,
+     "attempts": 192.0,
+     "usd": 2.6679
+    },
+    {
+     "component": "FH: 生成（全履歴LLM）",
+     "calls": 48.0,
+     "attempts": 96.0,
+     "usd": 1.226
+    },
+    {
+     "component": "RG: 各ラウンドのP",
+     "calls": 96.0,
+     "attempts": 192.0,
+     "usd": 2.6679
+    },
+    {
+     "component": "RG: 各ラウンドの act の I",
+     "calls": 288.0,
+     "attempts": 576.0,
+     "usd": 10.9915
+    },
+    {
+     "component": "RG: 共有案生成器（コード）",
+     "calls": 0,
+     "attempts": 0,
+     "usd": 0.0
+    },
+    {
+     "component": "対話の再実行（全体で1対話、RG 1対話分）",
+     "calls": 38.0,
+     "attempts": 76.0,
+     "usd": 1.3588
+    }
+   ],
+   "total": {
+    "usd": 22.153,
+    "attempts": 1324.0
+   }
+  }
+ },
+ "grid": [
+  {
+   "n_cases": 6,
+   "reps": 2,
+   "dialogues": 24,
+   "shared_opening": true,
+   "typical_usd": 1.085,
+   "planning_usd": 10.984,
+   "planning_attempts": 1064.0,
+   "cap_guide_usd": 22.153,
+   "cap_guide_attempts": 1324.0
+  },
+  {
+   "n_cases": 6,
+   "reps": 2,
+   "dialogues": 24,
+   "shared_opening": false,
+   "typical_usd": 1.178,
+   "planning_usd": 11.21,
+   "planning_attempts": 1112.0,
+   "cap_guide_usd": 22.748,
+   "cap_guide_attempts": 1372.0
+  },
+  {
+   "n_cases": 6,
+   "reps": 3,
+   "dialogues": 36,
+   "shared_opening": true,
+   "typical_usd": 1.627,
+   "planning_usd": 16.122,
+   "planning_attempts": 1568.0,
+   "cap_guide_usd": 32.55,
+   "cap_guide_attempts": 1948.0
+  },
+  {
+   "n_cases": 6,
+   "reps": 3,
+   "dialogues": 36,
+   "shared_opening": false,
+   "typical_usd": 1.767,
+   "planning_usd": 16.461,
+   "planning_attempts": 1640.0,
+   "cap_guide_usd": 33.443,
+   "cap_guide_attempts": 2020.0
+  },
+  {
+   "n_cases": 8,
+   "reps": 2,
+   "dialogues": 32,
+   "shared_opening": true,
+   "typical_usd": 1.447,
+   "planning_usd": 14.41,
+   "planning_attempts": 1400.0,
+   "cap_guide_usd": 29.085,
+   "cap_guide_attempts": 1740.0
+  },
+  {
+   "n_cases": 8,
+   "reps": 2,
+   "dialogues": 32,
+   "shared_opening": false,
+   "typical_usd": 1.57,
+   "planning_usd": 14.711,
+   "planning_attempts": 1464.0,
+   "cap_guide_usd": 29.878,
+   "cap_guide_attempts": 1804.0
+  }
+ ],
+ "optional_paid_I_fix_check": {
+  "items": 56,
+  "typical_usd": 0.4738,
+  "cap_guide_usd": 2.1987,
+  "attempts_cap": 112,
+  "note": "未承認。行うなら別承認。開発用の発話なので、結果は段階Bの成績に入れない"
+ },
+ "assumptions": [
+  "キャッシュ割引を数えない（台帳と同じ）。Aではキャッシュ入力が66%で、実請求は推計の約半分だった",
+  "RG の共有案生成器はコード（API なし）。FH は1ラウンド1回",
+  "typical のラウンドは A の平均（FH 1.0・RG 1.5）。新しい例で対立が増えればラウンドは増える",
+  "planning はラウンド上限4まで全ラウンド・全呼び出し2試行・出力はAの最大・P 1呼び出しの act は A の最大（I の回数）・再実行1対話",
+  "cap_guide は出力を1呼び出しの上限1,000、P 1呼び出しの act を上限3にした停止枠の目安",
+  "初発の共有: 初発の P はケース×反復で1回（両方式で共有）。I は RG 側だけで動く",
+  "画像由来の私的根拠（O19）を採ると P の入力が変わるので、その分は含まない（採用後に測り直す）"
+ ],
+ "a_usage_rows": [
+  {
+   "dialogue": "d3_partial_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:36:24.954417+00:00",
+   "input": 1129,
+   "cached": 0,
+   "output": 148,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d3_partial_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:36:28.952510+00:00",
+   "input": 1198,
+   "cached": 0,
+   "output": 226,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d3_partial_FH",
+   "role": "G_full_history",
+   "event_id": null,
+   "started_at": "2026-12-07T08:36:34.916904+00:00",
+   "input": 974,
+   "cached": 0,
+   "output": 131,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d3_partial_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:36:37.636994+00:00",
+   "input": 1457,
+   "cached": 0,
+   "output": 161,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d3_partial_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:36:42.230980+00:00",
+   "input": 1535,
+   "cached": 0,
+   "output": 162,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:36:47.491875+00:00",
+   "input": 1129,
+   "cached": 1126,
+   "output": 145,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "I",
+   "event_id": "A-in-1",
+   "started_at": "2026-12-07T08:36:51.532481+00:00",
+   "input": 2575,
+   "cached": 2096,
+   "output": 40,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:36:53.908507+00:00",
+   "input": 1189,
+   "cached": 0,
+   "output": 231,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "I",
+   "event_id": "B-in-1",
+   "started_at": "2026-12-07T08:36:59.279817+00:00",
+   "input": 2572,
+   "cached": 2096,
+   "output": 404,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "I",
+   "event_id": "B-in-2",
+   "started_at": "2026-12-07T08:37:06.192366+00:00",
+   "input": 2846,
+   "cached": 2096,
+   "output": 55,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:37:08.588680+00:00",
+   "input": 1464,
+   "cached": 0,
+   "output": 157,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "I",
+   "event_id": "A-r1-1",
+   "started_at": "2026-12-07T08:37:13.091199+00:00",
+   "input": 2694,
+   "cached": 2096,
+   "output": 389,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:37:19.049702+00:00",
+   "input": 1536,
+   "cached": 0,
+   "output": 138,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "I",
+   "event_id": "B-r1-1",
+   "started_at": "2026-12-07T08:37:22.539442+00:00",
+   "input": 2971,
+   "cached": 2096,
+   "output": 402,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:37:29.077092+00:00",
+   "input": 1659,
+   "cached": 0,
+   "output": 134,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round2"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "I",
+   "event_id": "A-r2-1",
+   "started_at": "2026-12-07T08:37:32.794658+00:00",
+   "input": 2948,
+   "cached": 2096,
+   "output": 408,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round2"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:37:38.976368+00:00",
+   "input": 1729,
+   "cached": 0,
+   "output": 150,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round2"
+  },
+  {
+   "dialogue": "d3_partial_RG",
+   "role": "I",
+   "event_id": "B-r2-1",
+   "started_at": "2026-12-07T08:37:42.735660+00:00",
+   "input": 3221,
+   "cached": 2096,
+   "output": 426,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round2"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:37:49.722608+00:00",
+   "input": 1053,
+   "cached": 0,
+   "output": 162,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:37:54.216702+00:00",
+   "input": 1131,
+   "cached": 0,
+   "output": 164,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_FH",
+   "role": "G_full_history",
+   "event_id": null,
+   "started_at": "2026-12-07T08:37:58.975348+00:00",
+   "input": 897,
+   "cached": 0,
+   "output": 70,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:38:01.105628+00:00",
+   "input": 1304,
+   "cached": 0,
+   "output": 142,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_FH",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:38:04.677879+00:00",
+   "input": 1376,
+   "cached": 0,
+   "output": 96,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:38:08.732940+00:00",
+   "input": 1053,
+   "cached": 1050,
+   "output": 154,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "I",
+   "event_id": "A-in-1",
+   "started_at": "2026-12-07T08:38:13.174678+00:00",
+   "input": 2550,
+   "cached": 2096,
+   "output": 622,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:38:21.871090+00:00",
+   "input": 1130,
+   "cached": 0,
+   "output": 166,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "I",
+   "event_id": "B-in-1",
+   "started_at": "2026-12-07T08:38:26.424926+00:00",
+   "input": 2558,
+   "cached": 2096,
+   "output": 63,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "opening"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:38:29.765608+00:00",
+   "input": 1306,
+   "cached": 0,
+   "output": 127,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "I",
+   "event_id": "A-r1-1",
+   "started_at": "2026-12-07T08:38:33.442315+00:00",
+   "input": 3112,
+   "cached": 2096,
+   "output": 69,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "P",
+   "event_id": null,
+   "started_at": "2026-12-07T08:38:35.855513+00:00",
+   "input": 1379,
+   "cached": 0,
+   "output": 143,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  },
+  {
+   "dialogue": "d4_hard_withdraw_RG",
+   "role": "I",
+   "event_id": "B-r1-1",
+   "started_at": "2026-12-07T08:38:39.881056+00:00",
+   "input": 2619,
+   "cached": 2096,
+   "output": 69,
+   "reasoning": 0,
+   "attempt": 1,
+   "phase": "round1"
+  }
+ ],
+ "elapsed_sec": 0.01
+}

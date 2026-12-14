@@ -1,0 +1,195 @@
+{
+ "saved_at": "2026-12-08T09:36:52.547654+00:00",
+ "rules": {
+  "roles": {
+   "P": "real LLM (gpt-6.2-sol, low, text, max 1000 output tokens per attempt), P_PROMPT_DEV v2.6a",
+   "I": "real LLM (same settings), I_PROMPT_DEV26 v2.6a (RG only)",
+   "FH": "real LLM (same settings), general G_full_history prompt (consensus_pub.prompts.PROMPTS['G_full_history'])",
+   "G_RG": "numeric generator PilotNumericGenerator (compromise-v2.1+pilot-moveref-guard-snapback-dev-v1), local",
+   "E": "local evaluator (stage B)"
+  },
+  "information": {
+   "P": "own ideal as text extracted from the own overhead ideal image (temporary numbering, orientation status), own fixed private condition text, public scene / current proposal (or the no-layout notice) / public history of this method",
+   "FH": "public scene, initial layout, public history (utterances and reactions), past presented proposals",
+   "I": "public utterance, public scene, current public proposal, the speaker's own public-derived records",
+   "RG": "public scene, base layout, all persons' public-derived records",
+   "never_to_support": "E witness, E scores, matching, other persons' private grounds, RG internal records (to FH)",
+   "I_failures_and_clarifications_shown_to_P": false
+  },
+  "shared_initial": "per group (scene x repeat) each person's initial utterance is generated once (input phase, speaking order A->B) and the same public-filtered utterances are given in the same order to both methods. If no shared utterance is published (technical failure of both) or the budget stops, both methods' planned slots record it (no reselection). A person whose initial call ends in a technical failure is silent in both methods (flag kept)",
+  "turns": {
+   "speaking_order": "A -> B",
+   "per_proposal": "each person once",
+   "acts_per_response_max": 3,
+   "proposals_max": 4
+  },
+  "termination": {
+   "rule": "pilot-termination-explicit-v0",
+   "text": "end when every person explicitly accepted the same latest valid proposal in their own public reaction field at a round close; E scores independently afterwards"
+  },
+  "primary_metric": "per method, of the 8 planned (scene x repeat): all persons explicitly accepted the same latest valid proposal and the dialogue ended, and E confirmed every person's private conditions at that time on that proposal. Failures / not run stay in the planned denominator",
+  "private_conditions": {
+   "version": "private-cond-spec-dev-v0",
+   "fixed": "one version per person (X-v1) for the whole dialogue",
+   "p_told": "satisfying the own condition is necessary for acceptance; acceptance is optional even if satisfied"
+  },
+  "ideal_diff": "stageb-ideal-diff-v1",
+  "public_wish_scoring": "public-wish-score-b-v1",
+  "aux_scoring": "stageb-aux-score-v1",
+  "numeric_spec": "stageb-numeric-spec-v1",
+  "retry": {
+   "max_attempts_per_logical_call": 2,
+   "retried_only": {
+    "transport_kinds": [
+     "timeout",
+     "connection",
+     "http_5xx",
+     "http_429",
+     "http_408"
+    ],
+    "format": [
+     "json",
+     "schema"
+    ],
+    "not_retried": [
+     "http_4xx (other than 408/429)",
+     "no_api_key / auth / config",
+     "transport_exception (unknown cause)",
+     "semantic results (clarification, unsupported, partial, no_op, declined)",
+     "any reaction, disagreement or score"
+    ]
+   },
+   "per_group_quota_main": {
+    "P:shared": 1,
+    "P:FH": 1,
+    "P:RG": 1,
+    "I": 3,
+    "G_full_history": 1
+   },
+   "per_history_quota_aux": {
+    "I": 3,
+    "G_full_history": 1
+   },
+   "whole_dialogue_rerun": "none",
+   "billing_unknown": "reserved amount held (not released); counted in the frame"
+  },
+  "caps": {
+   "main": {
+    "usd": 23.0,
+    "role_attempts": {
+     "P": 168,
+     "I": 264,
+     "G_full_history": 40
+    },
+    "attempts": 472,
+    "output_tokens": 472000
+   },
+   "aux": {
+    "usd": 2.0,
+    "role_attempts": {
+     "I": 24,
+     "G_full_history": 8
+    },
+    "attempts": 32,
+    "output_tokens": 32000
+   },
+   "total": {
+    "usd": 25.0,
+    "attempts": 504,
+    "output_tokens": 504000
+   }
+  },
+  "order": "groups: repeat 1 (B1..B4) then repeat 2 (B1..B4); method order inside each group balanced in advance (schedule)",
+  "aux": "fixed histories (initial layout, A/B initial utterances, common valid previous proposal P001 injected as a test input with no generator call, one correction); FH 1 call, RG: real I on the 3 utterances in order then the numeric generator with P001 as the current proposal; P sends 0; E answers (witness, targets, keep rules) never sent",
+  "deferral": "if the budget or deadline would not fit, the aux diagnosis is deferred first (reason recorded)"
+ },
+ "schedule": [
+  {
+   "group_id": "b1_split_objects__r1",
+   "case_id": "b1_split_objects",
+   "repeat": 1,
+   "method_order": [
+    "FH",
+    "RG"
+   ]
+  },
+  {
+   "group_id": "b2_shared_distance__r1",
+   "case_id": "b2_shared_distance",
+   "repeat": 1,
+   "method_order": [
+    "RG",
+    "FH"
+   ]
+  },
+  {
+   "group_id": "b3_row_and_yaws__r1",
+   "case_id": "b3_row_and_yaws",
+   "repeat": 1,
+   "method_order": [
+    "FH",
+    "RG"
+   ]
+  },
+  {
+   "group_id": "b4_partial_initial__r1",
+   "case_id": "b4_partial_initial",
+   "repeat": 1,
+   "method_order": [
+    "RG",
+    "FH"
+   ]
+  },
+  {
+   "group_id": "b1_split_objects__r2",
+   "case_id": "b1_split_objects",
+   "repeat": 2,
+   "method_order": [
+    "RG",
+    "FH"
+   ]
+  },
+  {
+   "group_id": "b2_shared_distance__r2",
+   "case_id": "b2_shared_distance",
+   "repeat": 2,
+   "method_order": [
+    "FH",
+    "RG"
+   ]
+  },
+  {
+   "group_id": "b3_row_and_yaws__r2",
+   "case_id": "b3_row_and_yaws",
+   "repeat": 2,
+   "method_order": [
+    "RG",
+    "FH"
+   ]
+  },
+  {
+   "group_id": "b4_partial_initial__r2",
+   "case_id": "b4_partial_initial",
+   "repeat": 2,
+   "method_order": [
+    "FH",
+    "RG"
+   ]
+  }
+ ],
+ "versions": {
+  "stage_b": "step2-stage-b-v1",
+  "design": "stage-b-v1",
+  "generator": "compromise-v2.1+pilot-moveref-guard-snapback-dev-v1",
+  "termination": "pilot-termination-explicit-v0",
+  "ideal_view": "p-ideal-text-from-image-dev-v1",
+  "conditions": "private-cond-spec-dev-v0",
+  "p_prompt": "llm-role-prompts-p-dev-v2.6a",
+  "i_prompt": "llm-role-prompts-i-dev-v2.6a",
+  "fh_prompt": "llm-role-prompts-draft-v1",
+  "ideal_diff": "stageb-ideal-diff-v1",
+  "wish": "public-wish-score-b-v1",
+  "aux": "stageb-aux-score-v1",
+  "numeric_spec": "stageb-numeric-spec-v1"
+ }
+}

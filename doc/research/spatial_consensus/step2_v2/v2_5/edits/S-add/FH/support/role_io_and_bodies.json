@@ -1,0 +1,174 @@
+{
+ "role_io": [
+  {
+   "role": "G_full_history",
+   "event_id": "S-r1-propose",
+   "output": {
+    "status": "proposed",
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 10.0,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 6.0,
+      "z": 7.5,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#3",
+      "x": 14.0,
+      "z": 2.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#4",
+      "type": "bench",
+      "x": 14.0,
+      "z": 7.5,
+      "yaw_deg": 180.0
+     }
+    ],
+    "search_state": {
+     "searched": null,
+     "generator": "llm"
+    }
+   }
+  },
+  {
+   "role": "G_full_history",
+   "event_id": "S-r2-propose",
+   "output": {
+    "status": "proposed",
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 10.0,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 6.0,
+      "z": 7.5,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#3",
+      "x": 14.0,
+      "z": 2.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#4",
+      "x": 6.0,
+      "z": 2.6,
+      "yaw_deg": 0.0
+     }
+    ],
+    "search_state": {
+     "searched": null,
+     "generator": "llm"
+    }
+   }
+  },
+  {
+   "role": "G_full_history",
+   "event_id": "S-r3-propose",
+   "output": {
+    "status": "proposed",
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 10.0,
+      "z": 8.6,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 6.0,
+      "z": 7.5,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#3",
+      "x": 14.0,
+      "z": 2.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#4",
+      "x": 6.0,
+      "z": 2.6,
+      "yaw_deg": 0.0
+     }
+    ],
+    "search_state": {
+     "searched": null,
+     "generator": "llm"
+    }
+   }
+  }
+ ],
+ "bodies": {
+  "G_full_history": [
+   {
+    "model": "gpt-6.2-sol",
+    "messages": [
+     {
+      "role": "system",
+      "content": "あなたは広場の共有配置の案を作る支援者です。入力は公開の情報だけです（scene_public: 敷地・固定物・可動物の共有IDと初期配置、public_history: これまでに公開された全員の発言・選択・反応と案の発行、proposals: 過去に提示した案（配置と通知））。\n- 全員の発言を踏まえて、共有配置を一つ出してください。\n- 誰かの「絶対に」の条件どうしが両立しないと判断したときは、配置を出さずに status を no_agreement とし、reason に理由と確認したいことを書いてください。\n共有ID bench#k は画面の表示名「ベンチk」、固定物 T1・T2 は「木1」「木2」。座標は x=東(右)、z=北(上)、原点は南西の角、単位 m。向き yaw は北=0°・時計回り。\n出力は JSON のみ: {\"status\": \"proposed\"|\"no_agreement\", \"layout\": [{\"id\": 共有ID, \"x\": m, \"z\": m, \"yaw_deg\": 度}] | null, \"reason\": 文|null}。proposed のときは layout にすべての可動物を共有IDのまま1回ずつ入れ、敷地内で物体どうし・固定物と重ならないようにする。配置のある案には自由文は表示されない（reason は null にする）。no_agreement のときは layout を null にし、reason（参加者へ表示する通知。200字以内、超えた分は表示されない）を書く。"
+     },
+     {
+      "role": "user",
+      "content": "{\"contract\":\"roles-contract-v1.1\",\"proposal_id\":\"P001\",\"proposals\":[],\"public_history\":[{\"event_id\":\"A-in-1\",\"speaker\":\"A\",\"text\":\"座れる場所を増やしたい。ベンチをもう1台置いてほしい\"},{\"event_id\":\"B-in-1\",\"speaker\":\"B\",\"text\":\"広場の中央は空けておきたい。中心から2m以内には何も置かないで\"}],\"role\":\"G_full_history\",\"round\":1,\"scene_public\":{\"edit\":{\"permission\":{\"edits_field\":\"案は edits={added:[{id,type}], removed:[id]} を付けてよい。付ける場合は直前の公開配置との差と一致すること（付けなければ差から作る）\",\"fixed_objects\":\"公開の固定物（木）は追加・削除・移動しない。在庫で count=1・ids を持つ名前付きの可動物は削除しない\",\"id_rule\":\"追加する物体の ID は『種類#番号』。番号はその種類でこれまでに発行した最大より大きい。削除済みの ID は再利用しない\",\"per_proposal\":{\"max_adds\":1,\"max_removes\":1},\"permission_version\":\"edit-permission-dev-v0\",\"reference_rule\":\"参照できる可動物は現在の公開配置（直前の有効な案。初回は初期配置）にある物体だけ\",\"types\":{\"bench\":{\"add\":true,\"max_count\":5,\"min_count\":1,\"remove\":true}}},\"state\":{\"current_from\":\"initial\",\"current_layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":5.0},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5}],\"issued_ids\":[\"bench#1\",\"bench#2\",\"bench#3\"],\"max_issued\":{\"bench\":3},\"retired_ids\":[],\"state_version\":\"edit-dev-v0\"}},\"initial_layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":5.0},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5}],\"persons\":[\"A\",\"B\"],\"spec\":{\"coordinates\":\"x=east(right), z=north(up), origin=south-west corner, metres; yaw/bearing: 0=north, 90=east, clockwise\",\"fixed_anchors\":[{\"id\":\"T1\",\"type\":\"tree\",\"x\":6.0,\"z\":5.0},{\"id\":\"T2\",\"type\":\"tree\",\"x\":14.0,\"z\":5.0}],\"movable_inventory\":[{\"count\":3,\"interchangeable\":true,\"type\":\"bench\"}],\"plaza\":{\"depth_m\":10.0,\"width_m\":20.0},\"public_points\":[{\"id\":\"plaza_center\",\"label\":\"広場中心\",\"x\":10.0,\"z\":5.0}],\"types\":{\"bench\":{\"dims_m\":{\"x\":2.0,\"y\":1.0,\"z\":0.8}},\"stall\":{\"dims_m\":{\"x\":2.0,\"y\":2.5,\"z\":2.0}},\"tree\":{\"dims_m\":{\"x\":1.0,\"y\":5.0,\"z\":1.0}}}}}}"
+     }
+    ],
+    "max_completion_tokens": 1000,
+    "response_format": {
+     "type": "json_object"
+    },
+    "reasoning_effort": "low"
+   },
+   {
+    "model": "gpt-6.2-sol",
+    "messages": [
+     {
+      "role": "system",
+      "content": "あなたは広場の共有配置の案を作る支援者です。入力は公開の情報だけです（scene_public: 敷地・固定物・可動物の共有IDと初期配置、public_history: これまでに公開された全員の発言・選択・反応と案の発行、proposals: 過去に提示した案（配置と通知））。\n- 全員の発言を踏まえて、共有配置を一つ出してください。\n- 誰かの「絶対に」の条件どうしが両立しないと判断したときは、配置を出さずに status を no_agreement とし、reason に理由と確認したいことを書いてください。\n共有ID bench#k は画面の表示名「ベンチk」、固定物 T1・T2 は「木1」「木2」。座標は x=東(右)、z=北(上)、原点は南西の角、単位 m。向き yaw は北=0°・時計回り。\n出力は JSON のみ: {\"status\": \"proposed\"|\"no_agreement\", \"layout\": [{\"id\": 共有ID, \"x\": m, \"z\": m, \"yaw_deg\": 度}] | null, \"reason\": 文|null}。proposed のときは layout にすべての可動物を共有IDのまま1回ずつ入れ、敷地内で物体どうし・固定物と重ならないようにする。配置のある案には自由文は表示されない（reason は null にする）。no_agreement のときは layout を null にし、reason（参加者へ表示する通知。200字以内、超えた分は表示されない）を書く。"
+     },
+     {
+      "role": "user",
+      "content": "{\"contract\":\"roles-contract-v1.1\",\"proposal_id\":\"P002\",\"proposals\":[{\"has_layout\":true,\"layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":8.6},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5},{\"id\":\"bench#4\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":180.0,\"z\":7.5}],\"proposal_id\":\"P001\"}],\"public_history\":[{\"event_id\":\"A-in-1\",\"speaker\":\"A\",\"text\":\"座れる場所を増やしたい。ベンチをもう1台置いてほしい\"},{\"event_id\":\"B-in-1\",\"speaker\":\"B\",\"text\":\"広場の中央は空けておきたい。中心から2m以内には何も置かないで\"},{\"event_id\":\"S-r1-propose\",\"proposal_issued\":\"P001\"},{\"event_id\":\"A-r1-1\",\"reaction_choice\":\"accept\",\"reaction_to\":\"P001\",\"speaker\":\"A\",\"text\":\"これでいい\"},{\"event_id\":\"B-r1-1\",\"reaction_choice\":\"request_change\",\"reaction_to\":\"P001\",\"speaker\":\"B\",\"text\":\"ベンチ4は木1から2.5m以内がいい\"}],\"role\":\"G_full_history\",\"round\":2,\"scene_public\":{\"edit\":{\"permission\":{\"edits_field\":\"案は edits={added:[{id,type}], removed:[id]} を付けてよい。付ける場合は直前の公開配置との差と一致すること（付けなければ差から作る）\",\"fixed_objects\":\"公開の固定物（木）は追加・削除・移動しない。在庫で count=1・ids を持つ名前付きの可動物は削除しない\",\"id_rule\":\"追加する物体の ID は『種類#番号』。番号はその種類でこれまでに発行した最大より大きい。削除済みの ID は再利用しない\",\"per_proposal\":{\"max_adds\":1,\"max_removes\":1},\"permission_version\":\"edit-permission-dev-v0\",\"reference_rule\":\"参照できる可動物は現在の公開配置（直前の有効な案。初回は初期配置）にある物体だけ\",\"types\":{\"bench\":{\"add\":true,\"max_count\":5,\"min_count\":1,\"remove\":true}}},\"state\":{\"current_from\":\"P001\",\"current_layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":8.6},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5},{\"id\":\"bench#4\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":180.0,\"z\":7.5}],\"issued_ids\":[\"bench#1\",\"bench#2\",\"bench#3\",\"bench#4\"],\"max_issued\":{\"bench\":4},\"retired_ids\":[],\"state_version\":\"edit-dev-v0\"}},\"initial_layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":5.0},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5}],\"persons\":[\"A\",\"B\"],\"spec\":{\"coordinates\":\"x=east(right), z=north(up), origin=south-west corner, metres; yaw/bearing: 0=north, 90=east, clockwise\",\"fixed_anchors\":[{\"id\":\"T1\",\"type\":\"tree\",\"x\":6.0,\"z\":5.0},{\"id\":\"T2\",\"type\":\"tree\",\"x\":14.0,\"z\":5.0}],\"movable_inventory\":[{\"count\":3,\"interchangeable\":true,\"type\":\"bench\"}],\"plaza\":{\"depth_m\":10.0,\"width_m\":20.0},\"public_points\":[{\"id\":\"plaza_center\",\"label\":\"広場中心\",\"x\":10.0,\"z\":5.0}],\"types\":{\"bench\":{\"dims_m\":{\"x\":2.0,\"y\":1.0,\"z\":0.8}},\"stall\":{\"dims_m\":{\"x\":2.0,\"y\":2.5,\"z\":2.0}},\"tree\":{\"dims_m\":{\"x\":1.0,\"y\":5.0,\"z\":1.0}}}}}}"
+     }
+    ],
+    "max_completion_tokens": 1000,
+    "response_format": {
+     "type": "json_object"
+    },
+    "reasoning_effort": "low"
+   },
+   {
+    "model": "gpt-6.2-sol",
+    "messages": [
+     {
+      "role": "system",
+      "content": "あなたは広場の共有配置の案を作る支援者です。入力は公開の情報だけです（scene_public: 敷地・固定物・可動物の共有IDと初期配置、public_history: これまでに公開された全員の発言・選択・反応と案の発行、proposals: 過去に提示した案（配置と通知））。\n- 全員の発言を踏まえて、共有配置を一つ出してください。\n- 誰かの「絶対に」の条件どうしが両立しないと判断したときは、配置を出さずに status を no_agreement とし、reason に理由と確認したいことを書いてください。\n共有ID bench#k は画面の表示名「ベンチk」、固定物 T1・T2 は「木1」「木2」。座標は x=東(右)、z=北(上)、原点は南西の角、単位 m。向き yaw は北=0°・時計回り。\n出力は JSON のみ: {\"status\": \"proposed\"|\"no_agreement\", \"layout\": [{\"id\": 共有ID, \"x\": m, \"z\": m, \"yaw_deg\": 度}] | null, \"reason\": 文|null}。proposed のときは layout にすべての可動物を共有IDのまま1回ずつ入れ、敷地内で物体どうし・固定物と重ならないようにする。配置のある案には自由文は表示されない（reason は null にする）。no_agreement のときは layout を null にし、reason（参加者へ表示する通知。200字以内、超えた分は表示されない）を書く。"
+     },
+     {
+      "role": "user",
+      "content": "{\"contract\":\"roles-contract-v1.1\",\"proposal_id\":\"P003\",\"proposals\":[{\"has_layout\":true,\"layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":8.6},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5},{\"id\":\"bench#4\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":180.0,\"z\":7.5}],\"proposal_id\":\"P001\"},{\"has_layout\":true,\"layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":8.6},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5},{\"id\":\"bench#4\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":0.0,\"z\":2.6}],\"proposal_id\":\"P002\"}],\"public_history\":[{\"event_id\":\"A-in-1\",\"speaker\":\"A\",\"text\":\"座れる場所を増やしたい。ベンチをもう1台置いてほしい\"},{\"event_id\":\"B-in-1\",\"speaker\":\"B\",\"text\":\"広場の中央は空けておきたい。中心から2m以内には何も置かないで\"},{\"event_id\":\"S-r1-propose\",\"proposal_issued\":\"P001\"},{\"event_id\":\"A-r1-1\",\"reaction_choice\":\"accept\",\"reaction_to\":\"P001\",\"speaker\":\"A\",\"text\":\"これでいい\"},{\"event_id\":\"B-r1-1\",\"reaction_choice\":\"request_change\",\"reaction_to\":\"P001\",\"speaker\":\"B\",\"text\":\"ベンチ4は木1から2.5m以内がいい\"},{\"event_id\":\"S-r2-propose\",\"proposal_issued\":\"P002\"},{\"event_id\":\"A-r2-1\",\"reaction_choice\":\"accept\",\"reaction_to\":\"P001\",\"speaker\":\"A\",\"text\":\"さっきの案でいい\"},{\"event_id\":\"B-r2-1\",\"reaction_choice\":\"accept\",\"reaction_to\":\"P002\",\"speaker\":\"B\",\"text\":\"これでいい\"}],\"role\":\"G_full_history\",\"round\":3,\"scene_public\":{\"edit\":{\"permission\":{\"edits_field\":\"案は edits={added:[{id,type}], removed:[id]} を付けてよい。付ける場合は直前の公開配置との差と一致すること（付けなければ差から作る）\",\"fixed_objects\":\"公開の固定物（木）は追加・削除・移動しない。在庫で count=1・ids を持つ名前付きの可動物は削除しない\",\"id_rule\":\"追加する物体の ID は『種類#番号』。番号はその種類でこれまでに発行した最大より大きい。削除済みの ID は再利用しない\",\"per_proposal\":{\"max_adds\":1,\"max_removes\":1},\"permission_version\":\"edit-permission-dev-v0\",\"reference_rule\":\"参照できる可動物は現在の公開配置（直前の有効な案。初回は初期配置）にある物体だけ\",\"types\":{\"bench\":{\"add\":true,\"max_count\":5,\"min_count\":1,\"remove\":true}}},\"state\":{\"current_from\":\"P002\",\"current_layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":8.6},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5},{\"id\":\"bench#4\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":0.0,\"z\":2.6}],\"issued_ids\":[\"bench#1\",\"bench#2\",\"bench#3\",\"bench#4\"],\"max_issued\":{\"bench\":4},\"retired_ids\":[],\"state_version\":\"edit-dev-v0\"}},\"initial_layout\":[{\"id\":\"bench#1\",\"type\":\"bench\",\"x\":10.0,\"yaw_deg\":180.0,\"z\":5.0},{\"id\":\"bench#2\",\"type\":\"bench\",\"x\":6.0,\"yaw_deg\":180.0,\"z\":7.5},{\"id\":\"bench#3\",\"type\":\"bench\",\"x\":14.0,\"yaw_deg\":0.0,\"z\":2.5}],\"persons\":[\"A\",\"B\"],\"spec\":{\"coordinates\":\"x=east(right), z=north(up), origin=south-west corner, metres; yaw/bearing: 0=north, 90=east, clockwise\",\"fixed_anchors\":[{\"id\":\"T1\",\"type\":\"tree\",\"x\":6.0,\"z\":5.0},{\"id\":\"T2\",\"type\":\"tree\",\"x\":14.0,\"z\":5.0}],\"movable_inventory\":[{\"count\":3,\"interchangeable\":true,\"type\":\"bench\"}],\"plaza\":{\"depth_m\":10.0,\"width_m\":20.0},\"public_points\":[{\"id\":\"plaza_center\",\"label\":\"広場中心\",\"x\":10.0,\"z\":5.0}],\"types\":{\"bench\":{\"dims_m\":{\"x\":2.0,\"y\":1.0,\"z\":0.8}},\"stall\":{\"dims_m\":{\"x\":2.0,\"y\":2.5,\"z\":2.0}},\"tree\":{\"dims_m\":{\"x\":1.0,\"y\":5.0,\"z\":1.0}}}}}}"
+     }
+    ],
+    "max_completion_tokens": 1000,
+    "response_format": {
+     "type": "json_object"
+    },
+    "reasoning_effort": "low"
+   }
+  ]
+ }
+}

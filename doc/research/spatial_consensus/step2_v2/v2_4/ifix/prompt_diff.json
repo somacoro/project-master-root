@@ -1,0 +1,68 @@
+{
+ "frozen_sha256": "f19712304713eefebb9bcf50a0fd9322649c2287f3bbeec9a5f9ca3215ff5e19",
+ "dev_sha256": "99a79bc2c5116579f327c2ec86185c1d6201c760c75853d1b40f62b33a562736",
+ "dev_version": "llm-role-prompts-i-dev-v2.4a",
+ "chars": {
+  "frozen": 4832,
+  "dev": 6170,
+  "added": 1338
+ },
+ "input_tokens_upper_bound_same_event": {
+  "frozen": 9340,
+  "dev": 11757
+ },
+ "input_tokens_estimate_same_event": {
+  "frozen": 3730,
+  "dev": 4697
+ },
+ "contains": {
+  "band_meaning": true,
+  "axis_definition": true,
+  "new_negation_rule": true,
+  "old_negation_rule_removed": true
+ },
+ "examples_overlap_with_A1_or_contrast_texts": [],
+ "changes": [
+  {
+   "where": "規則（否定）",
+   "kind": "replace",
+   "old": "- 否定の言い方（〜は嫌、〜しないで）を補集合の範囲へ読み替えない。明示の「絶対に〜は嫌」だけを add_hard_limit にする。",
+   "new": "- 「絶対」の無い否定の言い方（〜は嫌、〜しないで）を、補集合の範囲の希望（add_wish）や不可条件へ読み替えない。\n- 明示の「絶対に〜は嫌」「絶対に〜しないで」だけを add_hard_limit にする。その帯には、本人が嫌と言った範囲ではなく、その外側（守らなければならない範囲）を書く。境界の値は帯の端に書く（帯は端の値を含む。「未満」と「以下」のような端を含むかどうかの違いは帯では表せない）。",
+   "cause": "bound_inversion"
+  },
+  {
+   "where": "スキーマ説明の後",
+   "kind": "append",
+   "text": "帯の意味: 帯は、その記録が満たされる値の範囲。add_wish は望む範囲、add_accept_cond は受け入れられる範囲、add_hard_limit は守らなければならない範囲（嫌と言われた範囲の外側）。",
+   "cause": "bound_inversion"
+  },
+  {
+   "where": "スキーマ説明の後",
+   "kind": "append",
+   "text": "整列 aligned の axis: line_x は x 座標がそろう（x がほぼ一定）＝南北に伸びる列（縦の列）。line_z は z 座標がそろう（z がほぼ一定）＝東西に伸びる列（横の列）。null はどちらの向きでもよい一列。列の方向と物体の向き（yaw）は別で、向きは orientation・same_orientation で表す。spread_m は、そろえる座標のばらつき。\n鏡映 mirror_group の axis: line_x は南北の線（x=value）について東西（左右）対称、line_z は東西の線（z=value）について南北（上下）対称。",
+   "cause": "axis_confusion"
+  },
+  {
+   "where": "例の後",
+   "kind": "append",
+   "text": "例6 発言「ベンチ3と木2の距離が6mを超えるのは絶対に嫌」→ {\"status\":\"ok\",\"ops\":[{\"op\":\"add_hard_limit\",\"payload\":{\"components\":[{\"rel\":{\"type\":\"distance\",\"subject\":{\"kind\":\"object\",\"id\":\"bench#3\"},\"reference\":{\"kind\":\"object\",\"id\":\"T2\"}},\"bands\":{\"distance_m\":{\"lo\":null,\"hi\":6,\"unit\":\"m\",\"source\":\"stated\"}}}],\"scope\":{\"status\":\"stated\",\"objects\":[\"bench#3\"]},\"durability\":\"task\"}}],\"clarification\":null,\"unsupported\":null}（嫌なのは6m超なので、守る範囲は6m以下）\n例7 発言「ベンチ2を木1に1.5mより近づけるのは絶対にやめて」→ add_hard_limit で distance_m は {\"lo\":1.5,\"hi\":null}（嫌なのは1.5m未満なので、守る範囲は1.5m以上）\n例8 発言「ベンチ1とベンチ3を南北にまっすぐ並べたい」→ add_wish で {\"rel\":{\"type\":\"aligned\",\"members\":[{\"kind\":\"object\",\"id\":\"bench#1\"},{\"kind\":\"object\",\"id\":\"bench#3\"}],\"axis\":\"line_x\"},\"bands\":{\"spread_m\":{\"lo\":null,\"hi\":0.25,\"unit\":\"m\",\"source\":\"system_criterion\"}}}（南北の列は x がそろうので line_x）",
+   "cause": "both"
+  }
+ ],
+ "unified_diff": [
+  "--- I_INTERPRETER_V1(frozen, stage A)",
+  "+++ I_INTERPRETER_DEV(v2.4a)",
+  "@@ -4 +4,2 @@",
+  "-- 否定の言い方（〜は嫌、〜しないで）を補集合の範囲へ読み替えない。明示の「絶対に〜は嫌」だけを add_hard_limit にする。",
+  "+- 「絶対」の無い否定の言い方（〜は嫌、〜しないで）を、補集合の範囲の希望（add_wish）や不可条件へ読み替えない。",
+  "+- 明示の「絶対に〜は嫌」「絶対に〜しないで」だけを add_hard_limit にする。その帯には、本人が嫌と言った範囲ではなく、その外側（守らなければならない範囲）を書く。境界の値は帯の端に書く（帯は端の値を含む。「未満」と「以下」のような端を含むかどうかの違いは帯では表せない）。",
+  "@@ -38,0 +40,6 @@",
+  "+例6 発言「ベンチ3と木2の距離が6mを超えるのは絶対に嫌」→ {\"status\":\"ok\",\"ops\":[{\"op\":\"add_hard_limit\",\"payload\":{\"components\":[{\"rel\":{\"type\":\"distance\",\"subject\":{\"kind\":\"object\",\"id\":\"bench#3\"},\"reference\":{\"kind\":\"object\",\"id\":\"T2\"}},\"bands\":{\"distance_m\":{\"lo\":null,\"hi\":6,\"unit\":\"m\",\"source\":\"stated\"}}}],\"scope\":{\"status\":\"stated\",\"objects\":[\"bench#3\"]},\"durability\":\"task\"}}],\"clarification\":null,\"unsupported\":null}（嫌なのは6m超なので、守る範囲は6m以下）",
+  "+例7 発言「ベンチ2を木1に1.5mより近づけるのは絶対にやめて」→ add_hard_limit で distance_m は {\"lo\":1.5,\"hi\":null}（嫌なのは1.5m未満なので、守る範囲は1.5m以上）",
+  "+例8 発言「ベンチ1とベンチ3を南北にまっすぐ並べたい」→ add_wish で {\"rel\":{\"type\":\"aligned\",\"members\":[{\"kind\":\"object\",\"id\":\"bench#1\"},{\"kind\":\"object\",\"id\":\"bench#3\"}],\"axis\":\"line_x\"},\"bands\":{\"spread_m\":{\"lo\":null,\"hi\":0.25,\"unit\":\"m\",\"source\":\"system_criterion\"}}}（南北の列は x がそろうので line_x）",
+  "+帯の意味: 帯は、その記録が満たされる値の範囲。add_wish は望む範囲、add_accept_cond は受け入れられる範囲、add_hard_limit は守らなければならない範囲（嫌と言われた範囲の外側）。",
+  "+整列 aligned の axis: line_x は x 座標がそろう（x がほぼ一定）＝南北に伸びる列（縦の列）。line_z は z 座標がそろう（z がほぼ一定）＝東西に伸びる列（横の列）。null はどちらの向きでもよい一列。列の方向と物体の向き（yaw）は別で、向きは orientation・same_orientation で表す。spread_m は、そろえる座標のばらつき。",
+  "+鏡映 mirror_group の axis: line_x は南北の線（x=value）について東西（左右）対称、line_z は東西の線（z=value）について南北（上下）対称。"
+ ],
+ "other_roles_unchanged": "P・G・FH のプロンプトは段階Aと同じ（この版は I だけ）"
+}

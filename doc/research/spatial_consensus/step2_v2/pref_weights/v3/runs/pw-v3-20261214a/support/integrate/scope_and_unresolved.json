@@ -1,0 +1,928 @@
+{
+ "scene": "sk_split_path",
+ "steps": [
+  {
+   "uid": "s01",
+   "text": "座れる場所がほしい",
+   "note": "敷地全体（入力段階の希望の再言及）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site",
+     "relation": null,
+     "group": null,
+     "evaluability": {
+      "category": 1,
+      "reason": "既存の指標 seats（敷地全体）"
+     }
+    }
+   ],
+   "v3_classes": [
+    "restated"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|site"
+   ],
+   "held_keys": [],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "site"
+    ]
+   },
+   "held_unresolved": [],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s02",
+   "text": "東側に座席がほしい",
+   "note": "特定の範囲（東）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "geo:東",
+     "relation": null,
+     "group": null,
+     "evaluability": {
+      "category": 2,
+      "reason": "既存の指標 seats を範囲 東 で数える"
+     }
+    }
+   ],
+   "v3_classes": [
+    "new_scope"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "geo:東"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:東",
+    "seats|site"
+   ],
+   "held_keys": [],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:東",
+     "site"
+    ]
+   },
+   "held_unresolved": [],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s03",
+   "text": "東西両方に座席がほしい",
+   "note": "複数範囲 each（東は再言及、西は新しい範囲）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "geo:東",
+     "relation": null,
+     "group": {
+      "id": "s03:each:東|西",
+      "logic": "each",
+      "labels": [
+       "東",
+       "西"
+      ]
+     },
+     "evaluability": {
+      "category": 2,
+      "reason": "既存の指標 seats を範囲 東 で数える"
+     }
+    },
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "geo:西",
+     "relation": null,
+     "group": {
+      "id": "s03:each:東|西",
+      "logic": "each",
+      "labels": [
+       "東",
+       "西"
+      ]
+     },
+     "evaluability": {
+      "category": 2,
+      "reason": "既存の指標 seats を範囲 西 で数える"
+     }
+    }
+   ],
+   "v3_classes": [
+    "restated",
+    "new_scope"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:東",
+    "seats|geo:西",
+    "seats|site"
+   ],
+   "held_keys": [],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:東",
+     "geo:西",
+     "site"
+    ]
+   },
+   "held_unresolved": [],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s04",
+   "text": "東西両方に座席がほしい",
+   "note": "複数範囲の同義反復（数えない）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "geo:東",
+     "relation": null,
+     "group": {
+      "id": "s04:each:東|西",
+      "logic": "each",
+      "labels": [
+       "東",
+       "西"
+      ]
+     },
+     "evaluability": {
+      "category": 2,
+      "reason": "既存の指標 seats を範囲 東 で数える"
+     }
+    },
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "geo:西",
+     "relation": null,
+     "group": {
+      "id": "s04:each:東|西",
+      "logic": "each",
+      "labels": [
+       "東",
+       "西"
+      ]
+     },
+     "evaluability": {
+      "category": 2,
+      "reason": "既存の指標 seats を範囲 西 で数える"
+     }
+    }
+   ],
+   "v3_classes": [
+    "restated",
+    "restated"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:東",
+    "seats|geo:西",
+    "seats|site"
+   ],
+   "held_keys": [],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:東",
+     "geo:西",
+     "site"
+    ]
+   },
+   "held_unresolved": [],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s05",
+   "text": "東西に均等に座席がほしい",
+   "note": "均等 equal（評価方法なし・保持だけ）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site",
+     "relation": "equal:東|西",
+     "group": {
+      "id": "s05:equal:東|西",
+      "logic": "equal",
+      "labels": [
+       "東",
+       "西"
+      ]
+     },
+     "evaluability": {
+      "category": 4,
+      "reason": "複数範囲の論理『equal』の評価方法がない（保持だけ）"
+     }
+    }
+   ],
+   "v3_classes": [
+    "held_needs_new_evaluation"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:東",
+    "seats|geo:西",
+    "seats|site"
+   ],
+   "held_keys": [
+    "seats|site~rel:equal:東|西"
+   ],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:東",
+     "geo:西",
+     "site"
+    ]
+   },
+   "held_unresolved": [],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s06",
+   "text": "東か西のどちらかに座席がほしい",
+   "note": "どちらか either（評価方法なし・保持だけ）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site",
+     "relation": "either:東|西",
+     "group": {
+      "id": "s06:either:東|西",
+      "logic": "either",
+      "labels": [
+       "東",
+       "西"
+      ]
+     },
+     "evaluability": {
+      "category": 4,
+      "reason": "複数範囲の論理『either』の評価方法がない（保持だけ）"
+     }
+    }
+   ],
+   "v3_classes": [
+    "held_needs_new_evaluation"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "geo:西"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:東",
+    "seats|geo:西",
+    "seats|site"
+   ],
+   "held_keys": [
+    "seats|site~rel:either:東|西",
+    "seats|site~rel:equal:東|西"
+   ],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:東",
+     "geo:西",
+     "site"
+    ]
+   },
+   "held_unresolved": [],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s07",
+   "text": "中央にも座席がほしい",
+   "note": "曖昧な中央（未確定・保留）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "unresolved:中央",
+     "relation": null,
+     "group": null,
+     "evaluability": {
+      "category": 5,
+      "reason": "範囲が未確定（ambiguous）"
+     }
+    }
+   ],
+   "v3_classes": [
+    "new_scope"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "unresolved:中央"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:東",
+    "seats|geo:西",
+    "seats|site",
+    "seats|unresolved:中央"
+   ],
+   "held_keys": [
+    "seats|site~rel:either:東|西",
+    "seats|site~rel:equal:東|西"
+   ],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:東",
+     "geo:西",
+     "site"
+    ]
+   },
+   "held_unresolved": [
+    "unresolved:中央"
+   ],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s08",
+   "text": "池のそばに座席がほしい",
+   "note": "未定義の場所（未確定・保留）",
+   "v3_events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "unresolved:池",
+     "relation": null,
+     "group": null,
+     "evaluability": {
+      "category": 5,
+      "reason": "範囲が未確定（label_not_defined）"
+     }
+    }
+   ],
+   "v3_classes": [
+    "new_scope"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope_key": "site"
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:東",
+    "seats|geo:西",
+    "seats|site",
+    "seats|unresolved:中央",
+    "seats|unresolved:池"
+   ],
+   "held_keys": [
+    "seats|site~rel:either:東|西",
+    "seats|site~rel:equal:東|西"
+   ],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:東",
+     "geo:西",
+     "site"
+    ]
+   },
+   "held_unresolved": [
+    "unresolved:中央",
+    "unresolved:池"
+   ],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s09",
+   "text": "東側じゃなくて西側に座席がほしい",
+   "note": "範囲の変更（東 → 西）",
+   "v3_events": [
+    {
+     "kind": "wish_scope_change",
+     "item": "seats",
+     "scope_key": null,
+     "relation": null,
+     "group": null,
+     "evaluability": {
+      "category": 2,
+      "reason": "既存の指標 seats を範囲 西 で数える"
+     }
+    }
+   ],
+   "v3_classes": [
+    "scope_change"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "wish_scope_change",
+     "item": "seats",
+     "scope_key": null
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|geo:西",
+    "seats|site",
+    "seats|unresolved:中央",
+    "seats|unresolved:池"
+   ],
+   "held_keys": [
+    "seats|site~rel:either:東|西",
+    "seats|site~rel:equal:東|西"
+   ],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "geo:西",
+     "site"
+    ]
+   },
+   "held_unresolved": [
+    "unresolved:中央",
+    "unresolved:池"
+   ],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  },
+  {
+   "uid": "s10",
+   "text": "西側の座席の希望は取り下げます",
+   "note": "範囲を指定した取り下げ",
+   "v3_events": [
+    {
+     "kind": "withdrawal",
+     "item": "seats",
+     "scope_key": null,
+     "relation": null,
+     "group": null,
+     "evaluability": null
+    }
+   ],
+   "v3_classes": [
+    "withdrawn_scope"
+   ],
+   "v2_extractor_would_give": [
+    {
+     "kind": "withdrawal",
+     "item": "seats",
+     "scope_key": null
+    }
+   ],
+   "active_keys": [
+    "lawn_area|site",
+    "seats|site",
+    "seats|unresolved:中央",
+    "seats|unresolved:池"
+   ],
+   "held_keys": [
+    "seats|site~rel:either:東|西",
+    "seats|site~rel:equal:東|西"
+   ],
+   "evaluable_subs": {
+    "lawn_area": [
+     "site"
+    ],
+    "seats": [
+     "site"
+    ]
+   },
+   "held_unresolved": [
+    "unresolved:中央",
+    "unresolved:池"
+   ],
+   "weights_B": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   }
+  }
+ ],
+ "checks": {
+  "s03_two_scoped_wishes_not_site": true,
+  "s03_v2_would_silently_use_site": true,
+  "s04_repeat_not_counted": true,
+  "s05_equal_held": true,
+  "s06_either_held": true,
+  "s07_center_unresolved_held_not_site": true,
+  "s08_undefined_place_held_not_site": true,
+  "s08_v2_would_silently_use_site": true,
+  "s09_east_superseded": true,
+  "s10_west_withdrawn_site_kept": true,
+  "parent_weights_never_changed_by_scopes": true
+ },
+ "all_pass": true,
+ "unresolved_only_item_policies": {
+  "site_fallback": {
+   "weights_before": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   },
+   "steps": [
+    {
+     "uid": "u1",
+     "text": "中央にイベントに使える広い場所がほしい",
+     "classes": [
+      "new"
+     ],
+     "weights_B": {
+      "event_area": 0.3333333333,
+      "lawn_area": 0.3333333333,
+      "seats": 0.3333333333
+     },
+     "items_all": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "items_evaluable": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "held": [],
+     "comparisons_applied": [],
+     "comparisons_set_aside": [],
+     "chosen": "C2_124",
+     "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+     "event_detail_G4": [
+      {
+       "wish_id": "G4:event_area@unresolved:中央",
+       "scope_key": "unresolved:中央",
+       "value": null,
+       "unevaluable": "scope_unresolved"
+      },
+      {
+       "scope_key": "site",
+       "value": 238.0,
+       "s": 0.371875,
+       "site_fallback": true
+      }
+     ]
+    },
+    {
+     "uid": "u2",
+     "text": "芝生よりイベントに使える広さを重視したい",
+     "classes": [
+      "priority"
+     ],
+     "weights_B": {
+      "event_area": 0.4111111111,
+      "lawn_area": 0.2555555556,
+      "seats": 0.3333333333
+     },
+     "items_all": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "items_evaluable": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "held": [],
+     "comparisons_applied": [
+      "G4:e005"
+     ],
+     "comparisons_set_aside": [],
+     "chosen": "C2_124",
+     "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+     "event_detail_G4": [
+      {
+       "wish_id": "G4:event_area@unresolved:中央",
+       "scope_key": "unresolved:中央",
+       "value": null,
+       "unevaluable": "scope_unresolved"
+      },
+      {
+       "scope_key": "site",
+       "value": 238.0,
+       "s": 0.371875,
+       "site_fallback": true
+      }
+     ]
+    }
+   ],
+   "known_item_weights_unchanged_by_unresolved_wish": false
+  },
+  "hold_renorm": {
+   "weights_before": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   },
+   "steps": [
+    {
+     "uid": "u1",
+     "text": "中央にイベントに使える広い場所がほしい",
+     "classes": [
+      "new"
+     ],
+     "weights_B": {
+      "lawn_area": 0.5,
+      "seats": 0.5
+     },
+     "items_all": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "items_evaluable": [
+      "lawn_area",
+      "seats"
+     ],
+     "held": [
+      "unresolved:中央"
+     ],
+     "comparisons_applied": [],
+     "comparisons_set_aside": [],
+     "chosen": "C2_124",
+     "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+     "event_detail_G4": null
+    },
+    {
+     "uid": "u2",
+     "text": "芝生よりイベントに使える広さを重視したい",
+     "classes": [
+      "priority"
+     ],
+     "weights_B": {
+      "lawn_area": 0.5,
+      "seats": 0.5
+     },
+     "items_all": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "items_evaluable": [
+      "lawn_area",
+      "seats"
+     ],
+     "held": [
+      "unresolved:中央"
+     ],
+     "comparisons_applied": [],
+     "comparisons_set_aside": [
+      "G4:e005"
+     ],
+     "chosen": "C2_124",
+     "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+     "event_detail_G4": null
+    }
+   ],
+   "known_item_weights_unchanged_by_unresolved_wish": true
+  },
+  "hold_keep_mass": {
+   "weights_before": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   },
+   "steps": [
+    {
+     "uid": "u1",
+     "text": "中央にイベントに使える広い場所がほしい",
+     "classes": [
+      "new"
+     ],
+     "weights_B": {
+      "event_area": 0.3333333333,
+      "lawn_area": 0.3333333333,
+      "seats": 0.3333333333
+     },
+     "items_all": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "items_evaluable": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "held": [
+      "unresolved:中央"
+     ],
+     "comparisons_applied": [],
+     "comparisons_set_aside": [],
+     "chosen": "C2_124",
+     "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+     "event_detail_G4": [
+      {
+       "scope_key": "held",
+       "value": null,
+       "s": 0.0,
+       "held_keep_mass": true
+      }
+     ]
+    },
+    {
+     "uid": "u2",
+     "text": "芝生よりイベントに使える広さを重視したい",
+     "classes": [
+      "priority"
+     ],
+     "weights_B": {
+      "event_area": 0.4111111111,
+      "lawn_area": 0.2555555556,
+      "seats": 0.3333333333
+     },
+     "items_all": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "items_evaluable": [
+      "event_area",
+      "lawn_area",
+      "seats"
+     ],
+     "held": [
+      "unresolved:中央"
+     ],
+     "comparisons_applied": [
+      "G4:e005"
+     ],
+     "comparisons_set_aside": [],
+     "chosen": "C2_124",
+     "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+     "event_detail_G4": [
+      {
+       "scope_key": "held",
+       "value": null,
+       "s": 0.0,
+       "held_keep_mass": true
+      }
+     ]
+    }
+   ],
+   "known_item_weights_unchanged_by_unresolved_wish": false
+  }
+ },
+ "parent_contribution_by_number_of_scopes": {
+  "site_only": {
+   "weights": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   },
+   "subs_seats": [
+    "site"
+   ],
+   "U_G4": {
+    "C2_000": 0.444852941,
+    "C2_124": 0.569852941,
+    "C2_136": 0.569852941
+   },
+   "s_seats": {
+    "C2_000": 0.625,
+    "C2_124": 0.875,
+    "C2_136": 0.875
+   }
+  },
+  "site+east": {
+   "weights": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   },
+   "subs_seats": [
+    "geo:東",
+    "site"
+   ],
+   "U_G4": {
+    "C2_000": 0.351102941,
+    "C2_124": 0.444852941,
+    "C2_136": 0.476102941
+   },
+   "s_seats": {
+    "C2_000": 0.4375,
+    "C2_124": 0.625,
+    "C2_136": 0.6875
+   }
+  },
+  "site+east+west": {
+   "weights": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   },
+   "subs_seats": [
+    "geo:東",
+    "geo:西",
+    "site"
+   ],
+   "U_G4": {
+    "C2_000": 0.340686275,
+    "C2_124": 0.424019608,
+    "C2_136": 0.424019608
+   },
+   "s_seats": {
+    "C2_000": 0.416667,
+    "C2_124": 0.583333,
+    "C2_136": 0.583333
+   }
+  }
+ },
+ "inclusion_seats_rest": {
+  "rule": "rest_seats ⊂ seats。G3 は両方の希望を持つ（別々の発話）。木の近くのベンチ1台は両方の項目に寄与する（二重評価ではなく、包含関係のある二つの希望）",
+  "G3_active": [
+   "event_area|unresolved:中央",
+   "rest_seats|site",
+   "seats|site"
+  ],
+  "one_utterance_two_items": "v0 の find_items は『木の近くで休めるベンチ』を rest_seats だけにする（seats を同時に作らない）"
+ },
+ "not_implemented": [
+  "どちらか（either）・均等（equal）の評価",
+  "範囲の確認の質問と回答の取り込み（質問文の案だけ）",
+  "三つ以上の範囲・入れ子の範囲の論理"
+ ]
+}

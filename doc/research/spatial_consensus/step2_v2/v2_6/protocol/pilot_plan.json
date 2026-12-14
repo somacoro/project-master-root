@@ -1,0 +1,119 @@
+{
+ "saved_at": "2026-12-08T01:46:24.081150+00:00",
+ "rules": {
+  "roles": {
+   "P": "real LLM (gpt-6.2-sol, low, text only, max 1000 output tokens per attempt)",
+   "I": "real LLM (same settings)",
+   "G": "numeric RG generator (PilotNumericGenerator, GEN_PILOT_VERSION)",
+   "E": "local evaluator (pilot_b.e_score_proposal)"
+  },
+  "information": {
+   "P": "own ideal as text extracted from the overhead image (temporary numbering i1.., orientation status), own private condition text (fixed during the dialogue), public scene / current proposal / public history",
+   "I": "public utterance, public scene, current public proposal, the speaker's own public-derived records",
+   "G": "public scene, base layout, all persons' public-derived records",
+   "E_only": "original ideal geometry, structured private conditions, matching to ideal objects, witness layouts, scores",
+   "not_to_P": "other persons' ideals/conditions, E scores, matching, witness, support-side unmet lists",
+   "I_clarification_failure_shown_to_P": false
+  },
+  "turns": {
+   "speaking_order": "fixed per scene (A→B, three-person A→B→C)",
+   "input_phase": "each person once",
+   "per_proposal": "each person once",
+   "acts_per_response_max": 3,
+   "proposals_max": 4
+  },
+  "termination": {
+   "rule": "pilot-termination-explicit-v0",
+   "text": "at each round close, end if every person explicitly accepted the same latest valid proposal in their own public reaction field; first-proposal agreement allowed; I-only acceptance, acceptance of an older proposal, change request after acceptance, no answer do not count",
+   "old_rule_column": "consensus-session-v2.3 value kept separately"
+  },
+  "private_conditions": {
+   "version": "private-cond-spec-dev-v0",
+   "fixed": "one version per person (X-v1) from the start to the end",
+   "p_told": "satisfying the private condition is a necessary condition for acceptance; even if satisfied, the persona decides accept / hold / change request"
+  },
+  "recorded_separately": [
+   "public wish change (change_wish / intent=change)",
+   "concession to a specific proposal (explicit request withdrawn while a wish remains)",
+   "explicit acceptance of a proposal"
+  ],
+  "retry": {
+   "version": "pilot-retry-v1",
+   "max_attempts_per_logical_call": 2,
+   "retried": "transport failure (timeout, connection, HTTP 5xx/429/408/4xx, transport exception), invalid JSON, output schema violation (validate_p_llm_output / validate_i_llm_output); the same request body is resent once",
+   "never_retried": "semantic results (clarification, unsupported, partial, no_op), any reaction or disagreement, a layout the persona dislikes; BudgetStop stops without sending",
+   "whole_dialogue_rerun": "none",
+   "connectivity": "no separate connectivity call; the first real call is the first attempt of the plan and counts in the frame"
+  },
+  "resume": "stage-resume-v2",
+  "attempt_ids": "attempt-id-v1",
+  "generator_fix": {
+   "version": "compromise-v2.1+pilot-moveref-snapback-dev-v0",
+   "why": "v2_6/quality: round-1 tie without a move term; solve-margin drift",
+   "weights_changed": false
+  },
+  "i_prompt": {
+   "version": "llm-role-prompts-i-dev-v2.6a",
+   "base": "llm-role-prompts-i-dev-v2.4a"
+  },
+  "p_prompt": {
+   "version": "llm-role-prompts-p-dev-v2.6a",
+   "base": "llm-role-prompts-draft-v1"
+  },
+  "not_scripted": "utterances, concessions, acceptance, re-proposals and outcomes are not specified; scene texts are settings only",
+  "dev_only": "the five scenes and the optional three-person scene are excluded from the stage B new confirmation cases"
+ },
+ "schedule": {
+  "base": [
+   "s1_initial_partial",
+   "s2_shared_row",
+   "s3_role_split",
+   "s4_same_bench_overlap",
+   "s5_clear_conflict"
+  ],
+  "three": [
+   "s3c_role_split_three"
+  ]
+ },
+ "planned_calls": {
+  "base": {
+   "dialogues": 5,
+   "P_logical_calls_max": 50,
+   "I_logical_calls_max": 150,
+   "attempts_max": 400,
+   "output_tokens_max": 400000
+  },
+  "three": {
+   "dialogues": 1,
+   "P_logical_calls_max": 15,
+   "I_logical_calls_max": 45,
+   "attempts_max": 120,
+   "output_tokens_max": 120000
+  }
+ },
+ "versions": {
+  "pilot": "rg-pilot-dev-v0",
+  "generator": "compromise-v2.1+pilot-moveref-snapback-dev-v0",
+  "termination": "pilot-termination-explicit-v0",
+  "ideal_view": "p-ideal-text-from-image-dev-v1",
+  "conditions": "private-cond-spec-dev-v0",
+  "p_prompt": "llm-role-prompts-p-dev-v2.6a",
+  "i_prompt": "llm-role-prompts-i-dev-v2.6a",
+  "frozen": {
+   "BOUNDARY_VERSION": "pub-boundary-v1.1",
+   "CMP_INPUT_VERSION": "cmp-input-v1-draft",
+   "FAILURE_CLASS_VERSION": "failure-class-v1",
+   "GEN_VERSION": "compromise-v2.1",
+   "LLM_IO_VERSION": "llm-io-v1.2",
+   "NOTICE_RULE_VERSION": "notice-rule-v1-draft",
+   "OP_SCHEMA_VERSION": "pub-op-schema-v1",
+   "PARSE_WRAP_VERSION": "ja-rules-v1+change-marker-v1",
+   "PERSONA_POLICY_VERSION": "p-accept-policy-v1-draft",
+   "PREF_VERSION": "person-pref-v2.1",
+   "PROMPT_DRAFT_VERSION": "llm-role-prompts-draft-v1",
+   "RESERVATION_RULE_VERSION": "bytes-upper-bound-v1",
+   "ROLES_VERSION": "roles-contract-v1.1",
+   "SESSION_VERSION": "consensus-session-v2.3"
+  }
+ }
+}

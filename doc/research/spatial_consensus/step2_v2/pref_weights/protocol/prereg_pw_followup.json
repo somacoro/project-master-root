@@ -1,0 +1,119 @@
+{
+ "definitions": {
+  "version": "pw-followup-defs-v1",
+  "fixed_at_note": "2026-12-14。§5 の十分性の例と §4 の E 方式は、この定義を保存してから計算する。§2〜§4・§6 の保存結果の集計は事後の探索的分析",
+  "method_E": {
+   "name": "E_fixed_rank",
+   "rule": "明示された順序の線形拡大ごとに小西 式9 の順位重み (n−r+1)/Σ を当て、線形拡大の平均を取る（2項目・1比較なら上位 2/3・下位 1/3）。比較がない・矛盾して線形拡大がないときは等重み。学習・評価結果への適合はしない。事後分布を持たない点で C（式9の順位仮説の事後平均）と異なる",
+   "two_item_weights": {
+    "preferred": 0.6666666666666666,
+    "over": 0.3333333333333333
+   }
+  },
+  "heldout_outcomes": "正解・誤り・同点・保留・評価不能（|ΔU*|<0.005）。判定可能率 = (正解+誤り)/(全組−評価不能)。同じ150組を方式・模擬重みの間で再利用するので独立標本として数えない",
+  "scale_sensitivity": {
+   "name": "S1_connected_shape_bound",
+   "rule": "支援側の正規化の上限だけを、形の上で連結しうる最大値に変える: lawn_area は芝生領域ごとの形の候補の最大面積のうち最大（領域をまたぐ連結を数えない）、event_area は物体なしの使える範囲（用途 event_uses から通路・植栽を除く）の最大の連結成分。障害物・6m 開口を含めた達成可能性は別",
+   "fixed": [
+    "保存済み truths.json（評価用選好）",
+    "保持ペア heldout_pool.json と案対",
+    "P002 候補集合",
+    "基準案 P001",
+    "人物内の重み（A・B）"
+   ],
+   "scenes": "全3場面（中央の2場面は芝生領域が1つ・使える範囲が連結なので上限は変わらないはず）"
+  },
+  "aggregation_variants": {
+   "G4_only": "G4 の効用だけ（本人単独）",
+   "G3_only": "G3 の効用だけ",
+   "mean_only": "mean_p D_p（smoothmax なし）",
+   "current": "mean_p D_p + smoothmax_τ(D)（compromise-v1、τ=0.05）",
+   "smoothmax_only": "smoothmax_τ(D) だけ",
+   "no_edit_cost": "現行の集約で λ_edit=0",
+   "note": "代表条件（明示優先 V2・V3、A・B）だけ。人物間の重みは等しいまま。採用の変更ではない"
+  },
+  "weight_sweep": {
+   "items": [
+    "lawn_area",
+    "seats"
+   ],
+   "w_lawn": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+   ],
+   "note": "人工的な掃引（本人の推定値ではない）。発話由来の点 A 0.5・C 0.556・B 0.633・E 0.667 は別に示す"
+  },
+  "identification_categories": {
+   "a_invariant": "G4 単独の第一候補が掃引の全点で同じ（優先順位にかかわらず同じ案が望ましい）",
+   "b_alone_changes": "G4 単独の第一候補が重みで変わる",
+   "c_shared_changes": "人物間集約後の共有案も重みで変わる",
+   "d_alone_only": "G4 単独では変わるが、集約後の共有案は掃引の全点で同じ"
+  },
+  "sufficiency_check": {
+   "rule": "suff-cap-v1（γ=0。基準量までは元の s、超える分の追加利益を0にする。重みは変えない）。対照 suff-as-weight-drop（ρ=0.5、採用しない）",
+   "base": "P001（各場面の保存済み初案）。十分性の基準量は P001 の公開の特徴量",
+   "scenes": [
+    "sk_center_limited",
+    "sk_split_path"
+   ],
+   "candidates": "保存済み P002 候補（変更しない）",
+   "persons": "G3 は入力段階の3発話のまま（追加発話なし）。G4 は入力段階の後に下の発話を1つ",
+   "utterances": {
+    "U1_suff": "座席は今の数で十分です",
+    "U2_suff_then_lawn_first": "座席は今の数で十分です。座席を増やすことより芝生を広くすることを重視したい",
+    "U3_lawn_first_only": "座席を増やすことより芝生を広くすることを重視したい"
+   },
+   "weights": "A（等重み）と B（consensus_w の事後分布の期待重み）。十分性は重みを動かさない",
+   "metrics": [
+    "G4 単独・共有の第一候補と順位",
+    "選んだ編集を Scene に適用した物理量（再計算）",
+    "支援側の推定効用",
+    "評価側の模擬効用（保存済み truths）",
+    "G3 の各項目の維持",
+    "十分性の基準量を下回ったか"
+   ],
+   "status": "機構の動作確認（研究者が模擬の真の選好を知ったうえで書いた発話）。有効性の証拠にしない。結果を見て発話・規則・γ を変えない"
+  },
+  "edit_extension_check": {
+   "rule": "保存済み P001 から max_edits=3 で候補を作り直し（探索的。v0 の候補集合・権限は変えない）、本人の重点項目の改善と G3 の3項目の維持を両立する候補が存在するかを数える",
+   "scenes": [
+    "sk_center_limited",
+    "sk_split_path",
+    "sk_center_coexist"
+   ]
+  },
+  "central_zone_proxy": {
+   "label_based": "場面の領域のうちラベル『中央』を持つ芝生領域の最大の形の候補の外接矩形（中央の2場面だけ。東西二広場には該当がなく未解決）",
+   "middle_third": "敷地の中央 1/3 × 1/3 の矩形（全場面。研究者の設定する代理の範囲）",
+   "measure": "イベントに使える最大連結成分のうち、その範囲に入るセルの面積（探索的。支援側の評価には使わない）"
+  }
+ },
+ "definitions_sha256": "42164fbd01edcb9cc5313a905fe9443ff1141bb8cca7750922dcae84f0327a44",
+ "saved_at": "2026-12-14T06:41:47+0900",
+ "inputs": {
+  "confirm_run": "runs/pw-confirm-20261214a",
+  "confirm_manifest_sha256": "2027f8fcc9d73f9efb2a8e2de0ac4b45de2ba3da573d19d2682f0a75a7bc90e6"
+ },
+ "code_sha256_at_prereg": {
+  "analysis/spatial_step2_pw_followup.py": "411e93869a08d1c784cab33dff1ec23d1f12f4c88af0af8edc905034f9bdf3ab",
+  "plaza_backend/consensus_w1/sufficiency.py": "f0e48572bb94437a91fe93d5dadd648d1ac381c725dda62487e8ccb1485062e3"
+ },
+ "note": "結果を見る前に定義を固定する。diag は定義の sha が一致しないと実行しない。コードの sha は記録だけ（不具合修正は版と差分を記録する）"
+}

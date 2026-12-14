@@ -1,0 +1,540 @@
+{
+ "design": {
+  "version": "pw-v3-r2-design-v2",
+  "status": "設計と無送信確認だけ。実行していない・未承認",
+  "personas": [
+   "P_G3（3班を参考）",
+   "P_G4（4班を参考）"
+  ],
+  "flow": "各人の初発を一巡受け取ってから共有案を生成。各案（初案を含む全案）へ各人が反応。全員が同じ最新の有効案を明示受容したら終了",
+  "max_proposals": {
+   "candidate": 10,
+   "checkpoint": 4,
+   "note": "4案時点と10案時点を同じ対話の途中・終了として記述する（別の実行にしない）"
+  },
+  "reactions": [
+   "明示受容",
+   "修正要求",
+   "保留",
+   "無回答"
+  ],
+  "forced": "訂正・保留・譲歩を強制しない",
+  "termination_vs_evaluation": "同じ最新の有効案への全員の明示受容（終了条件）と、評価側による当該時点の私的条件の充足（評価）を別の欄にする",
+  "methods": [
+   "A 等重み",
+   "B 明示的な優先発話によるベイズ更新"
+  ],
+  "repeats": 3,
+  "shared_first_utterances": "反復ごとに各人の初発を一度だけ生成し、両方式で共有する（段階B と同じ）",
+  "image": {
+   "persona_input": "自分の班の図（利用条件が確認できた場合）または研究者作成の模式図・説明文",
+   "never": "全班併記の image.png はどの役割にも送らない",
+   "image_llm_judge": "本人役への画像提示とは独立。今回は実行しない"
+  }
+ },
+ "assumptions": {
+  "price_per_1M_usd": {
+   "input": 2.5,
+   "output": 10.0
+  },
+  "price_basis": "R1 の計上と同じ保守的な単価（入力はすべて書き込み単価で数える。gpt-6.2-sol・low）。実行前に単価表で再確認する",
+  "instruction_tokens": {
+   "P": 1500,
+   "I": 1800
+  },
+  "tokens_per_char_ja": 1.1,
+  "proposal_description_tokens": 450,
+  "utterance_tokens": 120,
+  "output_tokens": {
+   "P_typical": 250,
+   "I_typical": 400,
+   "max": 1000
+  },
+  "attempts_per_call_max": 2,
+  "image_tokens_assumed": 2000,
+  "seconds_per_attempt": 7.4,
+  "seconds_basis": "段階B の主比較 131 試行・964.6 秒（逐次）"
+ },
+ "token_inputs_measured": {
+  "own_description_tokens": {
+   "G3": 379,
+   "G4": 294
+  },
+  "public_scene_summary_tokens": 640
+ },
+ "token_inputs_used_for_estimate": {
+  "own_description_tokens": {
+   "G3": 1200,
+   "G4": 1200
+  },
+  "public_scene_summary_tokens": 2200,
+  "note": "実測より大きい保守的な下限を使った"
+ },
+ "estimates": {
+  "text_or_schematic_description": {
+   "K4": {
+    "K": 4,
+    "calls": {
+     "P_first": 6,
+     "I_first": 6,
+     "P_reaction": 48,
+     "I_reaction": 48,
+     "total": 108
+    },
+    "max_attempts": 216,
+    "input_tokens": {
+     "P": 347400,
+     "I": 126360
+    },
+    "output_tokens_typical": 35100,
+    "output_tokens_max": 216000,
+    "cost_usd": {
+     "typical": 1.54,
+     "worst": 4.53
+    },
+    "minutes_sequential": {
+     "typical": 13.3,
+     "worst": 26.6
+    }
+   },
+   "K10": {
+    "K": 10,
+    "calls": {
+     "P_first": 6,
+     "I_first": 6,
+     "P_reaction": 120,
+     "I_reaction": 120,
+     "total": 252
+    },
+    "max_attempts": 504,
+    "input_tokens": {
+     "P": 1072800,
+     "I": 294840
+    },
+    "output_tokens_typical": 81900,
+    "output_tokens_max": 504000,
+    "cost_usd": {
+     "typical": 4.24,
+     "worst": 11.88
+    },
+    "minutes_sequential": {
+     "typical": 31.1,
+     "worst": 62.2
+    }
+   },
+   "K10_without_final_interpretation": {
+    "K": 10,
+    "calls": {
+     "P_first": 6,
+     "I_first": 6,
+     "P_reaction": 120,
+     "I_reaction": 108,
+     "total": 240
+    },
+    "max_attempts": 480,
+    "input_tokens": {
+     "P": 1072800,
+     "I": 266760
+    },
+    "output_tokens_typical": 77100,
+    "output_tokens_max": 480000,
+    "cost_usd": {
+     "typical": 4.12,
+     "worst": 11.5
+    },
+    "minutes_sequential": {
+     "typical": 29.6,
+     "worst": 59.2
+    }
+   }
+  },
+  "with_image_input": {
+   "K4": {
+    "K": 4,
+    "calls": {
+     "P_first": 6,
+     "I_first": 6,
+     "P_reaction": 48,
+     "I_reaction": 48,
+     "total": 108
+    },
+    "max_attempts": 216,
+    "input_tokens": {
+     "P": 455400,
+     "I": 126360
+    },
+    "output_tokens_typical": 35100,
+    "output_tokens_max": 216000,
+    "cost_usd": {
+     "typical": 1.81,
+     "worst": 5.07
+    },
+    "minutes_sequential": {
+     "typical": 13.3,
+     "worst": 26.6
+    }
+   },
+   "K10": {
+    "K": 10,
+    "calls": {
+     "P_first": 6,
+     "I_first": 6,
+     "P_reaction": 120,
+     "I_reaction": 120,
+     "total": 252
+    },
+    "max_attempts": 504,
+    "input_tokens": {
+     "P": 1324800,
+     "I": 294840
+    },
+    "output_tokens_typical": 81900,
+    "output_tokens_max": 504000,
+    "cost_usd": {
+     "typical": 4.87,
+     "worst": 13.14
+    },
+    "minutes_sequential": {
+     "typical": 31.1,
+     "worst": 62.2
+    }
+   },
+   "K10_without_final_interpretation": {
+    "K": 10,
+    "calls": {
+     "P_first": 6,
+     "I_first": 6,
+     "P_reaction": 120,
+     "I_reaction": 108,
+     "total": 240
+    },
+    "max_attempts": 480,
+    "input_tokens": {
+     "P": 1324800,
+     "I": 266760
+    },
+    "output_tokens_typical": 77100,
+    "output_tokens_max": 480000,
+    "cost_usd": {
+     "typical": 4.75,
+     "worst": 12.76
+    },
+    "minutes_sequential": {
+     "typical": 29.6,
+     "worst": 59.2
+    }
+   }
+  }
+ },
+ "no_send_audit": {
+  "support_input_valid": true,
+  "support_contains_group3_strings": [],
+  "support_contains_group4_strings": [],
+  "persona_G3_contains_group4_only_strings": [],
+  "persona_G4_contains_group3_only_strings": [],
+  "persona_G3_has_own": true,
+  "persona_G4_has_own": true,
+  "image_png_all_groups_referenced": {
+   "support": [],
+   "P_G3": [],
+   "P_G4": []
+  },
+  "n_distinct_strings": {
+   "group3_only": 3,
+   "group4_only": 2
+  },
+  "sent": 0,
+  "transport": "なし（入力の組み立てと検査だけ。送信関数を呼んでいない）",
+  "pass": true
+ },
+ "termination_dry_run": {
+  "never_accept": {
+   "ended_at": null,
+   "n_proposals": 10,
+   "state_at_4": {
+    "proposal": "P004",
+    "reactions": {
+     "G3": "revise",
+     "G4": "revise"
+    },
+    "all_accept_same_latest_valid_proposal": false
+   },
+   "final": {
+    "proposal": "P010",
+    "reactions": {
+     "G3": "revise",
+     "G4": "revise"
+    },
+    "all_accept_same_latest_valid_proposal": false
+   },
+   "final_reaction_recorded": true,
+   "termination": "max_proposals",
+   "log": [
+    {
+     "proposal": "P001",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P002",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P003",
+     "reactions": {
+      "G3": "hold",
+      "G4": "hold"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P004",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P005",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P006",
+     "reactions": {
+      "G3": "hold",
+      "G4": "hold"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P007",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P008",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P009",
+     "reactions": {
+      "G3": "hold",
+      "G4": "hold"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P010",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    }
+   ]
+  },
+  "accept_at_3_and_5": {
+   "ended_at": 5,
+   "n_proposals": 5,
+   "state_at_4": {
+    "proposal": "P004",
+    "reactions": {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    "all_accept_same_latest_valid_proposal": false
+   },
+   "final": {
+    "proposal": "P005",
+    "reactions": {
+     "G3": "accept",
+     "G4": "accept"
+    },
+    "all_accept_same_latest_valid_proposal": true
+   },
+   "final_reaction_recorded": true,
+   "termination": "all_accept",
+   "log": [
+    {
+     "proposal": "P001",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P002",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P003",
+     "reactions": {
+      "G3": "accept",
+      "G4": "hold"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P004",
+     "reactions": {
+      "G3": "accept",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P005",
+     "reactions": {
+      "G3": "accept",
+      "G4": "accept"
+     },
+     "all_accept_same_latest_valid_proposal": true
+    }
+   ]
+  },
+  "one_never_accepts": {
+   "ended_at": null,
+   "n_proposals": 10,
+   "state_at_4": {
+    "proposal": "P004",
+    "reactions": {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    "all_accept_same_latest_valid_proposal": false
+   },
+   "final": {
+    "proposal": "P010",
+    "reactions": {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    "all_accept_same_latest_valid_proposal": false
+   },
+   "final_reaction_recorded": true,
+   "termination": "max_proposals",
+   "log": [
+    {
+     "proposal": "P001",
+     "reactions": {
+      "G3": "revise",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P002",
+     "reactions": {
+      "G3": "accept",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P003",
+     "reactions": {
+      "G3": "accept",
+      "G4": "hold"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P004",
+     "reactions": {
+      "G3": "accept",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P005",
+     "reactions": {
+      "G3": "accept",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P006",
+     "reactions": {
+      "G3": "accept",
+      "G4": "hold"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P007",
+     "reactions": {
+      "G3": "accept",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P008",
+     "reactions": {
+      "G3": "accept",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P009",
+     "reactions": {
+      "G3": "accept",
+      "G4": "hold"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    },
+    {
+     "proposal": "P010",
+     "reactions": {
+      "G3": "accept",
+      "G4": "revise"
+     },
+     "all_accept_same_latest_valid_proposal": false
+    }
+   ]
+  }
+ },
+ "old_estimate_note": "v2 の設計案の 96 呼び出しは最終案への反応を含まない。今回は初発の共有・全案への反応・最後の反応・履歴の増加・再試行を含めた",
+ "image_judge": {
+  "purpose": "幾何計算で測れない視覚的なまとまり・構成（例: ベンチの並びが揃って見えるか、芝生と周辺の構成が班の図の趣旨に近いか）を、補助の記述として足すため",
+  "not_for": "合意・満足の判定、幾何指標の代替",
+  "optional_reading_check": "既存の文献調査にある 4案×6問の読図確認（必要性を判断するための任意の案。今回は実行しない）",
+  "independent_of": "本人役への画像提示（入力）とは別の設計"
+ },
+ "start_conditions": [
+  "利用者による有料実行と停止上限の承認",
+  "画像の利用条件の確認（または模式図・説明文だけで行う決定）",
+  "本人役の私的条件（研究者の仮定）の固定",
+  "評価規則・採点分母・終了規則の事前固定",
+  "本人役の実行器と I′（範囲・向き・数量の欄つき）の実装と、送信本文の監査の無料確認",
+  "主比較・最大案数（4 か 10 か）の相談"
+ ],
+ "elapsed_sec": 0.3
+}

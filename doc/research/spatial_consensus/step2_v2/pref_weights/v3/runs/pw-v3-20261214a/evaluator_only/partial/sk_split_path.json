@@ -1,0 +1,339 @@
+{
+ "_label": "評価側だけ（支援側の重み・候補・尺度・選択は固定。評価側の仮定だけを変える）",
+ "scene": "sk_split_path",
+ "base_setting": {
+  "G3": {
+   "truth_id": "G3:base",
+   "weights": {
+    "event_area": 0.35,
+    "seats": 0.4,
+    "rest_seats": 0.25
+   },
+   "curves": {
+    "event_area": {
+     "type": "saturating",
+     "target": 448.0
+    },
+    "seats": {
+     "type": "saturating",
+     "target": 15
+    },
+    "rest_seats": {
+     "type": "saturating",
+     "target": 9
+    }
+   }
+  },
+  "G4_seats_target": 15,
+  "P001_seats": 15,
+  "note": "既存の評価設定（主たる記録）。両人とも座席の満足は15席で飽和し、P001 は15席"
+ },
+ "sensitivity": {
+  "id": "G4_seats_target21",
+  "rule": "G4 だけ座席の飽和目標を 15 → 21。G4 の3つの模擬重みはそのまま。G3 は既存のまま",
+  "not_a_claim": "21席は本人の真の目標と推定しない"
+ },
+ "distinct_from": {
+  "id": "G3:seats_need21",
+  "rule": "既存の対照（G3 の座席の飽和目標を 21）。別の条件として併記"
+ },
+ "conditions": {
+  "V2_lawn_first": {
+   "utterance": "座席を増やすことより芝生を広くすることを重視したい",
+   "plans": {
+    "L_00000": {
+     "chosen_by": [],
+     "features": {
+      "lawn_area": 117.0,
+      "event_area": 250.0,
+      "seats": 15,
+      "rest_seats": 12
+     },
+     "G3": {
+      "base": 0.8453,
+      "seats_need21_control": 0.731,
+      "P001_base": 0.8453,
+      "P001_control": 0.731
+     },
+     "G4": {
+      "V2_lawn_first:wl0.60": {
+       "base": 0.5985,
+       "seats21": 0.4842,
+       "P001_base": 0.5985,
+       "P001_seats21": 0.4842
+      },
+      "V2_lawn_first:wl0.75": {
+       "base": 0.4982,
+       "seats21": 0.4267,
+       "P001_base": 0.4982,
+       "P001_seats21": 0.4267
+      },
+      "V2_lawn_first:wl0.90": {
+       "base": 0.3978,
+       "seats21": 0.3692,
+       "P001_base": 0.3978,
+       "P001_seats21": 0.3692
+      }
+     }
+    },
+    "L_00059": {
+     "chosen_by": [
+      "A",
+      "B",
+      "E"
+     ],
+     "features": {
+      "lawn_area": 198.5,
+      "event_area": 250.0,
+      "seats": 18,
+      "rest_seats": 12
+     },
+     "G3": {
+      "base": 0.8453,
+      "seats_need21_control": 0.7882,
+      "P001_base": 0.8453,
+      "P001_control": 0.731
+     },
+     "G4": {
+      "V2_lawn_first:wl0.60": {
+       "base": 0.7368,
+       "seats21": 0.6797,
+       "P001_base": 0.5985,
+       "P001_seats21": 0.4842
+      },
+      "V2_lawn_first:wl0.75": {
+       "base": 0.671,
+       "seats21": 0.6353,
+       "P001_base": 0.4982,
+       "P001_seats21": 0.4267
+      },
+      "V2_lawn_first:wl0.90": {
+       "base": 0.6052,
+       "seats21": 0.5909,
+       "P001_base": 0.3978,
+       "P001_seats21": 0.3692
+      }
+     }
+    }
+   },
+   "B_vs_A": null,
+   "utterance_vs_simulated_preference": {
+    "marginal_benefit": [
+     {
+      "truth_id": "V2_lawn_first:wl0.60",
+      "seats_target": 15,
+      "w_seats": 0.4,
+      "marginal_U_of_plus3_seats_at_P001": 0.0
+     },
+     {
+      "truth_id": "V2_lawn_first:wl0.60",
+      "seats_target": 21,
+      "w_seats": 0.4,
+      "marginal_U_of_plus3_seats_at_P001": 0.0571
+     },
+     {
+      "truth_id": "V2_lawn_first:wl0.75",
+      "seats_target": 15,
+      "w_seats": 0.25,
+      "marginal_U_of_plus3_seats_at_P001": 0.0
+     },
+     {
+      "truth_id": "V2_lawn_first:wl0.75",
+      "seats_target": 21,
+      "w_seats": 0.25,
+      "marginal_U_of_plus3_seats_at_P001": 0.0357
+     },
+     {
+      "truth_id": "V2_lawn_first:wl0.90",
+      "seats_target": 15,
+      "w_seats": 0.1,
+      "marginal_U_of_plus3_seats_at_P001": 0.0
+     },
+     {
+      "truth_id": "V2_lawn_first:wl0.90",
+      "seats_target": 21,
+      "w_seats": 0.1,
+      "marginal_U_of_plus3_seats_at_P001": 0.0143
+     }
+    ],
+    "note": "発話は項目間の重要度の比較。既存の評価設定では P001（15席）からの増席の追加便益は 0（飽和）で、『座席を重視』の表明と『今より増やす便益がある』ことは別。飽和目標を 21 にした感度では増席に便益が生じる"
+   }
+  },
+  "V3_seats_first": {
+   "utterance": "芝生を広くすることより座席を増やすことを重視したい",
+   "plans": {
+    "L_00000": {
+     "chosen_by": [],
+     "features": {
+      "lawn_area": 117.0,
+      "event_area": 250.0,
+      "seats": 15,
+      "rest_seats": 12
+     },
+     "G3": {
+      "base": 0.8453,
+      "seats_need21_control": 0.731,
+      "P001_base": 0.8453,
+      "P001_control": 0.731
+     },
+     "G4": {
+      "V3_seats_first:wl0.10": {
+       "base": 0.9331,
+       "seats21": 0.6759,
+       "P001_base": 0.9331,
+       "P001_seats21": 0.6759
+      },
+      "V3_seats_first:wl0.25": {
+       "base": 0.8327,
+       "seats21": 0.6184,
+       "P001_base": 0.8327,
+       "P001_seats21": 0.6184
+      },
+      "V3_seats_first:wl0.40": {
+       "base": 0.7324,
+       "seats21": 0.5609,
+       "P001_base": 0.7324,
+       "P001_seats21": 0.5609
+      }
+     }
+    },
+    "L_00059": {
+     "chosen_by": [
+      "A"
+     ],
+     "features": {
+      "lawn_area": 198.5,
+      "event_area": 250.0,
+      "seats": 18,
+      "rest_seats": 12
+     },
+     "G3": {
+      "base": 0.8453,
+      "seats_need21_control": 0.7882,
+      "P001_base": 0.8453,
+      "P001_control": 0.731
+     },
+     "G4": {
+      "V3_seats_first:wl0.10": {
+       "base": 0.9561,
+       "seats21": 0.8276,
+       "P001_base": 0.9331,
+       "P001_seats21": 0.6759
+      },
+      "V3_seats_first:wl0.25": {
+       "base": 0.8903,
+       "seats21": 0.7832,
+       "P001_base": 0.8327,
+       "P001_seats21": 0.6184
+      },
+      "V3_seats_first:wl0.40": {
+       "base": 0.8245,
+       "seats21": 0.7388,
+       "P001_base": 0.7324,
+       "P001_seats21": 0.5609
+      }
+     }
+    },
+    "L_00177": {
+     "chosen_by": [
+      "B",
+      "E"
+     ],
+     "features": {
+      "lawn_area": 117.0,
+      "event_area": 238.0,
+      "seats": 21,
+      "rest_seats": 12
+     },
+     "G3": {
+      "base": 0.8359,
+      "seats_need21_control": 0.8359,
+      "P001_base": 0.8453,
+      "P001_control": 0.731
+     },
+     "G4": {
+      "V3_seats_first:wl0.10": {
+       "base": 0.9331,
+       "seats21": 0.9331,
+       "P001_base": 0.9331,
+       "P001_seats21": 0.6759
+      },
+      "V3_seats_first:wl0.25": {
+       "base": 0.8327,
+       "seats21": 0.8327,
+       "P001_base": 0.8327,
+       "P001_seats21": 0.6184
+      },
+      "V3_seats_first:wl0.40": {
+       "base": 0.7324,
+       "seats21": 0.7324,
+       "P001_base": 0.7324,
+       "P001_seats21": 0.5609
+      }
+     }
+    }
+   },
+   "B_vs_A": {
+    "B_choice_minus_A_choice": {
+     "G3_base": -0.0094,
+     "G4": {
+      "V3_seats_first:wl0.10": {
+       "base": -0.023,
+       "seats21": 0.1055
+      },
+      "V3_seats_first:wl0.25": {
+       "base": -0.0576,
+       "seats21": 0.0495
+      },
+      "V3_seats_first:wl0.40": {
+       "base": -0.0921,
+       "seats21": -0.0064
+      }
+     }
+    },
+    "reading": "正なら B・E の選んだ案の方が、その評価設定での模擬効用が高い"
+   },
+   "utterance_vs_simulated_preference": {
+    "marginal_benefit": [
+     {
+      "truth_id": "V3_seats_first:wl0.10",
+      "seats_target": 15,
+      "w_seats": 0.9,
+      "marginal_U_of_plus3_seats_at_P001": 0.0
+     },
+     {
+      "truth_id": "V3_seats_first:wl0.10",
+      "seats_target": 21,
+      "w_seats": 0.9,
+      "marginal_U_of_plus3_seats_at_P001": 0.1286
+     },
+     {
+      "truth_id": "V3_seats_first:wl0.25",
+      "seats_target": 15,
+      "w_seats": 0.75,
+      "marginal_U_of_plus3_seats_at_P001": 0.0
+     },
+     {
+      "truth_id": "V3_seats_first:wl0.25",
+      "seats_target": 21,
+      "w_seats": 0.75,
+      "marginal_U_of_plus3_seats_at_P001": 0.1071
+     },
+     {
+      "truth_id": "V3_seats_first:wl0.40",
+      "seats_target": 15,
+      "w_seats": 0.6,
+      "marginal_U_of_plus3_seats_at_P001": 0.0
+     },
+     {
+      "truth_id": "V3_seats_first:wl0.40",
+      "seats_target": 21,
+      "w_seats": 0.6,
+      "marginal_U_of_plus3_seats_at_P001": 0.0857
+     }
+    ],
+    "note": "発話は項目間の重要度の比較。既存の評価設定では P001（15席）からの増席の追加便益は 0（飽和）で、『座席を重視』の表明と『今より増やす便益がある』ことは別。飽和目標を 21 にした感度では増席に便益が生じる"
+   }
+  }
+ }
+}

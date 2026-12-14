@@ -31,6 +31,76 @@ U10（各ペルソナだけが自分の理想図を持ち、支援側は公開�
 > - A2: 4対話とも全員受容で終了し、終了判定はすべて本人の明示反応から。識別値は本人のPだけで検出（他の役割は0、本文欠測0）。d4 B は判定可能な分母0で未評価。
 > - 4対話の接続診断であり、方式の優劣・人への有効性・利用者役の忠実度は示さない。段階Bは未承認。
 
+> **2026-12-08 v2.5-dev（段階Bの条件を決めるための無料の開発確認、開発版・未採用）**: 12/8の相談結果は、まだ共有されていない。段階Aの凍結版を変えずに、`consensus_b/` へ次を足した（[結果](v2_5/results_2026-12-08.md)、[方法§15](method.md#v2-5-dev)、[決定記録T15](../decisions_and_open_questions.md#v25-dev-20261208)）。API 0回。
+>
+> - **説明の訂正と再生成**: `prompts_i.py` の説明と `cmd_estimate_b` の説明を訂正し、v2.4 出力を `v2_5/pub24_regen/` へ再生成した。数値・送信用の指示文は同じ。
+> - **P への画像提示**（台数固定）: 送信直前の本文に、本人の理想と現在の案の公開画像（真上・固定斜視）が案ID・ハッシュどおりに入る。FH・RG とも6/6。P の理解・実 API の受理は未確認。
+> - **ベンチの追加・削除**: FH・RG に共通の検証、ID・参照・対象削除、編集を許す RG の生成器、台数可変の採点、E の見本配置。台本・偽応答の4場面で確認した。実 I・実 FH は未確認。
+> - **評価設計**: d3 RG を案IDで追跡し、候補(i)・(ii)の単位・観測時点・分母を[比較計画§7.4.2](../step2_v1/comparison_plan_and_api_estimate.md#evaluation-design-1208)に書いた。主指標は未決。
+> - **修正版 I の effort 診断**: 設計と見積りだけ（両腕の中央の想定 $1.73、最悪 $11.52。未送信・別承認）。
+
+> **2026-12-14 pw-dev-v3（入力境界・統合確認・公開環境からの候補生成・統制比較。開発版・未採用）**: 無料の追加開発と検証（API 0）。[結果](pref_weights/v3/results_v3_2026-12-14.md)・[方法](pref_weights/v3/method_pw_v3.md)・[R2 設計案 v3（未実行・未承認）](pref_weights/v3/r2_design_v3_2026-12-14.md)。コードは `python-backend/consensus_w3/`、run は `pref_weights/v3/runs/pw-v3-20261214a/`。v0・追加確認・R1・v2・段階A・B の保存結果は変えていない。
+>
+> **2026-12-14 pw-dev-v2（範囲つき希望・候補の拡張・十分性・境南の近似。開発版・未採用）**: 無料の開発診断（API 0）。[結果](pref_weights/v2/results_v2_2026-12-14.md)・[方法](pref_weights/v2/method_pw_v2.md)・[R2 設計案（未実行・未承認）](pref_weights/v2/r2_design_draft_2026-12-14.md)。コードは `python-backend/plaza_backend/consensus_w2/`、run は `pref_weights/v2/runs/pw-v2-20261214a/`。v0・追加確認・R1・段階A・B の保存結果は変えていない。
+>
+> **2026-12-14 pw-followup（追加確認、開発版・未採用）**: 保存結果の事後診断（API 0）と、実LLMの証拠抽出診断 R1（139呼び出し・$0.437013）を足した。[結果](pref_weights/results_followup_2026-12-14.md)・[方法](pref_weights/method_pw_followup.md)。コードは `consensus_w1/`。v0 は不変。
+>
+> **2026-12-14 pw-dev-v0（人物別の選好推定と重み更新。別系統の開発版・未採用）**: 利用者の依頼（[写し](pref_weights/protocol/request_pw_2026-12-14.md)）に基づき、`consensus_w/` に作った。段階A・Bの凍結版・原ログ・台帳は変えていない（[結果](pref_weights/results_2026-12-14.md)、[方法](pref_weights/method_pw.md)、[方法§19](method.md#pw-dev)、[決定記録T19](../decisions_and_open_questions.md#pw-dev-20261214)）。API 0・実LLM 0・人 0。
+>
+> - **段階Bの追補**: RG の I の `set_importance` は0回だった。b4 r1 では、重複した南向きの好みと、譲歩を表す形がないことが、受容条件の未充足に関わった（[追補](pref_weights/stageb_trace/addendum_2026-12-14_importance_trace.md)）。
+> - **実装**:
+>   - 証拠12種の抽出（限定日本語の規則）、人物別の記録、重み仮説の事後分布（小西 表5の論点比較の尤度）、順序だけの方式
+>   - 領域と物体を持つ場面（初期状態の保存・再設定・権限・参照の整合）、共通候補の選択と Scene への適用
+>   - 評価側だけの模擬の真の選好
+> - **確認例**（事前固定 sha `674f28ae17ac45e1`）:
+>   - 3場面×5条件で、B は等重み A と同じ次案を選んだ。
+>   - 保持ペアの予測は場面と模擬重みで結果が異なる（[結果§4](pref_weights/results_2026-12-14.md#heldout)）。
+>   - 確認1件（P001 の総合値の完全一致）は、丸めで不一致だった。
+> - 模式・台本・模擬の真の選好での開発確認であり、実LLMの抽出性能・人への有効性は示さない。
+
+> **2026-12-08深夜 段階B（主比較と補助診断、実API）**: 利用者が比較計画§7.5の完成版を確認して送信した。その承認（[原文](stage_b/protocol/approval_quote_stageb_2026-12-08.txt)）の範囲で実行した（[結果](stage_b/results_2026-12-08.md)、[方法§18](method.md#stage-b)、[決定記録T18](../decisions_and_open_questions.md#stage-b-20261208)）。段階Aの凍結版・v2.6・v2.7 のハッシュ対象は変えていない。
+>
+> - **無料確認 C1〜C9 と版固定**: 新規4場面・予定表・共有初発・終了・再試行と上限・再開・補助の注入・採点規則・凍結・見積り。設計 `a67d6b58…ae7478355`。書き出しの規則は、送信前・結果を開く前に固定した。
+> - **主比較**: run `s2B-main-20261208a`、16/16対話、131試行・$1.188918。主指標は FH 8/8（すべて初案合意）、RG 6/8（4案の上限で未合意2）。
+> - **補助診断**: run `s2B-aux-20261208a`、8/8次案、18試行・$0.136638。改善と維持の両方は FH 4/4、RG 2/4。
+> - **確認・監査**: 停止・未実行0。監査・試行照合は合格。書き出しは盲検の束から行った（同じ作業者）。
+> - **扱い**: LLM の本人役・各方式8対話の記述で、方式の一般的な優劣・人への有効性は主張しない。
+
+> **2026-12-08夜遅く v2.7-dev（固定台数5場面への FH 追加と RG との並置。開発予備・未採用）**: 利用者の依頼と事前承認（[原文](v2_7/protocol/approval_quote_fh_2026-12-08.txt)）に基づく。段階Aの凍結版・v2.6 の RG 原ログは変えていない（[結果](v2_7/results_2026-12-08.md)、[方法§17](method.md#v2-7-dev)）。教授への提示の入口は [全場面の条件一覧](v2_7/fh_vs_rg_report/conditions.md#conditions)・[両方式の配置推移図](v2_7/fh_vs_rg_report/transitions.md#transitions)・[代表例の詳説](v2_7/fh_vs_rg_report/representative.md#representative)。
+>
+> - **無料確認 C1〜C7 と版固定**: 保存済みの共有初発13発話の再構成、FH 専用の承認と役割別上限、公開希望の共通採点 `public-wish-score-v0`（FH 実行前に固定）、到達の定義。FH 設計 `be598dfa…12381bfb`。
+> - **実API（開発予備）**: run `s2v27-FH-20261208a`、24試行・$0.142158、停止・未実行・再試行0。全5場面が P001 で分かれた。到達は FH 4／4・RG 4／4（①〜④、各1対話）。⑤は両方式とも未合意（FH は P003・P004 で辞退、RG は4案とも条件の間）。
+> - **拡張（無料、台本・偽応答）**: 台数の差（一回の追加・削除と台数の好みの区別）、広場全体の研究者の尺度、独立した木1本の移動の登録・検証。実LLMでは未確認。
+> - 開発予備で、段階Bの例から除く。方式の優劣・人への有効性は主張しない。3人版への FH・段階Bは未承認・未実行。
+
+> **2026-12-08夜 v2.6-dev（配置品質の点検と RG の開発予備対話。開発版・未採用）**: 利用者の依頼と事前承認（[原文](v2_6/protocol/approval_quote_pilot_2026-12-08.txt)）に基づく。段階Aの凍結版は変えていない（[結果](v2_6/results_2026-12-08.md)、[方法§16](method.md#v2-6-dev)、図と表は [professor_view.md](v2_6/pilot_report/professor_view.md)）。
+>
+> - **配置品質の無料点検**（API 0）: v2.5 RG 例と段階A d3 RG を案IDで追跡し、生成器の局所修正 (a)移動の基準・(c)歯止め・(b)基準への戻しを開発版に入れた。回帰で公開記録を失った例0。
+> - **無料確認 C1〜C9 と版固定**: 場面・P の理想図の本文（仮番号・向きの状態）・私的条件の文と E の一致・明示反応だけの終了規則・3人版。設計 `6236e893…dcbfc`。
+> - **実API（開発予備）**: 2人×5場面（run `s2v26-P2-20261208a`、68試行・$0.666524）は合意4・未合意1（両立不能の場面）。3人版（`s2v26-P3-20261208a`、32試行・$0.320100）は上限で未合意。明示受容はどれも私的条件を満たした。
+> - 開発予備で、段階Bの例から除く。方式の優劣・人数の効果・人への有効性は主張しない。段階Bは未承認・未実行。
+
+| 区分 | v2.5-dev（12/8、無料） |
+|---|---|
+| 実装済み（開発版・未採用） | `consensus_b/edits_b.py`（追加・削除）、`consensus_b/images_b.py`（画像提示）、`analysis/spatial_step2_pub25.py`（plan／images／edits／evaltrace／idiag／all）。`consensus_pub/` は不変（設計 `41ef2653…aeaa3` を各コマンドで再計算して一致） |
+| 動作確認済み（無料・偽応答） | 画像: P の本文 6/6×2方式、更新 4/4×2、支援側の画像・私的情報0、斜視で全物体可視。追加・削除: 4場面、検証13件、事前判定。d3 RG の追跡（差 ≤0.001 m）。テスト19件、回帰122件（pub・pub21〜25）、v1 17件 |
+| 比較で検証済み | なし（FH の配置は台本の偽応答。段階Bは未承認・未実行） |
+| 未確認 | P の画像理解、実 API の画像受理と画像トークン、実 I・実 FH での増減、削除済みIDへの確認の経路（未実装）、effort の効果 |
+
+> **2026-12-07夜 v2.4-dev（段階Bの無料の準備、開発版・未採用）**: 12/8の相談と段階Bの準備のため、段階Aの凍結版を変えずに、別パッケージ `consensus_b/` で次を行った（[結果](v2_4/results_2026-12-07.md)、[方法§14](method.md#v2-4-dev)、[決定記録](../decisions_and_open_questions.md#v24-dev-20261207)）。API 0回。段階Aの残額は使っていない。
+>
+> - **I の上下限・軸の局所修正**: 誤りの所在（Iの生の応答）と原因の候補（指示文に帯の意味・軸の定義が無い）を保存応答で特定し、開発版の指示文を作った。対照表現20件・幾何・生成器で、送信せずに確かめた。実LLMでの効果は未確認である。
+> - **段階Bの候補規則**: §7.4の論点を `stage-b-rules-candidate-v0` として実装し、模擬記録4例×2方式に当てた。終了、主指標の分母・内訳、結果の区分、受容方針、版の一致、初発の共有の各列に何が入るかを示した。模擬の値で、成績ではない。
+> - **Bの費用の前提**: 6例×2反復・初発共有ありで、典型 $1.085、計画値 $10.984、停止枠の目安 $22.153。承認対象ではない。
+> - 12/8に貼る相談本文は[結果§7](v2_4/results_2026-12-07.md#consultation-1208)にある。
+
+| 区分 | v2.4-dev（12/7夜、無料） |
+|---|---|
+| 実装済み（開発版・未採用） | `consensus_b/prompts_i.py`（I の開発版の指示文）、`consensus_b/stageb_rules.py`（Bの候補規則）、`analysis/spatial_step2_pub24.py`（plan／ifix／brules／estimate-b／all）。`consensus_pub/` と v2.3 のランナーは不変（設計ハッシュ一致） |
+| 動作確認済み（無料） | 誤りの所在、対照表現20件（スキーマ20/20・私的な鍵0）、保存応答37/37の再検証、生成器への影響、模擬記録への規則の適用、費用の試算。テスト18件、回帰85件（pub・pub21・pub22・pub23） |
+| 比較で検証済み | なし（段階Bは未承認・未実行） |
+| 未確認 | 開発版の指示文での実LLMの応答、端の含み方・曖昧な否定（研究者確認）、規則・方針の採否、新規例の見本配置、段階B |
+
 | 区分 | 段階A 実API（12/7夕） |
 |---|---|
 | 実装済み | 読み取り専用の集計 `analysis/spatial_step2_pub23_stagea_report.py`（A1の期待値照合、A2の連鎖、値つきの撤回・再要求、RGの記録の再生、O22の追跡、識別値の本文欠測、試行単位の費用、usage、Bの費用案）。ランナー・ライブラリの変更なし |
@@ -74,6 +144,10 @@ U10（各ペルソナだけが自分の理想図を持ち、支援側は公開�
 - [v2_1/results_2026-12-07.md](v2_1/results_2026-12-07.md): v2.1 の修正（タスク別）、確認 A〜D の再実行、偽通信での通し、段階Aの再見積り、実行の経過、再実行の手順、残る問題。段階Aの承認案は[比較計画§7（12/7）](../step2_v1/comparison_plan_and_api_estimate.md#api-estimate-v21)。
 - [v2_2/results_2026-12-07.md](v2_2/results_2026-12-07.md): v2.2の局所修正（タスク別）、確認ごとの目的・入力・分母・期待と実際・原ログ、d4の代表例（公開発話→明示反応欄→Iの解釈→終了判定）、時点別の判定、識別値の監査、再見積り、実行の経過、再実行の手順、未検証事項。改訂した承認案は[比較計画§7.2](../step2_v1/comparison_plan_and_api_estimate.md#api-estimate-v22)。
 - [v2_3/results_2026-12-07.md](v2_3/results_2026-12-07.md)（§14 は段階Aの実API実行: 承認と開始条件、経過、A1、A2の連鎖、撤回・再要求、d4 B、O22、識別値、費用・usage・試行単位の照合、観察できたこと／判定できなかったこと、Bの判断点と費用案、保存先と再実行の手順）: v2.3の局所修正2件（修正前後の表）、P3の旧表・新表・原ログの同じ行での照合、actの対応、中断と再開の場面別の照合、評価側の読み取り、d4のBとO22の分母、12/8報告用の2点、段階Aだけの再見積り、実行の経過、再実行の手順、未検証事項。承認対象は[比較計画§7.3](../step2_v1/comparison_plan_and_api_estimate.md#api-estimate-v23)。
+- [v2_4/results_2026-12-07.md](v2_4/results_2026-12-07.md): v2.4-dev（段階Bの無料の準備）。I の上下限・軸の誤りの所在・原因・開発版の指示文・対照表現・保存応答の再検証・生成器への影響（§4）、§7.4の候補規則の模擬記録（§5）、Bの費用の前提（§6）、12/8相談本文（§7）、残る判断（§8）、再実行の手順（§11）。
+- [v2_5/results_2026-12-08.md](v2_5/results_2026-12-08.md): v2.5-dev（段階Bの条件を決めるための無料の開発確認）。出所の区別、説明の訂正と再生成、画像提示、追加・削除（帰属表・検証・失敗）、d3 RG の追跡、I の effort 診断の設計と見積り、12/16の判断材料、再現手順、主張できる範囲。
+
+- [stage_b/results_2026-12-08.md](stage_b/results_2026-12-08.md): 段階B（主比較16対話・補助診断8次案）。計画と実施、主指標、対話ごと・理想差、具体値、公開希望、自然な訂正、補助診断、未合意2件の探索的な読み取り、費用、再実行、限界、主張できる範囲。自動生成の表は [stage_b/report/tables.md](stage_b/report/tables.md)
 
 ## 保存先
 
@@ -92,6 +166,10 @@ U10（各ペルソナだけが自分の理想図を持ち、支援側は公開�
 | 段階Aの承認（原文・承認記録） | [v2_3/protocol/approval_quote_stage_a_2026-12-07.txt](v2_3/protocol/approval_quote_stage_a_2026-12-07.txt)、[v2_3/protocol/approval_stage_a_s2v23-A-20261207a.json](v2_3/protocol/approval_stage_a_s2v23-A-20261207a.json) |
 | 段階Aの実API実行の原ログ（A1、A2の4対話、台帳・予約、送信本文、日誌） | [v2_3/stagea_real/s2v23-A-20261207a/](v2_3/stagea_real/s2v23-A-20261207a/)（私的情報は `user_role_and_evaluator_only/`・`evaluator_only/` だけ）、標準出力 [v2_3/test_logs/stagea_real_s2v23-A-20261207a_stdout.txt](v2_3/test_logs/stagea_real_s2v23-A-20261207a_stdout.txt) |
 | 段階Aの集計（自動値・試行単位の照合）と評価側の照合記録 | [v2_3/stagea_real_report/s2v23-A-20261207a/](v2_3/stagea_real_report/s2v23-A-20261207a/)（`aggregate/` は集計だけ、`evaluator_only/` は期待値つきA1・連鎖・作業者による照合 `worker_collation.md`） |
+| v2.4-dev の確認計画・環境記録・I の局所修正の確認・B規則の模擬・費用の試算・テストのログ | [v2_4/](v2_4/)（内訳は[結果§10](v2_4/results_2026-12-07.md)。私的条件・見本配置・模擬の注記は `ifix/evaluator_only/`・`brules_mock/evaluator_only/` だけ） |
+| v2.5-dev の確認計画・開発例・再生成・画像・追加削除・d3 の追跡・I の effort 診断・テストのログ | [v2_5/](v2_5/)（内訳は[結果§7](v2_5/results_2026-12-08.md#run-v25)。私的な理想画像・P の本文は `user_role_and_evaluator_only/`・`images/private/`、E の採点は `evaluator_only/`） |
+
+| 段階Bの承認・設計・規則・確認・原ログ・書き出し・集計・図 | [stage_b/](stage_b/)（`protocol/`・`checks/`・`main_real/`・`aux_real/`・`wish_scoring/`・`report/`、内訳は[結果§13](stage_b/results_2026-12-08.md#files)） |
 
 ## コード
 
@@ -111,10 +189,46 @@ U10（各ペルソナだけが自分の理想図を持ち、支援側は公開�
 | `python-backend/analysis/spatial_step2_pub23.py`（v2.3 新規） | v2.3 のランナー（plan／checks／provenance／stagea-fake／estimate／stagea-real）。出力は `v2_3/` だけ |
 | `python-backend/tests/test_spatial_step2_pub23.py`（v2.3 新規） | v2.3 の単体テスト（12件） |
 | `python-backend/analysis/spatial_step2_pub23_stagea_report.py`（12/7夕 新規） | 段階Aの保存記録と当該runの台帳行を読むだけの集計（送信・台帳書き込み・ランナー変更なし）。出力は `v2_3/stagea_real_report/` だけ |
+| `python-backend/plaza_backend/consensus_b/`（12/7夜 新規、開発版・未採用） | `prompts_i.py`（凍結版 `I_INTERPRETER_V1` から置き換え1・追記3で作る I の開発版の指示文）、`stageb_rules.py`（段階Bの候補規則）。`consensus_pub/` は読み込むだけで変更しない（設計の写し v3 のハッシュを保つため別パッケージ） |
+| `python-backend/analysis/spatial_step2_pub24.py`（12/7夜 新規） | v2.4-dev のスクリプト（plan／ifix／brules／estimate-b／all）。送信口を作らない。出力は `v2_4/` だけ |
+| `python-backend/tests/test_spatial_step2_pub24.py`（12/7夜 新規） | v2.4-dev の単体テスト（18件） |
+| `python-backend/plaza_backend/consensus_b/edits_b.py`・`images_b.py`（12/8 新規、開発版・未採用） | 物体の追加・削除（権限・状態・共通の検証・開発用の操作・編集を許す生成器・台数可変の採点・見本配置）／P への画像提示（固定斜視・画像の台帳・画像付き本文の作成と点検）。版名は `consensus_b/__init__.py` |
+| `python-backend/analysis/spatial_step2_pub25.py`（12/8 新規） | v2.5-dev のスクリプト（plan／images／edits／evaltrace／idiag／all）。送信口を作らない。出力は `v2_5/` だけ |
+| `python-backend/tests/test_spatial_step2_pub25.py`（12/8 新規） | v2.5-dev の単体テスト（19件） |
+| `python-backend/analysis/spatial_step2_stageb_design.py`・`spatial_step2_stageb.py`（12/8 新規） | 段階Bの場面・予定表・補助の固定履歴・上限／送信系（checks・freeze・approve・real） |
+| `python-backend/plaza_backend/consensus_b/stageb_score.py`（12/8 新規） | 段階Bの E の部品（列・台数・近さ・2台の距離、補助の採点、理想の対応） |
+| `python-backend/analysis/spatial_step2_stageb_wishes.py`・`spatial_step2_stageb_report.py`・`spatial_step2_stageb_prof.py`（12/8 新規） | 盲検の書き出し（公開希望の単位・具体値）／集計（packets・fix-annotation・report）／教授用の予備例 |
+| `python-backend/tests/test_spatial_step2_stageb.py`（12/8 新規） | 段階Bの単体テスト（13件） |
 
 旧 v1（`plaza_backend/consensus/`、`analysis/spatial_step2.py`・`spatial_step2_cases.py`、[step2_v1](../step2_v1/README.md)）は変更せず、旧結果の再現と、v2 が再利用する目的関数・規則・評価の出所として残す。
 
 ## 次の着手点
+
+**12/8深夜 段階Bの後**: 段階Bは実行・一次集計まで終わった（[結果](stage_b/results_2026-12-08.md)）。次の順で進める。
+
+1. 指導教員・利用者が結果を確認する。判断事項は[決定記録の段階Bの節](../decisions_and_open_questions.md#stage-b-20261208)。
+2. 論文の考察・限界（THS-04）と第6章を書く。
+3. 12/26 に一次提出する。
+
+段階Bの run は使用済みで、再送信はしない。追加の実送信・人の評価には別の承認が必要。
+
+以下は段階Bより前の記述として残す。
+
+
+**12/8 v2.5-dev の後**:
+
+- 段階Bの条件を決める材料は揃った（[結果§6](v2_5/results_2026-12-08.md#readiness-1216)）。次は、12/8の相談結果の共有を受けて、利用者・指導者が次を判断する。
+  - 増減・画像を本比較に入れるか（縮小案①②）
+  - 主指標、受容方針、O24
+  - I の effort 診断を有料で行うか、FH の生成設定
+- 採用後に、新規例・規則・画像の入力・各役割の設定を固定し、段階B本体の最終見積りを別承認に出す。
+
+**12/7夜 v2.4-dev の後**:
+
+- 段階Bの無料の準備は終了した。次は12/8の相談で、利用者・指導者が次を判断する（[結果§8](v2_4/results_2026-12-07.md#remaining)）: 終了規則・主指標・結果の区分（O24）、受容方針（O20）、初発の共有、P・Eの版の照合と O19、I の局所修正の採否と有料再確認の要否、研究者確認（端の含み方・曖昧な否定）。
+- 採用後に、新規例・予定表・評価規則・設計の写しを固定し、最終見積りを別承認に出す。開発版の指示文や候補規則を段階Bで使う場合は、`consensus_b/` の内容を段階B用の設計の写しに含める。
+- 段階Aの残りは段階Bへ流用しない。RES-10・11は未着手。
+- 以下は12/7夕 段階Aの後の記述として残す。
 
 **12/7夕 段階Aの後**:
 

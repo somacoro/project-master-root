@@ -1,0 +1,48 @@
+{
+ "run_id": "pw-dev-20261214a-full",
+ "pw_version": "pw-dev-v0",
+ "versions": {
+  "evidence": "pw-evidence-rules-ja-v0",
+  "weights": "pw-weights-v0",
+  "scene": "pw-scene-regions-v0",
+  "select": "pw-select-v0",
+  "eval": "pw-eval-v0"
+ },
+ "prereg_sha": null,
+ "api": "none (PLAZA_API_DISABLED=1)",
+ "scenes": [
+  "dev_box"
+ ],
+ "input_kinds": {
+  "extraction": "limited-Japanese rules (Extractor)",
+  "gold": "hand-entered gold events",
+  "personas": "researcher-scripted simulated personas; evaluator-only simulated truths",
+  "llm": "not used",
+  "humans": "not used"
+ },
+ "procedure": [
+  "python analysis/spatial_step2_pw.py prereg（確認前に1回）",
+  "python analysis/spatial_step2_pw.py confirm",
+  "python analysis/spatial_step2_pw_report.py"
+ ],
+ "checks": {
+  "c1_gold_all_match": true,
+  "c2_gold_all_match": true,
+  "c2_P001_A_equals_B": {
+   "dev_box": true
+  },
+  "c2_V1_A_equals_B": {
+   "dev_box": true
+  },
+  "c2_candidate_sets_fixed": {
+   "dev_box": true
+  },
+  "c2_initial_unchanged": {
+   "dev_box": true
+  },
+  "c2_applied_matches_stored": {
+   "dev_box": true
+  },
+  "c7_audit_ok": true
+ }
+}

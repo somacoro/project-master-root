@@ -1,0 +1,101 @@
+{
+ "saved_at": "2026-12-08T01:56:42.835624+00:00",
+ "design_sha256": "6236e8939873ca3e6186c047ee7df5a066186e69d6bc65405df2c563758dcbfc",
+ "price_per_1m": {
+  "input": 2.0,
+  "output": 10.0
+ },
+ "planned_calls": {
+  "base": {
+   "dialogues": 5,
+   "P_logical_calls_max": 50,
+   "I_logical_calls_max": 150,
+   "attempts_max": 400,
+   "output_tokens_max": 400000
+  },
+  "three": {
+   "dialogues": 1,
+   "P_logical_calls_max": 15,
+   "I_logical_calls_max": 45,
+   "attempts_max": 120,
+   "output_tokens_max": 120000
+  }
+ },
+ "rehearsal_body_tokens": {
+  "P": {
+   "upper_bound_max": 10180,
+   "upper_bound_mean": 8523,
+   "estimate_mean": 3403
+  },
+  "I": {
+   "upper_bound_max": 13255,
+   "upper_bound_mean": 12320,
+   "estimate_mean": 4922
+  }
+ },
+ "stage_a_rg_calibration": {
+  "P": {
+   "n": 10,
+   "est_over_actual_input": 1.4314,
+   "mean_actual_input": 1357.4,
+   "mean_output": 154.5
+  },
+  "I": {
+   "n": 11,
+   "est_over_actual_input": 1.4226,
+   "mean_actual_input": 2787.8,
+   "mean_output": 267.9
+  }
+ },
+ "by_frame": {
+  "base": {
+   "typical_by_rounds": {
+    "1_rounds": {
+     "P_calls": 20,
+     "I_calls": 24,
+     "usd": 0.3624
+    },
+    "2_rounds": {
+     "P_calls": 30,
+     "I_calls": 36,
+     "usd": 0.5526
+    },
+    "4_rounds": {
+     "P_calls": 50,
+     "I_calls": 60,
+     "usd": 0.9509
+    }
+   },
+   "upper_all_attempts_at_reservation_bound_usd": 14.99,
+   "attempts_max": 400,
+   "output_tokens_max": 400000
+  },
+  "three": {
+   "typical_by_rounds": {
+    "1_rounds": {
+     "P_calls": 6,
+     "I_calls": 7,
+     "usd": 0.1068
+    },
+    "2_rounds": {
+     "P_calls": 9,
+     "I_calls": 11,
+     "usd": 0.1677
+    },
+    "4_rounds": {
+     "P_calls": 15,
+     "I_calls": 18,
+     "usd": 0.2853
+    }
+   },
+   "upper_all_attempts_at_reservation_bound_usd": 4.5,
+   "attempts_max": 120,
+   "output_tokens_max": 120000
+  }
+ },
+ "notes": [
+  "typical: bodies of the free rehearsal (fake utterances are shorter than real ones; +150 tokens per round for P history) calibrated by stage A RG actual usage; I calls = 1.2 x P calls (stage A RG ratio 11/10)",
+  "upper: every planned attempt at its reservation bound (UTF-8 bytes of the body + growth allowance) with 1000 output tokens; this is above the approved stop caps, which stop sending before they are exceeded",
+  "reservation at run time uses the actual request body (bytes-upper-bound-v1); actual usage settles it"
+ ]
+}

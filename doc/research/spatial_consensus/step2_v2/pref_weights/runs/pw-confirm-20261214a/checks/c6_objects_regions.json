@@ -1,0 +1,243 @@
+{
+ "save_load_reset:sk_center_limited": {
+  "hash_equal_after_reload": true,
+  "initial_unchanged_after_edit": true,
+  "edit_changed_state": true,
+  "trees": [
+   "T1",
+   "T2",
+   "T3",
+   "T4"
+  ],
+  "benches": {
+   "bench#1": "S_w1",
+   "bench#2": "S_e2",
+   "bench#3": "S_s1"
+  },
+  "lawn_regions": {
+   "R_lawn_c": "mid"
+  }
+ },
+ "save_load_reset:sk_split_path": {
+  "hash_equal_after_reload": true,
+  "initial_unchanged_after_edit": true,
+  "edit_changed_state": true,
+  "trees": [
+   "T1",
+   "T2",
+   "T3",
+   "T4",
+   "T5",
+   "T6"
+  ],
+  "benches": {
+   "bench#1": "S_pw1",
+   "bench#2": "S_pe2",
+   "bench#3": "S_nw"
+  },
+  "lawn_regions": {
+   "R_lawn_w": "mid",
+   "R_lawn_e": "small"
+  }
+ },
+ "tree_move_vs_initial_variant": {
+  "move_during_dialogue": [
+   {
+    "op": {
+     "op": "move_object",
+     "id": "T1",
+     "x": 3.0,
+     "z": 6.0
+    },
+    "result": "rejected",
+    "reason": "move_not_permitted",
+    "note": "対話中の移動は不可（初期の位置を変えるのは場面定義の変更で、編集ではない）"
+   }
+  ],
+  "initial_variant_scene_hash": "83fdf4cdc18d54fa",
+  "rest_seats_original": 6,
+  "rest_seats_tree_variant": 3,
+  "note": "初期の木の位置の変更は場面定義の変更（別の場面ID・別のハッシュ）。対話中の移動は編集で、既定の権限では不可"
+ },
+ "tree_move_dev_permission": {
+  "log": [
+   {
+    "op": {
+     "op": "move_object",
+     "id": "T1",
+     "x": 0.75,
+     "z": 8.0
+    },
+    "result": "applied"
+   }
+  ],
+  "rest_seats_before": 6,
+  "rest_seats_after": 3,
+  "note": "開発用に木の移動を許した場合の再計算（既定では不可）"
+ },
+ "new_kind_table": {
+  "log": [
+   {
+    "op": {
+     "op": "add_object",
+     "type": "table",
+     "id": "table#1",
+     "x": 12,
+     "z": 2
+    },
+    "result": "rejected",
+    "reason": "type_not_permitted_or_not_in_catalog",
+    "needs": "カタログへの種類登録（寸法・定員・利用可能の条件・描画）と編集権限の追加"
+   }
+  ],
+  "needed_for_table": {
+   "kind": "table",
+   "size_m": "例 1.8×0.9（未定）",
+   "use": "ベンチと組にして集まる場所（3班の南側）",
+   "needs": "カタログ登録・定員・ベンチとの組の判定・座席への換算"
+  },
+  "needed_for_stage": {
+   "kind": "stage",
+   "size_m": "例 6×4（未定）",
+   "use": "北側で中央と一体利用（3班）",
+   "needs": "カタログ登録・向き・中央のイベント面積との隣接の判定"
+  }
+ },
+ "region_create_edit_delete": {
+  "log": [
+   {
+    "op": {
+     "op": "create_region",
+     "id": "R_lawn_n",
+     "use": "lawn",
+     "labels": [
+      "北"
+     ],
+     "shape": {
+      "type": "rect",
+      "x0": 6,
+      "z0": 13.5,
+      "x1": 18,
+      "z1": 15.5
+     }
+    },
+    "result": "applied"
+   },
+   {
+    "op": {
+     "op": "set_region_variant",
+     "id": "R_lawn_c",
+     "variant": "small"
+    },
+    "result": "applied"
+   },
+   {
+    "op": {
+     "op": "delete_region",
+     "id": "R_lawn_n"
+    },
+    "result": "applied"
+   }
+  ],
+  "lawn_after_create_and_small": 84.0,
+  "lawn_total": 108.0,
+  "wish": {
+   "lawn_area": {
+    "wish_id": "G4:lawn_area",
+    "item": "lawn_area",
+    "label": "芝生の広さ",
+    "direction": "+",
+    "status": "active",
+    "region_ids": [
+     "R_lawn_n"
+    ],
+    "surfaces": [
+     "芝生"
+    ],
+    "provenance": [
+     {
+      "utterance_id": "o1",
+      "span": "北側の芝生を広くしたい",
+      "ev_id": "G4:e001",
+      "base_proposal_id": "P000",
+      "action": "created"
+     }
+    ]
+   }
+  },
+  "integrity_after_delete": [
+   {
+    "person": "G4",
+    "wish": "G4:lawn_area",
+    "problem": "target_missing",
+    "region": "R_lawn_n",
+    "note": "領域が無い。希望は取り下げとしない（確認が必要）"
+   }
+  ],
+  "note": "領域の削除は本人の取り下げではない。希望は active のまま target_missing を記録する"
+ },
+ "object_delete_reference": {
+  "log": [
+   {
+    "op": {
+     "op": "remove_object",
+     "id": "bench#3"
+    },
+    "result": "applied"
+   }
+  ],
+  "integrity": [
+   {
+    "person": "G4",
+    "ev": "G4:e001",
+    "problem": "target_missing",
+    "object": "bench#3",
+    "note": "物体が削除された。本人の取り下げではない"
+   }
+  ]
+ },
+ "bench_count_vs_seats": {
+  "before": {
+   "bench_count": 3,
+   "seats": 9
+  },
+  "after_front_blocked": {
+   "bench_count": 3,
+   "seats": 6,
+   "unavailable": {
+    "bench#1": [
+     "front_blocked_by:T1"
+    ]
+   }
+  },
+  "note": "台数は同じ・座席は減る。定員3と利用可能の判定は研究者の模擬設定"
+ },
+ "lawn_event_overlap": {
+  "small": {
+   "lawn": 84.0,
+   "event": 294.75,
+   "seats": 9
+  },
+  "mid(initial)": {
+   "lawn": 150.0,
+   "event": 294.75,
+   "seats": 9
+  },
+  "large": {
+   "lawn": 224.5,
+   "event": 294.75,
+   "seats": 0,
+   "unavailable": {
+    "bench#1": [
+     "on_lawn"
+    ],
+    "bench#2": [
+     "on_lawn"
+    ],
+    "bench#3": [
+     "on_lawn"
+    ]
+   }
+  }
+ }
+}

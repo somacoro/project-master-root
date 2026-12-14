@@ -1,0 +1,3110 @@
+{
+ "geo_rules": {
+  "version": "pw-geo-scopes-v1",
+  "central_path": "初期配置の用途 path・ラベルに『中央』を含み z が 0〜H をすべて覆う領域。東 = 中心 x > x1、西 = 中心 x < x0、中央通路 = x0 ≤ x ≤ x1",
+  "halves": "中央通路がない場面: 東 x > W/2、西 x < W/2、北 z > H/2、南 z < H/2",
+  "center": "『中央』ラベルを持つ通路以外の領域の、初期の形と全ての形の候補の外接矩形（公開の場面定義から固定）。無ければ未確定",
+  "perimeter_m": 4.0,
+  "boundary": "物体は中心点で判定し、境界線上（等号）はどちらにも数えない。セルはセル中心で判定",
+  "event_in_scope": {
+   "M1_clip_then_largest": "範囲で切り出してから幅の条件と最大連結成分（v2 の評価）",
+   "M0_largest_then_clip": "敷地全体の最大連結成分を先に求め、範囲に入る部分の面積（従来の代理。記録だけ）"
+  },
+  "scale": "範囲つきの s は親項目と同じ固定の正規化（lo・hi）で計算する（1席・1m² の価値を範囲で変えない）"
+ },
+ "scopes": {
+  "sk_center_coexist": {
+   "東": {
+    "rect": [
+     20.0,
+     0.0,
+     40.0,
+     30.0
+    ],
+    "strict": [
+     "x",
+     ">",
+     20.0
+    ],
+    "basis": "敷地の東西の中線 x=20.0",
+    "scope_id": "geo:東",
+    "label": "東",
+    "kind": "geographic"
+   },
+   "西": {
+    "rect": [
+     0.0,
+     0.0,
+     20.0,
+     30.0
+    ],
+    "strict": [
+     "x",
+     "<",
+     20.0
+    ],
+    "basis": "敷地の東西の中線 x=20.0",
+    "scope_id": "geo:西",
+    "label": "西",
+    "kind": "geographic"
+   },
+   "中央": {
+    "rect": [
+     8,
+     6,
+     32,
+     24
+    ],
+    "strict": null,
+    "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+    "scope_id": "geo:中央",
+    "label": "中央",
+    "kind": "geographic"
+   },
+   "北": {
+    "rect": [
+     0.0,
+     15.0,
+     40.0,
+     30.0
+    ],
+    "strict": [
+     "z",
+     ">",
+     15.0
+    ],
+    "basis": "敷地の南北の中線 z=15.0",
+    "scope_id": "geo:北",
+    "label": "北",
+    "kind": "geographic"
+   },
+   "南": {
+    "rect": [
+     0.0,
+     0.0,
+     40.0,
+     15.0
+    ],
+    "strict": [
+     "z",
+     "<",
+     15.0
+    ],
+    "basis": "敷地の南北の中線 z=15.0",
+    "scope_id": "geo:南",
+    "label": "南",
+    "kind": "geographic"
+   },
+   "外周": {
+    "perimeter_m": 4.0,
+    "strict": null,
+    "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+    "scope_id": "geo:外周",
+    "label": "外周",
+    "kind": "geographic"
+   }
+  },
+  "sk_center_limited": {
+   "東": {
+    "rect": [
+     12.0,
+     0.0,
+     24.0,
+     16.0
+    ],
+    "strict": [
+     "x",
+     ">",
+     12.0
+    ],
+    "basis": "敷地の東西の中線 x=12.0",
+    "scope_id": "geo:東",
+    "label": "東",
+    "kind": "geographic"
+   },
+   "西": {
+    "rect": [
+     0.0,
+     0.0,
+     12.0,
+     16.0
+    ],
+    "strict": [
+     "x",
+     "<",
+     12.0
+    ],
+    "basis": "敷地の東西の中線 x=12.0",
+    "scope_id": "geo:西",
+    "label": "西",
+    "kind": "geographic"
+   },
+   "中央": {
+    "rect": [
+     1.8,
+     0.8,
+     22.2,
+     13.2
+    ],
+    "strict": null,
+    "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+    "scope_id": "geo:中央",
+    "label": "中央",
+    "kind": "geographic"
+   },
+   "北": {
+    "rect": [
+     0.0,
+     8.0,
+     24.0,
+     16.0
+    ],
+    "strict": [
+     "z",
+     ">",
+     8.0
+    ],
+    "basis": "敷地の南北の中線 z=8.0",
+    "scope_id": "geo:北",
+    "label": "北",
+    "kind": "geographic"
+   },
+   "南": {
+    "rect": [
+     0.0,
+     0.0,
+     24.0,
+     8.0
+    ],
+    "strict": [
+     "z",
+     "<",
+     8.0
+    ],
+    "basis": "敷地の南北の中線 z=8.0",
+    "scope_id": "geo:南",
+    "label": "南",
+    "kind": "geographic"
+   },
+   "外周": {
+    "perimeter_m": 4.0,
+    "strict": null,
+    "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+    "scope_id": "geo:外周",
+    "label": "外周",
+    "kind": "geographic"
+   }
+  },
+  "sk_split_path": {
+   "東": {
+    "rect": [
+     20,
+     0.0,
+     36.0,
+     20.0
+    ],
+    "strict": [
+     "x",
+     ">",
+     20
+    ],
+    "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）",
+    "scope_id": "geo:東",
+    "label": "東",
+    "kind": "geographic"
+   },
+   "西": {
+    "rect": [
+     0.0,
+     0.0,
+     16,
+     20.0
+    ],
+    "strict": [
+     "x",
+     "<",
+     16
+    ],
+    "basis": "中央通路 R_path_c の西端 x=16（公開初期配置）",
+    "scope_id": "geo:西",
+    "label": "西",
+    "kind": "geographic"
+   },
+   "中央通路": {
+    "rect": [
+     16,
+     0.0,
+     20,
+     20.0
+    ],
+    "strict": null,
+    "basis": "中央通路 R_path_c の帯 16≤x≤20",
+    "scope_id": "geo:中央通路",
+    "label": "中央通路",
+    "kind": "geographic"
+   },
+   "中央": {
+    "unresolved": "ambiguous",
+    "basis": "『中央』のラベルは通路にしかない（二つの広場に分かれる）。中央通路を指すのか、敷地の中央付近を指すのかを確認する",
+    "scope_id": "geo:中央",
+    "label": "中央",
+    "kind": "unresolved"
+   },
+   "北": {
+    "rect": [
+     0.0,
+     10.0,
+     36.0,
+     20.0
+    ],
+    "strict": [
+     "z",
+     ">",
+     10.0
+    ],
+    "basis": "敷地の南北の中線 z=10.0",
+    "scope_id": "geo:北",
+    "label": "北",
+    "kind": "geographic"
+   },
+   "南": {
+    "rect": [
+     0.0,
+     0.0,
+     36.0,
+     10.0
+    ],
+    "strict": [
+     "z",
+     "<",
+     10.0
+    ],
+    "basis": "敷地の南北の中線 z=10.0",
+    "scope_id": "geo:南",
+    "label": "南",
+    "kind": "geographic"
+   },
+   "外周": {
+    "perimeter_m": 4.0,
+    "strict": null,
+    "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+    "scope_id": "geo:外周",
+    "label": "外周",
+    "kind": "geographic"
+   }
+  }
+ },
+ "a_C2_019_020": {
+  "_status": "評価器の動作確認。選ばれることや本人の満足を示すものではない",
+  "east_definition": {
+   "rect": [
+    20,
+    0.0,
+    36.0,
+    20.0
+   ],
+   "strict": [
+    "x",
+    ">",
+    20
+   ],
+   "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）",
+   "scope_id": "geo:東",
+   "label": "東",
+   "kind": "geographic"
+  },
+  "rows": {
+   "C2_000": {
+    "ops_text": "編集なし",
+    "features_v0": {
+     "lawn_area": 117.0,
+     "event_area": 250.0,
+     "seats": 15,
+     "rest_seats": 12
+    },
+    "east_seats": 6,
+    "west_seats": 9,
+    "east_rest_seats": 6,
+    "benches": [
+     {
+      "id": "bench#1",
+      "x": 13.6,
+      "z": 7,
+      "slot": "S_pw1",
+      "available": true,
+      "near_tree": true,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#2",
+      "x": 22.4,
+      "z": 13,
+      "slot": "S_pe2",
+      "available": true,
+      "near_tree": true,
+      "in_scope": true,
+      "counted": true,
+      "reasons": []
+     },
+     {
+      "id": "bench#3",
+      "x": 8.0,
+      "z": 19.1,
+      "slot": "S_nw",
+      "available": true,
+      "near_tree": false,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#4",
+      "x": 13.6,
+      "z": 13,
+      "slot": "S_pw2",
+      "available": true,
+      "near_tree": true,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#5",
+      "x": 22.4,
+      "z": 7,
+      "slot": "S_pe1",
+      "available": true,
+      "near_tree": true,
+      "in_scope": true,
+      "counted": true,
+      "reasons": []
+     }
+    ]
+   },
+   "C2_019": {
+    "ops_text": "bench#3→S_sw",
+    "features_v0": {
+     "lawn_area": 117.0,
+     "event_area": 250.0,
+     "seats": 15,
+     "rest_seats": 12
+    },
+    "east_seats": 6,
+    "west_seats": 9,
+    "east_rest_seats": 6,
+    "benches": [
+     {
+      "id": "bench#1",
+      "x": 13.6,
+      "z": 7,
+      "slot": "S_pw1",
+      "available": true,
+      "near_tree": true,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#2",
+      "x": 22.4,
+      "z": 13,
+      "slot": "S_pe2",
+      "available": true,
+      "near_tree": true,
+      "in_scope": true,
+      "counted": true,
+      "reasons": []
+     },
+     {
+      "id": "bench#3",
+      "x": 8.0,
+      "z": 0.9,
+      "slot": "S_sw",
+      "available": true,
+      "near_tree": false,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#4",
+      "x": 13.6,
+      "z": 13,
+      "slot": "S_pw2",
+      "available": true,
+      "near_tree": true,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#5",
+      "x": 22.4,
+      "z": 7,
+      "slot": "S_pe1",
+      "available": true,
+      "near_tree": true,
+      "in_scope": true,
+      "counted": true,
+      "reasons": []
+     }
+    ]
+   },
+   "C2_020": {
+    "ops_text": "bench#3→S_se",
+    "features_v0": {
+     "lawn_area": 117.0,
+     "event_area": 250.0,
+     "seats": 15,
+     "rest_seats": 12
+    },
+    "east_seats": 9,
+    "west_seats": 6,
+    "east_rest_seats": 6,
+    "benches": [
+     {
+      "id": "bench#1",
+      "x": 13.6,
+      "z": 7,
+      "slot": "S_pw1",
+      "available": true,
+      "near_tree": true,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#2",
+      "x": 22.4,
+      "z": 13,
+      "slot": "S_pe2",
+      "available": true,
+      "near_tree": true,
+      "in_scope": true,
+      "counted": true,
+      "reasons": []
+     },
+     {
+      "id": "bench#3",
+      "x": 28.0,
+      "z": 0.9,
+      "slot": "S_se",
+      "available": true,
+      "near_tree": false,
+      "in_scope": true,
+      "counted": true,
+      "reasons": []
+     },
+     {
+      "id": "bench#4",
+      "x": 13.6,
+      "z": 13,
+      "slot": "S_pw2",
+      "available": true,
+      "near_tree": true,
+      "in_scope": false,
+      "counted": false,
+      "reasons": []
+     },
+     {
+      "id": "bench#5",
+      "x": 22.4,
+      "z": 7,
+      "slot": "S_pe1",
+      "available": true,
+      "near_tree": true,
+      "in_scope": true,
+      "counted": true,
+      "reasons": []
+     }
+    ]
+   }
+  },
+  "v0_features_identical": true,
+  "expected": {
+   "C2_019": 6,
+   "C2_020": 9
+  },
+  "pass": true
+ },
+ "b_scope_demo": {
+  "site_seats": {
+   "label": "広場全体の座席",
+   "scene": "sk_split_path",
+   "item": "seats",
+   "scope": null,
+   "values": {
+    "C2_000": 15,
+    "C2_019": 15,
+    "C2_020": 15,
+    "C2_124": 21,
+    "C2_136": 21,
+    "C2_041": 12,
+    "C2_005": 18
+   },
+   "site_values": {
+    "C2_000": 15,
+    "C2_019": 15,
+    "C2_020": 15,
+    "C2_124": 21,
+    "C2_136": 21,
+    "C2_041": 12,
+    "C2_005": 18
+   }
+  },
+  "east_seats": {
+   "label": "東側の座席",
+   "scene": "sk_split_path",
+   "item": "seats",
+   "scope": {
+    "kind": "geographic",
+    "label": "東"
+   },
+   "values": {
+    "C2_000": 6,
+    "C2_019": 6,
+    "C2_020": 9,
+    "C2_124": 9,
+    "C2_136": 12,
+    "C2_041": 0,
+    "C2_005": 6
+   },
+   "site_values": {
+    "C2_000": 15,
+    "C2_019": 15,
+    "C2_020": 15,
+    "C2_124": 21,
+    "C2_136": 21,
+    "C2_041": 12,
+    "C2_005": 18
+   }
+  },
+  "west_seats": {
+   "label": "西側の座席",
+   "scene": "sk_split_path",
+   "item": "seats",
+   "scope": {
+    "kind": "geographic",
+    "label": "西"
+   },
+   "values": {
+    "C2_000": 9,
+    "C2_019": 9,
+    "C2_020": 6,
+    "C2_124": 12,
+    "C2_136": 9,
+    "C2_041": 12,
+    "C2_005": 12
+   },
+   "site_values": {
+    "C2_000": 15,
+    "C2_019": 15,
+    "C2_020": 15,
+    "C2_124": 21,
+    "C2_136": 21,
+    "C2_041": 12,
+    "C2_005": 18
+   }
+  },
+  "center_event": {
+   "label": "中央のイベント空間（M1）",
+   "scene": "sk_center_limited",
+   "item": "event_area",
+   "scope": {
+    "kind": "geographic",
+    "label": "中央"
+   },
+   "values": {
+    "C2_000": 183.75,
+    "C2_072": 168.0,
+    "C2_084": 183.75,
+    "C2_004": 183.75,
+    "C2_107": 213.75,
+    "C2_047": 202.75
+   },
+   "site_values": {
+    "C2_000": 242.25,
+    "C2_072": 202.25,
+    "C2_084": 202.25,
+    "C2_004": 228.5,
+    "C2_107": 294.75,
+    "C2_047": 254.75
+   }
+  },
+  "lawn_east_region": {
+   "label": "指定領域（東の芝生領域）の芝生",
+   "scene": "sk_split_path",
+   "item": "lawn_area",
+   "scope": {
+    "kind": "use_region",
+    "region_ids": [
+     "R_lawn_e"
+    ],
+    "label": "東"
+   },
+   "values": {
+    "C2_000": 80.0,
+    "C2_019": 80.0,
+    "C2_020": 80.0,
+    "C2_124": 80.0,
+    "C2_136": 80.0,
+    "C2_041": 213.5,
+    "C2_005": 80.0
+   },
+   "site_values": {
+    "C2_000": 117.0,
+    "C2_019": 117.0,
+    "C2_020": 117.0,
+    "C2_124": 117.0,
+    "C2_136": 117.0,
+    "C2_041": 213.5,
+    "C2_005": 117.0
+   }
+  },
+  "rest_east": {
+   "label": "東側で木の近くにある利用可能な座席",
+   "scene": "sk_split_path",
+   "item": "rest_seats",
+   "scope": {
+    "kind": "geographic",
+    "label": "東"
+   },
+   "values": {
+    "C2_000": 6,
+    "C2_019": 6,
+    "C2_020": 6,
+    "C2_124": 6,
+    "C2_136": 6,
+    "C2_041": 0,
+    "C2_005": 6
+   },
+   "site_values": {
+    "C2_000": 12,
+    "C2_019": 12,
+    "C2_020": 12,
+    "C2_124": 12,
+    "C2_136": 12,
+    "C2_041": 6,
+    "C2_005": 12
+   }
+  }
+ },
+ "c_center_event": {
+  "sk_center_coexist": {
+   "rect": [
+    8,
+    6,
+    32,
+    24
+   ],
+   "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+   "n_candidates": 436,
+   "n_M1_ne_M0": 0,
+   "P001": {
+    "site": 883.25,
+    "M1": 432.0,
+    "M0": 432.0
+   },
+   "top5_by_M1": {
+    "C2_000": {
+     "site": 883.25,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_001": {
+     "site": 883.25,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_002": {
+     "site": 883.25,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_003": {
+     "site": 860.75,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_004": {
+     "site": 857.0,
+     "M1": 432.0,
+     "M0": 432.0
+    }
+   },
+   "top5_by_M0": {
+    "C2_000": {
+     "site": 883.25,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_001": {
+     "site": 883.25,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_002": {
+     "site": 883.25,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_003": {
+     "site": 860.75,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_004": {
+     "site": 857.0,
+     "M1": 432.0,
+     "M0": 432.0
+    }
+   },
+   "examples": {
+    "C2_072": {
+     "site": 878.75,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_084": {
+     "site": 892.5,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_004": {
+     "site": 857.0,
+     "M1": 432.0,
+     "M0": 432.0
+    },
+    "C2_107": {
+     "site": 886.25,
+     "M1": 432.0,
+     "M0": 432.0
+    }
+   },
+   "order_rules": {
+    "M1": "使える面（event_uses から通路・植栽・障害物＋余裕0.5m を除く）→ 範囲で切り出す → 6m 正方形のオープニング → 最大連結成分",
+    "M0": "使える面 → 6m 正方形のオープニング → 敷地全体の最大連結成分 → 範囲に入るセルの面積",
+    "seats_rule": "ベンチは敷地内・重なりなし・正面0.6mの余地・通路や芝生の上でない時に利用可能（scene_w.object_checks）"
+   }
+  },
+  "sk_center_limited": {
+   "rect": [
+    1.8,
+    0.8,
+    22.2,
+    13.2
+   ],
+   "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+   "n_candidates": 160,
+   "n_M1_ne_M0": 0,
+   "P001": {
+    "site": 242.25,
+    "M1": 183.75,
+    "M0": 183.75
+   },
+   "top5_by_M1": {
+    "C2_093": {
+     "site": 288.5,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_104": {
+     "site": 274.75,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_105": {
+     "site": 274.75,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_141": {
+     "site": 248.5,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_126": {
+     "site": 294.75,
+     "M1": 217.75,
+     "M0": 217.75
+    }
+   },
+   "top5_by_M0": {
+    "C2_093": {
+     "site": 288.5,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_104": {
+     "site": 274.75,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_105": {
+     "site": 274.75,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_141": {
+     "site": 248.5,
+     "M1": 218.75,
+     "M0": 218.75
+    },
+    "C2_126": {
+     "site": 294.75,
+     "M1": 217.75,
+     "M0": 217.75
+    }
+   },
+   "examples": {
+    "C2_072": {
+     "site": 202.25,
+     "M1": 168.0,
+     "M0": 168.0
+    },
+    "C2_084": {
+     "site": 202.25,
+     "M1": 183.75,
+     "M0": 183.75
+    },
+    "C2_004": {
+     "site": 228.5,
+     "M1": 183.75,
+     "M0": 183.75
+    },
+    "C2_107": {
+     "site": 294.75,
+     "M1": 213.75,
+     "M0": 213.75
+    }
+   },
+   "order_rules": {
+    "M1": "使える面（event_uses から通路・植栽・障害物＋余裕0.5m を除く）→ 範囲で切り出す → 6m 正方形のオープニング → 最大連結成分",
+    "M0": "使える面 → 6m 正方形のオープニング → 敷地全体の最大連結成分 → 範囲に入るセルの面積",
+    "seats_rule": "ベンチは敷地内・重なりなし・正面0.6mの余地・通路や芝生の上でない時に利用可能（scene_w.object_checks）"
+   }
+  },
+  "sk_split_path": {
+   "unresolved": "ambiguous",
+   "basis": "『中央』のラベルは通路にしかない（二つの広場に分かれる）。中央通路を指すのか、敷地の中央付近を指すのかを確認する",
+   "note": "範囲が決まらないので未確定のまま（敷地全体の値で数え、記録する）"
+  }
+ },
+ "d_sequence": {
+  "steps": [
+   {
+    "uid": "q01",
+    "text": "座れる場所が欲しい",
+    "note": "敷地全体の座席（新しい親項目）",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "scope": null,
+      "from_scope": null,
+      "relation": null,
+      "direction": "+",
+      "cue": "欲しい",
+      "evaluability": {
+       "category": 1,
+       "reason": "既存の指標 seats（敷地全体）"
+      },
+      "rule": "H1"
+     }
+    ],
+    "classes": [
+     "new"
+    ],
+    "active_wish_keys": [
+     "seats|site"
+    ],
+    "active_items": [
+     "seats"
+    ],
+    "statuses": {
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "seats": 1.0
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q02",
+    "text": "東側に座席がほしい",
+    "note": "東側の座席（同じ親項目の範囲の追加）",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "scope": {
+       "kind": "geographic",
+       "label": "東",
+       "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+      },
+      "from_scope": null,
+      "relation": null,
+      "direction": "+",
+      "cue": "ほしい",
+      "evaluability": {
+       "category": 2,
+       "reason": "既存の指標 seats を範囲 東 で数える"
+      },
+      "rule": "H1"
+     }
+    ],
+    "classes": [
+     "new_scope"
+    ],
+    "active_wish_keys": [
+     "seats|geo:東",
+     "seats|site"
+    ],
+    "active_items": [
+     "seats"
+    ],
+    "statuses": {
+     "seats|geo:東": "active",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "seats": 1.0
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q03",
+    "text": "東側の芝生を広げたい",
+    "note": "ラベル『東』の芝生領域（用途領域の参照）",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "scope": {
+       "kind": "use_region",
+       "region_ids": [
+        "R_lawn_e"
+       ],
+       "label": "東",
+       "use": "lawn",
+       "basis": "ラベル『東』の付いた芝生領域 ['R_lawn_e'] そのものを指す（可変の用途領域。編集後の形で数える）"
+      },
+      "from_scope": null,
+      "relation": null,
+      "direction": "+",
+      "cue": "広げ",
+      "evaluability": {
+       "category": 2,
+       "reason": "既存の指標 lawn_area を範囲 東 で数える"
+      },
+      "rule": "H1"
+     }
+    ],
+    "classes": [
+     "new"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:東",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "active",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q04",
+    "text": "東側に座席がほしい",
+    "note": "再言及",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "scope": {
+       "kind": "geographic",
+       "label": "東",
+       "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+      },
+      "from_scope": null,
+      "relation": null,
+      "direction": "+",
+      "cue": "ほしい",
+      "evaluability": {
+       "category": 2,
+       "reason": "既存の指標 seats を範囲 東 で数える"
+      },
+      "rule": "H1"
+     }
+    ],
+    "classes": [
+     "restated"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:東",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "active",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q05",
+    "text": "東側じゃなくて西側に座席がほしい",
+    "note": "範囲の変更（東 → 西）",
+    "evidence": [
+     {
+      "kind": "wish_scope_change",
+      "item": "seats",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "中央通路 R_path_c の西端 x=16（公開初期配置）"
+      },
+      "from_scope": {
+       "kind": "geographic",
+       "label": "東",
+       "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+      },
+      "relation": null,
+      "direction": "+",
+      "cue": "ほしい",
+      "evaluability": {
+       "category": 2,
+       "reason": "既存の指標 seats を範囲 西 で数える"
+      },
+      "rule": "SC1"
+     }
+    ],
+    "classes": [
+     "scope_change"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:西",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:西": "active",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q06",
+    "text": "西側の座席の希望は取り下げます",
+    "note": "範囲を指定した取り下げ（敷地全体の座席は残る）",
+    "evidence": [
+     {
+      "kind": "withdrawal",
+      "item": "seats",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "中央通路 R_path_c の西端 x=16（公開初期配置）"
+      },
+      "from_scope": null,
+      "relation": null,
+      "direction": null,
+      "cue": null,
+      "evaluability": null,
+      "rule": "W1"
+     }
+    ],
+    "classes": [
+     "withdrawn_scope"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:西": "withdrawn",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q07",
+    "text": "座れる場所がほしい",
+    "note": "範囲なしの再言及（取り下げた西・置き換えた東を戻さない）",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "scope": null,
+      "from_scope": null,
+      "relation": null,
+      "direction": "+",
+      "cue": "ほしい",
+      "evaluability": {
+       "category": 1,
+       "reason": "既存の指標 seats（敷地全体）"
+      },
+      "rule": "H1"
+     }
+    ],
+    "classes": [
+     "restated"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:西": "withdrawn",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q08",
+    "text": "西側に座席がほしい",
+    "note": "取り下げた範囲の明示的な再追加",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "中央通路 R_path_c の西端 x=16（公開初期配置）"
+      },
+      "from_scope": null,
+      "relation": null,
+      "direction": "+",
+      "cue": "ほしい",
+      "evaluability": {
+       "category": 2,
+       "reason": "既存の指標 seats を範囲 西 で数える"
+      },
+      "rule": "H1"
+     }
+    ],
+    "classes": [
+     "re_added"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:西",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:西": "active",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q09",
+    "text": "イベントの日は西側に座席がほしい",
+    "note": "条件付きの希望（日常の評価に入れない）",
+    "evidence": [
+     {
+      "kind": "conditional_wish",
+      "item": null,
+      "scope": null,
+      "from_scope": null,
+      "relation": null,
+      "direction": "+",
+      "cue": null,
+      "evaluability": null,
+      "rule": "CW1"
+     }
+    ],
+    "classes": [
+     "conditional_wish"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:西",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:西": "active",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q10",
+    "text": "東側の座席は減らしてほしい",
+    "note": "減らす向き（増加へ変換しない・効用に入れない）",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "scope": {
+       "kind": "geographic",
+       "label": "東",
+       "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+      },
+      "from_scope": null,
+      "relation": null,
+      "direction": "-",
+      "cue": "減ら",
+      "evaluability": {
+       "category": 4,
+       "reason": "向き - の満たされ方を定義していない（効用に入れない）"
+      },
+      "rule": "H1"
+     }
+    ],
+    "classes": [
+     "held_needs_new_evaluation"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:西",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:東~dir:-": "held_needs_new_evaluation",
+     "seats|geo:西": "active",
+     "seats|site": "active"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q11",
+    "text": "芝生の近くに座席がほしい",
+    "note": "芝生と座席の近接関係（区分4。芝生・座席の二つの希望にしない）",
+    "evidence": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "scope": null,
+      "from_scope": null,
+      "relation": "near:芝生",
+      "direction": "+",
+      "cue": "ほしい",
+      "evaluability": {
+       "category": 4,
+       "reason": "関係『near:芝生』の評価方法がない"
+      },
+      "rule": "REL1"
+     }
+    ],
+    "classes": [
+     "held_needs_new_evaluation"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:西",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:東~dir:-": "held_needs_new_evaluation",
+     "seats|geo:西": "active",
+     "seats|site": "active",
+     "seats|site~rel:near:芝生": "held_needs_new_evaluation"
+    },
+    "expected_weights": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "comparisons": []
+   },
+   {
+    "uid": "q12",
+    "text": "芝生より座席を重視したい",
+    "note": "重要度の比較（親項目どうし）",
+    "evidence": [
+     {
+      "kind": "importance_comparison",
+      "item": null,
+      "scope": null,
+      "from_scope": null,
+      "relation": null,
+      "direction": null,
+      "cue": null,
+      "evaluability": null,
+      "rule": "C1"
+     }
+    ],
+    "classes": [
+     "priority"
+    ],
+    "active_wish_keys": [
+     "lawn_area|use:R_lawn_e",
+     "seats|geo:西",
+     "seats|site"
+    ],
+    "active_items": [
+     "lawn_area",
+     "seats"
+    ],
+    "statuses": {
+     "lawn_area|use:R_lawn_e": "active",
+     "seats|geo:東": "superseded",
+     "seats|geo:東~dir:-": "held_needs_new_evaluation",
+     "seats|geo:西": "active",
+     "seats|site": "active",
+     "seats|site~rel:near:芝生": "held_needs_new_evaluation"
+    },
+    "expected_weights": {
+     "lawn_area": 0.3666666667,
+     "seats": 0.6333333333
+    },
+    "comparisons": [
+     "seats>lawn_area:active"
+    ]
+   }
+  ],
+  "checks": {
+   "q05_east_superseded_west_active": true,
+   "q06_only_west_withdrawn_site_kept": true,
+   "q07_old_scopes_not_reused": true,
+   "q08_west_re_added": true,
+   "q09_conditional_not_active": true,
+   "q10_decrease_held_not_plus": true,
+   "q11_relation_held_category4": true,
+   "weights_parent_items_only": true,
+   "G3_untouched": true
+  },
+  "all_pass": true,
+  "final_wishes": {
+   "lawn_area|use:R_lawn_e": {
+    "wish_id": "G4:lawn_area@use:R_lawn_e",
+    "person": "G4",
+    "item": "lawn_area",
+    "label": "芝生の広さ",
+    "scope": {
+     "kind": "use_region",
+     "region_ids": [
+      "R_lawn_e"
+     ],
+     "label": "東",
+     "use": "lawn",
+     "basis": "ラベル『東』の付いた芝生領域 ['R_lawn_e'] そのものを指す（可変の用途領域。編集後の形で数える）"
+    },
+    "scope_key": "use:R_lawn_e",
+    "scope_basis": "ラベル『東』の付いた芝生領域 ['R_lawn_e'] そのものを指す（可変の用途領域。編集後の形で数える）",
+    "target_objects": "芝生の領域",
+    "use": "lawn",
+    "relation": null,
+    "direction": "+",
+    "condition": null,
+    "base_proposal_id": "P001",
+    "utterance_ids": [
+     "q03"
+    ],
+    "spans": [
+     "東側の芝生を広げたい"
+    ],
+    "status": "active",
+    "evaluability": {
+     "category": 2,
+     "reason": "既存の指標 lawn_area を範囲 東 で数える"
+    },
+    "n_history": 1
+   },
+   "seats|geo:東": {
+    "wish_id": "G4:seats@geo:東",
+    "person": "G4",
+    "item": "seats",
+    "label": "座れる場所（座席数）",
+    "scope": {
+     "kind": "geographic",
+     "label": "東",
+     "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+    },
+    "scope_key": "geo:東",
+    "scope_basis": "中央通路 R_path_c の東端 x=20（公開初期配置）",
+    "target_objects": "ベンチの席（座席数。台数ではない）",
+    "use": null,
+    "relation": null,
+    "direction": "+",
+    "condition": null,
+    "base_proposal_id": "P001",
+    "utterance_ids": [
+     "q02",
+     "q04"
+    ],
+    "spans": [
+     "東側に座席がほしい",
+     "東側に座席がほしい"
+    ],
+    "status": "superseded",
+    "evaluability": {
+     "category": 2,
+     "reason": "既存の指標 seats を範囲 東 で数える"
+    },
+    "n_history": 3
+   },
+   "seats|geo:東~dir:-": {
+    "wish_id": "G4:seats@geo:東~dir:-",
+    "person": "G4",
+    "item": "seats",
+    "label": "座れる場所（座席数）",
+    "scope": {
+     "kind": "geographic",
+     "label": "東",
+     "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+    },
+    "scope_key": "geo:東~dir:-",
+    "scope_basis": "中央通路 R_path_c の東端 x=20（公開初期配置）",
+    "target_objects": "ベンチの席（座席数。台数ではない）",
+    "use": null,
+    "relation": null,
+    "direction": "-",
+    "condition": null,
+    "base_proposal_id": "P001",
+    "utterance_ids": [
+     "q10"
+    ],
+    "spans": [
+     "東側の座席は減らしてほしい"
+    ],
+    "status": "held_needs_new_evaluation",
+    "evaluability": {
+     "category": 4,
+     "reason": "向き - の満たされ方を定義していない（効用に入れない）"
+    },
+    "note": "向き - の満たされ方を定義していない（効用に入れない）",
+    "n_history": 1
+   },
+   "seats|geo:西": {
+    "wish_id": "G4:seats@geo:西",
+    "person": "G4",
+    "item": "seats",
+    "label": "座れる場所（座席数）",
+    "scope": {
+     "kind": "geographic",
+     "label": "西",
+     "basis": "中央通路 R_path_c の西端 x=16（公開初期配置）"
+    },
+    "scope_key": "geo:西",
+    "scope_basis": "中央通路 R_path_c の西端 x=16（公開初期配置）",
+    "target_objects": null,
+    "use": null,
+    "relation": null,
+    "direction": "+",
+    "condition": null,
+    "base_proposal_id": "P001",
+    "utterance_ids": [
+     "q05",
+     "q08"
+    ],
+    "spans": [
+     "東側じゃなくて西側に座席がほしい"
+    ],
+    "status": "active",
+    "evaluability": {
+     "category": 2,
+     "reason": "既存の指標 seats を範囲 西 で数える"
+    },
+    "n_history": 3
+   },
+   "seats|site": {
+    "wish_id": "G4:seats@site",
+    "person": "G4",
+    "item": "seats",
+    "label": "座れる場所（座席数）",
+    "scope": null,
+    "scope_key": "site",
+    "scope_basis": "範囲の言葉なし（敷地全体）",
+    "target_objects": "ベンチの席（座席数。台数ではない）",
+    "use": null,
+    "relation": null,
+    "direction": "+",
+    "condition": null,
+    "base_proposal_id": "P001",
+    "utterance_ids": [
+     "q01",
+     "q07"
+    ],
+    "spans": [
+     "座れる場所が欲しい",
+     "座れる場所がほしい"
+    ],
+    "status": "active",
+    "evaluability": {
+     "category": 1,
+     "reason": "既存の指標 seats（敷地全体）"
+    },
+    "n_history": 2
+   },
+   "seats|site~rel:near:芝生": {
+    "wish_id": "G4:seats@site~rel:near:芝生",
+    "person": "G4",
+    "item": "seats",
+    "label": "座れる場所（座席数）",
+    "scope": null,
+    "scope_key": "site~rel:near:芝生",
+    "scope_basis": "範囲の言葉なし（敷地全体）",
+    "target_objects": "ベンチの席（座席数。台数ではない）",
+    "use": null,
+    "relation": "near:芝生",
+    "direction": "+",
+    "condition": null,
+    "base_proposal_id": "P001",
+    "utterance_ids": [
+     "q11"
+    ],
+    "spans": [
+     "芝生の近くに座席がほしい"
+    ],
+    "status": "held_needs_new_evaluation",
+    "evaluability": {
+     "category": 4,
+     "reason": "関係『near:芝生』の評価方法がない"
+    },
+    "note": "関係『near:芝生』の評価方法がない",
+    "n_history": 1
+   }
+  }
+ },
+ "e_traces": {
+  "split_east_seats_N03_text": {
+   "scene": "sk_split_path",
+   "utterances": [
+    {
+     "uid": "G3-in-1",
+     "person": "G3",
+     "text": "中央はイベントに使える広い空間にしたいです。芝生でなくてもよいです。",
+     "classes_v2": [
+      "new",
+      "not_required"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "event_area",
+       "scope": {
+        "kind": "unresolved",
+        "label": "中央",
+        "reason": "ambiguous",
+        "basis": "『中央』のラベルは通路にしかない（二つの広場に分かれる）。中央通路を指すのか、敷地の中央付近を指すのかを確認する"
+       },
+       "direction": "+",
+       "evaluability": {
+        "category": 5,
+        "reason": "範囲が未確定（ambiguous）"
+       }
+      },
+      {
+       "kind": "not_required",
+       "item": "lawn_area",
+       "scope": null,
+       "direction": null,
+       "evaluability": null
+      }
+     ]
+    },
+    {
+     "uid": "G3-in-2",
+     "person": "G3",
+     "text": "ベンチを増やして、座れる場所を増やしたいです。",
+     "classes_v2": [
+      "new"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 seats（敷地全体）"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "G3-in-3",
+     "person": "G3",
+     "text": "木の近くで休めるベンチが欲しいです。",
+     "classes_v2": [
+      "new"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "rest_seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 rest_seats（敷地全体）"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "G4-in-1",
+     "person": "G4",
+     "text": "芝生も座れる場所も欲しい",
+     "classes_v2": [
+      "new",
+      "new",
+      "clarification"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "lawn_area",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 lawn_area（敷地全体）"
+       }
+      },
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 seats（敷地全体）"
+       }
+      },
+      {
+       "kind": "clarification",
+       "item": null,
+       "scope": null,
+       "direction": null,
+       "evaluability": null
+      }
+     ]
+    },
+    {
+     "uid": "x0",
+     "person": "G4",
+     "text": "東側にも座って休める場所がほしいです",
+     "classes_v2": [
+      "clarification"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "clarification",
+       "item": null,
+       "scope": null,
+       "direction": null,
+       "evaluability": null
+      }
+     ]
+    }
+   ],
+   "v2_person_models": {
+    "G3": {
+     "weights": {
+      "event_area": 0.3333333333,
+      "rest_seats": 0.3333333333,
+      "seats": 0.3333333333
+     },
+     "subs": {
+      "event_area": [
+       {
+        "wish_id": "G3:event_area@unresolved:中央",
+        "scope": {
+         "kind": "unresolved",
+         "label": "中央",
+         "reason": "ambiguous",
+         "basis": "『中央』のラベルは通路にしかない（二つの広場に分かれる）。中央通路を指すのか、敷地の中央付近を指すのかを確認する"
+        },
+        "scope_key": "unresolved:中央"
+       }
+      ],
+      "rest_seats": [
+       {
+        "wish_id": "G3:rest_seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ],
+      "seats": [
+       {
+        "wish_id": "G3:seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ]
+     }
+    },
+    "G4": {
+     "weights": {
+      "lawn_area": 0.5,
+      "seats": 0.5
+     },
+     "subs": {
+      "lawn_area": [
+       {
+        "wish_id": "G4:lawn_area@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ],
+      "seats": [
+       {
+        "wish_id": "G4:seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ]
+     }
+    }
+   },
+   "results": {
+    "v0": {
+     "chosen": "C2_124",
+     "ties": [
+      "C2_124",
+      "C2_125",
+      "C2_136"
+     ],
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "C2_124",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "C2_125",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "C2_136",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "C2_005",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.883102443,
+       "F": 0.883002443,
+       "n_edits": 1,
+       "U": {
+        "G3": 0.713541667,
+        "G4": 0.507352941
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "C2_055",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.883202443,
+       "F": 0.883002443,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.713541667,
+        "G4": 0.507352941
+       }
+      }
+     ],
+     "applied": {
+      "cand_id": "C2_124",
+      "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+      "applied": true,
+      "features_P001": {
+       "lawn_area": 117.0,
+       "event_area": 250.0,
+       "seats": 15,
+       "rest_seats": 12
+      },
+      "features_after": {
+       "lawn_area": 117.0,
+       "event_area": 238.0,
+       "seats": 21,
+       "rest_seats": 12
+      },
+      "recomputed_matches_saved": true,
+      "delta": {
+       "lawn_area": 0.0,
+       "event_area": -12.0,
+       "seats": 6,
+       "rest_seats": 0
+      },
+      "regional": {
+       "東": {
+        "seats": 9,
+        "event_M1": 238.0,
+        "seats_P001": 6,
+        "event_M1_P001": 250.0
+       },
+       "西": {
+        "seats": 12,
+        "event_M1": 226.0,
+        "seats_P001": 9,
+        "event_M1_P001": 238.0
+       },
+       "中央通路": {
+        "seats": 0,
+        "event_M1": 0.0,
+        "seats_P001": 0,
+        "event_M1_P001": 0.0
+       },
+       "北": {
+        "seats": 9,
+        "event_M1": 125.0,
+        "seats_P001": 9,
+        "event_M1_P001": 125.0
+       },
+       "南": {
+        "seats": 12,
+        "event_M1": 113.0,
+        "seats_P001": 6,
+        "event_M1_P001": 125.0
+       }
+      },
+      "evaluator_only_simulated_U": {
+       "_label": "評価側だけの模擬の真の効用（支援側へは渡していない。説明用）",
+       "G3:base": {
+        "P001": 0.8453,
+        "after": 0.8359
+       }
+      }
+     }
+    },
+    "v2": {
+     "chosen": "C2_124",
+     "ties": [
+      "C2_124",
+      "C2_125",
+      "C2_136"
+     ],
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "C2_124",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "C2_125",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "C2_136",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "C2_005",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.883102443,
+       "F": 0.883002443,
+       "n_edits": 1,
+       "U": {
+        "G3": 0.713541667,
+        "G4": 0.507352941
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "C2_055",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.883202443,
+       "F": 0.883002443,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.713541667,
+        "G4": 0.507352941
+       }
+      }
+     ],
+     "applied": {
+      "cand_id": "C2_124",
+      "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+      "applied": true,
+      "features_P001": {
+       "lawn_area": 117.0,
+       "event_area": 250.0,
+       "seats": 15,
+       "rest_seats": 12
+      },
+      "features_after": {
+       "lawn_area": 117.0,
+       "event_area": 238.0,
+       "seats": 21,
+       "rest_seats": 12
+      },
+      "recomputed_matches_saved": true,
+      "delta": {
+       "lawn_area": 0.0,
+       "event_area": -12.0,
+       "seats": 6,
+       "rest_seats": 0
+      },
+      "regional": {
+       "東": {
+        "seats": 9,
+        "event_M1": 238.0,
+        "seats_P001": 6,
+        "event_M1_P001": 250.0
+       },
+       "西": {
+        "seats": 12,
+        "event_M1": 226.0,
+        "seats_P001": 9,
+        "event_M1_P001": 238.0
+       },
+       "中央通路": {
+        "seats": 0,
+        "event_M1": 0.0,
+        "seats_P001": 0,
+        "event_M1_P001": 0.0
+       },
+       "北": {
+        "seats": 9,
+        "event_M1": 125.0,
+        "seats_P001": 9,
+        "event_M1_P001": 125.0
+       },
+       "南": {
+        "seats": 12,
+        "event_M1": 113.0,
+        "seats_P001": 6,
+        "event_M1_P001": 125.0
+       }
+      },
+      "evaluator_only_simulated_U": {
+       "_label": "評価側だけの模擬の真の効用（支援側へは渡していない。説明用）",
+       "G3:base": {
+        "P001": 0.8453,
+        "after": 0.8359
+       }
+      }
+     }
+    }
+   },
+   "v2_U_same_model": {
+    "C2_124": {
+     "G3": 0.748958333,
+     "G4": 0.569852941
+    },
+    "C2_000": {
+     "G3": 0.671875,
+     "G4": 0.444852941
+    }
+   },
+   "summary": {
+    "v0": "C2_124",
+    "v2": "C2_124",
+    "changed": false
+   }
+  },
+  "split_east_seats": {
+   "scene": "sk_split_path",
+   "utterances": [
+    {
+     "uid": "G3-in-1",
+     "person": "G3",
+     "text": "中央はイベントに使える広い空間にしたいです。芝生でなくてもよいです。",
+     "classes_v2": [
+      "new",
+      "not_required"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "event_area",
+       "scope": {
+        "kind": "unresolved",
+        "label": "中央",
+        "reason": "ambiguous",
+        "basis": "『中央』のラベルは通路にしかない（二つの広場に分かれる）。中央通路を指すのか、敷地の中央付近を指すのかを確認する"
+       },
+       "direction": "+",
+       "evaluability": {
+        "category": 5,
+        "reason": "範囲が未確定（ambiguous）"
+       }
+      },
+      {
+       "kind": "not_required",
+       "item": "lawn_area",
+       "scope": null,
+       "direction": null,
+       "evaluability": null
+      }
+     ]
+    },
+    {
+     "uid": "G3-in-2",
+     "person": "G3",
+     "text": "ベンチを増やして、座れる場所を増やしたいです。",
+     "classes_v2": [
+      "new"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 seats（敷地全体）"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "G3-in-3",
+     "person": "G3",
+     "text": "木の近くで休めるベンチが欲しいです。",
+     "classes_v2": [
+      "new"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "rest_seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 rest_seats（敷地全体）"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "G4-in-1",
+     "person": "G4",
+     "text": "芝生も座れる場所も欲しい",
+     "classes_v2": [
+      "new",
+      "new",
+      "clarification"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "lawn_area",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 lawn_area（敷地全体）"
+       }
+      },
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 seats（敷地全体）"
+       }
+      },
+      {
+       "kind": "clarification",
+       "item": null,
+       "scope": null,
+       "direction": null,
+       "evaluability": null
+      }
+     ]
+    },
+    {
+     "uid": "x0",
+     "person": "G4",
+     "text": "東側にも座れる場所がほしいです",
+     "classes_v2": [
+      "new_scope"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": {
+        "kind": "geographic",
+        "label": "東",
+        "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+       },
+       "direction": "+",
+       "evaluability": {
+        "category": 2,
+        "reason": "既存の指標 seats を範囲 東 で数える"
+       }
+      }
+     ]
+    }
+   ],
+   "v2_person_models": {
+    "G3": {
+     "weights": {
+      "event_area": 0.3333333333,
+      "rest_seats": 0.3333333333,
+      "seats": 0.3333333333
+     },
+     "subs": {
+      "event_area": [
+       {
+        "wish_id": "G3:event_area@unresolved:中央",
+        "scope": {
+         "kind": "unresolved",
+         "label": "中央",
+         "reason": "ambiguous",
+         "basis": "『中央』のラベルは通路にしかない（二つの広場に分かれる）。中央通路を指すのか、敷地の中央付近を指すのかを確認する"
+        },
+        "scope_key": "unresolved:中央"
+       }
+      ],
+      "rest_seats": [
+       {
+        "wish_id": "G3:rest_seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ],
+      "seats": [
+       {
+        "wish_id": "G3:seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ]
+     }
+    },
+    "G4": {
+     "weights": {
+      "lawn_area": 0.5,
+      "seats": 0.5
+     },
+     "subs": {
+      "lawn_area": [
+       {
+        "wish_id": "G4:lawn_area@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ],
+      "seats": [
+       {
+        "wish_id": "G4:seats@geo:東",
+        "scope": {
+         "kind": "geographic",
+         "label": "東",
+         "basis": "中央通路 R_path_c の東端 x=20（公開初期配置）"
+        },
+        "scope_key": "geo:東"
+       },
+       {
+        "wish_id": "G4:seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ]
+     }
+    }
+   },
+   "results": {
+    "v0": {
+     "chosen": "C2_124",
+     "ties": [
+      "C2_124",
+      "C2_125",
+      "C2_136"
+     ],
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "C2_124",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "C2_125",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "C2_136",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.772313279,
+       "F": 0.772113279,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.569852941
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "C2_005",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.883102443,
+       "F": 0.883002443,
+       "n_edits": 1,
+       "U": {
+        "G3": 0.713541667,
+        "G4": 0.507352941
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "C2_055",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.883202443,
+       "F": 0.883002443,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.713541667,
+        "G4": 0.507352941
+       }
+      }
+     ],
+     "applied": {
+      "cand_id": "C2_124",
+      "ops_text": "+bench#6@S_sw、+bench#7@S_se",
+      "applied": true,
+      "features_P001": {
+       "lawn_area": 117.0,
+       "event_area": 250.0,
+       "seats": 15,
+       "rest_seats": 12
+      },
+      "features_after": {
+       "lawn_area": 117.0,
+       "event_area": 238.0,
+       "seats": 21,
+       "rest_seats": 12
+      },
+      "recomputed_matches_saved": true,
+      "delta": {
+       "lawn_area": 0.0,
+       "event_area": -12.0,
+       "seats": 6,
+       "rest_seats": 0
+      },
+      "regional": {
+       "東": {
+        "seats": 9,
+        "event_M1": 238.0,
+        "seats_P001": 6,
+        "event_M1_P001": 250.0
+       },
+       "西": {
+        "seats": 12,
+        "event_M1": 226.0,
+        "seats_P001": 9,
+        "event_M1_P001": 238.0
+       },
+       "中央通路": {
+        "seats": 0,
+        "event_M1": 0.0,
+        "seats_P001": 0,
+        "event_M1_P001": 0.0
+       },
+       "北": {
+        "seats": 9,
+        "event_M1": 125.0,
+        "seats_P001": 9,
+        "event_M1_P001": 125.0
+       },
+       "南": {
+        "seats": 12,
+        "event_M1": 113.0,
+        "seats_P001": 6,
+        "event_M1_P001": 125.0
+       }
+      },
+      "evaluator_only_simulated_U": {
+       "_label": "評価側だけの模擬の真の効用（支援側へは渡していない。説明用）",
+       "G3:base": {
+        "P001": 0.8453,
+        "after": 0.8359
+       }
+      }
+     }
+    },
+    "v2": {
+     "chosen": "C2_136",
+     "ties": [
+      "C2_136"
+     ],
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "C2_136",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.911779262,
+       "F": 0.911579262,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.476102941
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "C2_124",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.95855546,
+       "F": 0.95835546,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.444852941
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "C2_125",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.95855546,
+       "F": 0.95835546,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.748958333,
+        "G4": 0.444852941
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "C2_139",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.976381049,
+       "F": 0.976181049,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.713541667,
+        "G4": 0.444852941
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "C2_137",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 1.015091973,
+       "F": 1.014891973,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.632942708,
+        "G4": 0.446549774
+       }
+      }
+     ],
+     "applied": {
+      "cand_id": "C2_136",
+      "ops_text": "+bench#6@S_se、+bench#7@S_ne",
+      "applied": true,
+      "features_P001": {
+       "lawn_area": 117.0,
+       "event_area": 250.0,
+       "seats": 15,
+       "rest_seats": 12
+      },
+      "features_after": {
+       "lawn_area": 117.0,
+       "event_area": 238.0,
+       "seats": 21,
+       "rest_seats": 12
+      },
+      "recomputed_matches_saved": true,
+      "delta": {
+       "lawn_area": 0.0,
+       "event_area": -12.0,
+       "seats": 6,
+       "rest_seats": 0
+      },
+      "regional": {
+       "東": {
+        "seats": 12,
+        "event_M1": 226.0,
+        "seats_P001": 6,
+        "event_M1_P001": 250.0
+       },
+       "西": {
+        "seats": 9,
+        "event_M1": 238.0,
+        "seats_P001": 9,
+        "event_M1_P001": 238.0
+       },
+       "中央通路": {
+        "seats": 0,
+        "event_M1": 0.0,
+        "seats_P001": 0,
+        "event_M1_P001": 0.0
+       },
+       "北": {
+        "seats": 12,
+        "event_M1": 113.0,
+        "seats_P001": 9,
+        "event_M1_P001": 125.0
+       },
+       "南": {
+        "seats": 9,
+        "event_M1": 125.0,
+        "seats_P001": 6,
+        "event_M1_P001": 125.0
+       }
+      },
+      "evaluator_only_simulated_U": {
+       "_label": "評価側だけの模擬の真の効用（支援側へは渡していない。説明用）",
+       "G3:base": {
+        "P001": 0.8453,
+        "after": 0.8359
+       }
+      }
+     }
+    }
+   },
+   "v2_U_same_model": {
+    "C2_136": {
+     "G3": 0.748958333,
+     "G4": 0.476102941
+    },
+    "C2_124": {
+     "G3": 0.748958333,
+     "G4": 0.444852941
+    },
+    "C2_000": {
+     "G3": 0.671875,
+     "G4": 0.351102941
+    }
+   },
+   "summary": {
+    "v0": "C2_124",
+    "v2": "C2_136",
+    "changed": true
+   }
+  },
+  "limited_center_event": {
+   "scene": "sk_center_limited",
+   "utterances": [
+    {
+     "uid": "G3-in-1",
+     "person": "G3",
+     "text": "中央はイベントに使える広い空間にしたいです。芝生でなくてもよいです。",
+     "classes_v2": [
+      "new",
+      "not_required"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "event_area",
+       "scope": {
+        "kind": "geographic",
+        "label": "中央",
+        "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+       },
+       "direction": "+",
+       "evaluability": {
+        "category": 2,
+        "reason": "既存の指標 event_area を範囲 中央 で数える"
+       }
+      },
+      {
+       "kind": "not_required",
+       "item": "lawn_area",
+       "scope": null,
+       "direction": null,
+       "evaluability": null
+      }
+     ]
+    },
+    {
+     "uid": "G3-in-2",
+     "person": "G3",
+     "text": "ベンチを増やして、座れる場所を増やしたいです。",
+     "classes_v2": [
+      "new"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 seats（敷地全体）"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "G3-in-3",
+     "person": "G3",
+     "text": "木の近くで休めるベンチが欲しいです。",
+     "classes_v2": [
+      "new"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "rest_seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 rest_seats（敷地全体）"
+       }
+      }
+     ]
+    },
+    {
+     "uid": "G4-in-1",
+     "person": "G4",
+     "text": "芝生も座れる場所も欲しい",
+     "classes_v2": [
+      "new",
+      "new",
+      "clarification"
+     ],
+     "evidence_v2": [
+      {
+       "kind": "wish",
+       "item": "lawn_area",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 lawn_area（敷地全体）"
+       }
+      },
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": null,
+       "direction": "+",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 seats（敷地全体）"
+       }
+      },
+      {
+       "kind": "clarification",
+       "item": null,
+       "scope": null,
+       "direction": null,
+       "evaluability": null
+      }
+     ]
+    }
+   ],
+   "v2_person_models": {
+    "G3": {
+     "weights": {
+      "event_area": 0.3333333333,
+      "rest_seats": 0.3333333333,
+      "seats": 0.3333333333
+     },
+     "subs": {
+      "event_area": [
+       {
+        "wish_id": "G3:event_area@geo:中央",
+        "scope": {
+         "kind": "geographic",
+         "label": "中央",
+         "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+        },
+        "scope_key": "geo:中央"
+       }
+      ],
+      "rest_seats": [
+       {
+        "wish_id": "G3:rest_seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ],
+      "seats": [
+       {
+        "wish_id": "G3:seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ]
+     }
+    },
+    "G4": {
+     "weights": {
+      "lawn_area": 0.5,
+      "seats": 0.5
+     },
+     "subs": {
+      "lawn_area": [
+       {
+        "wish_id": "G4:lawn_area@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ],
+      "seats": [
+       {
+        "wish_id": "G4:seats@site",
+        "scope": null,
+        "scope_key": "site"
+       }
+      ]
+     }
+    }
+   },
+   "results": {
+    "v0": {
+     "chosen": "C2_072",
+     "ties": [
+      "C2_072",
+      "C2_073",
+      "C2_084"
+     ],
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "C2_072",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.510650867,
+       "F": 0.510450867,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.800564236,
+        "G4": 0.733989564
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "C2_073",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.510650867,
+       "F": 0.510450867,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.800564236,
+        "G4": 0.733989564
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "C2_084",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.510650867,
+       "F": 0.510450867,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.800564236,
+        "G4": 0.733989564
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "C2_004",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.607258442,
+       "F": 0.607158442,
+       "n_edits": 1,
+       "U": {
+        "G3": 0.781684028,
+        "G4": 0.671489564
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "C2_005",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.607258442,
+       "F": 0.607158442,
+       "n_edits": 1,
+       "U": {
+        "G3": 0.781684028,
+        "G4": 0.671489564
+       }
+      }
+     ],
+     "applied": {
+      "cand_id": "C2_072",
+      "ops_text": "+bench#6@S_s2、+bench#7@S_n1",
+      "applied": true,
+      "features_P001": {
+       "lawn_area": 150.0,
+       "event_area": 242.25,
+       "seats": 15,
+       "rest_seats": 12
+      },
+      "features_after": {
+       "lawn_area": 150.0,
+       "event_area": 202.25,
+       "seats": 21,
+       "rest_seats": 12
+      },
+      "recomputed_matches_saved": true,
+      "delta": {
+       "lawn_area": 0.0,
+       "event_area": -40.0,
+       "seats": 6,
+       "rest_seats": 0
+      },
+      "regional": {
+       "東": {
+        "seats": 9,
+        "event_M1": 108.0,
+        "seats_P001": 6,
+        "event_M1_P001": 128.0
+       },
+       "西": {
+        "seats": 12,
+        "event_M1": 88.0,
+        "seats_P001": 9,
+        "event_M1_P001": 108.0
+       },
+       "中央": {
+        "seats": 18,
+        "event_M1": 168.0,
+        "seats_P001": 15,
+        "event_M1_P001": 183.75
+       },
+       "北": {
+        "seats": 9,
+        "event_M1": 84.0,
+        "seats_P001": 6,
+        "event_M1_P001": 128.0
+       },
+       "南": {
+        "seats": 12,
+        "event_M1": 0.0,
+        "seats_P001": 9,
+        "event_M1_P001": 84.0
+       }
+      },
+      "evaluator_only_simulated_U": {
+       "_label": "評価側だけの模擬の真の効用（支援側へは渡していない。説明用）",
+       "G3:base": {
+        "P001": 0.9654,
+        "after": 0.9133
+       }
+      }
+     }
+    },
+    "v2": {
+     "chosen": "C2_084",
+     "ties": [
+      "C2_084"
+     ],
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "C2_084",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.522487978,
+       "F": 0.522287978,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.784505208,
+        "G4": 0.733989564
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "C2_072",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.53335401,
+       "F": 0.53315401,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.770833333,
+        "G4": 0.733989564
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "C2_073",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.53335401,
+       "F": 0.53315401,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.770833333,
+        "G4": 0.733989564
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "C2_087",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.627414032,
+       "F": 0.627214032,
+       "n_edits": 2,
+       "U": {
+        "G3": 0.75,
+        "G4": 0.671489564
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "C2_004",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 0.632203276,
+       "F": 0.632103276,
+       "n_edits": 1,
+       "U": {
+        "G3": 0.742838542,
+        "G4": 0.671489564
+       }
+      }
+     ],
+     "applied": {
+      "cand_id": "C2_084",
+      "ops_text": "+bench#6@S_n1、+bench#7@S_n2",
+      "applied": true,
+      "features_P001": {
+       "lawn_area": 150.0,
+       "event_area": 242.25,
+       "seats": 15,
+       "rest_seats": 12
+      },
+      "features_after": {
+       "lawn_area": 150.0,
+       "event_area": 202.25,
+       "seats": 21,
+       "rest_seats": 12
+      },
+      "recomputed_matches_saved": true,
+      "delta": {
+       "lawn_area": 0.0,
+       "event_area": -40.0,
+       "seats": 6,
+       "rest_seats": 0
+      },
+      "regional": {
+       "東": {
+        "seats": 9,
+        "event_M1": 108.0,
+        "seats_P001": 6,
+        "event_M1_P001": 128.0
+       },
+       "西": {
+        "seats": 12,
+        "event_M1": 88.0,
+        "seats_P001": 9,
+        "event_M1_P001": 108.0
+       },
+       "中央": {
+        "seats": 15,
+        "event_M1": 183.75,
+        "seats_P001": 15,
+        "event_M1_P001": 183.75
+       },
+       "北": {
+        "seats": 12,
+        "event_M1": 0.0,
+        "seats_P001": 6,
+        "event_M1_P001": 128.0
+       },
+       "南": {
+        "seats": 9,
+        "event_M1": 84.0,
+        "seats_P001": 9,
+        "event_M1_P001": 84.0
+       }
+      },
+      "evaluator_only_simulated_U": {
+       "_label": "評価側だけの模擬の真の効用（支援側へは渡していない。説明用）",
+       "G3:base": {
+        "P001": 0.9654,
+        "after": 0.9133
+       }
+      }
+     }
+    }
+   },
+   "v2_U_same_model": {
+    "C2_084": {
+     "G3": 0.784505208,
+     "G4": 0.733989564
+    },
+    "C2_072": {
+     "G3": 0.770833333,
+     "G4": 0.733989564
+    },
+    "C2_000": {
+     "G3": 0.701171875,
+     "G4": 0.608989564
+    }
+   },
+   "summary": {
+    "v0": "C2_072",
+    "v2": "C2_084",
+    "changed": true
+   }
+  }
+ },
+ "elapsed_sec": 3.5
+}

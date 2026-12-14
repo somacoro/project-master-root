@@ -1,0 +1,2524 @@
+{
+ "version": "pw-pipeline-public-v1",
+ "input_fingerprint": "3163bcf1f7ed8e1dfc48692a8c822724e017d6ce20f5018dfa2ae23e2cf69379",
+ "persons": [
+  "G3",
+  "G4"
+ ],
+ "norm": {
+  "lawn_area": {
+   "lo": 0.0,
+   "hi": 729.0,
+   "rule": "max_lawn_variant_area"
+  },
+  "event_area": {
+   "lo": 0.0,
+   "hi": 1621.75,
+   "rule": "usable_area"
+  },
+  "seats": {
+   "lo": 0.0,
+   "hi": 30.0,
+   "rule": "max_benches_x_capacity"
+  },
+  "rest_seats": {
+   "lo": 0.0,
+   "hi": 69.0,
+   "rule": "rest_slots_x_capacity"
+  }
+ },
+ "norm_source": "settings_public.norm",
+ "lawn_partial": null,
+ "geo_scopes": {
+  "東": {
+   "rect": [
+    21.25,
+    0.0,
+    42.5,
+    41.5
+   ],
+   "strict": [
+    "x",
+    ">",
+    21.25
+   ],
+   "basis": "敷地の東西の中線 x=21.25",
+   "scope_id": "geo:東",
+   "label": "東",
+   "kind": "geographic"
+  },
+  "西": {
+   "rect": [
+    0.0,
+    0.0,
+    21.25,
+    41.5
+   ],
+   "strict": [
+    "x",
+    "<",
+    21.25
+   ],
+   "basis": "敷地の東西の中線 x=21.25",
+   "scope_id": "geo:西",
+   "label": "西",
+   "kind": "geographic"
+  },
+  "中央": {
+   "rect": [
+    8.0,
+    7.0,
+    35.0,
+    34.0
+   ],
+   "strict": null,
+   "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+   "scope_id": "geo:中央",
+   "label": "中央",
+   "kind": "geographic"
+  },
+  "北": {
+   "rect": [
+    0.0,
+    20.75,
+    42.5,
+    41.5
+   ],
+   "strict": [
+    "z",
+    ">",
+    20.75
+   ],
+   "basis": "敷地の南北の中線 z=20.75",
+   "scope_id": "geo:北",
+   "label": "北",
+   "kind": "geographic"
+  },
+  "南": {
+   "rect": [
+    0.0,
+    0.0,
+    42.5,
+    20.75
+   ],
+   "strict": [
+    "z",
+    "<",
+    20.75
+   ],
+   "basis": "敷地の南北の中線 z=20.75",
+   "scope_id": "geo:南",
+   "label": "南",
+   "kind": "geographic"
+  },
+  "外周": {
+   "perimeter_m": 4.0,
+   "strict": null,
+   "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+   "scope_id": "geo:外周",
+   "label": "外周",
+   "kind": "geographic"
+  }
+ },
+ "initial": {
+  "proposal_id": "P000",
+  "features": {
+   "lawn_area": 0.0,
+   "event_area": 1181.0,
+   "seats": 0,
+   "rest_seats": 0,
+   "bench_count": 0
+  },
+  "physical_key": "c6b993e403598fda"
+ },
+ "rounds": [
+  {
+   "round": "round0",
+   "base": "P000",
+   "next": "P001",
+   "utterances": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-m1",
+     "text": "ベンチを8台追加してほしい",
+     "base_proposal_id": "P000",
+     "source": "rules",
+     "classes": [
+      "op_goal"
+     ],
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "bench_count",
+       "items": null,
+       "scope": null,
+       "relation": null,
+       "direction": "+",
+       "goal_type": "quantity",
+       "quantity": {
+        "item": "bench_count",
+        "unit": "台",
+        "value": 8,
+        "mode": "delta",
+        "usable": true,
+        "scope": null
+       },
+       "target_value": null,
+       "reference_proposal_id": null,
+       "comparison": null,
+       "reaction": null,
+       "base_value": null,
+       "usable": true,
+       "valid": {
+        "scope": "this_turn",
+        "from_proposal": "P000"
+       },
+       "rule": "Q1",
+       "evaluability": null,
+       "needs_clarification": null,
+       "group": null
+      }
+     ]
+    },
+    {
+     "person": "G4",
+     "utterance_id": "G4-m1",
+     "text": "芝生を広くしたいです",
+     "base_proposal_id": "P000",
+     "source": "rules",
+     "classes": [
+      "new"
+     ],
+     "events": [
+      {
+       "kind": "wish",
+       "item": "lawn_area",
+       "items": null,
+       "scope": null,
+       "relation": null,
+       "direction": "+",
+       "goal_type": null,
+       "quantity": null,
+       "target_value": null,
+       "reference_proposal_id": null,
+       "comparison": null,
+       "reaction": null,
+       "base_value": null,
+       "usable": null,
+       "valid": {
+        "scope": "persistent",
+        "from_proposal": "P000"
+       },
+       "rule": "H1",
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 lawn_area（敷地全体）"
+       },
+       "needs_clarification": null,
+       "group": null
+      }
+     ]
+    }
+   ],
+   "record_changes": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-m1",
+     "span": "ベンチを8台追加してほしい",
+     "kind": "op_goal",
+     "class": "op_goal",
+     "reference_proposal_id": "P000",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "valid": {
+      "scope": "this_turn",
+      "from_proposal": "P000"
+     },
+     "rule": "Q1",
+     "extractor": "pw-extract-reactions-v1",
+     "ev_id": "G3:e001",
+     "changed": {
+      "op_goals": {
+       "before": [],
+       "after": [
+        "P000:bench_count:quantity:+"
+       ]
+      }
+     },
+     "others_changed": []
+    },
+    {
+     "person": "G4",
+     "utterance_id": "G4-m1",
+     "span": "芝生を広くしたいです",
+     "kind": "wish",
+     "class": "new",
+     "reference_proposal_id": "P000",
+     "target": {
+      "item": "lawn_area",
+      "region_ids": null,
+      "region_resolution": "unspecified",
+      "surfaces": [
+       "芝生"
+      ],
+      "count_word": false,
+      "scope": null,
+      "objects": "芝生の領域"
+     },
+     "valid": {
+      "scope": "persistent",
+      "from_proposal": "P000"
+     },
+     "rule": "H1",
+     "extractor": "pw-evidence-rules-ja-v0+pw-extract-scoped-v1+pw-extract-reactions-v1",
+     "ev_id": "G4:e001",
+     "changed": {
+      "active_wish_keys": {
+       "before": [],
+       "after": [
+        "lawn_area|site"
+       ]
+      },
+      "weights_B": {
+       "before": {},
+       "after": {
+        "lawn_area": 1.0
+       }
+      }
+     },
+     "others_changed": []
+    }
+   ],
+   "records_after": {
+    "G3": {
+     "active_wish_keys": [],
+     "held_wish_keys": [],
+     "comparisons": [],
+     "weights_B": {},
+     "sufficiency": [],
+     "op_goals": [
+      "P000:bench_count:quantity:+"
+     ],
+     "reactions": [],
+     "n_questions": 0,
+     "wishes": {},
+     "lists": {
+      "acceptance": 0,
+      "clarification": 0,
+      "concessions": 0,
+      "conditional": 0,
+      "observed": 0,
+      "op_goals": 1,
+      "questions": 0,
+      "reactions": 0,
+      "restore": 0,
+      "situational": 0,
+      "sufficiency": 0,
+      "tolerance": 0,
+      "unsupported": 0
+     },
+     "questions": [],
+     "weights": {
+      "A": {},
+      "B": {},
+      "E": {}
+     }
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|site"
+     ],
+     "held_wish_keys": [],
+     "comparisons": [],
+     "weights_B": {
+      "lawn_area": 1.0
+     },
+     "sufficiency": [],
+     "op_goals": [],
+     "reactions": [],
+     "n_questions": 0,
+     "wishes": {
+      "lawn_area|site": {
+       "status": "active",
+       "direction": "+",
+       "scope": null,
+       "utterance_ids": [
+        "G4-m1"
+       ],
+       "relation": null,
+       "evaluability": {
+        "category": 1,
+        "reason": "既存の指標 lawn_area（敷地全体）"
+       },
+       "base_proposal_id": "P000"
+      }
+     },
+     "lists": {
+      "acceptance": 0,
+      "clarification": 0,
+      "concessions": 0,
+      "conditional": 0,
+      "observed": 0,
+      "op_goals": 0,
+      "questions": 0,
+      "reactions": 0,
+      "restore": 0,
+      "situational": 0,
+      "sufficiency": 0,
+      "tolerance": 0,
+      "unsupported": 0
+     },
+     "questions": [],
+     "weights": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     }
+    }
+   },
+   "op_goals": [
+    {
+     "kind": "op_goal",
+     "item": "bench_count",
+     "items": null,
+     "scope": null,
+     "relation": null,
+     "direction": "+",
+     "goal_type": "quantity",
+     "quantity": {
+      "item": "bench_count",
+      "unit": "台",
+      "value": 8,
+      "mode": "delta",
+      "usable": true,
+      "scope": null
+     },
+     "target_value": null,
+     "reference_proposal_id": null,
+     "comparison": null,
+     "reaction": null,
+     "base_value": null,
+     "usable": true,
+     "valid": {
+      "scope": "this_turn",
+      "from_proposal": "P000"
+     },
+     "rule": "Q1",
+     "evaluability": null,
+     "needs_clarification": null,
+     "group": null,
+     "person": "G3",
+     "ev_id": "G3:e001"
+    }
+   ],
+   "tolerances_this_turn": [],
+   "candidates": {
+    "n": 743,
+    "meta": {
+     "version": "pw-candgen-v3",
+     "n_single_ops": 39,
+     "single_ops_by_kind": {
+      "set_region_variant": 4,
+      "add_object": 35
+     },
+     "n_combos_enumerated": 775,
+     "n_combo_conflicts": 6,
+     "excluded": {
+      "duplicate": 0,
+      "geometry": 39,
+      "rejected": 0
+     },
+     "n_valid": 736,
+     "n_geometrically_distinct": 736,
+     "n_feature_distinct": 449,
+     "max_edits": 2,
+     "budget": {
+      "max_candidates": 20000,
+      "max_seconds": 600.0
+     },
+     "truncated": null,
+     "elapsed_sec": 5.21,
+     "search_note": "打ち切りなしの場合、最大編集数までの全組合せを列挙した（この範囲の未発見＝この候補集合に存在しない）。打ち切りあり・最大編集数を超える編集・置き場以外の位置については、未発見であって両立不能の証明ではない"
+    },
+    "constructive": {
+     "version": "pw-candgen-v3",
+     "k": 8,
+     "per_scope": null,
+     "n_templates": 7,
+     "n_complete": 7,
+     "n_distinct_layouts": 7,
+     "n_free_slots": 35,
+     "bench_max_count": 10,
+     "note": "型は公開の属性だけで決める。人物の希望に合う型を選ぶのは採点（select3）で、生成では選ばない"
+    },
+    "set_hash": "a8324053180e03b8",
+    "by_edit_kinds": {
+     "none": 1,
+     "region": 4,
+     "add": 34,
+     "add+region": 136,
+     "add+add": 561,
+     "add+add+add+add+add+add+add+add": 7
+    }
+   },
+   "selection": {
+    "A": {
+     "chosen": "P001_M_away_from_tree_first",
+     "chosen_legacy_order": "P001_M_near_tree_first",
+     "tie_rule_changed_choice": true,
+     "n_ties": 7,
+     "ties": [
+      "P001_M_away_from_tree_first",
+      "P001_M_center_preserving",
+      "P001_M_center_using",
+      "P001_M_near_tree_first",
+      "P001_M_west_first",
+      "P001_M_east_first",
+      "P001_M_split_east_west"
+     ],
+     "decided_by": "操作目標の未達数（0 対 次点 1）",
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "P001_M_away_from_tree_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "P001_M_center_preserving",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "P001_M_center_using",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "P001_M_near_tree_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "P001_M_west_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      }
+     ],
+     "weights": {
+      "G3": {},
+      "G4": {
+       "lawn_area": 1.0
+      }
+     },
+     "held": {
+      "G3": [],
+      "G4": []
+     },
+     "suff": {
+      "G3": {},
+      "G4": {}
+     },
+     "comparisons_set_aside": {
+      "G3": [],
+      "G4": []
+     },
+     "op_goals_at_choice": [
+      {
+       "ev_id": "G3:e001",
+       "person": "G3",
+       "item": "bench_count",
+       "scope": null,
+       "goal_type": "quantity",
+       "direction": "+",
+       "mode": "delta",
+       "quantity": 8,
+       "unit": "台",
+       "value": 8,
+       "base_value": 0,
+       "met": true
+      }
+     ],
+     "alone": {
+      "G4": {
+       "chosen": "P001_00001",
+       "n_ties": 1,
+       "rank_of_shared_choice": 737,
+       "shared_rank_of_alone_choice": 8
+      }
+     }
+    },
+    "B": {
+     "chosen": "P001_M_away_from_tree_first",
+     "chosen_legacy_order": "P001_M_near_tree_first",
+     "tie_rule_changed_choice": true,
+     "n_ties": 7,
+     "ties": [
+      "P001_M_away_from_tree_first",
+      "P001_M_center_preserving",
+      "P001_M_center_using",
+      "P001_M_near_tree_first",
+      "P001_M_west_first",
+      "P001_M_east_first",
+      "P001_M_split_east_west"
+     ],
+     "decided_by": "操作目標の未達数（0 対 次点 1）",
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "P001_M_away_from_tree_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "P001_M_center_preserving",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "P001_M_center_using",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "P001_M_near_tree_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "P001_M_west_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      }
+     ],
+     "weights": {
+      "G3": {},
+      "G4": {
+       "lawn_area": 1.0
+      }
+     },
+     "held": {
+      "G3": [],
+      "G4": []
+     },
+     "suff": {
+      "G3": {},
+      "G4": {}
+     },
+     "comparisons_set_aside": {
+      "G3": [],
+      "G4": []
+     },
+     "op_goals_at_choice": [
+      {
+       "ev_id": "G3:e001",
+       "person": "G3",
+       "item": "bench_count",
+       "scope": null,
+       "goal_type": "quantity",
+       "direction": "+",
+       "mode": "delta",
+       "quantity": 8,
+       "unit": "台",
+       "value": 8,
+       "base_value": 0,
+       "met": true
+      }
+     ],
+     "alone": {
+      "G4": {
+       "chosen": "P001_00001",
+       "n_ties": 1,
+       "rank_of_shared_choice": 737,
+       "shared_rank_of_alone_choice": 8
+      }
+     }
+    },
+    "E": {
+     "chosen": "P001_M_away_from_tree_first",
+     "chosen_legacy_order": "P001_M_near_tree_first",
+     "tie_rule_changed_choice": true,
+     "n_ties": 7,
+     "ties": [
+      "P001_M_away_from_tree_first",
+      "P001_M_center_preserving",
+      "P001_M_center_using",
+      "P001_M_near_tree_first",
+      "P001_M_west_first",
+      "P001_M_east_first",
+      "P001_M_split_east_west"
+     ],
+     "decided_by": "操作目標の未達数（0 対 次点 1）",
+     "top": [
+      {
+       "rank": 1,
+       "cand_id": "P001_M_away_from_tree_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 2,
+       "cand_id": "P001_M_center_preserving",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 3,
+       "cand_id": "P001_M_center_using",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 4,
+       "cand_id": "P001_M_near_tree_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      },
+      {
+       "rank": 5,
+       "cand_id": "P001_M_west_first",
+       "geom": 0,
+       "op_unmet": 0,
+       "total": 2.0008,
+       "F": 2.0,
+       "M": 0.0008,
+       "n_edits": 8,
+       "U": {
+        "G4": 0.0
+       }
+      }
+     ],
+     "weights": {
+      "G3": {},
+      "G4": {
+       "lawn_area": 1.0
+      }
+     },
+     "held": {
+      "G3": [],
+      "G4": []
+     },
+     "suff": {
+      "G3": {},
+      "G4": {}
+     },
+     "comparisons_set_aside": {
+      "G3": [],
+      "G4": []
+     },
+     "op_goals_at_choice": [
+      {
+       "ev_id": "G3:e001",
+       "person": "G3",
+       "item": "bench_count",
+       "scope": null,
+       "goal_type": "quantity",
+       "direction": "+",
+       "mode": "delta",
+       "quantity": 8,
+       "unit": "台",
+       "value": 8,
+       "base_value": 0,
+       "met": true
+      }
+     ],
+     "alone": {
+      "G4": {
+       "chosen": "P001_00001",
+       "n_ties": 1,
+       "rank_of_shared_choice": 737,
+       "shared_rank_of_alone_choice": 8
+      }
+     }
+    }
+   },
+   "modes_agree": true,
+   "apply_mode": "B",
+   "chosen_by_mode": {
+    "A": {
+     "cand_id": "P001_M_away_from_tree_first",
+     "ops_text": "+bench#1@VG_g4_2_193、+bench#2@VB_siteS_116、+bench#3@VB_siteE_155、+bench#4@VB_R_toilete3_172、+bench#5@VB_siteS_120、+bench#6@VG_g1_2_190、+bench#7@VB_siteE_152、+bench#8@VB_R_out_see2_167",
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1084.0,
+      "seats": 24,
+      "rest_seats": 0
+     },
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "VG_g4_2_193",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VB_siteS_116",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteE_155",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_R_toilete3_172",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteS_120",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VG_g1_2_190",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VB_siteE_152",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_R_out_see2_167",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       }
+      ]
+     },
+     "regional": {
+      "東": {
+       "seats": 12,
+       "rest_seats": 0,
+       "bench_count": 4
+      },
+      "西": {
+       "seats": 12,
+       "rest_seats": 0,
+       "bench_count": 4
+      },
+      "中央": {
+       "seats": 9,
+       "rest_seats": 0,
+       "bench_count": 3,
+       "event_M1": 707.5
+      },
+      "北": {
+       "seats": 9,
+       "rest_seats": 0,
+       "bench_count": 3
+      },
+      "南": {
+       "seats": 15,
+       "rest_seats": 0,
+       "bench_count": 5
+      }
+     },
+     "U_by_model": {
+      "A": {
+       "G4": 0.0
+      },
+      "B": {
+       "G4": 0.0
+      },
+      "E": {
+       "G4": 0.0
+      }
+     },
+     "rank_by_model": {
+      "A": 1,
+      "B": 1,
+      "E": 1
+     }
+    },
+    "B": {
+     "cand_id": "P001_M_away_from_tree_first",
+     "ops_text": "+bench#1@VG_g4_2_193、+bench#2@VB_siteS_116、+bench#3@VB_siteE_155、+bench#4@VB_R_toilete3_172、+bench#5@VB_siteS_120、+bench#6@VG_g1_2_190、+bench#7@VB_siteE_152、+bench#8@VB_R_out_see2_167",
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1084.0,
+      "seats": 24,
+      "rest_seats": 0
+     },
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "VG_g4_2_193",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VB_siteS_116",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteE_155",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_R_toilete3_172",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteS_120",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VG_g1_2_190",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VB_siteE_152",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_R_out_see2_167",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       }
+      ]
+     },
+     "regional": {
+      "東": {
+       "seats": 12,
+       "rest_seats": 0,
+       "bench_count": 4
+      },
+      "西": {
+       "seats": 12,
+       "rest_seats": 0,
+       "bench_count": 4
+      },
+      "中央": {
+       "seats": 9,
+       "rest_seats": 0,
+       "bench_count": 3,
+       "event_M1": 707.5
+      },
+      "北": {
+       "seats": 9,
+       "rest_seats": 0,
+       "bench_count": 3
+      },
+      "南": {
+       "seats": 15,
+       "rest_seats": 0,
+       "bench_count": 5
+      }
+     },
+     "U_by_model": {
+      "A": {
+       "G4": 0.0
+      },
+      "B": {
+       "G4": 0.0
+      },
+      "E": {
+       "G4": 0.0
+      }
+     },
+     "rank_by_model": {
+      "A": 1,
+      "B": 1,
+      "E": 1
+     }
+    },
+    "E": {
+     "cand_id": "P001_M_away_from_tree_first",
+     "ops_text": "+bench#1@VG_g4_2_193、+bench#2@VB_siteS_116、+bench#3@VB_siteE_155、+bench#4@VB_R_toilete3_172、+bench#5@VB_siteS_120、+bench#6@VG_g1_2_190、+bench#7@VB_siteE_152、+bench#8@VB_R_out_see2_167",
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1084.0,
+      "seats": 24,
+      "rest_seats": 0
+     },
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "VG_g4_2_193",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VB_siteS_116",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteE_155",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_R_toilete3_172",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteS_120",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VG_g1_2_190",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VB_siteE_152",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_R_out_see2_167",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       }
+      ]
+     },
+     "regional": {
+      "東": {
+       "seats": 12,
+       "rest_seats": 0,
+       "bench_count": 4
+      },
+      "西": {
+       "seats": 12,
+       "rest_seats": 0,
+       "bench_count": 4
+      },
+      "中央": {
+       "seats": 9,
+       "rest_seats": 0,
+       "bench_count": 3,
+       "event_M1": 707.5
+      },
+      "北": {
+       "seats": 9,
+       "rest_seats": 0,
+       "bench_count": 3
+      },
+      "南": {
+       "seats": 15,
+       "rest_seats": 0,
+       "bench_count": 5
+      }
+     },
+     "U_by_model": {
+      "A": {
+       "G4": 0.0
+      },
+      "B": {
+       "G4": 0.0
+      },
+      "E": {
+       "G4": 0.0
+      }
+     },
+     "rank_by_model": {
+      "A": 1,
+      "B": 1,
+      "E": 1
+     }
+    }
+   },
+   "U_base_by_model": {
+    "A": {
+     "G4": 0.0
+    },
+    "B": {
+     "G4": 0.0
+    },
+    "E": {
+     "G4": 0.0
+    }
+   },
+   "wishes_evaluable": [
+    {
+     "person": "G4",
+     "item": "lawn_area",
+     "scope": null,
+     "scope_key": "site",
+     "wish_id": "G4:lawn_area@site"
+    }
+   ],
+   "focus_tally": [
+    {
+     "focus": {
+      "person": "G4",
+      "item": "lawn_area",
+      "scope_key": "site"
+     },
+     "base_value": 0.0,
+     "n_improve_focus": 140,
+     "n_and_own_other_wishes_maintained": 140,
+     "n_simultaneous_all_wishes_maintained": 140,
+     "by_mode": {
+      "A": {
+       "chosen": "P001_M_away_from_tree_first",
+       "chosen_improves_focus": false,
+       "chosen_is_simultaneous": false,
+       "status": "simultaneous_exists_not_chosen",
+       "simultaneous_in_ties": 0,
+       "best_simultaneous_rank": 8
+      },
+      "B": {
+       "chosen": "P001_M_away_from_tree_first",
+       "chosen_improves_focus": false,
+       "chosen_is_simultaneous": false,
+       "status": "simultaneous_exists_not_chosen",
+       "simultaneous_in_ties": 0,
+       "best_simultaneous_rank": 8
+      },
+      "E": {
+       "chosen": "P001_M_away_from_tree_first",
+       "chosen_improves_focus": false,
+       "chosen_is_simultaneous": false,
+       "status": "simultaneous_exists_not_chosen",
+       "simultaneous_in_ties": 0,
+       "best_simultaneous_rank": 8
+      }
+     }
+    }
+   ],
+   "weight_sweep": null,
+   "chosen": {
+    "cand_id": "P001_M_away_from_tree_first",
+    "ops": [
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#1",
+      "slot": "VG_g4_2_193",
+      "x": 27.0,
+      "z": 15.0,
+      "yaw_deg": 270.0
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#2",
+      "slot": "VB_siteS_116",
+      "x": 2.0,
+      "z": 0.9,
+      "yaw_deg": 0.0
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#3",
+      "slot": "VB_siteE_155",
+      "x": 41.6,
+      "z": 38.0,
+      "yaw_deg": 270.0
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#4",
+      "slot": "VB_R_toilete3_172",
+      "x": 10.993,
+      "z": 33.687,
+      "yaw_deg": 192.67
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#5",
+      "slot": "VB_siteS_120",
+      "x": 18.0,
+      "z": 0.9,
+      "yaw_deg": 0.0
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#6",
+      "slot": "VG_g1_2_190",
+      "x": 9.0,
+      "z": 15.0,
+      "yaw_deg": 90.0
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#7",
+      "slot": "VB_siteE_152",
+      "x": 41.6,
+      "z": 26.0,
+      "yaw_deg": 270.0
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "id": "bench#8",
+      "slot": "VB_R_out_see2_167",
+      "x": 36.866,
+      "z": 9.75,
+      "yaw_deg": 298.99
+     }
+    ],
+    "ops_text": "+bench#1@VG_g4_2_193、+bench#2@VB_siteS_116、+bench#3@VB_siteE_155、+bench#4@VB_R_toilete3_172、+bench#5@VB_siteS_120、+bench#6@VG_g1_2_190、+bench#7@VB_siteE_152、+bench#8@VB_R_out_see2_167",
+    "class": {
+     "edit_kinds": [
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add",
+      "add"
+     ],
+     "slot_attrs": [
+      {
+       "slot": "VG_g4_2_193",
+       "near_tree": false,
+       "ew": "東",
+       "center": "in",
+       "family": "G"
+      },
+      {
+       "slot": "VB_siteS_116",
+       "near_tree": false,
+       "ew": "西",
+       "center": "out",
+       "family": "B"
+      },
+      {
+       "slot": "VB_siteE_155",
+       "near_tree": false,
+       "ew": "東",
+       "center": "out",
+       "family": "B"
+      },
+      {
+       "slot": "VB_R_toilete3_172",
+       "near_tree": false,
+       "ew": "西",
+       "center": "in",
+       "family": "B"
+      },
+      {
+       "slot": "VB_siteS_120",
+       "near_tree": false,
+       "ew": "西",
+       "center": "out",
+       "family": "B"
+      },
+      {
+       "slot": "VG_g1_2_190",
+       "near_tree": false,
+       "ew": "西",
+       "center": "in",
+       "family": "G"
+      },
+      {
+       "slot": "VB_siteE_152",
+       "near_tree": false,
+       "ew": "東",
+       "center": "out",
+       "family": "B"
+      },
+      {
+       "slot": "VB_R_out_see2_167",
+       "near_tree": false,
+       "ew": "東",
+       "center": "out",
+       "family": "B"
+      }
+     ]
+    },
+    "change": {
+     "objects_added": 8,
+     "objects_removed": 0,
+     "objects_moved": 0,
+     "objects_changed": 8,
+     "move_distance_m": 0.0,
+     "regions_changed": 0,
+     "region_area_change_m2": 0.0
+    },
+    "semantic_ops": 1,
+    "objects_changed": 8
+   },
+   "tie_alternatives": [
+    {
+     "cand_id": "P001_M_center_preserving",
+     "ops_text": "+bench#1@K_T1、+bench#2@K_T29、+bench#3@VB_siteE_155、+bench#4@VB_siteS_116、+bench#5@K_T6、+bench#6@K_T17、+bench#7@VB_siteS_120、+bench#8@K_T10",
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "K_T1",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T29",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_siteE_155",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteS_116",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "K_T6",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T17",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_siteS_120",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "K_T10",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       }
+      ]
+     },
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1115.5,
+      "seats": 24,
+      "rest_seats": 15
+     }
+    },
+    {
+     "cand_id": "P001_M_center_using",
+     "ops_text": "+bench#1@K_T19、+bench#2@VG_g5_5_215、+bench#3@K_T28、+bench#4@VB_R_toilete3_172、+bench#5@VG_g3_1_185、+bench#6@VG_g5_3_201、+bench#7@VG_g4_2_193、+bench#8@VG_g1_2_190",
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "K_T19",
+        "near_tree": true,
+        "ew": "西",
+        "center": "in",
+        "family": "existing"
+       },
+       {
+        "slot": "VG_g5_5_215",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "K_T28",
+        "near_tree": true,
+        "ew": "東",
+        "center": "in",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_R_toilete3_172",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "B"
+       },
+       {
+        "slot": "VG_g3_1_185",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VG_g5_3_201",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VG_g4_2_193",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VG_g1_2_190",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "G"
+       }
+      ]
+     },
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 981.5,
+      "seats": 24,
+      "rest_seats": 6
+     }
+    },
+    {
+     "cand_id": "P001_M_near_tree_first",
+     "ops_text": "+bench#1@K_T1、+bench#2@K_T29、+bench#3@K_T15、+bench#4@K_T20、+bench#5@K_T17、+bench#6@K_T10、+bench#7@K_T5、+bench#8@K_T24",
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "K_T1",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T29",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T15",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T20",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T17",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T10",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T5",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T24",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       }
+      ]
+     },
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1083.25,
+      "seats": 24,
+      "rest_seats": 24
+     }
+    },
+    {
+     "cand_id": "P001_M_west_first",
+     "ops_text": "+bench#1@K_T1、+bench#2@VB_siteS_120、+bench#3@K_T8、+bench#4@K_T10、+bench#5@VB_siteS_116、+bench#6@K_T5、+bench#7@VG_g3_1_185、+bench#8@K_T19",
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "K_T1",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_siteS_120",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "K_T8",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T10",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_siteS_116",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "K_T5",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VG_g3_1_185",
+        "near_tree": false,
+        "ew": "西",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "K_T19",
+        "near_tree": true,
+        "ew": "西",
+        "center": "in",
+        "family": "existing"
+       }
+      ]
+     },
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1098.0,
+      "seats": 24,
+      "rest_seats": 15
+     }
+    },
+    {
+     "cand_id": "P001_M_east_first",
+     "ops_text": "+bench#1@K_T12、+bench#2@K_T29、+bench#3@VB_siteE_152、+bench#4@VG_g4_2_193、+bench#5@VB_siteE_155、+bench#6@K_T24、+bench#7@VG_g5_3_201、+bench#8@K_T18",
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "K_T12",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T29",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_siteE_152",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VG_g4_2_193",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "VB_siteE_155",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "K_T24",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VG_g5_3_201",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "K_T18",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       }
+      ]
+     },
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1097.75,
+      "seats": 24,
+      "rest_seats": 12
+     }
+    },
+    {
+     "cand_id": "P001_M_split_east_west",
+     "ops_text": "+bench#1@K_T1、+bench#2@K_T29、+bench#3@VB_siteE_155、+bench#4@VB_siteS_116、+bench#5@VG_g5_3_201、+bench#6@K_T6、+bench#7@VB_siteS_120、+bench#8@K_T12",
+     "class": {
+      "edit_kinds": [
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add",
+       "add"
+      ],
+      "slot_attrs": [
+       {
+        "slot": "K_T1",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "K_T29",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_siteE_155",
+        "near_tree": false,
+        "ew": "東",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VB_siteS_116",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "VG_g5_3_201",
+        "near_tree": false,
+        "ew": "東",
+        "center": "in",
+        "family": "G"
+       },
+       {
+        "slot": "K_T6",
+        "near_tree": true,
+        "ew": "西",
+        "center": "out",
+        "family": "existing"
+       },
+       {
+        "slot": "VB_siteS_120",
+        "near_tree": false,
+        "ew": "西",
+        "center": "out",
+        "family": "B"
+       },
+       {
+        "slot": "K_T12",
+        "near_tree": true,
+        "ew": "東",
+        "center": "out",
+        "family": "existing"
+       }
+      ]
+     },
+     "features": {
+      "lawn_area": 0.0,
+      "event_area": 1126.5,
+      "seats": 24,
+      "rest_seats": 12
+     }
+    }
+   ],
+   "apply_log": [
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    },
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    },
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    },
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    },
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    },
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    },
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    },
+    {
+     "op": "add_object",
+     "result": "applied",
+     "reason": null
+    }
+   ],
+   "applied_all": true,
+   "features_before": {
+    "lawn_area": 0.0,
+    "event_area": 1181.0,
+    "seats": 0,
+    "rest_seats": 0,
+    "bench_count": 0
+   },
+   "features_after": {
+    "lawn_area": 0.0,
+    "event_area": 1084.0,
+    "seats": 24,
+    "rest_seats": 0,
+    "bench_count": 8
+   },
+   "recomputed_matches_candidate": true,
+   "regional_before": {
+    "東": {
+     "seats": 0,
+     "rest_seats": 0,
+     "bench_count": 0
+    },
+    "西": {
+     "seats": 0,
+     "rest_seats": 0,
+     "bench_count": 0
+    },
+    "中央": {
+     "seats": 0,
+     "rest_seats": 0,
+     "bench_count": 0,
+     "event_M1": 726.25
+    },
+    "北": {
+     "seats": 0,
+     "rest_seats": 0,
+     "bench_count": 0
+    },
+    "南": {
+     "seats": 0,
+     "rest_seats": 0,
+     "bench_count": 0
+    }
+   },
+   "regional_after": {
+    "東": {
+     "seats": 12,
+     "rest_seats": 0,
+     "bench_count": 4
+    },
+    "西": {
+     "seats": 12,
+     "rest_seats": 0,
+     "bench_count": 4
+    },
+    "中央": {
+     "seats": 9,
+     "rest_seats": 0,
+     "bench_count": 3,
+     "event_M1": 707.5
+    },
+    "北": {
+     "seats": 9,
+     "rest_seats": 0,
+     "bench_count": 3
+    },
+    "南": {
+     "seats": 15,
+     "rest_seats": 0,
+     "bench_count": 5
+    }
+   },
+   "achievements": {
+    "G3": {
+     "wishes": [],
+     "held": []
+    },
+    "G4": {
+     "wishes": [
+      {
+       "wish_id": "G4:lawn_area@site",
+       "item": "lawn_area",
+       "scope_key": "site",
+       "value": 0.0,
+       "base_value": 0.0,
+       "s": 0.0,
+       "change": "maintain",
+       "sufficiency_base": null,
+       "below_sufficiency_base": null
+      }
+     ],
+     "held": []
+    }
+   },
+   "state_after": {
+    "objects": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 3.06,
+      "z": 35.53,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T10",
+      "type": "tree",
+      "x": 20.53,
+      "z": 39.17,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T11",
+      "type": "tree",
+      "x": 25.63,
+      "z": 40.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T12",
+      "type": "tree",
+      "x": 27.09,
+      "z": 37.23,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T13",
+      "type": "tree",
+      "x": 30.97,
+      "z": 39.9,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T14",
+      "type": "tree",
+      "x": 30.0,
+      "z": 36.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T15",
+      "type": "tree",
+      "x": 38.5,
+      "z": 40.87,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T16",
+      "type": "tree",
+      "x": 38.64,
+      "z": 31.26,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T17",
+      "type": "tree",
+      "x": 38.5,
+      "z": 22.67,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T18",
+      "type": "tree",
+      "x": 37.28,
+      "z": 13.35,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T19",
+      "type": "tree",
+      "x": 6.21,
+      "z": 7.86,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 5.0,
+      "z": 31.41,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T20",
+      "type": "tree",
+      "x": 2.09,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T21",
+      "type": "tree",
+      "x": 6.46,
+      "z": 2.04,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T22",
+      "type": "tree",
+      "x": 10.83,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T23",
+      "type": "tree",
+      "x": 11.8,
+      "z": 1.55,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T24",
+      "type": "tree",
+      "x": 21.26,
+      "z": 2.52,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T25",
+      "type": "tree",
+      "x": 25.87,
+      "z": 3.98,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T26",
+      "type": "tree",
+      "x": 24.17,
+      "z": 1.31,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T27",
+      "type": "tree",
+      "x": 29.51,
+      "z": 3.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T28",
+      "type": "tree",
+      "x": 32.91,
+      "z": 6.89,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T29",
+      "type": "tree",
+      "x": 34.37,
+      "z": 1.8,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T3",
+      "type": "tree",
+      "x": 1.84,
+      "z": 29.22,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T4",
+      "type": "tree",
+      "x": 2.33,
+      "z": 25.83,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T5",
+      "type": "tree",
+      "x": 1.36,
+      "z": 22.43,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T6",
+      "type": "tree",
+      "x": 2.09,
+      "z": 17.57,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T7",
+      "type": "tree",
+      "x": 3.3,
+      "z": 15.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T8",
+      "type": "tree",
+      "x": 1.36,
+      "z": 12.48,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T9",
+      "type": "tree",
+      "x": 8.16,
+      "z": 40.39,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 27.0,
+      "z": 15.0,
+      "yaw_deg": 270.0,
+      "slot": "VG_g4_2_193"
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 2.0,
+      "z": 0.9,
+      "yaw_deg": 0.0,
+      "slot": "VB_siteS_116"
+     },
+     {
+      "id": "bench#3",
+      "type": "bench",
+      "x": 41.6,
+      "z": 38.0,
+      "yaw_deg": 270.0,
+      "slot": "VB_siteE_155"
+     },
+     {
+      "id": "bench#4",
+      "type": "bench",
+      "x": 10.993,
+      "z": 33.687,
+      "yaw_deg": 192.67,
+      "slot": "VB_R_toilete3_172"
+     },
+     {
+      "id": "bench#5",
+      "type": "bench",
+      "x": 18.0,
+      "z": 0.9,
+      "yaw_deg": 0.0,
+      "slot": "VB_siteS_120"
+     },
+     {
+      "id": "bench#6",
+      "type": "bench",
+      "x": 9.0,
+      "z": 15.0,
+      "yaw_deg": 90.0,
+      "slot": "VG_g1_2_190"
+     },
+     {
+      "id": "bench#7",
+      "type": "bench",
+      "x": 41.6,
+      "z": 26.0,
+      "yaw_deg": 270.0,
+      "slot": "VB_siteE_152"
+     },
+     {
+      "id": "bench#8",
+      "type": "bench",
+      "x": 36.866,
+      "z": 9.75,
+      "yaw_deg": 298.99,
+      "slot": "VB_R_out_see2_167"
+     }
+    ],
+    "regions": [
+     {
+      "id": "R_ground",
+      "use": "paving",
+      "labels": [
+       "土の広場（近似）"
+      ],
+      "shape": {
+       "type": "rect",
+       "x0": 0,
+       "z0": 0,
+       "x1": 42.5,
+       "z1": 41.5
+      }
+     },
+     {
+      "id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": {
+        "type": "rect",
+        "x0": 21.5,
+        "z0": 20.5,
+        "x1": 21.5,
+        "z1": 20.5
+       },
+       "small": {
+        "type": "rect",
+        "x0": 15.0,
+        "z0": 14.0,
+        "x1": 28.0,
+        "z1": 27.0
+       },
+       "mid": {
+        "type": "rect",
+        "x0": 11.0,
+        "z0": 10.0,
+        "x1": 32.0,
+        "z1": 31.0
+       },
+       "large": {
+        "type": "rect",
+        "x0": 8.0,
+        "z0": 7.0,
+        "x1": 35.0,
+        "z1": 34.0
+       },
+       "octagon": {
+        "type": "polygon",
+        "pts": [
+         [
+          14.0,
+          7.0
+         ],
+         [
+          29.0,
+          7.0
+         ],
+         [
+          35.0,
+          13.0
+         ],
+         [
+          35.0,
+          28.0
+         ],
+         [
+          29.0,
+          34.0
+         ],
+         [
+          14.0,
+          34.0
+         ],
+         [
+          8.0,
+          28.0
+         ],
+         [
+          8.0,
+          13.0
+         ]
+        ]
+       }
+      },
+      "variant": "none",
+      "shape": {
+       "type": "rect",
+       "x0": 21.5,
+       "z0": 20.5,
+       "x1": 21.5,
+       "z1": 20.5
+      }
+     },
+     {
+      "id": "R_out_nw",
+      "use": "outside",
+      "labels": [
+       "北西の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         0.0,
+         34.08
+        ],
+        [
+         0.0,
+         41.5
+        ],
+        [
+         7.18,
+         41.5
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_out_se",
+      "use": "outside",
+      "labels": [
+       "南東の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         36.31,
+         0.0
+        ],
+        [
+         42.5,
+         0.0
+        ],
+        [
+         42.5,
+         18.06
+        ],
+        [
+         36.31,
+         6.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_toilet",
+      "use": "facility",
+      "labels": [
+       "トイレ"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         9.13,
+         40.39
+        ],
+        [
+         16.17,
+         40.39
+        ],
+        [
+         16.89,
+         36.02
+        ],
+        [
+         12.28,
+         34.32
+        ],
+        [
+         10.1,
+         34.81
+        ],
+        [
+         8.88,
+         39.17
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "physical_key_after": "33ec52b6bfe8aa76"
+  }
+ ],
+ "clipped_above_norm_hi": {},
+ "elapsed_sec": 5.6
+}

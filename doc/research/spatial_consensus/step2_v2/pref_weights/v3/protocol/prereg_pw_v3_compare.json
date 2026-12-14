@@ -1,0 +1,324 @@
+{
+ "version": "pw-v3-prereg-compare-v1",
+ "fixed_at": "2026-12-14T19:32:06+0900",
+ "status": "無料の統制された開発比較の条件。段階B の条件・結果は変えない。正式な主比較・評価指標の採用ではない",
+ "seen_before_fixing": [
+  "v0・追加確認・R1・v2 の保存結果（既存の3場面の従来・置き場拡張・芝生の部分形の選択を含む）",
+  "v3 §1 の境南（v2 の置き場23か所）の2巡",
+  "v3 §2 の部分形の事後分析",
+  "v3 §3 の統合確認（既存の2場面）",
+  "L字型と数量の発話について、抽出の種類・項目・範囲だけ（語彙の確認）"
+ ],
+ "not_seen_before_fixing": [
+  "境南の v3 の置き場・候補・選択",
+  "L字型の人工環境の置き場・候補・選択",
+  "複数台の構成的な候補",
+  "訂正後の保持ペアの予測（B+ を含む）"
+ ],
+ "exploratory_because_results_known": [
+  "既存の3場面 × V2・V3 の従来・置き場拡張・部分形（保存結果の再利用）"
+ ],
+ "environments": {
+  "sakai_base": "v2 の近似初期配置＋置き場23か所（除外する用途の設定だけ追加）",
+  "sakai_v3": "sakai_base に slots3 の規則で置き場を追加",
+  "lsite_T": "L字型・木の周りの置き場だけ（従来型に当たる対照）",
+  "lsite_TBG": "L字型・木の周り＋縁＋格子"
+ },
+ "lawn_partial": {
+  "source_variant": "large",
+  "name": "large_slotsafe",
+  "rule": "candgen3.partial_lawn_variants（v2 と同じ規則）"
+ },
+ "scripts": {
+  "sakai": "doc/research/spatial_consensus/step2_v2/pref_weights/v2/protocol/sakai_script_pw_v2.json（v2 で固定した台本。変えない）",
+  "lsite": {
+   "version": "pw-v3-lsite-script-v1",
+   "status": "研究者が書いた開発用の公開発話（実在の人物・班の発話ではない）。抽出器の語彙に入るかだけを事前に確かめ、置き場・候補・選択は走らせずに固定した",
+   "persons": [
+    "PA",
+    "PB"
+   ],
+   "round0": [
+    [
+     "PA",
+     "PA-s1",
+     "南側の芝生を広げたいです"
+    ],
+    [
+     "PA",
+     "PA-s2",
+     "座れる場所もほしいです"
+    ],
+    [
+     "PB",
+     "PB-s1",
+     "東側に木の近くで休める場所がほしいです"
+    ],
+    [
+     "PB",
+     "PB-s2",
+     "イベントに使える広い空間がほしいです"
+    ]
+   ],
+   "round1": [
+    [
+     "PB",
+     "PB-c1",
+     "中央にも座席がほしいです"
+    ],
+    [
+     "PA",
+     "PA-c1",
+     "座席を増やすことより芝生を広くすることを重視したい"
+    ]
+   ]
+  }
+ },
+ "prior_person_states": "全員、記録なしから始める",
+ "base_proposals": {
+  "comparison1_sakai": "同じ P001（sakai_base・開発規則の1巡目の選択）を両方の候補集合の基準にする",
+  "comparison1_lsite": "P000（公開の初期配置）",
+  "comparison2": "各環境の1巡目の選択（1巡目は比較がなく A・B・E の重みが同じ）"
+ },
+ "edit_permission": "環境データの権限（1案最大2編集）。複数台の開発条件は別の権限オブジェクト（candgen3.multi_permission）",
+ "generation": {
+  "slots_rule": {
+   "version": "pw-slots-env-v2",
+   "inset_m": 0.9,
+   "start_m": 2.0,
+   "spacing_m": 4.0,
+   "ring_m": 2.25,
+   "grid_m": 6.0,
+   "dedupe_m": 3.0,
+   "per_stratum": 3,
+   "families": [
+    "T_tree_ring",
+    "B_boundary_and_excluded_edges",
+    "G_interior_lattice"
+   ],
+   "strata": "near_tree × east/west/other × center in/out/undefined",
+   "thinning": "層ごとに既存と合わせて per_stratum まで。遠い点から選ぶ（farthest-point、同点は生成順）",
+   "validity_state": "初期配置からベンチを全て除き、木は残し、芝生は最小の形の候補",
+   "not_used": [
+    "人物の希望",
+    "評価側の採点",
+    "班別の理想図",
+    "模擬の真の選好"
+   ]
+  },
+  "candidates": "candgen3.generate（v0 と同じ規則・順序）",
+  "budget": {
+   "max_candidates": 20000,
+   "max_seconds": 600.0
+  },
+  "on_truncation": "打ち切りを記録し、その候補集合での『存在しない』は未発見として扱う"
+ },
+ "scales": {
+  "sakai": "sakai_base の scene.normalization()（v2 と同じ値）を全ての置き場集合・形の候補で固定",
+  "lsite": "lsite() の scene.normalization()（置き場の数に依存しない規則）を固定",
+  "existing_scenes": "保存済みの v0 の値"
+ },
+ "weights": {
+  "A": "等重み",
+  "B": "明示的な優先発話によるベイズ更新（v0 の尤度・格子）",
+  "E": "固定順位重み（records3.rank_weights）",
+  "common": "十分性・操作目標・範囲・未確定の保留は全方式で共通"
+ },
+ "store": {
+  "unresolved_policy": "hold_renorm",
+  "contradiction_policy": "keep_both_and_flag"
+ },
+ "aggregation": "compromise-v1（平均＋滑らかな最大 τ=0.05、人物の重みは等しい）、編集費用 λ=1e-4",
+ "tie_rule": {
+  "primary": "tie-public-change-v1",
+  "also_recorded": "従来の候補順による選択",
+  "order_check": "候補の並びを乱数種 1・2・3 で入れ替えて、両方の規則の選択が変わるかを見る"
+ },
+ "comparison1": {
+  "question": "重み・尺度・集約・基準案を固定し、候補集合だけを変えた時、希望の改善と他の全ての有効な希望の維持を同時に満たす案の存在・選択・適用が変わるか",
+  "1a_object_slots": [
+   "sakai: sakai_base 対 sakai_v3（基準 P001、2巡目）",
+   "lsite: lsite_T 対 lsite_TBG（基準 P000、1巡目）"
+  ],
+  "1b_region_shape": [
+   "sakai: sakai_v3 対 sakai_v3＋部分形（基準 P001、2巡目）",
+   "lsite: lsite_TBG 対 lsite_TBG＋部分形（基準 P000、1巡目）"
+  ],
+  "metric": "pipeline3.focus_tally（希望ごとの改善候補数・同時成立候補数・選択後の状態）。必須制約ではない",
+  "planned_denominator": {
+   "new_cases": 4,
+   "existing_reused": "3場面×2条件（置き場）＋2場面×2条件（形）"
+  }
+ },
+ "comparison2": {
+  "question": "同じ公開履歴・希望・範囲・基準案・候補集合・集約・編集費用・同点規則で、A・B・E の重みだけを変えた時の本人単独と共有の選択",
+  "new_cases": [
+   "sakai_v3 の2巡目",
+   "sakai_v3＋部分形の2巡目",
+   "lsite_TBG の2巡目",
+   "lsite_TBG＋部分形の2巡目"
+  ],
+  "sweep": {
+   "sakai": {
+    "person": "G4",
+    "items": [
+     "lawn_area",
+     "seats"
+    ]
+   },
+   "lsite": {
+    "person": "PA",
+    "items": [
+     "lawn_area",
+     "seats"
+    ]
+   },
+   "grid": "比較した二項目の重みの比 0.05〜0.95（0.05 刻み、人工的な掃引）"
+  },
+  "situations": [
+   "どの優先度でも同じ案",
+   "本人単独では変わる",
+   "共有案も変わる",
+   "本人単独だけ変わる",
+   "希望を満たす候補がない",
+   "あるが選ばれない"
+  ],
+  "planned_denominator": {
+   "new_cases": 4,
+   "existing_reused": 16
+  }
+ },
+ "comparison3": {
+  "question": "訂正の直後に今回の操作目標を満たすことと、継続的な優先関係を更新することを分けた時、次の異なる候補集合と推定に使っていない案対で本人の選択を予測できるか",
+  "scenes": [
+   "sk_center_limited",
+   "sk_split_path"
+  ],
+  "context": "P002 は保存済み候補から公開の規則で選んだ構成した案（芝生を small にしてベンチを1台足した最初の候補）",
+  "sequences": {
+   "Q_N_none": {
+    "texts": [],
+    "truth_cond": "V1_no_priority",
+    "label": "訂正なし（対照）"
+   },
+   "Q_T_this_turn_only": {
+    "texts": [
+     "ベンチを少し減らしてでも芝生を元に戻してほしい"
+    ],
+    "truth_cond": "V1_no_priority",
+    "label": "今回限りの譲歩・訂正（模擬の真の選好は優先なし）。B+ の誤学習の対照"
+   },
+   "Q_P_persistent": {
+    "texts": [
+     "ベンチを少し減らしてでも芝生を元に戻してほしい",
+     "今後も座席数より芝生の広さを重視したい"
+    ],
+    "truth_cond": "V2_lawn_first",
+    "label": "継続的な優先を明示（模擬の真の選好は芝生重視）"
+   }
+  },
+  "methods": [
+   "A",
+   "B",
+   "Bplus（開発用の対照）",
+   "E"
+  ],
+  "heldout": "pw-confirm の保存済みの保持用配置60件・案対150組（方式・模擬重みの間で再利用。独立標本として数えない）",
+  "outcomes": [
+   "correct",
+   "wrong",
+   "tie",
+   "hold",
+   "unevaluable"
+  ],
+  "truth_margin": 0.005,
+  "next_set": "P003（B の選択を適用）から作った P004 候補で、G4 単独の第一候補が模擬の真の効用の最大（差 0.005 未満は同等）に入るか",
+  "planned_denominator": {
+   "sequences": 3,
+   "scenes": 2,
+   "methods": 4,
+   "truths_per_sequence": 3,
+   "pairs": 150
+  }
+ },
+ "multi_unit": {
+  "cases": {
+   "MU_sakai_add8": {
+    "env": "sakai_v3",
+    "utterances": [
+     [
+      "G3",
+      "G3-m1",
+      "ベンチを8台追加してほしい"
+     ],
+     [
+      "G4",
+      "G4-m1",
+      "芝生を広くしたいです"
+     ]
+    ],
+    "bench_max_count": 10
+   },
+   "MU_sakai_each4": {
+    "env": "sakai_v3",
+    "utterances": [
+     [
+      "G3",
+      "G3-m1",
+      "東西に4台ずつ追加してほしい"
+     ],
+     [
+      "G4",
+      "G4-m1",
+      "芝生を広くしたいです"
+     ]
+    ],
+    "bench_max_count": 10
+   },
+   "MU_lsite_add6": {
+    "env": "lsite_TBG",
+    "utterances": [
+     [
+      "PB",
+      "PB-m1",
+      "ベンチを6台追加してほしい"
+     ],
+     [
+      "PA",
+      "PA-m1",
+      "南側の芝生を広げたいです"
+     ]
+    ],
+    "bench_max_count": 8
+   }
+  },
+  "quantity_phrases": [
+   "ベンチを8台追加してほしい",
+   "合計8台にしてほしい",
+   "8人分の席がほしい",
+   "東西に4台ずつ追加してほしい",
+   "東西に4台ずつほしい",
+   "座席を6席増やしてほしい"
+  ],
+  "note": "複数編集の開発条件。既存の1案最大2編集の結果とは別に扱う"
+ },
+ "failure_and_missing": [
+  "抽出できない発話は確認待ちとして記録し、手で置き換えない",
+  "候補生成の打ち切り・幾何違反・権限による棄却は件数を記録する",
+  "評価できない組（模擬の真の差が小さい）は評価不能として分母から分けて数える",
+  "結果を見て場面・台本・規則・尺度を変えない。変更が必要になったら別の記録にする"
+ ],
+ "code_sha256_at_fixing": {
+  "plaza_backend/consensus_w3/__init__.py": "8b791df6ff0d552996afd16e70ff84e66162a8dc3bb820c3b1ab82900ae884d1",
+  "plaza_backend/consensus_w3/boundary.py": "a73061006e783e313dec08dd7d40ba4658dedd8288ec198ba4e1b889b342ceaf",
+  "plaza_backend/consensus_w3/candgen3.py": "d65d8438fdf018286f7ef0decf086ea60540e44ba975f425de5cf7135bd93e4d",
+  "plaza_backend/consensus_w3/env.py": "2ba3d966b8f9b01d563527e3b6d33545719bfc45b9cb9ee54ddd67cf5968e1cd",
+  "plaza_backend/consensus_w3/envs.py": "1b0282986a0d8ddeedec499c01464a177200fe9cd7b6c2e1fb3f32ddc111806e",
+  "plaza_backend/consensus_w3/extract3.py": "8436cb18b1027905f7756bd7015e35bb796c1fb82319c8eb1b632ecd37c31f5c",
+  "plaza_backend/consensus_w3/pipeline3.py": "4e640653fc2f9c30669046422b577297df9584ee3f961e571f5f7be78dd7c874",
+  "plaza_backend/consensus_w3/records3.py": "e76a556db69a82ccc37c5c1bf14033cc66887c2c6fa14dcf373f34a71854f515",
+  "plaza_backend/consensus_w3/select3.py": "06dfb70886c9353c2e48b18f2a38689a413fd7204c7e48bb8bb8fd5fd6fffd22",
+  "plaza_backend/consensus_w3/slots3.py": "22d5a74b47a954da054d7b81f608c649980c0ad048ca5994a332d3bd7f4a0505",
+  "analysis/spatial_step2_pw_v3.py": "99b2d1eb9c2be6bc490ace7d43d0e9b270ec20817fd9a0879e8c7db22a7809b6"
+ }
+}

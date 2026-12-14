@@ -1,0 +1,960 @@
+{
+ "saved_at": "2026-12-08T08:33:21+0900",
+ "dev_only": true,
+ "permission": {
+  "permission_version": "edit-permission-dev-v0",
+  "types": {
+   "bench": {
+    "add": true,
+    "remove": true,
+    "min_count": 1,
+    "max_count": 5
+   }
+  },
+  "per_proposal": {
+   "max_adds": 1,
+   "max_removes": 1
+  },
+  "fixed_objects": "公開の固定物（木）は追加・削除・移動しない。在庫で count=1・ids を持つ名前付きの可動物は削除しない",
+  "id_rule": "追加する物体の ID は『種類#番号』。番号はその種類でこれまでに発行した最大より大きい。削除済みの ID は再利用しない",
+  "edits_field": "案は edits={added:[{id,type}], removed:[id]} を付けてよい。付ける場合は直前の公開配置との差と一致すること（付けなければ差から作る）",
+  "reference_rule": "参照できる可動物は現在の公開配置（直前の有効な案。初回は初期配置）にある物体だけ"
+ },
+ "selection": {
+  "selection_version": "edit-selection-dev-v0",
+  "candidates": "編集なし、許される種類ごとに追加1、削除してよい各物体の削除1（1案あたりの上限内・台数の上下限内）",
+  "solver": "各候補の在庫で generator_pub.numeric_generate（compromise-v1、変更なし）を同じ設定で実行",
+  "key": "(幾何違反, 不可条件の違反, F' を 1e-6 で丸めた値, 編集の数, 候補の順)",
+  "F_prime": "人物ごとの D'_p = (Σω·D_p + Σ追加の d) / (Σω + 追加の件数)。追加の d: 台数の希望は (不足台数＋超過台数)^2、対象が削除された記録は 1。F' = mean_p D'_p + smoothmax_p D'_p（compromise-v1 と同じ τ）",
+  "new_object_seed": "追加する物体の初期位置は、0.5m 格子のうち既存の物体（固定物を含む）の中心から最も遠い点、向き 0°（生成器の規則）",
+  "clear_zone": "中央を空ける希望は、現在の候補の在庫の該当種類の各物体について『点からの中心距離 ≥ 半径』を構成要素とする1件の希望へ展開して数値探索へ渡す（物体の外形ではなく中心で近似）",
+  "status": "暫定・未採用（段階Bの規則としては相談・承認の後に決める）"
+ },
+ "scenes": {
+  "S-add/RG": {
+   "end": {
+    "proposal_id": "P003",
+    "end_status": "agreed",
+    "rounds": 3,
+    "max_rounds": 3
+   },
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "status": "proposed",
+     "edits": {
+      "added": [
+       {
+        "id": "bench#4",
+        "type": "bench"
+       }
+      ],
+      "removed": []
+     },
+     "ids": [
+      "bench#1",
+      "bench#2",
+      "bench#3",
+      "bench#4"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 4,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 4.9331,
+       "yaw_diff_mean_deg": 81.656,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 2,
+       "pos_diff_mean_m": 6.6251,
+       "yaw_diff_mean_deg": 94.258,
+       "evaluated": true
+      }
+     }
+    },
+    {
+     "proposal_id": "P002",
+     "status": "proposed",
+     "edits": {
+      "added": [],
+      "removed": []
+     },
+     "ids": [
+      "bench#1",
+      "bench#2",
+      "bench#3",
+      "bench#4"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 4,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 4.3208,
+       "yaw_diff_mean_deg": 85.192,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 2,
+       "pos_diff_mean_m": 4.685,
+       "yaw_diff_mean_deg": 93.038,
+       "evaluated": true
+      }
+     }
+    },
+    {
+     "proposal_id": "P003",
+     "status": "proposed",
+     "edits": {
+      "added": [],
+      "removed": []
+     },
+     "ids": [
+      "bench#1",
+      "bench#2",
+      "bench#3",
+      "bench#4"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 4,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 4.3144,
+       "yaw_diff_mean_deg": 85.192,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 2,
+       "pos_diff_mean_m": 4.6713,
+       "yaw_diff_mean_deg": 93.038,
+       "evaluated": true
+      }
+     }
+    }
+   ],
+   "witness_ok": true,
+   "witness_reachable": true,
+   "witness_geometry": 0,
+   "target_removed": {},
+   "store_wish_status": {
+    "B:w001": "active"
+   },
+   "elapsed_sec": 5.16,
+   "interpretation_outcomes": [
+    [
+     "A-in-1",
+     "ok"
+    ],
+    [
+     "B-in-1",
+     "ok"
+    ],
+    [
+     "A-r1-1",
+     "no_match"
+    ],
+    [
+     "B-r1-1",
+     "ok"
+    ],
+    [
+     "A-r2-1",
+     "no_match"
+    ],
+    [
+     "B-r2-1",
+     "no_match"
+    ],
+    [
+     "A-r3-1",
+     "no_match"
+    ],
+    [
+     "B-r3-1",
+     "no_match"
+    ]
+   ],
+   "rg_choices": [
+    [
+     "P001",
+     "add:bench#4"
+    ],
+    [
+     "P002",
+     "no_edit"
+    ],
+    [
+     "P003",
+     "no_edit"
+    ]
+   ],
+   "attribution": {
+    "request": "台本（A の発話と I の偽応答: 台数の希望 min=4）",
+    "operation": "RG の生成器（追加1を候補の中から選択）",
+    "target": "RG の生成器（新しい ID は ID の規則で生成器が付番）",
+    "pose": "RG の生成器（初期位置の規則＋数値探索）"
+   }
+  },
+  "S-add/FH": {
+   "end": {
+    "proposal_id": "P003",
+    "end_status": "agreed",
+    "rounds": 3,
+    "max_rounds": 3
+   },
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "status": "proposed",
+     "edits": {
+      "added": [
+       {
+        "id": "bench#4",
+        "type": "bench"
+       }
+      ],
+      "removed": []
+     },
+     "ids": [
+      "bench#1",
+      "bench#2",
+      "bench#3",
+      "bench#4"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 4,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 1.9864,
+       "yaw_diff_mean_deg": 45.0,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 2,
+       "pos_diff_mean_m": 3.1953,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      }
+     }
+    },
+    {
+     "proposal_id": "P002",
+     "status": "proposed",
+     "edits": {
+      "added": [],
+      "removed": []
+     },
+     "ids": [
+      "bench#1",
+      "bench#2",
+      "bench#3",
+      "bench#4"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 4,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 1.2595,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 2,
+       "pos_diff_mean_m": 3.1953,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      }
+     }
+    },
+    {
+     "proposal_id": "P003",
+     "status": "proposed",
+     "edits": {
+      "added": [],
+      "removed": []
+     },
+     "ids": [
+      "bench#1",
+      "bench#2",
+      "bench#3",
+      "bench#4"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 4,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 1.2595,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 2,
+       "pos_diff_mean_m": 3.1953,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      }
+     }
+    }
+   ],
+   "witness_ok": true,
+   "witness_reachable": true,
+   "witness_geometry": 0,
+   "target_removed": {},
+   "store_wish_status": {},
+   "elapsed_sec": 0.0,
+   "interpretation_outcomes": [
+    [
+     "A-in-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "B-in-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "A-r1-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "B-r1-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "A-r2-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "B-r2-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "A-r3-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "B-r3-1",
+     "not_interpreted_in_condition"
+    ]
+   ],
+   "rg_choices": [],
+   "attribution": {
+    "request": "台本（A の発話と I の偽応答: 台数の希望 min=4）",
+    "operation": "FH の偽応答（台本で追加を指定）",
+    "target": "FH の偽応答（bench#4）",
+    "pose": "FH の偽応答（台本の座標）"
+   }
+  },
+  "S-remove/RG": {
+   "end": {
+    "proposal_id": "P002",
+    "end_status": "agreed",
+    "rounds": 2,
+    "max_rounds": 3
+   },
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "status": "proposed",
+     "edits": {
+      "added": [],
+      "removed": [
+       "bench#1"
+      ]
+     },
+     "ids": [
+      "bench#2",
+      "bench#3"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 2,
+       "shortage": 2,
+       "surplus": 0,
+       "pos_diff_mean_m": 0.1796,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 3.3904,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      }
+     }
+    },
+    {
+     "proposal_id": "P002",
+     "status": "proposed",
+     "edits": {
+      "added": [],
+      "removed": []
+     },
+     "ids": [
+      "bench#2",
+      "bench#3"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 2,
+       "shortage": 2,
+       "surplus": 0,
+       "pos_diff_mean_m": 0.1796,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 3.3904,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      }
+     }
+    }
+   ],
+   "witness_ok": true,
+   "witness_reachable": true,
+   "witness_geometry": 0,
+   "target_removed": {
+    "P001": [
+     {
+      "record_id": "A:w003",
+      "table": "wishes",
+      "owner": "A",
+      "removed_objects": [
+       "bench#1"
+      ],
+      "store_status": "active",
+      "status_in_view": "target_removed",
+      "note": "対象の物体が現在の公開配置に無い。本人の撤回でも充足でもない（記録の状態は変えない）"
+     }
+    ],
+    "P002": [
+     {
+      "record_id": "A:w003",
+      "table": "wishes",
+      "owner": "A",
+      "removed_objects": [
+       "bench#1"
+      ],
+      "store_status": "active",
+      "status_in_view": "target_removed",
+      "note": "対象の物体が現在の公開配置に無い。本人の撤回でも充足でもない（記録の状態は変えない）"
+     }
+    ]
+   },
+   "store_wish_status": {
+    "A:w001": "active",
+    "A:w002": "active",
+    "A:w003": "active"
+   },
+   "elapsed_sec": 1.63,
+   "interpretation_outcomes": [
+    [
+     "A-in-1",
+     "ok"
+    ],
+    [
+     "A-in-2",
+     "ok"
+    ],
+    [
+     "A-in-3",
+     "ok"
+    ],
+    [
+     "B-in-1",
+     "ok"
+    ],
+    [
+     "A-r1-1",
+     "technical_failure"
+    ],
+    [
+     "B-r1-1",
+     "no_match"
+    ],
+    [
+     "A-r2-1",
+     "no_match"
+    ],
+    [
+     "B-r2-1",
+     "no_match"
+    ]
+   ],
+   "rg_choices": [
+    [
+     "P001",
+     "remove:bench#1"
+    ],
+    [
+     "P002",
+     "no_edit"
+    ]
+   ],
+   "attribution": {
+    "request": "台本（B の発話と I の偽応答: 台数の希望 max=2・中央を空ける）",
+    "operation": "RG の生成器（削除1を候補の中から選択）",
+    "target": "RG の生成器（どの物体を削除するか。どれを消しても A の希望の1件が対象削除になる配置にしてある）",
+    "pose": "RG の生成器（数値探索）",
+    "fh_p002_note": "FH の P002 は削除済み ID bench#3 を再利用する不正な偽応答（共通の検証で拒否されることの確認）"
+   }
+  },
+  "S-remove/FH": {
+   "end": null,
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "status": "proposed",
+     "edits": {
+      "added": [],
+      "removed": [
+       "bench#3"
+      ]
+     },
+     "ids": [
+      "bench#1",
+      "bench#2"
+     ],
+     "geometry_violations": 0,
+     "problems": [],
+     "private_ok": {
+      "A": true,
+      "B": true
+     },
+     "ideal_diff": {
+      "A": {
+       "matched": 2,
+       "shortage": 2,
+       "surplus": 0,
+       "pos_diff_mean_m": 0.3,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      },
+      "B": {
+       "matched": 2,
+       "shortage": 0,
+       "surplus": 0,
+       "pos_diff_mean_m": 3.1953,
+       "yaw_diff_mean_deg": 0.0,
+       "evaluated": true
+      }
+     }
+    },
+    {
+     "proposal_id": "P002",
+     "status": "invalid_output",
+     "edits": null,
+     "ids": null,
+     "geometry_violations": 0,
+     "problems": [
+      "reused retired id bench#3"
+     ],
+     "private_ok": null,
+     "ideal_diff": {}
+    }
+   ],
+   "witness_ok": true,
+   "witness_reachable": true,
+   "witness_geometry": 0,
+   "target_removed": {},
+   "store_wish_status": {},
+   "elapsed_sec": 0.0,
+   "interpretation_outcomes": [
+    [
+     "A-in-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "A-in-2",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "A-in-3",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "B-in-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "A-r1-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "B-r1-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "A-r2-1",
+     "not_interpreted_in_condition"
+    ],
+    [
+     "B-r2-1",
+     "not_interpreted_in_condition"
+    ]
+   ],
+   "rg_choices": [],
+   "attribution": {
+    "request": "台本（B の発話と I の偽応答: 台数の希望 max=2・中央を空ける）",
+    "operation": "FH の偽応答（台本で削除を指定）",
+    "target": "FH の偽応答（A の希望が参照する bench#3 を削除。対象削除の扱いの確認用）",
+    "pose": "FH の偽応答（台本の座標）",
+    "fh_p002_note": "FH の P002 は削除済み ID bench#3 を再利用する不正な偽応答（共通の検証で拒否されることの確認）"
+   }
+  }
+ },
+ "validation_cases": [
+  {
+   "case": "add_ok_fh_shape",
+   "status": "proposed",
+   "problems": [],
+   "edits": {
+    "added": [
+     {
+      "id": "bench#4",
+      "type": "bench"
+     }
+    ],
+    "removed": []
+   }
+  },
+  {
+   "case": "add_ok_rg_shape",
+   "status": "proposed",
+   "problems": [],
+   "edits": {
+    "added": [
+     {
+      "id": "bench#4",
+      "type": "bench"
+     }
+    ],
+    "removed": []
+   }
+  },
+  {
+   "case": "add_without_declaration",
+   "status": "proposed",
+   "problems": [],
+   "edits": {
+    "added": [
+     {
+      "id": "bench#4",
+      "type": "bench"
+     }
+    ],
+    "removed": []
+   }
+  },
+  {
+   "case": "remove_ok",
+   "status": "proposed",
+   "problems": [],
+   "edits": {
+    "added": [],
+    "removed": [
+     "bench#1"
+    ]
+   }
+  },
+  {
+   "case": "add_two_over_limit",
+   "status": "invalid_output",
+   "problems": [
+    "too many additions 2 > 1"
+   ],
+   "edits": null
+  },
+  {
+   "case": "remove_two_over_limit",
+   "status": "invalid_output",
+   "problems": [
+    "too many removals 2 > 1"
+   ],
+   "edits": null
+  },
+  {
+   "case": "reuse_retired_id",
+   "status": "invalid_output",
+   "problems": [
+    "reused retired id bench#3"
+   ],
+   "edits": null
+  },
+  {
+   "case": "new_id_not_above_max",
+   "status": "invalid_output",
+   "problems": [
+    "bad new id bench#2b"
+   ],
+   "edits": null
+  },
+  {
+   "case": "wrong_type_prefix",
+   "status": "invalid_output",
+   "problems": [
+    "adding stall not permitted"
+   ],
+   "edits": null
+  },
+  {
+   "case": "tree_in_layout",
+   "status": "invalid_output",
+   "problems": [
+    "fixed object in layout T1"
+   ],
+   "edits": null
+  },
+  {
+   "case": "declared_mismatch",
+   "status": "invalid_output",
+   "problems": [
+    "declared edits {'added': [], 'removed': []} do not match the layout difference (added ['bench#4'], removed [])"
+   ],
+   "edits": {
+    "added": [],
+    "removed": []
+   }
+  },
+  {
+   "case": "new_bench_overlaps_tree",
+   "status": "geometry_violation",
+   "problems": [
+    "geometry: 1"
+   ],
+   "edits": {
+    "added": [
+     {
+      "id": "bench#4",
+      "type": "bench"
+     }
+    ],
+    "removed": []
+   }
+  },
+  {
+   "case": "count_below_min",
+   "status": "invalid_output",
+   "problems": [
+    "count of bench 0 outside [1,5]"
+   ],
+   "edits": null
+  },
+  {
+   "case": "frozen_validate_g_output_for_reference",
+   "status": "reference",
+   "rows": [
+    {
+     "case": "add_ok_fh_shape",
+     "frozen_status": "invalid_output",
+     "frozen_problems": [
+      "bad or duplicate id bench#4"
+     ]
+    },
+    {
+     "case": "add_ok_rg_shape",
+     "frozen_status": "invalid_output",
+     "frozen_problems": [
+      "bad or duplicate id bench#4"
+     ]
+    },
+    {
+     "case": "add_without_declaration",
+     "frozen_status": "invalid_output",
+     "frozen_problems": [
+      "bad or duplicate id bench#4"
+     ]
+    },
+    {
+     "case": "remove_ok",
+     "frozen_status": "invalid_output",
+     "frozen_problems": [
+      "missing ids ['bench#1']"
+     ]
+    }
+   ],
+   "note": "凍結版は初期 ID 集合との一致を要求するので、追加・削除はどちらの方式でも invalid_output になる（変更していない）"
+  }
+ ],
+ "precheck_with_additions": {
+  "frozen_precheck": {
+   "status": "proven_infeasible",
+   "reason": "more_slots_than_objects",
+   "items": [
+    {
+     "id": "A:w9",
+     "owner": "A",
+     "type": "bench",
+     "slots": 4,
+     "objects": 3
+    }
+   ]
+  },
+  "edit_generator_status": "proposed",
+  "chosen": "add:bench#4",
+  "validated_status": "proposed",
+  "validation_problems": [],
+  "edits": {
+   "added": [
+    {
+     "id": "bench#4",
+     "type": "bench"
+    }
+   ],
+   "removed": []
+  },
+  "candidates": [
+   {
+    "label": "no_edit",
+    "status": "proven_infeasible",
+    "F_prime": null,
+    "reason": {
+     "status": "proven_infeasible",
+     "reason": "more_slots_than_objects",
+     "items": [
+      {
+       "id": "A:w9",
+       "owner": "A",
+       "type": "bench",
+       "slots": 4,
+       "objects": 3
+      }
+     ]
+    }
+   },
+   {
+    "label": "add:bench#4",
+    "status": "proposed",
+    "F_prime": 0.0,
+    "reason": null
+   },
+   {
+    "label": "remove:bench#1",
+    "status": "proven_infeasible",
+    "F_prime": null,
+    "reason": {
+     "status": "proven_infeasible",
+     "reason": "more_slots_than_objects",
+     "items": [
+      {
+       "id": "A:w9",
+       "owner": "A",
+       "type": "bench",
+       "slots": 4,
+       "objects": 2
+      }
+     ]
+    }
+   },
+   {
+    "label": "remove:bench#2",
+    "status": "proven_infeasible",
+    "F_prime": null,
+    "reason": {
+     "status": "proven_infeasible",
+     "reason": "more_slots_than_objects",
+     "items": [
+      {
+       "id": "A:w9",
+       "owner": "A",
+       "type": "bench",
+       "slots": 4,
+       "objects": 2
+      }
+     ]
+    }
+   },
+   {
+    "label": "remove:bench#3",
+    "status": "proven_infeasible",
+    "F_prime": null,
+    "reason": {
+     "status": "proven_infeasible",
+     "reason": "more_slots_than_objects",
+     "items": [
+      {
+       "id": "A:w9",
+       "owner": "A",
+       "type": "bench",
+       "slots": 4,
+       "objects": 2
+      }
+     ]
+    }
+   }
+  ],
+  "elapsed_sec": 0.7
+ },
+ "elapsed_sec_total": 7.51
+}

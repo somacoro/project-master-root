@@ -1,0 +1,151 @@
+{
+ "run_id": "pw-v3-20261214a",
+ "version": "pw-dev-v3（開発版・未採用）",
+ "created_at": "2026-12-14T19:42:57+09:00",
+ "api_calls": 0,
+ "cost_usd": 0.0,
+ "notes": [
+  "研究 API の実行・R1 の再送信・R2 の実対話・画像の外部送信・画像 LLM の評価は行っていない",
+  "support/ は公開入力だけから作った支援側の記録（boundary.save_support で鍵名を検査して保存）",
+  "evaluator_only/ は評価側だけの記録（模擬の真の選好・私的設定・正の対照）。支援側の関数は読まない",
+  "audit/ は監査と要約（入力境界の確認、比較の要約、R2 の無送信確認、テストの記録）",
+  "§2 の部分形の分析は保存結果の事後の探索的分析。§5 の統制比較の条件は計算前に protocol/ へ保存した"
+ ],
+ "layout": {
+  "audit/boundary_check.json": "§1",
+  "support/boundary": "§1 支援側",
+  "evaluator_only/boundary": "§1 評価側",
+  "support/partial・evaluator_only/partial": "§2",
+  "support/integrate": "§3",
+  "support/candgen": "§4",
+  "support/compare・evaluator_only/compare": "§5",
+  "audit/r2_dry_run.json": "§6"
+ },
+ "prereg": {
+  "file": "doc/research/spatial_consensus/step2_v2/pref_weights/v3/protocol/prereg_pw_v3_compare.json",
+  "sha256": "d3fa684699202dc3815afa1f9d901c6ef0fe232c1d2482e96750bb8ff4e234a2",
+  "fixed_at": "2026-12-14T19:32:06+0900",
+  "code_changed_after_fixing": [
+   "analysis/spatial_step2_pw_v3.py"
+  ],
+  "note": "事前保存の後に変えたのは解析スクリプトだけ（出力の整形・R2 の見積りの下限・保存する鍵名・条件の不変の照合）。consensus_w3 のパッケージと、台本・ケース・規則・予算・同点規則は不変（audit/compare_summary.json の prereg 欄）"
+ },
+ "tests": {
+  "w3": "22 件 OK（audit/test_log_w3_verbose.txt）",
+  "full_suite": "706 件 OK（audit/test_log_full_summary.txt）"
+ },
+ "preserved_unchanged": {
+  "frozen_code_and_inputs_mismatch": [],
+  "old_run_dirs_unchanged": {
+   "doc/research/spatial_consensus/step2_v2/pref_weights/r1/runs/pw-r1-20261214a": true,
+   "doc/research/spatial_consensus/step2_v2/pref_weights/runs/pw-followup-20261214a": true,
+   "doc/research/spatial_consensus/step2_v2/pref_weights/runs/pw-confirm-20261214a": true,
+   "doc/research/spatial_consensus/step2_v2/pref_weights/v2/runs/pw-v2-20261214a": true,
+   "doc/research/spatial_consensus/step2_v2/pref_weights/v2/report": true,
+   "doc/research/spatial_consensus/step2_v2/pref_weights/report_followup": true,
+   "doc/research/spatial_consensus/step2_v2/pref_weights/report": true
+  },
+  "ledger": {
+   "rows": 8431,
+   "sha256": "e27a79874537274657a7d96b155bf0c3a554f3d29985db06d082a438af345853",
+   "same_as_start": true
+  },
+  "start_state": "doc/research/spatial_consensus/step2_v2/pref_weights/v3/protocol/start_state_pw_v3.json"
+ },
+ "code_sha256": {
+  "python-backend/plaza_backend/consensus_w3/__init__.py": "8b791df6ff0d552996afd16e70ff84e66162a8dc3bb820c3b1ab82900ae884d1",
+  "python-backend/plaza_backend/consensus_w3/boundary.py": "a73061006e783e313dec08dd7d40ba4658dedd8288ec198ba4e1b889b342ceaf",
+  "python-backend/plaza_backend/consensus_w3/candgen3.py": "d65d8438fdf018286f7ef0decf086ea60540e44ba975f425de5cf7135bd93e4d",
+  "python-backend/plaza_backend/consensus_w3/env.py": "2ba3d966b8f9b01d563527e3b6d33545719bfc45b9cb9ee54ddd67cf5968e1cd",
+  "python-backend/plaza_backend/consensus_w3/envs.py": "1b0282986a0d8ddeedec499c01464a177200fe9cd7b6c2e1fb3f32ddc111806e",
+  "python-backend/plaza_backend/consensus_w3/extract3.py": "8436cb18b1027905f7756bd7015e35bb796c1fb82319c8eb1b632ecd37c31f5c",
+  "python-backend/plaza_backend/consensus_w3/pipeline3.py": "4e640653fc2f9c30669046422b577297df9584ee3f961e571f5f7be78dd7c874",
+  "python-backend/plaza_backend/consensus_w3/records3.py": "e76a556db69a82ccc37c5c1bf14033cc66887c2c6fa14dcf373f34a71854f515",
+  "python-backend/plaza_backend/consensus_w3/select3.py": "06dfb70886c9353c2e48b18f2a38689a413fd7204c7e48bb8bb8fd5fd6fffd22",
+  "python-backend/plaza_backend/consensus_w3/slots3.py": "22d5a74b47a954da054d7b81f608c649980c0ad048ca5994a332d3bd7f4a0505",
+  "python-backend/analysis/spatial_step2_pw_v3.py": "e16c26d214f549d05481d324ba338c5d63e3ab31c010a13455d512a01b6c7a7d",
+  "python-backend/analysis/spatial_step2_pw_v3_report.py": "d0e82decec5f9ad239e2256750e5a5de0b31e85c218d746cb5b918f477cfeade",
+  "python-backend/tests/test_spatial_step2_pw_w3.py": "0ec03cd0f8aba7da86f7dfbc887b55bcac5e7e9affe70d8f8aca3b1c4e2d1b1a"
+ },
+ "protocol_sha256": {
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/protocol/prereg_pw_v3_compare.json": "d3fa684699202dc3815afa1f9d901c6ef0fe232c1d2482e96750bb8ff4e234a2",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/protocol/prereg_pw_v3_evaluator_only.json": "6823a0be2a131bcb4225caba73dbad0c3aec7f60d5fade0e7a0728708ef38efd",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/protocol/request_pw_v3_2026-12-14.md": "818a87c8bda96a76c8227628ba6e6a9d7245733c351c4e61cee32975b85e94a6",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/protocol/start_state_pw_v3.json": "9ef2b0cba114961686b1637a6116bae2c0e29fe80901fec07aec9c72e8e96192"
+ },
+ "output_sha256": {
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/audit/boundary_check.json": "54a8dfbc58d3687bbe560372de17b7becbe63a7a916e1cd7b5e9efb6318b343a",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/audit/compare_summary.json": "4a0d9a843f79188118f8bf8c531bdaab881e213b13a24e24e5f9d85192f87b1a",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/audit/r2_dry_run.json": "d765a79864854501d3395e8596b2fb000704350323c809b6de7274063f6317f2",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/audit/test_log_full_summary.txt": "1d544df36cebcab37e9fa97b5f6aa0f2342e009a36800318e5fb233f810f1836",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/audit/test_log_w3_verbose.txt": "c625a2730f4ca46155b9c1923161fb9aa24101bf587053615edf789e3b30f295",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/boundary/_negative_control_contaminated_support_file.json": "5b72edf1588109048195a5c4049f7b64eeb1878796fcfe6217e80d9450df6858",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/boundary/boundary_positive_controls.json": "9d6c901a905392e402a3c3464fb9daeed5ee6d140a8f108bb8c1488b1d28a092",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/boundary/evaluation_PS_a.json": "463a9a349491a23515050a399d824ffcd206261aa4022bf3d0a7cb1e721304ee",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/boundary/evaluation_PS_b.json": "811ccc30483e6e0017d483ff30cc56e9ca9546a71e68efd5a46ff4ab8cab1014",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/boundary/evaluation_PS_canary.json": "3aa7218d37a46b0676e9b6afd1ee050da9825d1bc3decbbc70b405493330eb8d",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/compare/comparison2_evaluation.json": "d05f6396d4fcd7fed9c50835518ca44e57a1db2591853673f8e915a39c5c3ad4",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/compare/comparison3_evaluation.json": "e96f78bcfdf87ab2c3b035881ec1ffc2ebf227f42d3aa705290d616e2788b0cc",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/partial/sk_center_limited.json": "95f7fc0501857ddfa9d7bc63dbe3cc578790dca3b363e3629857376924192265",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/evaluator_only/partial/sk_split_path.json": "af04a2fab1ef8cf7d93dcd6e06879237aea4c017aa02ada288d0362416c7d27e",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/boundary/cache/d630d4f732ea25871830928b.json": "b9b4502414f47f67babec3344d500d4479337aa1e2f7302e20cf5b4611e1694c",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/boundary/sakai_v2slots_support.json": "ca0eb4a9715c78c29c36330be09b93bfe6da5f6a501123d511df1ba44602c156",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/boundary/sakai_v2slots_support_v3dev.json": "1ffb2aa7c799bfc07fc7d361e67c458f89f4970e42373f09237622d6423fa0f5",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/boundary/support_input_entity.json": "40247cf3e56f03ab23d062fcd60d753dd1071290ae0275e9735ecbfa30f9cf4f",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/candgen_summary.json": "bea74db35b1c2ac1f2701172a4ecc7710b3b8fa0b6b87832d1db54b014dbc591",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/diversity.json": "2d7c1c09c90e58a562f4eb46d3abbf038a5877846a83819c5d2b5525d8d27028",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/env_lsite_T.json": "88a5b0dd51ff51b546bf4c0ad4cf19434a230c5ca2e70dcaa08a86174f544e2a",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/env_lsite_TBG.json": "0bcf614c374254d34b95126c1fc52a1a193362362a634f9506c5df90f60c289d",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/env_sakai_base.json": "313bc83384559828793f53ccb0b3c764b4b45260257c3406eb113160f366014a",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/env_sakai_v3.json": "c56aa3b883cf9944ce25b0cf2c3b02733236a16fb0a7beba5204d2f95dcc88ba",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/multi_unit.json": "9a209e30fd73f2d145acadc463ee4314e5773f2f7ffe99d10730cea4e908b7f0",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/order_check.json": "ce8835e634126379c61fd4adbfdb220f6e99f6e5e5a54544e506cd74c0ada69b",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_LS_T.json": "f9e51b2bd47c8210d1e074f0c98e01a752104b64705976c15ae9eb25e8a0c73a",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_LS_TBG.json": "a790a01002fc2529145105bb7228e78b0b8e438ba4017c023cdfef9a3b8a9136",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_LS_TBG_partial.json": "0e2282aef681d133e7240cba1f2a4e9e22a1ed8be533b40ce39e830de1db53e2",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_MU_lsite_add6.json": "e17dd968a628ae21b43c2a41ef98af9d6dde7a3dbba9de57a6d362c22f3080b0",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_MU_sakai_add8.json": "dc10a776f63b69d7d7a4f6570fbae2481a28603e09e20a650701872d7a3d98a4",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_MU_sakai_each4.json": "44c7e8aa090a58bb2e21971461252f43648cf4fb3c4e746d4d47dcd0d6c7221e",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_SK_v2slots.json": "58b821fe40ebd02e124eee05afb397ec5e22b142dcee203a36aacf58fd0735eb",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_SK_v3slots_from_same_P001.json": "e4c5b0f38390fde6c49a7f1a56f66e700469bc8073890dd8b9ae45639acf3d5d",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_SK_v3slots_full.json": "a838bf901a02d77579840791e81e3388354b69bcc191b4c42e6c8f8040c8e19d",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/candgen/run_SK_v3slots_partial_from_same_P001.json": "92efe588b5b73daf0ca5adaa245bf703ec6eaeb22077913012ed5622a6ad3038",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/compare/comparison1_candidates.json": "dc1bd976c91b1ac1d121ce90962aabf2c58533716fc2701ea4eb3920439297d9",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/compare/comparison2_weights.json": "e1f333b87c8c9df5175ec4f88a352464cfe8ec142cd5dae2d81c409ce8774f73",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/compare/comparison3_corrections.json": "12a94b772c8d630bc2c5f1f0fa9b804ae9440bc2280feac98588902f74ac13ed",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/integrate/contradictions.json": "3e634e841521cba198e90e1509a5d4fba9e7ed2e66b76b2428e768c3110255b8",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/integrate/reactions.json": "df2347e4019a700d798d2d1e96f76a72a7baad586db905e4b5f320283e8ddb0c",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/integrate/scope_and_unresolved.json": "777d75c484f84b97041e9d65a001418cb4ca854355e1f5a51f68fb8bfb98c8dc",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/integrate/suff_and_op_goal.json": "df25c05649d979820cee53ca581d829fe16d63a56f92a65b79377c4b49b2eb07",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/partial/sk_center_limited.json": "0025813c4aac743c6a3657f1c7f95735fbe37b69437f3ac5b52f6c97d5bc560b",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/runs/pw-v3-20261214a/support/partial/sk_split_path.json": "d53611ac044e9395c699b612c275f023662ea68e335e2572e8757f55e42f1c96"
+ },
+ "figure_sha256": {
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/report/figures/v3_1_chain_suff_opgoal.png": "85ae6d0ccdb750608f37b9919c225ab295c07b7e1afb8153e680656dd5f0d9b6",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/report/figures/v3_2_split_P001_A_B.png": "2daf00dde3545859c3798160b7c7734e9c5536afd3806c1fb6ab3f8ac46f798c",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/report/figures/v3_3_existence_selection.png": "ef65c14818b3e5a94085bfe873c8d0ec6a43186622530791d470f9805ac36e5e",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/report/figures/v3_public_lsite.png": "1342ad3531dc25a359128d8b8b4ceb8c78721a93e3efb34372df205f5a4927cc",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/report/figures/v3_public_sakai_initial.png": "ada8f0580b5df3631adf3b529219b63ec86fbf1040444e16ba205d4331d96f6a",
+  "doc/research/spatial_consensus/step2_v2/pref_weights/v3/report/figures/v3_public_sakai_progression.png": "503b8a0b44c3d119636306e428cd9fe73e820b71ed96a9b2b5e050b2d82fcc53"
+ },
+ "elapsed": {
+  "boundary": "約 95 秒",
+  "partial": "約 2 秒",
+  "integrate": "約 9 秒",
+  "candgen": "162 秒",
+  "compare": "約 20 秒",
+  "r2dry": "約 5 秒"
+ },
+ "reproduce": [
+  "cd python-backend",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python -m unittest tests.test_spatial_step2_pw_w3 -v",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v3.py boundary",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v3.py partial",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v3.py integrate",
+  "# prereg は保存済み（protocol/prereg_pw_v3_compare.json）。再実行すると上書きされるので、通常は実行しない",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v3.py candgen     # 約3分",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v3.py compare     # candgen の保存結果を読む",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v3.py r2dry",
+  "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v3_report.py"
+ ]
+}

@@ -1,0 +1,3128 @@
+{
+ "schema": "pub-support-snapshot-v1",
+ "boundary_version": "pub-boundary-v1.1",
+ "session_version": "consensus-session-v2.3",
+ "pref_version": "person-pref-v2.1",
+ "gen_version": "compromise-v2.1",
+ "scene_public": {
+  "spec": {
+   "spec_version": "diagram-spec-v1",
+   "image": {
+    "width_px": 1680,
+    "height_px": 880,
+    "px_per_m": 80,
+    "margin_px": 40,
+    "view": "orthographic top-down (fixed)",
+    "origin_px": [
+     40,
+     840
+    ],
+    "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+    "axes_in_image": {
+     "+x": "right",
+     "+z": "up"
+    }
+   },
+   "conventions": {
+    "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+    "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+    "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+    "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+    "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+    "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+   },
+   "plaza": {
+    "boundary": [
+     [
+      0,
+      0
+     ],
+     [
+      20.0,
+      0
+     ],
+     [
+      20.0,
+      10.0
+     ],
+     [
+      0,
+      10.0
+     ]
+    ],
+    "width_m": 20.0,
+    "depth_m": 10.0
+   },
+   "legend": {
+    "tree": {
+     "fill": [
+      46,
+      139,
+      58
+     ],
+     "shape": "circle of diameter dims.x",
+     "front_marker": null,
+     "note": "回転対称の記号として描く（向きは描かない）"
+    },
+    "bench": {
+     "fill": [
+      200,
+      120,
+      42
+     ],
+     "shape": "rectangle dims.x × dims.z rotated by yaw",
+     "front_marker": {
+      "color": [
+       31,
+       63,
+       191
+      ],
+      "band_m": 0.16,
+      "where": "ローカル +z 側（前面）の長辺に沿った帯"
+     }
+    },
+    "stall": {
+     "fill": [
+      210,
+      60,
+      60
+     ],
+     "shape": "rectangle dims.x × dims.z rotated by yaw",
+     "front_marker": {
+      "color": [
+       31,
+       63,
+       191
+      ],
+      "band_m": 0.3,
+      "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+     }
+    },
+    "outline": [
+     80,
+     80,
+     80
+    ],
+    "boundary": [
+     0,
+     0,
+     0
+    ],
+    "ground": [
+     233,
+     230,
+     223
+    ],
+    "grid": [
+     214,
+     210,
+     200
+    ]
+   },
+   "types": {
+    "tree": {
+     "display_name": "樹木",
+     "dims_m": {
+      "x": 1.0,
+      "y": 5.0,
+      "z": 1.0
+     }
+    },
+    "bench": {
+     "display_name": "ベンチ",
+     "dims_m": {
+      "x": 2.0,
+      "y": 1.0,
+      "z": 0.8
+     }
+    },
+    "stall": {
+     "display_name": "露店",
+     "dims_m": {
+      "x": 2.0,
+      "y": 2.5,
+      "z": 2.0
+     }
+    }
+   },
+   "fixed_anchors": [
+    {
+     "id": "T1",
+     "type": "tree",
+     "x": 6.0,
+     "z": 5.0
+    },
+    {
+     "id": "T2",
+     "type": "tree",
+     "x": 14.0,
+     "z": 5.0
+    }
+   ],
+   "movable_inventory": [
+    {
+     "type": "bench",
+     "count": 3,
+     "interchangeable": true
+    }
+   ],
+   "public_axes": [
+    {
+     "id": "plaza_ns_center",
+     "kind": "line_x",
+     "value": 10.0,
+     "label": "広場の南北中心線"
+    },
+    {
+     "id": "plaza_ew_center",
+     "kind": "line_z",
+     "value": 5.0,
+     "label": "広場の東西中心線"
+    },
+    {
+     "id": "T1_ns",
+     "kind": "line_x",
+     "value": 6.0,
+     "label": "T1を通る南北線"
+    },
+    {
+     "id": "T1_ew",
+     "kind": "line_z",
+     "value": 5.0,
+     "label": "T1を通る東西線"
+    },
+    {
+     "id": "T2_ns",
+     "kind": "line_x",
+     "value": 14.0,
+     "label": "T2を通る南北線"
+    },
+    {
+     "id": "T2_ew",
+     "kind": "line_z",
+     "value": 5.0,
+     "label": "T2を通る東西線"
+    }
+   ],
+   "public_points": [
+    {
+     "id": "plaza_center",
+     "x": 10.0,
+     "z": 5.0,
+     "label": "広場中心"
+    }
+   ]
+  },
+  "initial_layout": [
+   {
+    "id": "bench#1",
+    "type": "bench",
+    "x": 6.0,
+    "z": 8.5,
+    "yaw_deg": 180.0
+   },
+   {
+    "id": "bench#2",
+    "type": "bench",
+    "x": 12.0,
+    "z": 1.5,
+    "yaw_deg": 0.0
+   },
+   {
+    "id": "bench#3",
+    "type": "bench",
+    "x": 17.0,
+    "z": 8.5,
+    "yaw_deg": 180.0
+   }
+  ],
+  "persons": [
+   "A",
+   "B"
+  ]
+ },
+ "persons": [
+  "A",
+  "B"
+ ],
+ "max_rounds": 4,
+ "gen_params": {},
+ "status": "ended",
+ "end": {
+  "proposal_id": "P004",
+  "last_proposal_status": "proposed",
+  "rule": "pilot-termination-explicit-v0",
+  "end_status": "round_limit",
+  "rounds": 4,
+  "max_rounds": 4
+ },
+ "round_no": 4,
+ "last_layout": [
+  {
+   "id": "bench#1",
+   "type": "bench",
+   "x": 6.0,
+   "z": 8.5,
+   "yaw_deg": 180.0
+  },
+  {
+   "id": "bench#2",
+   "type": "bench",
+   "x": 12.0,
+   "z": 1.5,
+   "yaw_deg": 0.0
+  },
+  {
+   "id": "bench#3",
+   "type": "bench",
+   "x": 17.0,
+   "z": 8.5,
+   "yaw_deg": 180.0
+  }
+ ],
+ "last_layout_pid": "P004",
+ "proposals": [
+  {
+   "proposal_id": "P001",
+   "round": 1,
+   "based_on": null,
+   "status": "proposed",
+   "layout": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 6.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 12.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 17.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    }
+   ],
+   "search_state": {
+    "searched": null,
+    "generator": "llm"
+   },
+   "ask": null,
+   "validation_problems": [],
+   "generator": "llm_generator",
+   "gen_version": null,
+   "params_hash": null,
+   "versions": {
+    "store_version": 0,
+    "wishes": {},
+    "hard_limits": {},
+    "accept_conds": {},
+    "op_targets": []
+   },
+   "op_targets_used": [],
+   "geometry_violations": [],
+   "per_person": {}
+  },
+  {
+   "proposal_id": "P002",
+   "round": 2,
+   "based_on": "P001",
+   "status": "proposed",
+   "layout": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 6.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 12.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 17.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    }
+   ],
+   "search_state": {
+    "searched": null,
+    "generator": "llm"
+   },
+   "ask": null,
+   "validation_problems": [],
+   "generator": "llm_generator",
+   "gen_version": null,
+   "params_hash": null,
+   "versions": {
+    "store_version": 0,
+    "wishes": {},
+    "hard_limits": {},
+    "accept_conds": {},
+    "op_targets": []
+   },
+   "op_targets_used": [],
+   "geometry_violations": [],
+   "per_person": {}
+  },
+  {
+   "proposal_id": "P003",
+   "round": 3,
+   "based_on": "P002",
+   "status": "proposed",
+   "layout": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 6.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 12.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 17.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    }
+   ],
+   "search_state": {
+    "searched": null,
+    "generator": "llm"
+   },
+   "ask": null,
+   "validation_problems": [],
+   "generator": "llm_generator",
+   "gen_version": null,
+   "params_hash": null,
+   "versions": {
+    "store_version": 0,
+    "wishes": {},
+    "hard_limits": {},
+    "accept_conds": {},
+    "op_targets": []
+   },
+   "op_targets_used": [],
+   "geometry_violations": [],
+   "per_person": {}
+  },
+  {
+   "proposal_id": "P004",
+   "round": 4,
+   "based_on": "P003",
+   "status": "proposed",
+   "layout": [
+    {
+     "id": "bench#1",
+     "type": "bench",
+     "x": 6.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    },
+    {
+     "id": "bench#2",
+     "type": "bench",
+     "x": 12.0,
+     "z": 1.5,
+     "yaw_deg": 0.0
+    },
+    {
+     "id": "bench#3",
+     "type": "bench",
+     "x": 17.0,
+     "z": 8.5,
+     "yaw_deg": 180.0
+    }
+   ],
+   "search_state": {
+    "searched": null,
+    "generator": "llm"
+   },
+   "ask": null,
+   "validation_problems": [],
+   "generator": "llm_generator",
+   "gen_version": null,
+   "params_hash": null,
+   "versions": {
+    "store_version": 0,
+    "wishes": {},
+    "hard_limits": {},
+    "accept_conds": {},
+    "op_targets": []
+   },
+   "op_targets_used": [],
+   "geometry_violations": [],
+   "per_person": {}
+  }
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "proposal_id": "P001",
+   "proposal_status": "proposed",
+   "reactions": {
+    "A": "request_change",
+    "B": "request_change"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": false,
+   "reaction_sources": {
+    "A": {
+     "response": "request_change",
+     "proposal_id": "P001",
+     "source": "explicit",
+     "event_id": "A-r1-1",
+     "utterance_id": "A-r1-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 0
+    },
+    "B": {
+     "response": "request_change",
+     "proposal_id": "P001",
+     "source": "explicit",
+     "event_id": "B-r1-1",
+     "utterance_id": "B-r1-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 1
+    }
+   },
+   "reaction_window": {
+    "from_index": 0,
+    "to_index": 2
+   },
+   "old_rule": {
+    "rule": "consensus-session-v2.3 (latest reaction per person from explicit choice or I interpretation)",
+    "session_status": "open",
+    "end": null
+   },
+   "pilot_rule": {
+    "rule": "pilot-termination-explicit-v0",
+    "agreed": false,
+    "latest_proposal_id": "P001",
+    "latest_valid": true,
+    "per_person": {
+     "A": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "A-r1-1"
+      ],
+      "flags": []
+     },
+     "B": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "B-r1-1"
+      ],
+      "flags": []
+     }
+    }
+   }
+  },
+  {
+   "round": 2,
+   "proposal_id": "P002",
+   "proposal_status": "proposed",
+   "reactions": {
+    "A": "request_change",
+    "B": "request_change"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": false,
+   "reaction_sources": {
+    "A": {
+     "response": "request_change",
+     "proposal_id": "P002",
+     "source": "explicit",
+     "event_id": "A-r2-1",
+     "utterance_id": "A-r2-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 2
+    },
+    "B": {
+     "response": "request_change",
+     "proposal_id": "P002",
+     "source": "explicit",
+     "event_id": "B-r2-1",
+     "utterance_id": "B-r2-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 3
+    }
+   },
+   "reaction_window": {
+    "from_index": 2,
+    "to_index": 4
+   },
+   "old_rule": {
+    "rule": "consensus-session-v2.3 (latest reaction per person from explicit choice or I interpretation)",
+    "session_status": "open",
+    "end": null
+   },
+   "pilot_rule": {
+    "rule": "pilot-termination-explicit-v0",
+    "agreed": false,
+    "latest_proposal_id": "P002",
+    "latest_valid": true,
+    "per_person": {
+     "A": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "A-r2-1"
+      ],
+      "flags": []
+     },
+     "B": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "B-r2-1"
+      ],
+      "flags": []
+     }
+    }
+   }
+  },
+  {
+   "round": 3,
+   "proposal_id": "P003",
+   "proposal_status": "proposed",
+   "reactions": {
+    "A": "request_change",
+    "B": "request_change"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": false,
+   "reaction_sources": {
+    "A": {
+     "response": "request_change",
+     "proposal_id": "P003",
+     "source": "explicit",
+     "event_id": "A-r3-1",
+     "utterance_id": "A-r3-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 4
+    },
+    "B": {
+     "response": "request_change",
+     "proposal_id": "P003",
+     "source": "explicit",
+     "event_id": "B-r3-1",
+     "utterance_id": "B-r3-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 5
+    }
+   },
+   "reaction_window": {
+    "from_index": 4,
+    "to_index": 6
+   },
+   "old_rule": {
+    "rule": "consensus-session-v2.3 (latest reaction per person from explicit choice or I interpretation)",
+    "session_status": "open",
+    "end": null
+   },
+   "pilot_rule": {
+    "rule": "pilot-termination-explicit-v0",
+    "agreed": false,
+    "latest_proposal_id": "P003",
+    "latest_valid": true,
+    "per_person": {
+     "A": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "A-r3-1"
+      ],
+      "flags": []
+     },
+     "B": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "B-r3-1"
+      ],
+      "flags": []
+     }
+    }
+   }
+  },
+  {
+   "round": 4,
+   "proposal_id": "P004",
+   "proposal_status": "proposed",
+   "reactions": {
+    "A": "request_change",
+    "B": "request_change"
+   },
+   "stale_reactions": [],
+   "all_accept_same_proposal": false,
+   "reaction_sources": {
+    "A": {
+     "response": "request_change",
+     "proposal_id": "P004",
+     "source": "explicit",
+     "event_id": "A-r4-1",
+     "utterance_id": "A-r4-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 6
+    },
+    "B": {
+     "response": "request_change",
+     "proposal_id": "P004",
+     "source": "explicit",
+     "event_id": "B-r4-1",
+     "utterance_id": "B-r4-1",
+     "parse_rule": "explicit_choice",
+     "reaction_index": 7
+    }
+   },
+   "reaction_window": {
+    "from_index": 6,
+    "to_index": 8
+   },
+   "old_rule": {
+    "rule": "consensus-session-v2.3 (latest reaction per person from explicit choice or I interpretation)",
+    "session_status": "ended",
+    "end": {
+     "proposal_id": "P004",
+     "last_proposal_status": "proposed",
+     "reactions": {
+      "A": "request_change",
+      "B": "request_change"
+     },
+     "end_status": "round_limit",
+     "rounds": 4,
+     "max_rounds": 4
+    }
+   },
+   "pilot_rule": {
+    "rule": "pilot-termination-explicit-v0",
+    "agreed": false,
+    "latest_proposal_id": "P004",
+    "latest_valid": true,
+    "per_person": {
+     "A": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "A-r4-1"
+      ],
+      "flags": []
+     },
+     "B": {
+      "status": "request_change",
+      "basis_event_ids": [
+       "B-r4-1"
+      ],
+      "flags": []
+     }
+    }
+   }
+  }
+ ],
+ "events": [
+  {
+   "seq": 1,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-in-1",
+    "utterance_id": "A-in-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "ベンチ1を今の位置から1.7mほど南に動かして、木1のすぐ北に置きたいです。向きは今のまま、木1に向けておきたいです。",
+    "selected": "bench#1"
+   },
+   "results": [],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "store_version_after": 0
+  },
+  {
+   "seq": 2,
+   "event": {
+    "kind": "utterance",
+    "event_id": "B-in-1",
+    "utterance_id": "B-in-1",
+    "speaker": "B",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "ベンチ1は木1のすぐ北ではなく、木1から5m以上離したいです。今の高さと南向きはそのままで、広場の西側に寄せるのはどうでしょう。ベンチ3とも横一列にそろいます。",
+    "selected": "bench#1"
+   },
+   "results": [],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "store_version_after": 0
+  },
+  {
+   "seq": 3,
+   "event": {
+    "kind": "note",
+    "event_id": "S-in-end",
+    "boundary_version": "pub-boundary-v1.1",
+    "what": "input_phase_end"
+   },
+   "results": [
+    {
+     "status": "noted"
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 4,
+   "event": {
+    "kind": "propose",
+    "event_id": "S-r1-propose",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "status": "proposed",
+     "proposal_id": "P001"
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 5,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-r1-1",
+    "utterance_id": "A-r1-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P001"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 6,
+   "event": {
+    "kind": "utterance",
+    "event_id": "B-r1-1",
+    "utterance_id": "B-r1-1",
+    "speaker": "B",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P001"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 7,
+   "event": {
+    "kind": "close_round",
+    "event_id": "S-r1-close",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "round": 1,
+     "proposal_id": "P001",
+     "proposal_status": "proposed",
+     "reactions": {
+      "A": "request_change",
+      "B": "request_change"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": false,
+     "reaction_sources": {
+      "A": {
+       "response": "request_change",
+       "proposal_id": "P001",
+       "source": "explicit",
+       "event_id": "A-r1-1",
+       "utterance_id": "A-r1-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 0
+      },
+      "B": {
+       "response": "request_change",
+       "proposal_id": "P001",
+       "source": "explicit",
+       "event_id": "B-r1-1",
+       "utterance_id": "B-r1-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 1
+      }
+     },
+     "reaction_window": {
+      "from_index": 0,
+      "to_index": 2
+     },
+     "session_status": "open",
+     "pilot_agreed": false,
+     "old_rule_status": "open",
+     "old_rule_end": null
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 8,
+   "event": {
+    "kind": "propose",
+    "event_id": "S-r2-propose",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "status": "proposed",
+     "proposal_id": "P002"
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 9,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-r2-1",
+    "utterance_id": "A-r2-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P002"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 10,
+   "event": {
+    "kind": "utterance",
+    "event_id": "B-r2-1",
+    "utterance_id": "B-r2-1",
+    "speaker": "B",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P002"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 11,
+   "event": {
+    "kind": "close_round",
+    "event_id": "S-r2-close",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "round": 2,
+     "proposal_id": "P002",
+     "proposal_status": "proposed",
+     "reactions": {
+      "A": "request_change",
+      "B": "request_change"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": false,
+     "reaction_sources": {
+      "A": {
+       "response": "request_change",
+       "proposal_id": "P002",
+       "source": "explicit",
+       "event_id": "A-r2-1",
+       "utterance_id": "A-r2-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 2
+      },
+      "B": {
+       "response": "request_change",
+       "proposal_id": "P002",
+       "source": "explicit",
+       "event_id": "B-r2-1",
+       "utterance_id": "B-r2-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 3
+      }
+     },
+     "reaction_window": {
+      "from_index": 2,
+      "to_index": 4
+     },
+     "session_status": "open",
+     "pilot_agreed": false,
+     "old_rule_status": "open",
+     "old_rule_end": null
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 12,
+   "event": {
+    "kind": "propose",
+    "event_id": "S-r3-propose",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "status": "proposed",
+     "proposal_id": "P003"
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 13,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-r3-1",
+    "utterance_id": "A-r3-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P003"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 14,
+   "event": {
+    "kind": "utterance",
+    "event_id": "B-r3-1",
+    "utterance_id": "B-r3-1",
+    "speaker": "B",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P003"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 15,
+   "event": {
+    "kind": "close_round",
+    "event_id": "S-r3-close",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "round": 3,
+     "proposal_id": "P003",
+     "proposal_status": "proposed",
+     "reactions": {
+      "A": "request_change",
+      "B": "request_change"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": false,
+     "reaction_sources": {
+      "A": {
+       "response": "request_change",
+       "proposal_id": "P003",
+       "source": "explicit",
+       "event_id": "A-r3-1",
+       "utterance_id": "A-r3-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 4
+      },
+      "B": {
+       "response": "request_change",
+       "proposal_id": "P003",
+       "source": "explicit",
+       "event_id": "B-r3-1",
+       "utterance_id": "B-r3-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 5
+      }
+     },
+     "reaction_window": {
+      "from_index": 4,
+      "to_index": 6
+     },
+     "session_status": "open",
+     "pilot_agreed": false,
+     "old_rule_status": "open",
+     "old_rule_end": null
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 16,
+   "event": {
+    "kind": "propose",
+    "event_id": "S-r4-propose",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "status": "proposed",
+     "proposal_id": "P004"
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  },
+  {
+   "seq": 17,
+   "event": {
+    "kind": "utterance",
+    "event_id": "A-r4-1",
+    "utterance_id": "A-r4-1",
+    "speaker": "A",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P004"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 18,
+   "event": {
+    "kind": "utterance",
+    "event_id": "B-r4-1",
+    "utterance_id": "B-r4-1",
+    "speaker": "B",
+    "boundary_version": "pub-boundary-v1.1",
+    "text": "（偽）まだ条件に合いません",
+    "reaction_choice": "request_change",
+    "reaction_to": "P004"
+   },
+   "results": [
+    {
+     "recorded": "reaction",
+     "status": "applied",
+     "tx": "explicit_choice"
+    }
+   ],
+   "published": true,
+   "interpretation": {
+    "outcome": "not_interpreted_in_condition",
+    "n_ops": 0,
+    "note": "this condition does not use I (the utterance stays in the public history)"
+   },
+   "transactions": [
+    {
+     "label": "explicit_choice",
+     "status": "committed",
+     "n_ops": 1
+    }
+   ],
+   "store_version_after": 0
+  },
+  {
+   "seq": 19,
+   "event": {
+    "kind": "close_round",
+    "event_id": "S-r4-close",
+    "boundary_version": "pub-boundary-v1.1"
+   },
+   "results": [
+    {
+     "round": 4,
+     "proposal_id": "P004",
+     "proposal_status": "proposed",
+     "reactions": {
+      "A": "request_change",
+      "B": "request_change"
+     },
+     "stale_reactions": [],
+     "all_accept_same_proposal": false,
+     "reaction_sources": {
+      "A": {
+       "response": "request_change",
+       "proposal_id": "P004",
+       "source": "explicit",
+       "event_id": "A-r4-1",
+       "utterance_id": "A-r4-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 6
+      },
+      "B": {
+       "response": "request_change",
+       "proposal_id": "P004",
+       "source": "explicit",
+       "event_id": "B-r4-1",
+       "utterance_id": "B-r4-1",
+       "parse_rule": "explicit_choice",
+       "reaction_index": 7
+      }
+     },
+     "reaction_window": {
+      "from_index": 6,
+      "to_index": 8
+     },
+     "session_status": "ended",
+     "pilot_agreed": false,
+     "old_rule_status": "ended",
+     "old_rule_end": "round_limit"
+    }
+   ],
+   "published": true,
+   "store_version_after": 0
+  }
+ ],
+ "store": {
+  "pref_version": "person-pref-v2.1",
+  "persons": [
+   "A",
+   "B"
+  ],
+  "version": 0,
+  "wishes": {},
+  "hard_limits": {},
+  "accept_conds": {},
+  "importance": {},
+  "op_targets": {},
+  "unsupported": [],
+  "clarifications": [],
+  "reactions": [
+   {
+    "event_id": "A-r1-1",
+    "utterance_id": "A-r1-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "A",
+    "proposal_id": "P001",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "B-r1-1",
+    "utterance_id": "B-r1-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "B",
+    "proposal_id": "P001",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "A-r2-1",
+    "utterance_id": "A-r2-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "A",
+    "proposal_id": "P002",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "B-r2-1",
+    "utterance_id": "B-r2-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "B",
+    "proposal_id": "P002",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "A-r3-1",
+    "utterance_id": "A-r3-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "A",
+    "proposal_id": "P003",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "B-r3-1",
+    "utterance_id": "B-r3-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "B",
+    "proposal_id": "P003",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "A-r4-1",
+    "utterance_id": "A-r4-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "A",
+    "proposal_id": "P004",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   },
+   {
+    "event_id": "B-r4-1",
+    "utterance_id": "B-r4-1",
+    "parse_rule": "explicit_choice",
+    "person_id": "B",
+    "proposal_id": "P004",
+    "response": "request_change",
+    "text": "（偽）まだ条件に合いません",
+    "store_version": 0,
+    "person_digest": "4a0386f5d4efe3bf",
+    "note": "a reaction to a proposal; does not change the person's wishes"
+   }
+  ],
+  "log": [
+   {
+    "seq": 1,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "A",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P001"
+     },
+     "event_id": "A-r1-1",
+     "utterance_id": "A-r1-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 2,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "B",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P001"
+     },
+     "event_id": "B-r1-1",
+     "utterance_id": "B-r1-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 3,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "A",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P002"
+     },
+     "event_id": "A-r2-1",
+     "utterance_id": "A-r2-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 4,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "B",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P002"
+     },
+     "event_id": "B-r2-1",
+     "utterance_id": "B-r2-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 5,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "A",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P003"
+     },
+     "event_id": "A-r3-1",
+     "utterance_id": "A-r3-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 6,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "B",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P003"
+     },
+     "event_id": "B-r3-1",
+     "utterance_id": "B-r3-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 7,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "A",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P004"
+     },
+     "event_id": "A-r4-1",
+     "utterance_id": "A-r4-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   },
+   {
+    "seq": 8,
+    "store_version_after": 0,
+    "op": {
+     "op": "reaction",
+     "actor": "B",
+     "payload": {
+      "response": "request_change",
+      "proposal_id": "P004"
+     },
+     "event_id": "B-r4-1",
+     "utterance_id": "B-r4-1",
+     "text": "（偽）まだ条件に合いません",
+     "parse_rule": "explicit_choice"
+    },
+    "result": {
+     "recorded": "reaction",
+     "status": "applied"
+    }
+   }
+  ],
+  "classifications": [],
+  "counters": {}
+ },
+ "role_io": [
+  {
+   "role": "G_full_history",
+   "event_id": "S-r1-propose",
+   "input_digest": "147642980201fe36fae8463293210e33cc2d46ed7d20370bc50a6ca85bb52dbe",
+   "input": {
+    "role": "G_full_history",
+    "contract": "roles-contract-v1.1",
+    "proposal_id": "P001",
+    "round": 1,
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 3,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 6.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 12.0,
+       "z": 1.5,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "bench#3",
+       "type": "bench",
+       "x": 17.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "public_history": [
+     {
+      "event_id": "A-in-1",
+      "speaker": "A",
+      "text": "ベンチ1を今の位置から1.7mほど南に動かして、木1のすぐ北に置きたいです。向きは今のまま、木1に向けておきたいです。",
+      "selected": "bench#1"
+     },
+     {
+      "event_id": "B-in-1",
+      "speaker": "B",
+      "text": "ベンチ1は木1のすぐ北ではなく、木1から5m以上離したいです。今の高さと南向きはそのままで、広場の西側に寄せるのはどうでしょう。ベンチ3とも横一列にそろいます。",
+      "selected": "bench#1"
+     }
+    ],
+    "proposals": []
+   },
+   "output": {
+    "status": "proposed",
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 6.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 12.0,
+      "z": 1.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#3",
+      "x": 17.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     }
+    ],
+    "search_state": {
+     "searched": null,
+     "generator": "llm"
+    }
+   }
+  },
+  {
+   "role": "G_full_history",
+   "event_id": "S-r2-propose",
+   "input_digest": "749fe82a902f80943ccc5807d7113bd4cb9f27d819524820771a3695051c914b",
+   "input": {
+    "role": "G_full_history",
+    "contract": "roles-contract-v1.1",
+    "proposal_id": "P002",
+    "round": 2,
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 3,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 6.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 12.0,
+       "z": 1.5,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "bench#3",
+       "type": "bench",
+       "x": 17.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "public_history": [
+     {
+      "event_id": "A-in-1",
+      "speaker": "A",
+      "text": "ベンチ1を今の位置から1.7mほど南に動かして、木1のすぐ北に置きたいです。向きは今のまま、木1に向けておきたいです。",
+      "selected": "bench#1"
+     },
+     {
+      "event_id": "B-in-1",
+      "speaker": "B",
+      "text": "ベンチ1は木1のすぐ北ではなく、木1から5m以上離したいです。今の高さと南向きはそのままで、広場の西側に寄せるのはどうでしょう。ベンチ3とも横一列にそろいます。",
+      "selected": "bench#1"
+     },
+     {
+      "event_id": "S-r1-propose",
+      "proposal_issued": "P001"
+     },
+     {
+      "event_id": "A-r1-1",
+      "speaker": "A",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P001"
+     },
+     {
+      "event_id": "B-r1-1",
+      "speaker": "B",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P001"
+     }
+    ],
+    "proposals": [
+     {
+      "proposal_id": "P001",
+      "has_layout": true,
+      "layout": [
+       {
+        "id": "bench#1",
+        "type": "bench",
+        "x": 6.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       },
+       {
+        "id": "bench#2",
+        "type": "bench",
+        "x": 12.0,
+        "z": 1.5,
+        "yaw_deg": 0.0
+       },
+       {
+        "id": "bench#3",
+        "type": "bench",
+        "x": 17.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       }
+      ]
+     }
+    ]
+   },
+   "output": {
+    "status": "proposed",
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 6.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 12.0,
+      "z": 1.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#3",
+      "x": 17.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     }
+    ],
+    "search_state": {
+     "searched": null,
+     "generator": "llm"
+    }
+   }
+  },
+  {
+   "role": "G_full_history",
+   "event_id": "S-r3-propose",
+   "input_digest": "8804e74e9b0f1af37a000166f8e7528a2cf2f4d055f0cb7917a65a47d249e715",
+   "input": {
+    "role": "G_full_history",
+    "contract": "roles-contract-v1.1",
+    "proposal_id": "P003",
+    "round": 3,
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 3,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 6.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 12.0,
+       "z": 1.5,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "bench#3",
+       "type": "bench",
+       "x": 17.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "public_history": [
+     {
+      "event_id": "A-in-1",
+      "speaker": "A",
+      "text": "ベンチ1を今の位置から1.7mほど南に動かして、木1のすぐ北に置きたいです。向きは今のまま、木1に向けておきたいです。",
+      "selected": "bench#1"
+     },
+     {
+      "event_id": "B-in-1",
+      "speaker": "B",
+      "text": "ベンチ1は木1のすぐ北ではなく、木1から5m以上離したいです。今の高さと南向きはそのままで、広場の西側に寄せるのはどうでしょう。ベンチ3とも横一列にそろいます。",
+      "selected": "bench#1"
+     },
+     {
+      "event_id": "S-r1-propose",
+      "proposal_issued": "P001"
+     },
+     {
+      "event_id": "A-r1-1",
+      "speaker": "A",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P001"
+     },
+     {
+      "event_id": "B-r1-1",
+      "speaker": "B",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P001"
+     },
+     {
+      "event_id": "S-r2-propose",
+      "proposal_issued": "P002"
+     },
+     {
+      "event_id": "A-r2-1",
+      "speaker": "A",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P002"
+     },
+     {
+      "event_id": "B-r2-1",
+      "speaker": "B",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P002"
+     }
+    ],
+    "proposals": [
+     {
+      "proposal_id": "P001",
+      "has_layout": true,
+      "layout": [
+       {
+        "id": "bench#1",
+        "type": "bench",
+        "x": 6.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       },
+       {
+        "id": "bench#2",
+        "type": "bench",
+        "x": 12.0,
+        "z": 1.5,
+        "yaw_deg": 0.0
+       },
+       {
+        "id": "bench#3",
+        "type": "bench",
+        "x": 17.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       }
+      ]
+     },
+     {
+      "proposal_id": "P002",
+      "has_layout": true,
+      "layout": [
+       {
+        "id": "bench#1",
+        "type": "bench",
+        "x": 6.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       },
+       {
+        "id": "bench#2",
+        "type": "bench",
+        "x": 12.0,
+        "z": 1.5,
+        "yaw_deg": 0.0
+       },
+       {
+        "id": "bench#3",
+        "type": "bench",
+        "x": 17.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       }
+      ]
+     }
+    ]
+   },
+   "output": {
+    "status": "proposed",
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 6.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 12.0,
+      "z": 1.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#3",
+      "x": 17.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     }
+    ],
+    "search_state": {
+     "searched": null,
+     "generator": "llm"
+    }
+   }
+  },
+  {
+   "role": "G_full_history",
+   "event_id": "S-r4-propose",
+   "input_digest": "60bcba9b865721895b7eb099c621c3c2fc2554329979b5cd31ef88d3340a277d",
+   "input": {
+    "role": "G_full_history",
+    "contract": "roles-contract-v1.1",
+    "proposal_id": "P004",
+    "round": 4,
+    "scene_public": {
+     "spec": {
+      "spec_version": "diagram-spec-v1",
+      "image": {
+       "width_px": 1680,
+       "height_px": 880,
+       "px_per_m": 80,
+       "margin_px": 40,
+       "view": "orthographic top-down (fixed)",
+       "origin_px": [
+        40,
+        840
+       ],
+       "pixel_convention": "pixel (i,j) covers continuous coords [i,i+1)x[j,j+1); u = margin + x*px_per_m, v = margin + (10 - z)*px_per_m",
+       "axes_in_image": {
+        "+x": "right",
+        "+z": "up"
+       }
+      },
+      "conventions": {
+       "coordinate_system": "plaza plane x/z [m]; +x = east = image right; +z = north = image up; origin = plaza south-west corner",
+       "bearing_def": "direction from reference to subject; 0 deg = north (+z), 90 deg = east (+x), clockwise seen from above; range [0,360)",
+       "yaw_def": "object's own front (local +z) direction; yaw 0 = front faces +z (north), 90 = +x (east); same sense as bearing",
+       "local_direction_def": "angle of subject seen from reference, measured clockwise from reference's front; 0 front, 90 right, 180 behind, 270 left",
+       "distance_def": "center-to-center Euclidean distance on the x/z plane [m] (surface distance is not used in v1)",
+       "front_marker_rule": "benches/stalls are drawn with a front band; an object drawn WITHOUT a band has an unknown front (its yaw is only known modulo 180 deg and must stay unresolved)"
+      },
+      "plaza": {
+       "boundary": [
+        [
+         0,
+         0
+        ],
+        [
+         20.0,
+         0
+        ],
+        [
+         20.0,
+         10.0
+        ],
+        [
+         0,
+         10.0
+        ]
+       ],
+       "width_m": 20.0,
+       "depth_m": 10.0
+      },
+      "legend": {
+       "tree": {
+        "fill": [
+         46,
+         139,
+         58
+        ],
+        "shape": "circle of diameter dims.x",
+        "front_marker": null,
+        "note": "回転対称の記号として描く（向きは描かない）"
+       },
+       "bench": {
+        "fill": [
+         200,
+         120,
+         42
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.16,
+         "where": "ローカル +z 側（前面）の長辺に沿った帯"
+        }
+       },
+       "stall": {
+        "fill": [
+         210,
+         60,
+         60
+        ],
+        "shape": "rectangle dims.x × dims.z rotated by yaw",
+        "front_marker": {
+         "color": [
+          31,
+          63,
+          191
+         ],
+         "band_m": 0.3,
+         "where": "ローカル +z 側（前面＝売り場側）の辺に沿った帯"
+        }
+       },
+       "outline": [
+        80,
+        80,
+        80
+       ],
+       "boundary": [
+        0,
+        0,
+        0
+       ],
+       "ground": [
+        233,
+        230,
+        223
+       ],
+       "grid": [
+        214,
+        210,
+        200
+       ]
+      },
+      "types": {
+       "tree": {
+        "display_name": "樹木",
+        "dims_m": {
+         "x": 1.0,
+         "y": 5.0,
+         "z": 1.0
+        }
+       },
+       "bench": {
+        "display_name": "ベンチ",
+        "dims_m": {
+         "x": 2.0,
+         "y": 1.0,
+         "z": 0.8
+        }
+       },
+       "stall": {
+        "display_name": "露店",
+        "dims_m": {
+         "x": 2.0,
+         "y": 2.5,
+         "z": 2.0
+        }
+       }
+      },
+      "fixed_anchors": [
+       {
+        "id": "T1",
+        "type": "tree",
+        "x": 6.0,
+        "z": 5.0
+       },
+       {
+        "id": "T2",
+        "type": "tree",
+        "x": 14.0,
+        "z": 5.0
+       }
+      ],
+      "movable_inventory": [
+       {
+        "type": "bench",
+        "count": 3,
+        "interchangeable": true
+       }
+      ],
+      "public_axes": [
+       {
+        "id": "plaza_ns_center",
+        "kind": "line_x",
+        "value": 10.0,
+        "label": "広場の南北中心線"
+       },
+       {
+        "id": "plaza_ew_center",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "広場の東西中心線"
+       },
+       {
+        "id": "T1_ns",
+        "kind": "line_x",
+        "value": 6.0,
+        "label": "T1を通る南北線"
+       },
+       {
+        "id": "T1_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T1を通る東西線"
+       },
+       {
+        "id": "T2_ns",
+        "kind": "line_x",
+        "value": 14.0,
+        "label": "T2を通る南北線"
+       },
+       {
+        "id": "T2_ew",
+        "kind": "line_z",
+        "value": 5.0,
+        "label": "T2を通る東西線"
+       }
+      ],
+      "public_points": [
+       {
+        "id": "plaza_center",
+        "x": 10.0,
+        "z": 5.0,
+        "label": "広場中心"
+       }
+      ]
+     },
+     "initial_layout": [
+      {
+       "id": "bench#1",
+       "type": "bench",
+       "x": 6.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      },
+      {
+       "id": "bench#2",
+       "type": "bench",
+       "x": 12.0,
+       "z": 1.5,
+       "yaw_deg": 0.0
+      },
+      {
+       "id": "bench#3",
+       "type": "bench",
+       "x": 17.0,
+       "z": 8.5,
+       "yaw_deg": 180.0
+      }
+     ],
+     "persons": [
+      "A",
+      "B"
+     ]
+    },
+    "public_history": [
+     {
+      "event_id": "A-in-1",
+      "speaker": "A",
+      "text": "ベンチ1を今の位置から1.7mほど南に動かして、木1のすぐ北に置きたいです。向きは今のまま、木1に向けておきたいです。",
+      "selected": "bench#1"
+     },
+     {
+      "event_id": "B-in-1",
+      "speaker": "B",
+      "text": "ベンチ1は木1のすぐ北ではなく、木1から5m以上離したいです。今の高さと南向きはそのままで、広場の西側に寄せるのはどうでしょう。ベンチ3とも横一列にそろいます。",
+      "selected": "bench#1"
+     },
+     {
+      "event_id": "S-r1-propose",
+      "proposal_issued": "P001"
+     },
+     {
+      "event_id": "A-r1-1",
+      "speaker": "A",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P001"
+     },
+     {
+      "event_id": "B-r1-1",
+      "speaker": "B",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P001"
+     },
+     {
+      "event_id": "S-r2-propose",
+      "proposal_issued": "P002"
+     },
+     {
+      "event_id": "A-r2-1",
+      "speaker": "A",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P002"
+     },
+     {
+      "event_id": "B-r2-1",
+      "speaker": "B",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P002"
+     },
+     {
+      "event_id": "S-r3-propose",
+      "proposal_issued": "P003"
+     },
+     {
+      "event_id": "A-r3-1",
+      "speaker": "A",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P003"
+     },
+     {
+      "event_id": "B-r3-1",
+      "speaker": "B",
+      "text": "（偽）まだ条件に合いません",
+      "reaction_choice": "request_change",
+      "reaction_to": "P003"
+     }
+    ],
+    "proposals": [
+     {
+      "proposal_id": "P001",
+      "has_layout": true,
+      "layout": [
+       {
+        "id": "bench#1",
+        "type": "bench",
+        "x": 6.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       },
+       {
+        "id": "bench#2",
+        "type": "bench",
+        "x": 12.0,
+        "z": 1.5,
+        "yaw_deg": 0.0
+       },
+       {
+        "id": "bench#3",
+        "type": "bench",
+        "x": 17.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       }
+      ]
+     },
+     {
+      "proposal_id": "P002",
+      "has_layout": true,
+      "layout": [
+       {
+        "id": "bench#1",
+        "type": "bench",
+        "x": 6.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       },
+       {
+        "id": "bench#2",
+        "type": "bench",
+        "x": 12.0,
+        "z": 1.5,
+        "yaw_deg": 0.0
+       },
+       {
+        "id": "bench#3",
+        "type": "bench",
+        "x": 17.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       }
+      ]
+     },
+     {
+      "proposal_id": "P003",
+      "has_layout": true,
+      "layout": [
+       {
+        "id": "bench#1",
+        "type": "bench",
+        "x": 6.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       },
+       {
+        "id": "bench#2",
+        "type": "bench",
+        "x": 12.0,
+        "z": 1.5,
+        "yaw_deg": 0.0
+       },
+       {
+        "id": "bench#3",
+        "type": "bench",
+        "x": 17.0,
+        "z": 8.5,
+        "yaw_deg": 180.0
+       }
+      ]
+     }
+    ]
+   },
+   "output": {
+    "status": "proposed",
+    "layout": [
+     {
+      "id": "bench#1",
+      "x": 6.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     },
+     {
+      "id": "bench#2",
+      "x": 12.0,
+      "z": 1.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#3",
+      "x": 17.0,
+      "z": 8.5,
+      "yaw_deg": 180.0
+     }
+    ],
+    "search_state": {
+     "searched": null,
+     "generator": "llm"
+    }
+   }
+  }
+ ],
+ "reaction_mark": 8,
+ "seen_events": {
+  "A-in-1": {
+   "digest": "13f3e56b97fa3ad0e1660363b71d2a7af4e53712749b88d71ee2502d2530d26f",
+   "seq": 1
+  },
+  "B-in-1": {
+   "digest": "52c3ae5e0768b7aa2ba30847f90c1b6346f4a2c65b674f60ff7358ba82c6d290",
+   "seq": 2
+  },
+  "S-in-end": {
+   "digest": "11ddcd355aee472002d3c7c0308d9b3267e8124e2049804a91a798f9c3dc0a7f",
+   "seq": 3
+  },
+  "S-r1-propose": {
+   "digest": "5d603079fa26e1dba7dd3e2af4c4c25bf7d6846ab5cd13a3de6bd31a92b92e04",
+   "seq": 4
+  },
+  "A-r1-1": {
+   "digest": "8887fc65ae0346768d8b8839b86dcc5402ac762732c114ba096ae291d9c3fd59",
+   "seq": 5
+  },
+  "B-r1-1": {
+   "digest": "e069e4ad26d5daed0861f3855f32c6101c6381d2666f5ee5390630a159869057",
+   "seq": 6
+  },
+  "S-r1-close": {
+   "digest": "996060041376adaefd1975a79c2428fc06874732de7e7415b80e6ef37c805533",
+   "seq": 7
+  },
+  "S-r2-propose": {
+   "digest": "e9f1b4b4efa238498453bed2cb5e39a0dbde2001265cc80a639f809ba1fdeea3",
+   "seq": 8
+  },
+  "A-r2-1": {
+   "digest": "4ba68ce6193fc60e78a03054c4c2a3ee5908e045369e6b9184ed3c6b1438f7f7",
+   "seq": 9
+  },
+  "B-r2-1": {
+   "digest": "20ddef0b32888201ad2008e40b2b6e971c7eb368f0d10b7197f9f5ac816a8ecc",
+   "seq": 10
+  },
+  "S-r2-close": {
+   "digest": "1bc1019edf7326033e0786d36ade8719ef54a17b89bc5e1315c7a4bd49c13cf7",
+   "seq": 11
+  },
+  "S-r3-propose": {
+   "digest": "378a7493cfbbac7b2a2619e28def226d43a58d90d955ede480a65634fa5c454b",
+   "seq": 12
+  },
+  "A-r3-1": {
+   "digest": "bcdccd6012404546d7076e2e02cf7df424741f9489d9cd27b2f8a7e3262bf383",
+   "seq": 13
+  },
+  "B-r3-1": {
+   "digest": "8009aedf57986ce5eb73a95ef7e24aabdfd0777a37e96740139eea5631ec0b1b",
+   "seq": 14
+  },
+  "S-r3-close": {
+   "digest": "02e949feb38e792842d001098a6dd6d0f147d824c2006cebe33322d26244f360",
+   "seq": 15
+  },
+  "S-r4-propose": {
+   "digest": "ba1008cb0d180619969cf7724ca2102ff27e67ca2569508097a3d86f0f3ad6bd",
+   "seq": 16
+  },
+  "A-r4-1": {
+   "digest": "d6ab0d22d4392e4a29924e244ec3dfcde4e0915610e7ab55eaf701c9fbe5d656",
+   "seq": 17
+  },
+  "B-r4-1": {
+   "digest": "32d508e062f28f06ce6a43bf3285ae7b9fd9248c3561a8e1e194c63c4c80c6f7",
+   "seq": 18
+  },
+  "S-r4-close": {
+   "digest": "887910f64bd015c3a02518a1ace09d5405b7c3fb8b75db05d70d1a9da1a15d0d",
+   "seq": 19
+  }
+ },
+ "fail_next": false
+}

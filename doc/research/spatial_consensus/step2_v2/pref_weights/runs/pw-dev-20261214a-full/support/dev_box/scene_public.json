@@ -1,0 +1,198 @@
+{
+ "scene_id": "dev_box",
+ "title": "開発例（小さな箱型）",
+ "purpose": "開発・単体確認用",
+ "source": {
+  "kind": "researcher_schematic",
+  "note": "研究者が作った開発用の模式。境南の班案の『中央の芝生・周縁の木とベンチ・イベント利用』という要素だけを参考にし、実寸・実配置・班の画像の内容は使っていない"
+ },
+ "site": {
+  "width_m": 16.0,
+  "depth_m": 12.0,
+  "landmarks": [],
+  "axes": "x 東・z 北（m）、yaw 0=北向き"
+ },
+ "initial": {
+  "regions": [
+   {
+    "id": "R_pave",
+    "use": "paving",
+    "labels": [],
+    "shape": {
+     "type": "rect",
+     "x0": 0,
+     "z0": 0,
+     "x1": 16.0,
+     "z1": 12.0
+    }
+   },
+   {
+    "id": "R_lawn",
+    "use": "lawn",
+    "labels": [
+     "中央"
+    ],
+    "variants": {
+     "small": {
+      "type": "rect",
+      "x0": 5,
+      "z0": 4,
+      "x1": 11,
+      "z1": 8
+     },
+     "large": {
+      "type": "rect",
+      "x0": 3,
+      "z0": 2.5,
+      "x1": 13,
+      "z1": 9.5
+     }
+    },
+    "variant": "small",
+    "shape": {
+     "type": "rect",
+     "x0": 5,
+     "z0": 4,
+     "x1": 11,
+     "z1": 8
+    }
+   }
+  ],
+  "objects": [
+   {
+    "id": "T1",
+    "type": "tree",
+    "x": 0.75,
+    "z": 3.0,
+    "yaw_deg": 0.0
+   },
+   {
+    "id": "T2",
+    "type": "tree",
+    "x": 15.25,
+    "z": 9.0,
+    "yaw_deg": 0.0
+   },
+   {
+    "id": "bench#1",
+    "type": "bench",
+    "x": 2.5,
+    "z": 3.0,
+    "yaw_deg": 90,
+    "slot": "S_w"
+   },
+   {
+    "id": "bench#2",
+    "type": "bench",
+    "x": 8.0,
+    "z": 1.5,
+    "yaw_deg": 0,
+    "slot": "S_s"
+   }
+  ]
+ },
+ "slots": [
+  {
+   "id": "S_w",
+   "x": 2.5,
+   "z": 3.0,
+   "yaw_deg": 90,
+   "near_tree": true,
+   "note": ""
+  },
+  {
+   "id": "S_e",
+   "x": 13.5,
+   "z": 9.0,
+   "yaw_deg": 270,
+   "near_tree": true,
+   "note": ""
+  },
+  {
+   "id": "S_s",
+   "x": 8.0,
+   "z": 1.5,
+   "yaw_deg": 0,
+   "near_tree": false,
+   "note": ""
+  },
+  {
+   "id": "S_n",
+   "x": 8.0,
+   "z": 10.6,
+   "yaw_deg": 180,
+   "near_tree": false,
+   "note": ""
+  },
+  {
+   "id": "S_c",
+   "x": 8.0,
+   "z": 6.0,
+   "yaw_deg": 0,
+   "near_tree": false,
+   "note": "芝生の内側"
+  }
+ ],
+ "edit_permission": {
+  "permission_version": "pw-edit-permission-dev-v0",
+  "types": {
+   "bench": {
+    "add": true,
+    "remove": true,
+    "move": true,
+    "min_count": 1,
+    "max_count": 8
+   },
+   "tree": {
+    "add": false,
+    "remove": false,
+    "move": false,
+    "min_count": 0,
+    "max_count": 99
+   }
+  },
+  "regions": {
+   "edit_variant": true,
+   "create": false,
+   "delete": false
+  },
+  "per_proposal": {
+   "max_edits": 2
+  },
+  "note": "木は対話中に動かさない（初期の木の位置を変えるのは場面定義の変更）。新しい種類（テーブル・ステージ等）はカタログ外で登録しない"
+ },
+ "settings": {
+  "grid_m": 0.5,
+  "obstacle_clearance_m": 0.5,
+  "event_uses": [
+   "lawn",
+   "paving"
+  ],
+  "event_min_width_m": 6.0,
+  "front_clear_m": 0.6,
+  "rest_tree_dist_m": 3.5,
+  "seat_capacity": {
+   "bench": 3
+  },
+  "bench_on_lawn_unavailable": true,
+  "normalization": {
+   "lawn_area": {
+    "lo": 0.0,
+    "hi": "max_lawn_variant_area"
+   },
+   "event_area": {
+    "lo": 0.0,
+    "hi": "usable_area"
+   },
+   "seats": {
+    "lo": 0.0,
+    "hi": "max_benches_x_capacity"
+   },
+   "rest_seats": {
+    "lo": 0.0,
+    "hi": "rest_slots_x_capacity"
+   }
+  },
+  "_status": "研究者の模擬設定（本人の条件ではない）。座席の定員3・舗装面以外のベンチは利用不可・正面0.6mの余地・木から3.5m以内を休める席とする"
+ }
+}
