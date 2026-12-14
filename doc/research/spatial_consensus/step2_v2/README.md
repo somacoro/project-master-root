@@ -39,6 +39,8 @@ U10（各ペルソナだけが自分の理想図を持ち、支援側は公開�
 > - **評価設計**: d3 RG を案IDで追跡し、候補(i)・(ii)の単位・観測時点・分母を[比較計画§7.4.2](../step2_v1/comparison_plan_and_api_estimate.md#evaluation-design-1208)に書いた。主指標は未決。
 > - **修正版 I の effort 診断**: 設計と見積りだけ（両腕の中央の想定 $1.73、最悪 $11.52。未送信・別承認）。
 
+> **2026-12-14 pw-dev-v4（同点規則の感度確認・優先発話を変えた 36 通り・実LLM接続前の局所修正・I′ 新版と R2 の準備。開発版・未採用）**: 無料の追加検証（API 0）。[結果](pref_weights/v4/results_v4_2026-12-14.md)、[方法](pref_weights/v4/method_pw_v4.md)、[I′ 新版と R2 の準備](pref_weights/v4/iprime_r2_prep_v4_2026-12-14.md)。v3 以前のコードと保存結果は変えていない。
+>
 > **2026-12-14 pw-dev-v3（入力境界・統合確認・公開環境からの候補生成・統制比較。開発版・未採用）**: 無料の追加開発と検証（API 0）。[結果](pref_weights/v3/results_v3_2026-12-14.md)・[方法](pref_weights/v3/method_pw_v3.md)・[R2 設計案 v3（未実行・未承認）](pref_weights/v3/r2_design_v3_2026-12-14.md)。コードは `python-backend/consensus_w3/`、run は `pref_weights/v3/runs/pw-v3-20261214a/`。v0・追加確認・R1・v2・段階A・B の保存結果は変えていない。
 >
 > **2026-12-14 pw-dev-v2（範囲つき希望・候補の拡張・十分性・境南の近似。開発版・未採用）**: 無料の開発診断（API 0）。[結果](pref_weights/v2/results_v2_2026-12-14.md)・[方法](pref_weights/v2/method_pw_v2.md)・[R2 設計案（未実行・未承認）](pref_weights/v2/r2_design_draft_2026-12-14.md)。コードは `python-backend/plaza_backend/consensus_w2/`、run は `pref_weights/v2/runs/pw-v2-20261214a/`。v0・追加確認・R1・段階A・B の保存結果は変えていない。

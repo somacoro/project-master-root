@@ -1,0 +1,58 @@
+{
+ "_label": "評価側だけ（支援側の関数は読まない）",
+ "fixed_at": "2026-12-14T22:25:39+0900",
+ "rule": "既存の模擬設定をそのまま使う。発話条件・方式に応じて変えない。新しい模擬選好・評価関数は足さない",
+ "lsite": {
+  "source": "spatial_step2_pw_v3.LSITE_TRUTHS / lsite_truths()（v3 の prereg_pw_v3_evaluator_only.json と同じ）",
+  "value": {
+   "_status": "研究者が置いた模擬設定。L字型の人工環境の確認用で、実在の人物・班の選好ではない",
+   "PA": {
+    "truth_id": "PA:sim",
+    "weights": {
+     "lawn_area": 0.7,
+     "seats": 0.3
+    },
+    "curves": {
+     "lawn_area": {
+      "type": "saturating",
+      "target": "0.8*norm_hi"
+     },
+     "seats": {
+      "type": "saturating",
+      "target": 12
+     }
+    }
+   },
+   "PB": {
+    "truth_id": "PB:sim",
+    "weights": {
+     "rest_seats": 0.4,
+     "event_area": 0.4,
+     "seats": 0.2
+    },
+    "curves": {
+     "rest_seats": {
+      "type": "saturating",
+      "target": 9
+     },
+     "event_area": {
+      "type": "saturating",
+      "target": "0.7*norm_hi"
+     },
+     "seats": {
+      "type": "saturating",
+      "target": 12
+     }
+    }
+   }
+  }
+ },
+ "sakai": "consensus_w2.sakaiminami_private.PRIVATE_SETTINGS の PS_a・PS_b（原資料の重みではない。重みと飽和点の両方が違うので、差を重み単独の効果と読まない）",
+ "known_inconsistencies_to_report": [
+  "L字型の PA の模擬重みは芝生 0.7・座席 0.3 で固定。芝生優先の発話とは向きが合い、座席優先とは逆、優先表明なしでは発話にない優先を仮定している",
+  "L字型の PA の公開希望は南側の芝生（用途領域）だが、模擬効用は敷地全体の芝生の特徴量を使う（この環境では芝生領域が一つなので値は同じ）",
+  "L字型の PB の公開希望は東側の木の近くの席だが、模擬効用は敷地全体の rest_seats・seats を使う。中央の座席の希望は未確定で、模擬設定にも対応する項目がない",
+  "境南の G3 の公開希望は中央のイベント空間・西側の木の近くの席だが、模擬効用は敷地全体の event_area・rest_seats を使う",
+  "座席の飽和点（境南 G4: PS_a 9 席・PS_b 21 席、L字型 PA: 12 席）は発話から決まらない研究者の仮定"
+ ]
+}

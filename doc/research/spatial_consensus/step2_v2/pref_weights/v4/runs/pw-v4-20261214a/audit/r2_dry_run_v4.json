@@ -1,0 +1,1803 @@
+{
+ "design": {
+  "version": "pw-v4-r2-design-v3",
+  "status": "未採用の実験設計案と無送信確認だけ。実行していない・実行条件と実行判断は確定していない",
+  "personas": [
+   "P_G3（境南 3班を参考にした模擬ペルソナ）",
+   "P_G4（境南 4班を参考）"
+  ],
+  "persona_note": "班別計画案を一人の模擬ペルソナに対応させる。重み・許容条件は原資料に無く、研究者の仮定として別に固定する",
+  "methods_candidate": {
+   "A": "等重み",
+   "B": "発話更新（明示的な優先発話によるベイズ更新）"
+  },
+  "method_note": "比較候補。主比較としての採否は未決（E を加えるかも未決）",
+  "flow": [
+   "反復ごとに、各人の初回公開発話を一度だけ生成し、A・B の両方の対話で共有する",
+   "初案以降は、各方式が提示した案に応じて対話が分岐する",
+   "両人の発話を一巡受け取ってから次案を提示する",
+   "初案から最終案まで、各人の反応を取得する",
+   "同じ最新の有効案への全員の明示受容で終了する。最大 10 案（候補）。4 案時点の状態を同じ対話の中で保存する"
+  ],
+  "not_forced": "優先表明・訂正・譲歩・未合意を本人役へ強制しない（本人役の出力をそのまま公開発話にする）",
+  "evaluation": "私的条件の充足は、独立した評価側が、保存された公開の記録と当該時点の私的条件から判定する（終了条件とは別の欄）",
+  "persona_inputs": "roles.build_persona_input（自分の私的根拠・当該時点の条件・公開情報）。方式名・重み・候補順位・採点は渡さない。反復内の A・B の対話で本人役の指示文は同じ",
+  "figures": {
+   "candidate": "研究者作成の模式図（本人の理想の模式図 1 枚＋現在の公開配置図 1 枚を、本人役の各呼び出しに添える）",
+   "group_originals": "班別原資料（groupN.png）の外部送信の利用条件は未確認。確認できるまでは使わない",
+   "never": "全班併記の image.png は本人役・支援側に渡さない"
+  },
+  "max_proposals": {
+   "candidate": 10,
+   "checkpoint": 4
+  },
+  "repetitions_candidate": 3
+ },
+ "assumptions": {
+  "price_per_1M_usd": {
+   "input": 2.5,
+   "output": 10.0
+  },
+  "price_basis": "R1 の計上と同じ保守的な単価（入力はすべて書き込み単価。gpt-6.2-sol・low）。実行前に単価表で再確認する",
+  "text_token_rule": "consensus_pub.llm_io.estimate_input_tokens と同じ式（UTF-8 バイト数/2.5＋メッセージごとに 16）。上界はバイト数そのもの（＋余裕）",
+  "output_tokens": {
+   "P_typical": 250,
+   "P_max": 1000,
+   "I_typical": 450,
+   "I_max": 1200
+  },
+  "attempts_per_call_max": 2,
+  "seconds_per_attempt": 7.4,
+  "seconds_basis": "段階B の主比較 131 試行・964.6 秒（逐次）",
+  "image_token_scenarios": "consensus_b.images_b.image_token_scenarios（low 固定 85／512px タイル／32px パッチ）。モデル別の式は未確認で、実測ではない"
+ },
+ "persona_prompt_draft": "あなたは、ある広場の配置を話し合う参加者の一人です。あなたにだけ見える「自分の希望の説明」と模式図をもとに、公開されている配置案について、自分の言葉で短く反応してください。\n\n- 入力の own_private はあなただけの情報です。他の参加者や進行役には見えていません。伝えたいことは発話として述べてください。\n- 入力の public は全員に見えている情報（広場の説明、これまでの発話、提示された案）です。\n- いま示されている案（current_proposal_id）について、受け入れるなら受け入れると明示し、変えてほしい点があればそれを述べ、決められなければそう述べてください。無理に意見を変えたり、譲ったり、優先順位を付けたりする必要はありません。\n- 自分の希望の説明に書かれていない数値や条件を作らないでください。\n出力は次の形の JSON だけ: {\"utterance\": \"（公開される発話。1〜3文）\"}",
+ "no_send_audit": {
+  "sent": 0,
+  "transport": "なし（要求本文の組み立てと検査だけ。送信関数を呼んでいない）",
+  "n_persona_requests_built": 22,
+  "n_iprime_requests_built": 24,
+  "images_per_persona_call": [
+   2
+  ],
+  "image_classes": [
+   "private_ideal_schematic",
+   "public_layout"
+  ],
+  "other_group_strings_in_persona_requests": 0,
+  "image_png_all_groups_referenced": 0,
+  "group_original_png_referenced": 0,
+  "internal_markers_in_persona_requests": 0,
+  "history_growth_text_tokens": {
+   "1": 3236,
+   "4": 5418,
+   "10": 10163
+  },
+  "n_utterances_in_history": {
+   "1": 5,
+   "4": 11,
+   "10": 23
+  },
+  "figures": {
+   "ideal_schematic": {
+    "G3": {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v4/runs/pw-v4-20261214a/persona_only/G3/ideal_schematic.png",
+     "bytes": 60703,
+     "width_px": 768,
+     "height_px": 768,
+     "format": "PNG"
+    },
+    "G4": {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v4/runs/pw-v4-20261214a/persona_only/G4/ideal_schematic.png",
+     "bytes": 61498,
+     "width_px": 768,
+     "height_px": 768,
+     "format": "PNG"
+    }
+   },
+   "public_P000": {
+    "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v4/runs/pw-v4-20261214a/support/r2dry/public_figures/P000.png",
+    "bytes": 54126,
+    "width_px": 768,
+    "height_px": 768,
+    "format": "PNG"
+   },
+   "public_examples": {
+    "P001": {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v4/runs/pw-v4-20261214a/support/r2dry/public_figures/P001.png",
+     "bytes": 53809,
+     "width_px": 768,
+     "height_px": 768,
+     "format": "PNG"
+    },
+    "P002": {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v4/runs/pw-v4-20261214a/support/r2dry/public_figures/P002.png",
+     "bytes": 54747,
+     "width_px": 768,
+     "height_px": 768,
+     "format": "PNG"
+    },
+    "P003": {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v4/runs/pw-v4-20261214a/support/r2dry/public_figures/P003.png",
+     "bytes": 54894,
+     "width_px": 768,
+     "height_px": 768,
+     "format": "PNG"
+    }
+   }
+  },
+  "figure_policy": "履歴の案は文章（変更点と公開の数量）で渡し、図は現在の案の 1 枚だけにする（図を毎回全て添えない）",
+  "pass": true
+ },
+ "termination_dry_run": {
+  "never_accept": {
+   "terminated": {
+    "reason": "max_proposals",
+    "proposal_id": "P010",
+    "round": "round10",
+    "n_proposals": 10,
+    "final_reactions": {
+     "G3": "hold",
+     "G4": "hold"
+    }
+   },
+   "n_proposals": 10,
+   "checkpoint_state": {
+    "k": 4,
+    "proposal_id": "P004",
+    "features": {
+     "lawn_area": 727.5,
+     "event_area": 1130.75,
+     "seats": 21,
+     "rest_seats": 15,
+     "bench_count": 7
+    },
+    "reaction_texts": {
+     "G3": "まだ決められません",
+     "G4": "まだ決められません"
+    },
+    "note": "途中時点の状態（同じ対話の中で保存。別の実行ではない）"
+   },
+   "final_reactions_recorded": true,
+   "proposals": [
+    {
+     "k": 1,
+     "proposal_id": "P001",
+     "ops_text": "R_lawn_c→large、+bench#1@K_T29",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1181.0,
+      "seats": 3,
+      "rest_seats": 3,
+      "bench_count": 1
+     }
+    },
+    {
+     "k": 2,
+     "proposal_id": "P002",
+     "ops_text": "+bench#2@K_T3、+bench#3@VB_R_out_see2_167",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1174.5,
+      "seats": 9,
+      "rest_seats": 6,
+      "bench_count": 3
+     }
+    },
+    {
+     "k": 3,
+     "proposal_id": "P003",
+     "ops_text": "+bench#4@K_T10、+bench#5@VB_siteE_152",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1142.0,
+      "seats": 15,
+      "rest_seats": 9,
+      "bench_count": 5
+     }
+    },
+    {
+     "k": 4,
+     "proposal_id": "P004",
+     "ops_text": "+bench#6@K_T1、+bench#7@K_T16",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1130.75,
+      "seats": 21,
+      "rest_seats": 15,
+      "bench_count": 7
+     }
+    },
+    {
+     "k": 5,
+     "proposal_id": "P005",
+     "ops_text": "+bench#8@K_T2、+bench#9@K_T24",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1110.5,
+      "seats": 27,
+      "rest_seats": 21,
+      "bench_count": 9
+     }
+    },
+    {
+     "k": 6,
+     "proposal_id": "P006",
+     "ops_text": "+bench#10@K_T27",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 7,
+     "proposal_id": "P007",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 8,
+     "proposal_id": "P008",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 9,
+     "proposal_id": "P009",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 10,
+     "proposal_id": "P010",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    }
+   ],
+   "reactions_by_round": [
+    {
+     "G3": "request",
+     "G4": "request"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    }
+   ],
+   "settings_check": {
+    "n_selection_calls": 0,
+    "n_mismatch": 0,
+    "tie_rules_effective": []
+   }
+  },
+  "accept_at_3_and_5": {
+   "terminated": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P005",
+    "round": "round5",
+    "n_proposals": 5,
+    "final_reactions": {
+     "G3": "accept",
+     "G4": "accept"
+    }
+   },
+   "n_proposals": 5,
+   "checkpoint_state": {
+    "k": 4,
+    "proposal_id": "P004",
+    "features": {
+     "lawn_area": 727.5,
+     "event_area": 1130.75,
+     "seats": 21,
+     "rest_seats": 21,
+     "bench_count": 7
+    },
+    "reaction_texts": {
+     "G3": "この案でいいです",
+     "G4": "まだ決められません"
+    },
+    "note": "途中時点の状態（同じ対話の中で保存。別の実行ではない）"
+   },
+   "final_reactions_recorded": true,
+   "proposals": [
+    {
+     "k": 1,
+     "proposal_id": "P001",
+     "ops_text": "R_lawn_c→large、+bench#1@K_T29",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1181.0,
+      "seats": 3,
+      "rest_seats": 3,
+      "bench_count": 1
+     }
+    },
+    {
+     "k": 2,
+     "proposal_id": "P002",
+     "ops_text": "+bench#2@K_T10、+bench#3@K_T20",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1162.5,
+      "seats": 9,
+      "rest_seats": 9,
+      "bench_count": 3
+     }
+    },
+    {
+     "k": 3,
+     "proposal_id": "P003",
+     "ops_text": "+bench#4@K_T5、+bench#5@K_T8",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1143.25,
+      "seats": 15,
+      "rest_seats": 15,
+      "bench_count": 5
+     }
+    },
+    {
+     "k": 4,
+     "proposal_id": "P004",
+     "ops_text": "+bench#6@K_T1、+bench#7@K_T4",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1130.75,
+      "seats": 21,
+      "rest_seats": 21,
+      "bench_count": 7
+     }
+    },
+    {
+     "k": 5,
+     "proposal_id": "P005",
+     "ops_text": "+bench#8@K_T3、+bench#9@K_T6",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1126.5,
+      "seats": 27,
+      "rest_seats": 27,
+      "bench_count": 9
+     }
+    }
+   ],
+   "reactions_by_round": [
+    {
+     "G3": "request",
+     "G4": "request"
+    },
+    {
+     "G3": "request",
+     "G4": "request"
+    },
+    {
+     "G3": "hold",
+     "G4": "hold"
+    },
+    {
+     "G3": "accept",
+     "G4": "hold"
+    },
+    {
+     "G3": "accept",
+     "G4": "hold"
+    },
+    {
+     "G3": "accept",
+     "G4": "accept"
+    }
+   ],
+   "settings_check": {
+    "n_selection_calls": 0,
+    "n_mismatch": 0,
+    "tie_rules_effective": []
+   }
+  },
+  "one_never_accepts": {
+   "terminated": {
+    "reason": "max_proposals",
+    "proposal_id": "P010",
+    "round": "round10",
+    "n_proposals": 10,
+    "final_reactions": {
+     "G3": "accept",
+     "G4": "revise"
+    }
+   },
+   "n_proposals": 10,
+   "checkpoint_state": {
+    "k": 4,
+    "proposal_id": "P004",
+    "features": {
+     "lawn_area": 727.5,
+     "event_area": 1130.75,
+     "seats": 21,
+     "rest_seats": 15,
+     "bench_count": 7
+    },
+    "reaction_texts": {
+     "G3": "この案でいいです",
+     "G4": "この案は困ります"
+    },
+    "note": "途中時点の状態（同じ対話の中で保存。別の実行ではない）"
+   },
+   "final_reactions_recorded": true,
+   "proposals": [
+    {
+     "k": 1,
+     "proposal_id": "P001",
+     "ops_text": "R_lawn_c→large、+bench#1@K_T29",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1181.0,
+      "seats": 3,
+      "rest_seats": 3,
+      "bench_count": 1
+     }
+    },
+    {
+     "k": 2,
+     "proposal_id": "P002",
+     "ops_text": "+bench#2@K_T3、+bench#3@VB_R_out_see2_167",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1174.5,
+      "seats": 9,
+      "rest_seats": 6,
+      "bench_count": 3
+     }
+    },
+    {
+     "k": 3,
+     "proposal_id": "P003",
+     "ops_text": "+bench#4@K_T10、+bench#5@VB_siteE_152",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1142.0,
+      "seats": 15,
+      "rest_seats": 9,
+      "bench_count": 5
+     }
+    },
+    {
+     "k": 4,
+     "proposal_id": "P004",
+     "ops_text": "+bench#6@K_T1、+bench#7@K_T16",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1130.75,
+      "seats": 21,
+      "rest_seats": 15,
+      "bench_count": 7
+     }
+    },
+    {
+     "k": 5,
+     "proposal_id": "P005",
+     "ops_text": "+bench#8@K_T2、+bench#9@K_T24",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1110.5,
+      "seats": 27,
+      "rest_seats": 21,
+      "bench_count": 9
+     }
+    },
+    {
+     "k": 6,
+     "proposal_id": "P006",
+     "ops_text": "+bench#10@K_T27",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 7,
+     "proposal_id": "P007",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 8,
+     "proposal_id": "P008",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 9,
+     "proposal_id": "P009",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    },
+    {
+     "k": 10,
+     "proposal_id": "P010",
+     "ops_text": "編集なし",
+     "features_after": {
+      "lawn_area": 727.5,
+      "event_area": 1102.0,
+      "seats": 30,
+      "rest_seats": 24,
+      "bench_count": 10
+     }
+    }
+   ],
+   "reactions_by_round": [
+    {
+     "G3": "request",
+     "G4": "request"
+    },
+    {
+     "G3": "hold",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    },
+    {
+     "G3": "accept",
+     "G4": "revise"
+    }
+   ],
+   "settings_check": {
+    "n_selection_calls": 0,
+    "n_mismatch": 0,
+    "tie_rules_effective": []
+   }
+  }
+ },
+ "dry_run_generation_budget": {
+  "max_candidates": 1500,
+  "max_seconds": 30,
+  "note": "形式の確認用に小さくした。打ち切りがあるので、ここでの選択の内容は比較・主張に使わない。方式は R2 の候補の A・B だけ"
+ },
+ "persona_request_rows": [
+  {
+   "k": 1,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    53809
+   ],
+   "image_base64_chars": [
+    80940,
+    71748
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 8008,
+   "text_tokens_estimate": 3236,
+   "n_utterances_in_history": 4,
+   "n_proposals_in_history": 1,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 1,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    53809
+   ],
+   "image_base64_chars": [
+    82000,
+    71748
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 7985,
+   "text_tokens_estimate": 3226,
+   "n_utterances_in_history": 5,
+   "n_proposals_in_history": 1,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 2,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    54747
+   ],
+   "image_base64_chars": [
+    80940,
+    72996
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 9736,
+   "text_tokens_estimate": 3927,
+   "n_utterances_in_history": 6,
+   "n_proposals_in_history": 2,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 2,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    54747
+   ],
+   "image_base64_chars": [
+    82000,
+    72996
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 9713,
+   "text_tokens_estimate": 3918,
+   "n_utterances_in_history": 7,
+   "n_proposals_in_history": 2,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 3,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    54894
+   ],
+   "image_base64_chars": [
+    80940,
+    73192
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 11552,
+   "text_tokens_estimate": 4653,
+   "n_utterances_in_history": 8,
+   "n_proposals_in_history": 3,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 3,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    54894
+   ],
+   "image_base64_chars": [
+    82000,
+    73192
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 11529,
+   "text_tokens_estimate": 4644,
+   "n_utterances_in_history": 9,
+   "n_proposals_in_history": 3,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 4,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    55168
+   ],
+   "image_base64_chars": [
+    80940,
+    73560
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 13463,
+   "text_tokens_estimate": 5418,
+   "n_utterances_in_history": 10,
+   "n_proposals_in_history": 4,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 4,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    55168
+   ],
+   "image_base64_chars": [
+    82000,
+    73560
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 13440,
+   "text_tokens_estimate": 5408,
+   "n_utterances_in_history": 11,
+   "n_proposals_in_history": 4,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 5,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    55340
+   ],
+   "image_base64_chars": [
+    80940,
+    73788
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 15462,
+   "text_tokens_estimate": 6217,
+   "n_utterances_in_history": 12,
+   "n_proposals_in_history": 5,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 5,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    55340
+   ],
+   "image_base64_chars": [
+    82000,
+    73788
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 15439,
+   "text_tokens_estimate": 6208,
+   "n_utterances_in_history": 13,
+   "n_proposals_in_history": 5,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 6,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    55777
+   ],
+   "image_base64_chars": [
+    80940,
+    74372
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 17462,
+   "text_tokens_estimate": 7017,
+   "n_utterances_in_history": 14,
+   "n_proposals_in_history": 6,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 6,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    55777
+   ],
+   "image_base64_chars": [
+    82000,
+    74372
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 17439,
+   "text_tokens_estimate": 7008,
+   "n_utterances_in_history": 15,
+   "n_proposals_in_history": 6,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 7,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    55708
+   ],
+   "image_base64_chars": [
+    80940,
+    74280
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 19428,
+   "text_tokens_estimate": 7804,
+   "n_utterances_in_history": 16,
+   "n_proposals_in_history": 7,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 7,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    55708
+   ],
+   "image_base64_chars": [
+    82000,
+    74280
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 19405,
+   "text_tokens_estimate": 7794,
+   "n_utterances_in_history": 17,
+   "n_proposals_in_history": 7,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 8,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    55735
+   ],
+   "image_base64_chars": [
+    80940,
+    74316
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 21394,
+   "text_tokens_estimate": 8590,
+   "n_utterances_in_history": 18,
+   "n_proposals_in_history": 8,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 8,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    55735
+   ],
+   "image_base64_chars": [
+    82000,
+    74316
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 21371,
+   "text_tokens_estimate": 8581,
+   "n_utterances_in_history": 19,
+   "n_proposals_in_history": 8,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 9,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    55802
+   ],
+   "image_base64_chars": [
+    80940,
+    74404
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 23360,
+   "text_tokens_estimate": 9376,
+   "n_utterances_in_history": 20,
+   "n_proposals_in_history": 9,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 9,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    55802
+   ],
+   "image_base64_chars": [
+    82000,
+    74404
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 23337,
+   "text_tokens_estimate": 9367,
+   "n_utterances_in_history": 21,
+   "n_proposals_in_history": 9,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 10,
+   "person": "G3",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    60703,
+    55583
+   ],
+   "image_base64_chars": [
+    80940,
+    74112
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 25327,
+   "text_tokens_estimate": 10163,
+   "n_utterances_in_history": 22,
+   "n_proposals_in_history": 10,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  },
+  {
+   "k": 10,
+   "person": "G4",
+   "n_images": 2,
+   "image_classes": [
+    "private_ideal_schematic",
+    "public_layout"
+   ],
+   "image_bytes": [
+    61498,
+    55583
+   ],
+   "image_base64_chars": [
+    82000,
+    74112
+   ],
+   "image_px": [
+    [
+     768,
+     768
+    ],
+    [
+     768,
+     768
+    ]
+   ],
+   "text_bytes": 25306,
+   "text_tokens_estimate": 10155,
+   "n_utterances_in_history": 23,
+   "n_proposals_in_history": 10,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   },
+   "other_group_strings": [],
+   "image_png_all_groups": [],
+   "group_original_png": [],
+   "internal_markers": []
+  }
+ ],
+ "opening_request": {
+  "G3": {
+   "text_bytes": 5935,
+   "text_tokens_estimate": 2406,
+   "n_images": 2,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   }
+  },
+  "G4": {
+   "text_bytes": 5773,
+   "text_tokens_estimate": 2342,
+   "n_images": 2,
+   "image_tokens": {
+    "low_fixed": 170,
+    "tile512_high": 1530,
+    "patch32": 1152
+   }
+  }
+ },
+ "iprime_request_tokens": {
+  "max": 2104,
+  "mean": 2084.5
+ },
+ "estimates": {
+  "R2_dialogue_experiment": {
+   "purpose": "本人役の自然な発話と反応のもとで、等重み A と発話更新 B の提示案・受容・終了までの経過を記述する（小規模。方式の優劣の検定ではない）",
+   "targets": "2 ペルソナ × 反復 3（候補）× 方式 2 ＝ 6 対話。反復ごとに初回公開発話を共有",
+   "model_candidate": "gpt-6.2-sol・low（本人役は画像入力あり、I′ はテキスト。候補）",
+   "stop_limit_candidate_usd": {
+    "K4": 8.0,
+    "K10": 20.0,
+    "note": "未採用の案。$30 未満だが、研究条件が未決なので実行判断は今回しない"
+   },
+   "decisions_before_run": [
+    "主比較の方式（A・B。E を入れるか）と最大案数（4 か 10 か）",
+    "本人役の私的条件（重み・許容条件の仮定）の固定",
+    "図の利用条件（模式図だけで行うか）と画像の解像度・detail",
+    "評価側の判定規則・分母・終了規則の事前固定",
+    "I′ 新版の診断結果を見てから R2 に進むか",
+    "反復数と乱数・温度の扱い",
+    "停止上限・台帳の起点・再試行の規則"
+   ],
+   "by_condition": {
+    "text_only": {
+     "K4": {
+      "K": 4,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 48,
+       "I_reaction": 48,
+       "total": 108
+      },
+      "max_attempts": 216,
+      "input_tokens": {
+       "P": 220824,
+       "I": 113616
+      },
+      "output_tokens": {
+       "typical": 37800,
+       "max_all_attempts": 237600
+      },
+      "cost_usd": {
+       "typical": 1.21,
+       "all_attempts_max_output": 4.05
+      },
+      "minutes_sequential": {
+       "typical": 13.3,
+       "all_attempts": 26.6
+      }
+     },
+     "K10": {
+      "K": 10,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 120,
+       "I_reaction": 120,
+       "total": 252
+      },
+      "max_attempts": 504,
+      "input_tokens": {
+       "P": 810504,
+       "I": 265104
+      },
+      "output_tokens": {
+       "typical": 88200,
+       "max_all_attempts": 554400
+      },
+      "cost_usd": {
+       "typical": 3.57,
+       "all_attempts_max_output": 10.92
+      },
+      "minutes_sequential": {
+       "typical": 31.1,
+       "all_attempts": 62.2
+      }
+     }
+    },
+    "two_images_low": {
+     "K4": {
+      "K": 4,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 48,
+       "I_reaction": 48,
+       "total": 108
+      },
+      "max_attempts": 216,
+      "input_tokens": {
+       "P": 230004,
+       "I": 113616
+      },
+      "output_tokens": {
+       "typical": 37800,
+       "max_all_attempts": 237600
+      },
+      "cost_usd": {
+       "typical": 1.24,
+       "all_attempts_max_output": 4.09
+      },
+      "minutes_sequential": {
+       "typical": 13.3,
+       "all_attempts": 26.6
+      }
+     },
+     "K10": {
+      "K": 10,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 120,
+       "I_reaction": 120,
+       "total": 252
+      },
+      "max_attempts": 504,
+      "input_tokens": {
+       "P": 831924,
+       "I": 265104
+      },
+      "output_tokens": {
+       "typical": 88200,
+       "max_all_attempts": 554400
+      },
+      "cost_usd": {
+       "typical": 3.62,
+       "all_attempts_max_output": 11.03
+      },
+      "minutes_sequential": {
+       "typical": 31.1,
+       "all_attempts": 62.2
+      }
+     }
+    },
+    "two_images_tile512": {
+     "K4": {
+      "K": 4,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 48,
+       "I_reaction": 48,
+       "total": 108
+      },
+      "max_attempts": 216,
+      "input_tokens": {
+       "P": 303444,
+       "I": 113616
+      },
+      "output_tokens": {
+       "typical": 37800,
+       "max_all_attempts": 237600
+      },
+      "cost_usd": {
+       "typical": 1.42,
+       "all_attempts_max_output": 4.46
+      },
+      "minutes_sequential": {
+       "typical": 13.3,
+       "all_attempts": 26.6
+      }
+     },
+     "K10": {
+      "K": 10,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 120,
+       "I_reaction": 120,
+       "total": 252
+      },
+      "max_attempts": 504,
+      "input_tokens": {
+       "P": 1003284,
+       "I": 265104
+      },
+      "output_tokens": {
+       "typical": 88200,
+       "max_all_attempts": 554400
+      },
+      "cost_usd": {
+       "typical": 4.05,
+       "all_attempts_max_output": 11.89
+      },
+      "minutes_sequential": {
+       "typical": 31.1,
+       "all_attempts": 62.2
+      }
+     }
+    },
+    "two_images_patch32": {
+     "K4": {
+      "K": 4,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 48,
+       "I_reaction": 48,
+       "total": 108
+      },
+      "max_attempts": 216,
+      "input_tokens": {
+       "P": 283032,
+       "I": 113616
+      },
+      "output_tokens": {
+       "typical": 37800,
+       "max_all_attempts": 237600
+      },
+      "cost_usd": {
+       "typical": 1.37,
+       "all_attempts_max_output": 4.36
+      },
+      "minutes_sequential": {
+       "typical": 13.3,
+       "all_attempts": 26.6
+      }
+     },
+     "K10": {
+      "K": 10,
+      "repetitions": 3,
+      "methods": 2,
+      "dialogues": 6,
+      "logical_calls": {
+       "P_first": 6,
+       "I_first": 6,
+       "P_reaction": 120,
+       "I_reaction": 120,
+       "total": 252
+      },
+      "max_attempts": 504,
+      "input_tokens": {
+       "P": 955656,
+       "I": 265104
+      },
+      "output_tokens": {
+       "typical": 88200,
+       "max_all_attempts": 554400
+      },
+      "cost_usd": {
+       "typical": 3.93,
+       "all_attempts_max_output": 11.65
+      },
+      "minutes_sequential": {
+       "typical": 31.1,
+       "all_attempts": 62.2
+      }
+     }
+    }
+   }
+  },
+  "Iprime_only_diagnosis": {
+   "purpose": "I′ 新版（範囲・向き・数量・反応・復元・未確定の欄）の抽出が、固定した期待出力とどこまで一致するか、誤りが記録・重み・選択へどう伝わるかの診断。本人役・人での有効性は見ない",
+   "targets": {
+    "new_schema_examples": 30,
+    "repetitions": 3,
+    "r1_new_utterances_regression_once": 40,
+    "note": "評価例は草案（未固定）。実行前に見直して固定する。R1 の 40 発話は新しい期待出力へ書き直す必要がある（未作成）"
+   },
+   "model_candidate": "gpt-6.2-sol・low・テキスト（R1 と同じ。候補）",
+   "settings": {
+    "max_completion_tokens": 1200,
+    "response_format": "json_object",
+    "images": "なし"
+   },
+   "logical_calls": 130,
+   "max_attempts": 260,
+   "input_tokens_per_call_estimate": 2104,
+   "cost_usd": {
+    "typical": 1.27,
+    "all_attempts_max_output": 4.49
+   },
+   "stop_limit_candidate_usd": 6.0,
+   "minutes_sequential": {
+    "typical": 16.0,
+    "all_attempts": 32.1
+   },
+   "decisions_before_run": [
+    "評価例・期待出力・採点規則（種類・項目・範囲・向き・数量・持続性ごとの一致）の固定",
+    "R1 の新規 40 発話を新しい形式の期待出力へ書き直すか",
+    "モデルと推論の設定",
+    "停止上限と台帳の起点",
+    "検証で止まった出力の扱い（再試行するか、確認待ちとして数えるか）"
+   ]
+  }
+ },
+ "v3_estimate_note": "v3 の見積りは入力長を仮定（本人の説明 1,200・公開環境 2,200 トークンなど）で置いた。今回は、実際に組み立てた要求本文のバイト数から換算した（トークンの実測ではない）",
+ "elapsed_sec": 741.9
+}

@@ -1,0 +1,238 @@
+{
+ "version": "pw-v4-prereg-priority36-v1",
+ "fixed_at": "2026-12-14T22:25:39+0900",
+ "status": "既に結果を確認した場面・候補を使う探索的な機構分析の条件。独立した確認実験ではない。段階B・v3 の条件と結果は変えない。正式な主比較・評価指標の採用ではない",
+ "question": "同じ基準案・候補集合・集約・編集費用・同点規則のもとで、対象者の優先発話（なし・芝生優先・座席優先）だけを変えた時、A・B・E の次案選択がどう変わるか、変わらない時の理由は何か",
+ "seen_before_fixing": [
+  "v3 の比較2（4条件・芝生優先）の選択・候補数・候補集合のハッシュ・希望ごとの集計",
+  "v3 の人工的な重みの掃引（境南は19点で同じ案、L字型は芝生の比 0.45 と 0.5 の間で共有案が切り替わる）",
+  "v3 結果書§5 の P002_00108・P002_00128 の事後照合",
+  "今回の §1（比較3の同点規則の感度確認）",
+  "優先発話3種の抽出の種類・項目・比較の向きだけ（語彙の確認。下の vocabulary_check）"
+ ],
+ "predictable_from_seen": "v3 の掃引から、L字型の座席優先では B・E の共有案が A と分かれうること、境南では分かれないことは予想できる。したがって確認実験ではなく探索的な機構分析として扱う",
+ "not_seen_before_fixing": [
+  "優先表明なし・座席優先の公開発話を通常の抽出経路で処理した時の記録・重み・選択",
+  "各方式の選択案の独立適用の照合",
+  "36 通りの物理量・他者の希望の変化",
+  "新しい選択案の評価側の模擬効用"
+ ],
+ "conditions": {
+  "SK_normal": {
+   "label": "境南・通常形",
+   "env": "sakai_v3",
+   "partial": false,
+   "target": "G4",
+   "other": "G3",
+   "uid": "G4-c1",
+   "v3_run": "SK_v3slots_from_same_P001"
+  },
+  "SK_partial": {
+   "label": "境南・部分形あり",
+   "env": "sakai_v3",
+   "partial": true,
+   "target": "G4",
+   "other": "G3",
+   "uid": "G4-c1",
+   "v3_run": "SK_v3slots_partial_from_same_P001"
+  },
+  "LS_normal": {
+   "label": "L字型・通常形",
+   "env": "lsite_TBG",
+   "partial": false,
+   "target": "PA",
+   "other": "PB",
+   "uid": "PA-c1",
+   "v3_run": "LS_TBG"
+  },
+  "LS_partial": {
+   "label": "L字型・部分形あり",
+   "env": "lsite_TBG",
+   "partial": true,
+   "target": "PA",
+   "other": "PB",
+   "uid": "PA-c1",
+   "v3_run": "LS_TBG_partial"
+  }
+ },
+ "utterance_conditions": {
+  "U0_none": {
+   "text": null,
+   "expected": {
+    "events": [],
+    "comparison": null,
+    "weights_note": "対象者の重みは A・B・E とも等しい（優先関係の証拠がない。3方式が同じ重みになるのは構成上の帰結）"
+   }
+  },
+  "U1_lawn_first": {
+   "text": "座席を増やすことより芝生を広くすることを重視したい",
+   "expected": {
+    "events": [
+     "importance_comparison"
+    ],
+    "comparison": {
+     "preferred": "lawn_area",
+     "over": "seats"
+    },
+    "weights_note": "B: 芝生 0.6333・座席 0.3667（v0 の格子と尤度）、E: 芝生 2/3・座席 1/3、A: 等重み"
+   }
+  },
+  "U2_seats_first": {
+   "text": "芝生を広くすることより座席を増やすことを重視したい",
+   "expected": {
+    "events": [
+     "importance_comparison"
+    ],
+    "comparison": {
+     "preferred": "seats",
+     "over": "lawn_area"
+    },
+    "weights_note": "B: 座席 0.6333・芝生 0.3667、E: 座席 2/3・芝生 1/3、A: 等重み"
+   }
+  }
+ },
+ "utterance_rule": "対象者の2巡目の発話（境南 G4-c1、L字型 PA-c1）だけを差し替える。U0 はその発話を置かない（発話IDごと無い）。1巡目の発話（芝生・座席の基本希望）、他者の発話（G3-c1・PB-c1）、発話の順序は v3 のまま",
+ "why_u0_is_omission": "v0 の『芝生も座れる場所も欲しい』を使うと、L字型の PA に敷地全体の芝生の希望が新しく加わり、希望の集合が変わる（優先発話以外の差の混入）。そのため優先表明なしは発話を置かない形にした。新しい十分性・操作目標は加えない",
+ "extraction": {
+  "path": "公開発話 → consensus_w3.extract3（限定日本語の規則）→ records3（通常の抽出経路。制御用の構造化イベントは使わない）",
+  "vocabulary_check": {
+   "sakai": {
+    "U0_none": [],
+    "U1_lawn_first": [
+     {
+      "kind": "importance_comparison",
+      "comparison": {
+       "preferred": "lawn_area",
+       "over": "seats"
+      },
+      "rule": "C1"
+     }
+    ],
+    "U2_seats_first": [
+     {
+      "kind": "importance_comparison",
+      "comparison": {
+       "preferred": "seats",
+       "over": "lawn_area"
+      },
+      "rule": "C1"
+     }
+    ]
+   },
+   "lsite": {
+    "U0_none": [],
+    "U1_lawn_first": [
+     {
+      "kind": "importance_comparison",
+      "comparison": {
+       "preferred": "lawn_area",
+       "over": "seats"
+      },
+      "rule": "C1"
+     }
+    ],
+    "U2_seats_first": [
+     {
+      "kind": "importance_comparison",
+      "comparison": {
+       "preferred": "seats",
+       "over": "lawn_area"
+      },
+      "rule": "C1"
+     }
+    ]
+   }
+  },
+  "vocabulary_check_matches_expected": true
+ },
+ "methods": {
+  "A": "等重み",
+  "B": "明示的な優先発話によるベイズ更新（v0 の尤度・格子 0.1、反復は1回）",
+  "E": "固定順位重み（records3.rank_weights）"
+ },
+ "held_fixed": [
+  "基準案 P001（v3 の保存済みの配置）",
+  "人物別の希望項目と範囲",
+  "十分性・操作目標（どの条件にも無い）",
+  "編集権限（1案最大2編集）",
+  "候補生成規則（candgen3.generate・予算は既定）",
+  "評価尺度（v3 と同じ固定の正規化）",
+  "人物間集約 compromise-v1・編集費用 λ=1e-4",
+  "同点規則 tie-public-change-v1（v3 の比較2と同じ。従来の候補順の選択も記録）",
+  "未確定の扱い hold_renorm・矛盾の扱い keep_both_and_flag"
+ ],
+ "reproduction_checks": [
+  "基準配置 P001 の指紋が v3 の保存値と一致",
+  "候補数と候補集合のハッシュが v3 の保存値と一致（候補本体は保存されていないので、同じ入力・生成規則から作り直して照合）",
+  "U1（既存の芝生優先）の A・B・E の選択が v3 の保存値と一致",
+  "同じ条件内の3発話条件・3方式で候補集合のハッシュが同じ",
+  "優先発話以外の入力が同じ（発話・設定・案・環境の指紋）"
+ ],
+ "on_mismatch": "一致しない時は原因と影響を記録し、既存条件の再現と新しい条件を混同しない",
+ "path_to_trace": [
+  "公開発話",
+  "抽出された希望・優先関係",
+  "人物別記録の変更前後",
+  "重み仮説・事後分布・選択時の実効重み",
+  "各候補の項目別満足度と人物別推定効用",
+  "本人単独の順位",
+  "人物間集約後の順位・編集費用",
+  "共有案の選択",
+  "方式ごとの独立適用と物理量の再計算"
+ ],
+ "metrics": {
+  "m1_focus_physical": "① 公開発話で重視された項目（U1＝芝生、U2＝座席）について、対象者の希望の対象範囲で数えた物理量の、P001 から選ばれた案への変化（改善・維持・悪化と値）。U0 は重点項目を仮定せず、芝生と座席の両方の変化を示す",
+  "m2_own_other_wishes": "② 対象者の他の有効で評価できる公開希望（非重点項目）の変化",
+  "m3_others_wishes": "③ 他者の有効で評価できる公開希望それぞれの変化（維持・改善・悪化）。未確定で保留中の希望は達成・維持に数えず、除外した項目と理由を記録する。他者に評価できる希望が一つもない時は『判定する項目なし』として区別する",
+  "m4_estimated_utility": "④ 支援側の推定効用（各方式が自分の重みで計算した値）と、同じ重み（A の等重み・B の重み・E の重み）で全方式の選択案を再評価した値。各方式が自分の重みで出した効用の大小だけで方式の優劣を言わない",
+  "m5_simulated_utility": "⑤ 評価側の既存の模擬選好による各人の効用（評価側だけ。境南は PS_a・PS_b、L字型は LSITE_TRUTHS。発話条件・方式で変えない）と、項目別の内訳",
+  "m6_acceptance": "⑥ 明示された許容条件・受容反応。今回の機構比較には本人役の反応がないので『未評価』",
+  "levels_when_priority_stated": [
+   "L1 重点項目が改善した",
+   "L2 L1 かつ 他者の評価できる希望が全て維持された（悪化なし）",
+   "L3 L2 かつ 本人の非重点項目も維持された"
+  ],
+  "denominators": {
+   "selections": 36,
+   "with_stated_priority": 24,
+   "without_priority": 12,
+   "note": "36 通りは独立した 36 対話・36 標本ではない（4条件の候補集合を 3発話条件×3方式で再利用）。U0 の 12 通りは重点項目を前提にした同時達成の分母に入れない"
+  },
+  "split": "各指標を、P001 から次案への変化 と、同じ発話条件での A に対する B・E の追加の差 に分けて記録する",
+  "explanations": [
+   "重点項目を改善できる候補が存在しない",
+   "候補はあるが、他の希望も維持できる候補がない",
+   "同時達成候補はあるが選択されない",
+   "本人単独の選択が変わる",
+   "他者との効用集約によって共有選択が変わらない",
+   "本人単独の順位が同じでも、効用差の大きさによって共有選択が変わる"
+  ],
+  "not_claimed": "候補集合内で見つからないことを、物理的な両立不能とは扱わない。受容・満足は未評価"
+ },
+ "evaluator_side": "既存の模擬設定を発話条件・方式で変えない。設定は評価側だけの保存先に置く（prereg_pw_v4_evaluator_only.json）。L字型は固定された仮定の下での参考値、境南の PS_a・PS_b は評価設定への依存を調べる参考値",
+ "weights_sweep_distinction": "実際の公開発話から得た重み（今回の 36 通り）と、人工的な重みの掃引（v3 の保存値と、今回の2案の切替点の計算）は別に記録する",
+ "example_pair": "L字型・通常形の P002_00108 と P002_00128 を、数値的な効用差を扱う意味の説明例として使う（v3 の保存値と照合する）",
+ "v3_prereg_sha256": "d3fa684699202dc3815afa1f9d901c6ef0fe232c1d2482e96750bb8ff4e234a2",
+ "code_sha256_at_fixing": {
+  "plaza_backend/consensus_w3/__init__.py": "8b791df6ff0d552996afd16e70ff84e66162a8dc3bb820c3b1ab82900ae884d1",
+  "plaza_backend/consensus_w3/boundary.py": "a73061006e783e313dec08dd7d40ba4658dedd8288ec198ba4e1b889b342ceaf",
+  "plaza_backend/consensus_w3/candgen3.py": "d65d8438fdf018286f7ef0decf086ea60540e44ba975f425de5cf7135bd93e4d",
+  "plaza_backend/consensus_w3/env.py": "2ba3d966b8f9b01d563527e3b6d33545719bfc45b9cb9ee54ddd67cf5968e1cd",
+  "plaza_backend/consensus_w3/envs.py": "1b0282986a0d8ddeedec499c01464a177200fe9cd7b6c2e1fb3f32ddc111806e",
+  "plaza_backend/consensus_w3/extract3.py": "8436cb18b1027905f7756bd7015e35bb796c1fb82319c8eb1b632ecd37c31f5c",
+  "plaza_backend/consensus_w3/pipeline3.py": "4e640653fc2f9c30669046422b577297df9584ee3f961e571f5f7be78dd7c874",
+  "plaza_backend/consensus_w3/records3.py": "e76a556db69a82ccc37c5c1bf14033cc66887c2c6fa14dcf373f34a71854f515",
+  "plaza_backend/consensus_w3/select3.py": "06dfb70886c9353c2e48b18f2a38689a413fd7204c7e48bb8bb8fd5fd6fffd22",
+  "plaza_backend/consensus_w3/slots3.py": "22d5a74b47a954da054d7b81f608c649980c0ad048ca5994a332d3bd7f4a0505",
+  "plaza_backend/consensus_w4/__init__.py": "5ed5efe9bb405c402c1f900ac952c9e3d501cf6cad120a05bcd99cc61c079230",
+  "plaza_backend/consensus_w4/dialogue4.py": "866cce2b02ca92938423f041f82645d8fe1dc5fbae72c110a4bd928d05b07aed",
+  "plaza_backend/consensus_w4/eventlog.py": "e027cf730412b0dc3a5535ca4f1f05282402f801c79ec8ee2ad078937c783f62",
+  "plaza_backend/consensus_w4/extract4.py": "05b9869a37b0d75df2d35999e27a669105ab22d087cb582c4459878eeb2e97a7",
+  "plaza_backend/consensus_w4/iprime2.py": "af9642891a59a8e6bed211e6f400e56fe0fe30801fd4e3983b992df304d3887a",
+  "plaza_backend/consensus_w4/pipeline4.py": "a5612fef1ecde170c4e01a9e09a12590b274928d128f17ff9693e4f86e9f6b35",
+  "plaza_backend/consensus_w4/records4.py": "55b251f50584f56a1b982fcb63213f0483a604d0efa95718edbbd2111022b7c2",
+  "plaza_backend/consensus_w4/roles.py": "cbb818a782141858ff1e1354a5a078463b401733be94efc12d1c3d11f4f842b2",
+  "plaza_backend/consensus_w4/select4.py": "0244080835ca65e82d5ddc218be790c300128d1482e876b0b881fbe39e312948"
+ },
+ "analysis_script_note": "解析スクリプト spatial_step2_pw_v4.py は、この保存の後にも §4・§5・図のために編集する。条件（発話・条件・方式・指標）が保存時と同じことは check_prereg36 で照合する"
+}

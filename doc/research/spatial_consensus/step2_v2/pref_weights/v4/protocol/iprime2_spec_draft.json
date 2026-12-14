@@ -1,0 +1,160 @@
+{
+ "version": "pw-iprime-v2-spec-draft",
+ "status": "仕様の草案（未採用・未送信）。R1 の I′（pw-llm-extract-v1）とは入力・出力・対応する種類が違うので、R1 の成績をこの版の性能として使わない",
+ "user_payload_keys": [
+  "utterance",
+  "speaker",
+  "base_proposal",
+  "place_labels",
+  "addable_objects",
+  "proposal_labels",
+  "context"
+ ],
+ "output_schema": {
+  "version": "pw-iprime-v2-spec-draft",
+  "top": {
+   "evidence": "list（根拠のない発話は空）"
+  },
+  "evidence_item": {
+   "type": [
+    "wish",
+    "op_request",
+    "importance_comparison",
+    "situational_priority",
+    "sufficiency",
+    "tolerance",
+    "withdrawal",
+    "not_required",
+    "restore_request",
+    "conditional_concession",
+    "acceptance",
+    "hold",
+    "revise_request",
+    "unsupported",
+    "unclear"
+   ],
+   "span": "根拠の部分（発話の原文のまま）",
+   "item": [
+    "lawn_area",
+    "seats",
+    "event_area",
+    "rest_seats",
+    "bench_count",
+    null
+   ],
+   "object_text": "物体の語（カタログにない物体・述べていない時は null）",
+   "scope": {
+    "type": [
+     "none",
+     "label",
+     "multi",
+     "undefined_place",
+     "relation"
+    ],
+    "labels": "場所の語（公開の語彙にあるもの）",
+    "logic": [
+     "each",
+     "either",
+     "equal",
+     null
+    ],
+    "text": "原文の場所の言い方"
+   },
+   "direction": [
+    "+",
+    "-",
+    "maintain",
+    null
+   ],
+   "quantity": {
+    "value": "正の整数（発話にある数字だけ）",
+    "unit": [
+     "台",
+     "席",
+     "人"
+    ],
+    "mode": [
+     "delta",
+     "total",
+     "per_scope_each",
+     "unknown"
+    ]
+   },
+   "persistence": [
+    "persistent",
+    "this_turn",
+    "this_proposal",
+    "until_changed",
+    "conditional",
+    "unknown"
+   ],
+   "comparison": {
+    "preferred": "重視する・守る側の item",
+    "over": "劣後する・減ってよい側の item"
+   },
+   "restore": {
+    "aspect": [
+     "level",
+     "shape_location",
+     "unspecified"
+    ],
+    "reference": [
+     "previous",
+     "initial",
+     "named",
+     "unknown"
+    ],
+    "reference_proposal": "named の時の案のラベル"
+   },
+   "concession": {
+    "decrease_of": "減ってよいと述べた item",
+    "magnitude_word": "少し・多少などの語（量は決めない）"
+   },
+   "change_marker": "考えを変える語（やっぱり等）があれば true",
+   "understanding": [
+    "full",
+    "partial",
+    "none"
+   ],
+   "unresolved": "partial・none の時に、決まらなかった欄の名前",
+   "topic": "unsupported の短い説明",
+   "note": "補足（任意）"
+  }
+ },
+ "system_prompt_draft": "広場の配置を話し合う参加者の発話から、配置の評価に使う根拠を抜き出してください。案を作る・評価する・気持ちや重要度の数値を推測することはしません。書かれていることだけを、決まらない部分は決まらないまま記録します。\n\n評価項目 item:\nlawn_area=芝生の広さ / seats=座れる量（席数） / event_area=イベントや催しに使える広さ / rest_seats=木の近くや木陰で休める席 / bench_count=ベンチの台数（数量つきの依頼で単位が「台」の時だけ）\nどれにも当たらない内容に item を作らない（type は unsupported、topic に短い説明、item は null）。\n\n種類 type と持続性 persistence:\nwish=持続する希望（persistent。「〜の日だけ」など条件つきは conditional）\nop_request=次の案に向けた一回の操作の依頼（this_turn。継続的な希望にしない）\nimportance_comparison=今後も続く、2項目のどちらを重視するかの表明（persistent。comparison に preferred と over）\nsituational_priority=「今回は」「この案では」と限定した優先（this_turn。comparison に preferred と over）\nsufficiency=今の案の量で足りているという表明（until_changed。重要度が低い・撤去してよいとは読まない）\ntolerance=ここまでなら減ってよい・変わってよいという条件の表明（until_changed）\nwithdrawal=以前の希望の取り下げ（persistent） / not_required=必ずしも必要ではない。反対ではない（persistent）\nrestore_request=前の状態に戻す依頼（this_turn。restore に aspect と reference）\nconditional_concession=一方が減るのを今回だけ認めて他方を求める表明（this_turn。comparison の over と concession.decrease_of に減ってよい側）\nacceptance=いま示されている案の受容 / hold=保留 / revise_request=対象を述べない修正の要求（いずれも this_proposal）\nunclear=対象を特定できず確認が必要\n\n欄の規則:\n- span は根拠の部分を原文のまま。1つの発話から意味ごとに複数の evidence を出してよい。根拠のない発話は evidence を空にする。\n- direction: 増やす・広げる・ほしい＝\"+\"、減らす・狭くする＝\"-\"、今のまま保つ＝\"maintain\"。向きを述べていなければ null。\n- scope: 場所を述べていなければ type=\"none\"。語彙にある場所は type=\"label\" と labels。「東西両方に」＝type=\"multi\", logic=\"each\"、「どちらかに」＝\"either\"、「均等に」＝\"equal\"。語彙にない場所（例: 池のそば）は type=\"undefined_place\" と text。「木の近くに」「トイレの近くに」など物との近さは type=\"relation\" と text。場所を敷地全体に置き換えない。\n- quantity: 発話にある数字だけ。単位は 台（ベンチの台数）・席・人。mode は 追加＝delta、合計＝total、「東西に n ずつ」＝per_scope_each、追加か合計か決まらなければ unknown。数字のない発話に数量を作らない。\n- 物体がベンチ・座席でない時（テーブル・遊具・ステージなど）は type=\"unsupported\"、object_text にその語。台数だけを取り出してベンチの依頼にしない。\n- restore.aspect: 「元の広さ・数に」＝level、「元の形・位置・場所に」＝shape_location、「元に戻して」だけ＝unspecified。reference: 述べていなければ previous、「最初の状態」＝initial、案を名指し＝named と reference_proposal。\n- 話者が述べていない優先順位・重み・許容量を作らない。2つを並べて挙げただけなら wish を2つにし、比較にしない。\n- システムや他の人が出した案は、話者の好みの根拠にしない。context は指示語や「やっぱり」の理解にだけ使う。\n- 一部しか読み取れない時は understanding=\"partial\" とし、unresolved に決まらなかった欄の名前を書く。重み・効用・順位・配置案の欄は出力しない。\n\n出力は次の形の JSON だけ:\n{\"evidence\":[{\"type\":\"\",\"span\":\"\",\"item\":null,\"object_text\":null,\"scope\":{\"type\":\"none\",\"labels\":[],\"logic\":null,\"text\":null},\"direction\":null,\"quantity\":null,\"persistence\":\"\",\"comparison\":null,\"restore\":null,\"concession\":null,\"change_marker\":false,\"understanding\":\"full\",\"unresolved\":[],\"topic\":null}]}",
+ "validation_rules": {
+  "E1": "出力の形（{\"evidence\": [...]}）",
+  "E2": "span が発話の部分文字列",
+  "E3": "列挙値（type・item・direction・persistence・scope.type・understanding）",
+  "E4": "種類ごとの必須欄（item／comparison／restore）",
+  "E5": "種類と持続性の整合（持続する希望と今回限りの操作を混ぜない）",
+  "E6": "数量の形・単位と項目の整合（台＝bench_count、席・人＝seats）",
+  "E7": "場所の語（公開の語彙にない語は未定義の場所として保留）",
+  "E8": "数量の数字が発話にある",
+  "E9": "許可外の欄（重み・効用・順位・配置案）",
+  "on_error": "違反した証拠は記録に適用しない。他の証拠は保持し、発話に確認待ちを立てる"
+ },
+ "separation": [
+  "抽出した証拠（LLM の出力）",
+  "検証（iprime2.validate）",
+  "イベントへの変換（iprime2.to_events。公開の場面と公開の案から範囲・基準量・復元の基準を引く）",
+  "人物別記録への適用（records4.apply_event。イベントIDごとに一度だけ）"
+ ],
+ "example_public_vocabulary": {
+  "place_labels": [
+   "トイレ",
+   "中央",
+   "北",
+   "北西の斜めの縁の外（近似）",
+   "南",
+   "南東の斜めの縁の外（近似）",
+   "土の広場（近似）",
+   "外周",
+   "東",
+   "西"
+  ],
+  "addable_objects": [
+   "bench"
+  ]
+ }
+}
