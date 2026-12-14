@@ -1,0 +1,119 @@
+{
+ "approved_usd": 6.0,
+ "approved_by": "user (delegation: runs under 30 USD; the I′ extraction diagnosis conditionally authorized in the request of 2026-12-15 pasted into Claude Code, section 6)",
+ "approved_at": "2026-12-14T18:08:42.421286+00:00",
+ "quote": "doc/research/spatial_consensus/step2_v2/pref_weights/v5/protocol/request_pw_v5_2026-12-15.md",
+ "quote_sha256": "b7cdf274586e3814e1ca3de90368a14f013f07fff5fdb46ce0da64385495e400",
+ "delegation_ref": "doc/research/spatial_consensus/decisions_and_open_questions.md#pw-api-delegation",
+ "delegation_terms": "一度の実施で30米ドル以上が見込まれる場合は本人に事前確認。未満は委任範囲で必要性を判断し、対象・上限・再試行・台帳起点を実行単位で記録する。分割による回避や旧残額の流用はしない。今回の依頼は I′ 新版の抽出診断だけを条件付きで実行可能とする（無料確認に合格し、対象・予算・情報境界が一致すれば再確認なしで実行）",
+ "authorized_target": {
+  "existing30_x1": 30,
+  "new50_x2": 100,
+  "logical_calls": 130,
+  "use": "I′ の公開発話からの証拠抽出",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "input": "標準のテキスト",
+  "output": "JSON",
+  "images": 0,
+  "max_attempts_per_call": 2,
+  "max_attempts": 260,
+  "per_attempt_output_cap": 1200,
+  "max_output_tokens_total": 312000,
+  "stop_cap_usd": 6.0
+ },
+ "run_id_prefix": "pw-i3-",
+ "run_id": "pw-i3-20261215a",
+ "design_sha256": "3d69b6207e157ce413cd1c5c499b95e01494613b092e369d9f49fb6a0cf600ec",
+ "gold_sha256": "ae9c8d7f9b8c7c75b48bf68f9fa88f0dd58502c11de0a77aed51dd224c9a93f9",
+ "system_prompt_sha256": "1ae79cb67d01a1548791b0a3dc80058a24b39224edbc824b5ad71fda58d07732",
+ "analysis_script_sha256": {
+  "analysis/spatial_step2_pw_v5.py": "1662d08395e39921240f1bbdc6515c355e6459c5f7ca2a6cadc36ef7c2a98e16",
+  "analysis/spatial_step2_pw_v5_cases.py": "c78c96fad3acb766a8ee612434793e6986dc3438d8e117a1345ab442d74d8444"
+ },
+ "version": "pw-dev-v5",
+ "iprime_version": "pw-iprime-v3",
+ "ledger_at_approval_usd": 63.05161,
+ "ledger_rows_at_approval": 8431,
+ "absolute_ledger_cap_usd": 69.05161,
+ "max_attempts": 260,
+ "max_output_tokens_total": 312000,
+ "logical_calls": 130,
+ "attempts_per_logical_call": 2,
+ "model": "gpt-6.2-sol",
+ "model_cfg": {
+  "model": "gpt-6.2-sol",
+  "max_completion_tokens": 1200,
+  "reasoning_effort": "low"
+ },
+ "prices_per_1m_used": {
+  "input": 2.5,
+  "output": 10.0
+ },
+ "pricing_rule": {
+  "version": "i3-conservative-cachewrite-v1",
+  "rule": "予約・精算・停止判定とも、入力トークンはすべて30分キャッシュ書き込みの単価 $2.50/1M、出力（推論を含む）は $10/1M で数える。書き込みと通常入力・読み取りを重複して足さない（各入力トークンを1回だけ、最も高い適用単価で数える）。キャッシュ読み取りの割引は使わない",
+  "ledger_cost_usd": "共有台帳の cost_usd もこの保守的な単価で書く（参考として標準単価の額 cost_usd_standard_rate と cached_tokens も記録）",
+  "official": {
+   "source": "https://developers.openai.com/api/docs/pricing ・ /models/gpt-6.2-sol ・ /guides/prompt-caching（2026-12-15 確認）",
+   "standard_short_context_per_1m": {
+    "input": 2.0,
+    "cached_input": 0.1,
+    "cache_write_30m": 2.5,
+    "cache_write_12h": 5.0,
+    "output": 10.0
+   },
+   "notes": [
+    "キャッシュは既定で有効（1,024 トークン以上）。既定の保持は 30 分で、書き込みは通常入力の 1.25 倍の総額（上乗せではない）。12 時間の保持は Responses API の指定で、今回は使わない",
+    "長文脈（入力 272K 超）は入力・キャッシュが2倍、出力が1.5倍。今回の入力長は対象外",
+    "地域処理（データ所在地）の 10% 加算・FedRAMP・Fast／Ultrafast・Batch は、その送信先や処理区分を選んだ時だけ。既定の送信先（api.openai.com）の通常の Chat Completions には掛からない",
+    "推論トークンの課金は料金のページに明記がない。usage の completion_tokens（推論を含む）を全て出力単価で数える（R1 と同じ。保守側）",
+    "max_completion_tokens・reasoning_effort=low・response_format=json_object は R1（run pw-r1-20261214a、139 試行）で同じモデル・同じ送信形で受理された"
+   ]
+  }
+ },
+ "real": true,
+ "old_budget_not_reused": true,
+ "resume_does_not_raise_caps": true,
+ "retry_policy": {
+  "retry_on": [
+   "transport_transient（timeout・接続断・5xx・429・408）",
+   "format_invalid（JSON でない・evidence の列がない・証拠が辞書でない・打ち切り）"
+  ],
+  "no_retry_on": [
+   "意味の抽出誤り・欄の不足・検証（E2〜E10）で止まった証拠・正当な保留や未対応（採点と下流評価で数える）",
+   "認証・設定の失敗（以後を送らずに止める）",
+   "予算停止"
+  ],
+  "max_attempts_per_logical_call": 2,
+  "both_saved": "初回の失敗と再試行後の結果を両方、送信記録に保存する",
+  "held": "課金不明の試行は予約額で留保して数える。再開時の未確定の試行は送り直さない",
+  "final_failure": "2試行とも失敗した呼び出しは technical_failure として確定し、解釈なしとして下流へ渡す（受容に数えない）"
+ },
+ "estimate_ref": "doc/research/spatial_consensus/step2_v2/pref_weights/v5/iprime3/protocol/estimate.json",
+ "estimate": {
+  "request_assumption_usd": {
+   "130_calls_3000_in_450_out": 1.56,
+   "260_attempts_3000_in_1200_out": 5.07
+  },
+  "typical_usd": 1.4123,
+  "realistic_worst_all_260_attempts_cap_out_usd": 4.8316,
+  "strict_bound_all_260_attempts_bytes_ub_cap_out_usd": 8.8252
+ },
+ "estimate_vs_cap": "試算は見込みで、実際の停止上限は approved_usd（$6.00）・max_attempts（260）・max_output_tokens_total（312,000）",
+ "checks_ref": "doc/research/spatial_consensus/step2_v2/pref_weights/v5/iprime3/checks/checks_summary.json",
+ "checks_all_pass": true,
+ "boundary": "送信本文は system（固定の指示文）と user（発話・中立の話者ラベル・最新の案のラベル・提示済みの案のラベル・公開の場所の語彙・追加できる物体・最新の案の物体の呼び名・これまでの公開発話）だけ。正解・期待状態・ケースID・組ID・条件名・人物の内部ID・私的な設定・評価側の値・方式名・重み・候補の順位は送らない（U10）",
+ "not_included": [
+  "本人役の実LLM対話",
+  "R2",
+  "配置案の生成器",
+  "評価役・画像LLMジャッジ",
+  "新しい比較方式",
+  "人の実験",
+  "追加モデル",
+  "画像の送信",
+  "6米ドルを超える実行",
+  "対象の追加・反復の追加"
+ ]
+}

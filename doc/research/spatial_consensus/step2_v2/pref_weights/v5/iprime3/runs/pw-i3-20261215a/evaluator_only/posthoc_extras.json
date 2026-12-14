@@ -1,0 +1,208 @@
+{
+ "note": "事後の探索的な集計。事前固定の採点規則（design.json の scoring_rules）にない数え方で、結果を見た後に定義した。新規発話は1回目、既存30発話は各1回",
+ "persistent_weight_update": {
+  "no_persistent_expected": 18,
+  "wrongly_persisted": [],
+  "persistent_expected": 13,
+  "missed_persistent": [],
+  "reversed_persistent": []
+ },
+ "hold_handling": {
+  "should_hold": 13,
+  "correct_hold": [
+   "P14a",
+   "P15a",
+   "P15b",
+   "e06",
+   "e07",
+   "e08",
+   "e14",
+   "e15",
+   "e24",
+   "e29",
+   "e30"
+  ],
+  "executed_instead": [],
+  "dropped_silently": [
+   "e13",
+   "e23"
+  ],
+  "should_execute": 20,
+  "executed": [
+   "P11a",
+   "P11b",
+   "P12a",
+   "P12b",
+   "P13a",
+   "P13b",
+   "P14b",
+   "P18a",
+   "P19a",
+   "P19b",
+   "P24b",
+   "e09",
+   "e10",
+   "e11",
+   "e12",
+   "e18",
+   "e19",
+   "e21",
+   "e22"
+  ],
+  "over_held": [
+   "e20"
+  ],
+  "not_extracted": []
+ },
+ "repeat_error_pattern": {
+  "both_acceptable": 47,
+  "both_not_acceptable": [],
+  "only_first_not": [],
+  "only_second_not": [
+   "P05b",
+   "P10b",
+   "P18b"
+  ],
+  "both_state_ok": 48,
+  "both_state_not_ok": [],
+  "only_first_state_not": [],
+  "only_second_state_not": [
+   "P05b",
+   "P18b"
+  ]
+ },
+ "not_ok_rows_first": [
+  {
+   "case": "e20",
+   "set": "existing30",
+   "group": null,
+   "text": "西側の芝生を元の形に戻してほしい",
+   "error_stage": "llm_extraction+validation_rejection",
+   "evidence_acceptable": false,
+   "interpretation": "primary",
+   "missing": 0,
+   "extra_types": [],
+   "forbidden_types": [],
+   "type_errors": [],
+   "field_errors": [
+    "item"
+   ],
+   "validation_errors": [
+    "E4: restore_request には item が要る"
+   ],
+   "state_ok": null,
+   "state_mismatch": {
+    "ch": {
+     "expected": [
+      "op_goals"
+     ],
+     "actual": []
+    },
+    "restore": {
+     "expected": [
+      [
+       "shape_location",
+       "P000",
+       true
+      ]
+     ],
+     "actual": []
+    },
+    "goals_now": {
+     "expected": [
+      "lawn_area@西:restore:-"
+     ],
+     "actual": []
+    }
+   },
+   "differs": {
+    "records": [
+     "ch",
+     "d_clar"
+    ],
+    "goals": [
+     "goals_now",
+     "restore"
+    ],
+    "reaction": [
+     "reaction"
+    ]
+   },
+   "pred": [
+    {
+     "type": "restore_request",
+     "persistence": "this_turn",
+     "scope": "label"
+    }
+   ]
+  },
+  {
+   "case": "e23",
+   "set": "existing30",
+   "group": null,
+   "text": "やっぱり木の近くの席はいりません",
+   "error_stage": "llm_extraction",
+   "evidence_acceptable": false,
+   "interpretation": "primary",
+   "missing": 0,
+   "extra_types": [],
+   "forbidden_types": [],
+   "type_errors": [
+    "withdrawal→not_required"
+   ],
+   "field_errors": [],
+   "validation_errors": [],
+   "state_ok": null,
+   "state_mismatch": {
+    "d_clar": {
+     "expected": 1,
+     "actual": 0
+    }
+   },
+   "differs": {
+    "records": [
+     "d_clar"
+    ]
+   },
+   "pred": [
+    {
+     "type": "not_required",
+     "item": "rest_seats",
+     "persistence": "persistent",
+     "scope": "relation"
+    }
+   ]
+  }
+ ],
+ "n_types_extracted_first": {
+  "importance_comparison": 15,
+  "op_request": 15,
+  "wish": 12,
+  "restore_request": 9,
+  "acceptance": 7,
+  "tolerance": 4,
+  "withdrawal": 3,
+  "unsupported": 3,
+  "revise_request": 3,
+  "emphasis": 2,
+  "situational_priority": 2,
+  "sufficiency": 2,
+  "conditional_concession": 2,
+  "conditional_acceptance": 2,
+  "hold": 2,
+  "not_required": 2,
+  "unclear": 1
+ },
+ "optional_extracted_first": {
+  "P03b": [
+   "emphasis",
+   "emphasis"
+  ],
+  "P04b": [
+   "wish"
+  ],
+  "P05b": [
+   "tolerance"
+  ]
+ }
+}

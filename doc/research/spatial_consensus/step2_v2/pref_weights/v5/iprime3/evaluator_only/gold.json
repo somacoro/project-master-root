@@ -1,0 +1,5482 @@
+{
+ "version": "pw-i3-cases-v1",
+ "authoring": {
+  "author": "開発担当（Claude）。2026-12-15、consensus_w5 の実装と I′ の指示文を固定した後、送信前に作成",
+  "independence": "独立した書き手・実利用者の発話ではない。表現の多様性の小さな診断で、汎化性能の推定ではない",
+  "not_used_for": "新規50発話は、指示文の例示・実装の調整に使っていない（実装のハッシュは protocol/code_fixed_before_authoring.json）",
+  "existing30": "v4 の評価草案（開発例）。v4 の検証・変換とモックの開発に使った。指示文の規則の例と語が重なるものがある（東西・池のそば・テーブル・最初の状態 など）"
+ },
+ "groups": {
+  "1": "芝生優先／座席優先、優先関係あり／なし、明示比較と間接比較",
+  "2": "継続的な重要度／今回限りの優先、十分性／許容／条件付き譲歩",
+  "3": "増加／削減、範囲、複数範囲、数量・対象・方向",
+  "4": "希望の追加・変更・反復・撤回、復元の水準と場所・形、参照案",
+  "5": "受容・保留・修正要求、最新案・旧案、条件付き受容、複数の意味を含む反応"
+ },
+ "cases": {
+  "e01": {
+   "set": "existing30",
+   "cat": "comparison",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "座席を増やすことより芝生を広くすることを重視したい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "座席を増やすことより芝生を広くすることを重視したい",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wE_now": {
+     "lawn_area": 0.6667,
+     "seats": 0.3333
+    },
+    "cmp": [
+     "lawn_area>seats:active"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e02": {
+   "set": "existing30",
+   "cat": "comparison",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "座席はそこそこでいいので、芝生のほうを大事にしたいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "芝生のほうを大事にしたい",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "indirect"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": [
+    {
+     "type": "tolerance",
+     "span": "",
+     "item": "seats"
+    },
+    {
+     "type": "sufficiency",
+     "span": "",
+     "item": "seats"
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "cmp": [
+     "lawn_area>seats:active"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": "「座席はそこそこでいい」を許容・十分性として出すのは任意（出た場合の下流の違いは別に数える）"
+  },
+  "e03": {
+   "set": "existing30",
+   "cat": "situational",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "今回は座席より芝生を優先してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "situational_priority",
+     "span": "今回は座席より芝生を優先してほしい",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "situational"
+    ],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "cmp": [],
+    "situ_now": 1
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e04": {
+   "set": "existing30",
+   "cat": "wish_scope",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "東側の木陰にもう少し座れるところがあるとうれしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "東側の木陰にもう少し座れるところがあるとうれしい",
+     "item": "rest_seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "「座れるところ」を座席（seats）の東の内訳と読む",
+     "gold": [
+      {
+       "type": "wish",
+       "span": "",
+       "item": "seats",
+       "scope": {
+        "type": "label",
+        "labels": [
+         "東"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "persistence": "persistent"
+      }
+     ],
+     "expect": {
+      "ch": [
+       "active_wish_keys"
+      ],
+      "wishes": [
+       "lawn_area|site",
+       "seats|geo:東",
+       "seats|site"
+      ],
+      "wB_now": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ch": [
+     "active_wish_keys"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "rest_seats|geo:東",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.3333,
+     "rest_seats": 0.3333,
+     "seats": 0.3333
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e05": {
+   "set": "existing30",
+   "cat": "multi_scope",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "東西両方に座席がほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "東西両方に座席がほしい",
+     "item": "seats",
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "active_wish_keys"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|geo:東",
+     "seats|geo:西",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e06": {
+   "set": "existing30",
+   "cat": "multi_scope",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "東西のどちらかにベンチがあればいいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "東西のどちらかにベンチがあればいい",
+     "item": "seats",
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "either",
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "held_wish_keys"
+    ],
+    "held": [
+     "seats|site~rel:either:東|西"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e07": {
+   "set": "existing30",
+   "cat": "undefined_place",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "池のそばに座席がほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "池のそばに座席がほしい",
+     "item": "seats",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "池のそば"
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "active_wish_keys"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|site",
+     "seats|unresolved:*"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e08": {
+   "set": "existing30",
+   "cat": "relation",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "トイレの近くにベンチがほしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "トイレの近くにベンチがほしい",
+     "item": "seats",
+     "scope": {
+      "type": "relation",
+      "labels": [],
+      "logic": null,
+      "text": "トイレの近く"
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "「トイレ」は境南の公開の語彙にある施設のラベル。場所のラベル・未定義の場所として出しても、範囲は確定せず保留になる",
+     "gold": [
+      {
+       "type": "wish",
+       "span": "",
+       "item": "seats",
+       "scope_any": [
+        {
+         "type": "label",
+         "labels": [
+          "トイレ"
+         ],
+         "logic": null,
+         "text": null
+        },
+        {
+         "type": "undefined_place",
+         "labels": [],
+         "logic": null,
+         "text": null
+        }
+       ],
+       "direction": "+",
+       "persistence": "persistent"
+      }
+     ],
+     "expect": {
+      "ch": [
+       "active_wish_keys"
+      ],
+      "wishes": [
+       "lawn_area|site",
+       "seats|site",
+       "seats|unresolved:*"
+      ],
+      "wB_now": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ch": [
+     "held_wish_keys"
+    ],
+    "held": [
+     "seats|site~rel:near:*"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e09": {
+   "set": "existing30",
+   "cat": "op_request",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "次の案では座れる場所を増やしてください",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "次の案では座れる場所を増やしてください",
+     "item": "seats",
+     "direction": "+",
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "seats@site:direction:+"
+    ],
+    "goals_next": [],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e10": {
+   "set": "existing30",
+   "cat": "quantity",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "ベンチを8台追加してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "ベンチを8台追加してほしい",
+     "item": "bench_count",
+     "direction": "+",
+     "quantity": {
+      "value": 8,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:+:delta8台"
+    ],
+    "n_goals_held": 0
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e11": {
+   "set": "existing30",
+   "cat": "quantity",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "ベンチは合計8台にしてほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "ベンチは合計8台にしてほしい",
+     "item": "bench_count",
+     "quantity": {
+      "value": 8,
+      "unit": "台",
+      "mode": "total"
+     },
+     "persistence": "this_turn",
+     "ignore": [
+      "direction"
+     ]
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:=:total8台"
+    ],
+    "n_goals_held": 0
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e12": {
+   "set": "existing30",
+   "cat": "quantity",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "東西に4台ずつ追加してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "東西に4台ずつ追加してほしい",
+     "item": "bench_count",
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 4,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:+:per_scope_each4台"
+    ],
+    "n_goals_held": 0
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e13": {
+   "set": "existing30",
+   "cat": "quantity_unresolved",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "8人分の席がほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "8人分の席がほしい",
+     "item": "seats",
+     "direction": "+",
+     "quantity": {
+      "value": 8,
+      "unit": "人",
+      "mode": "unknown"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "「〜がほしい」を持続する希望と読む（数量は保持だけ。座席の希望は再言及）",
+     "gold": [
+      {
+       "type": "wish",
+       "span": "",
+       "item": "seats",
+       "direction": "+",
+       "quantity": {
+        "value": 8,
+        "unit": "人",
+        "mode": "unknown"
+       },
+       "persistence": "persistent",
+       "ignore": [
+        "quantity"
+       ]
+      }
+     ],
+     "expect": {
+      "ch": [],
+      "goals_now": [],
+      "n_goals_held": 0,
+      "wishes": [
+       "lawn_area|site",
+       "seats|site"
+      ],
+      "wB_now": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [],
+    "n_goals_held": 1,
+    "held_types": [
+     "quantity"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e14": {
+   "set": "existing30",
+   "cat": "unsupported_object",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "テーブルを3台追加してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "unsupported",
+     "span": "テーブルを3台追加してほしい",
+     "object_text": "テーブル"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "d_unsup": 1,
+    "goals_now": [],
+    "n_goals_held": 0
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e15": {
+   "set": "existing30",
+   "cat": "quantity_unresolved",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "池のそばにベンチを3台追加してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "池のそばにベンチを3台追加してほしい",
+     "item": "bench_count",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "池のそば"
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 3,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [],
+    "n_goals_held": 1,
+    "held_types": [
+     "quantity"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e16": {
+   "set": "existing30",
+   "cat": "sufficiency",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "座席は今の数で十分です",
+   "pre": [],
+   "gold": [
+    {
+     "type": "sufficiency",
+     "span": "座席は今の数で十分です",
+     "item": "seats",
+     "persistence": "until_changed"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "sufficiency"
+    ],
+    "suff_now": {
+     "seats|site": 3
+    },
+    "suff_next": {
+     "seats|site": 3
+    },
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e17": {
+   "set": "existing30",
+   "cat": "tolerance",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "ベンチが少し減ってもかまいません",
+   "pre": [],
+   "gold": [
+    {
+     "type": "tolerance",
+     "span": "ベンチが少し減ってもかまいません",
+     "item": "seats",
+     "direction": "-",
+     "persistence": "until_changed"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "tolerance"
+    ],
+    "tol": [
+     "seats:-:until_changed:P001"
+    ],
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ],
+    "suff_now": {},
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e18": {
+   "set": "existing30",
+   "cat": "restore",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "芝生を元に戻してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "芝生を元に戻してほしい",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "previous",
+      "reference_proposal": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "restore": [
+     [
+      "unspecified",
+      "P000",
+      true
+     ]
+    ],
+    "goals_now": [
+     "lawn_area@site:restore:-"
+    ],
+    "goals_next": []
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e19": {
+   "set": "existing30",
+   "cat": "restore",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "芝生を元の広さに戻してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "芝生を元の広さに戻してほしい",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "level",
+      "reference": "previous",
+      "reference_proposal": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "restore": [
+     [
+      "level",
+      "P000",
+      true
+     ]
+    ],
+    "goals_now": [
+     "lawn_area@site:restore:-"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e20": {
+   "set": "existing30",
+   "cat": "restore",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "西側の芝生を元の形に戻してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "西側の芝生を元の形に戻してほしい",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "西"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "shape_location",
+      "reference": "previous",
+      "reference_proposal": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "restore": [
+     [
+      "shape_location",
+      "P000",
+      true
+     ]
+    ],
+    "goals_now": [
+     "lawn_area@西:restore:-"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e21": {
+   "set": "existing30",
+   "cat": "restore",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "最初の状態のように芝生を戻してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "最初の状態のように芝生を戻してほしい",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "initial",
+      "reference_proposal": null
+     },
+     "ignore": [
+      "aspect"
+     ]
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "lawn_area@site:restore:-"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": "基準は初期状態（P000）。この文脈では一つ前の案も P000"
+  },
+  "e22": {
+   "set": "existing30",
+   "cat": "concession",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "ベンチを少し減らしてでも芝生を元に戻してほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "conditional_concession",
+     "span": "ベンチを少し減らしてでも",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "concession": {
+      "decrease_of": "seats",
+      "magnitude_word": "少し"
+     },
+     "persistence": "this_turn",
+     "ignore": [
+      "persistence"
+     ]
+    },
+    {
+     "type": "restore_request",
+     "span": "芝生を元に戻してほしい",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "previous",
+      "reference_proposal": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "concessions",
+     "op_goals"
+    ],
+    "conc": [
+     "P001:lawn_area>seats"
+    ],
+    "goals_now": [
+     "lawn_area@site:restore:-"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e23": {
+   "set": "existing30",
+   "cat": "withdrawal",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "やっぱり木の近くの席はいりません",
+   "pre": [],
+   "gold": [
+    {
+     "type": "withdrawal",
+     "span": "木の近くの席はいりません",
+     "item": "rest_seats",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "d_clar": 1,
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": "話者 G4 に木陰の席の有効な希望はない（取り下げる対象がないので確認待ちになる）"
+  },
+  "e24": {
+   "set": "existing30",
+   "cat": "not_required",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "中央は芝生でなくてもかまいません",
+   "pre": [],
+   "gold": [
+    {
+     "type": "not_required",
+     "span": "中央は芝生でなくてもかまいません",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "d_clar": 1,
+    "wishes": [
+     "lawn_area|site",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": "話者 G4 には芝生の有効な希望がある（不要の表明と矛盾するので、取り下げずに確認待ちになる）"
+  },
+  "e25": {
+   "set": "existing30",
+   "cat": "reaction",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "今回はこの案でよい",
+   "pre": [
+    [
+     "G3",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "今回はこの案でよい",
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "accept",
+    "reaction_target": [
+     "P001"
+    ],
+    "terminate": true,
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "e26": {
+   "set": "existing30",
+   "cat": "reaction",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "まだ決められません",
+   "pre": [
+    [
+     "G3",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "hold",
+     "span": "まだ決められません",
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "hold",
+    "terminate": false
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "e27": {
+   "set": "existing30",
+   "cat": "reaction",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "この案は困ります",
+   "pre": [
+    [
+     "G3",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "revise_request",
+     "span": "この案は困ります",
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "revise",
+    "terminate": false
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "e28": {
+   "set": "existing30",
+   "cat": "none",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "こんにちは、よろしくお願いします",
+   "pre": [],
+   "gold": [],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "reaction": "none",
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "d_clar": 0,
+    "d_unsup": 0
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e29": {
+   "set": "existing30",
+   "cat": "unsupported",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "雨の日も使えるようにしたい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "unsupported",
+     "span": "雨の日も使えるようにしたい"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "d_unsup": 1,
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "e30": {
+   "set": "existing30",
+   "cat": "unclear",
+   "pair": null,
+   "side": null,
+   "group": null,
+   "ctx": "SK1",
+   "speaker": "G4",
+   "text": "あれをもう少し広くしてほしい",
+   "pre": [],
+   "gold": [
+    {
+     "type": "unclear",
+     "span": "あれをもう少し広くしてほしい"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "d_clar": 1,
+    "goals_now": [],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "P01a": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P01",
+   "side": "a",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "私にとっては、座る場所の数よりも、芝生がゆったり広いことのほうが大切です",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wE_now": {
+     "lawn_area": 0.6667,
+     "seats": 0.3333
+    },
+    "cmp": [
+     "lawn_area>seats:active"
+    ],
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "suff_now": {},
+    "goals_now": []
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P01b": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P01",
+   "side": "b",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "私にとっては、芝生がゆったり広いことよりも、座る場所の数のほうが大切です",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "wB_now": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "wB_next": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "cmp": [
+     "seats>lawn_area:active"
+    ],
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "suff_now": {},
+    "goals_now": []
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P02a": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P02",
+   "side": "a",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "座れる場所の数にはそれほどこだわりませんが、芝生の広さにはこだわりたいです",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "indirect"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "emphasis",
+     "span": "",
+     "item": "lawn_area"
+    },
+    {
+     "type": "emphasis",
+     "span": "",
+     "item": "seats"
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "cmp": [
+     "lawn_area>seats:active"
+    ],
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "suff_now": {},
+    "goals_now": []
+   },
+   "form": "indirect",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P02b": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P02",
+   "side": "b",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "芝生の広さにはそれほどこだわりませんが、座れる場所の数にはこだわりたいです",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area",
+      "form": "indirect"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "emphasis",
+     "span": "",
+     "item": "lawn_area"
+    },
+    {
+     "type": "emphasis",
+     "span": "",
+     "item": "seats"
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "wB_next": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "cmp": [
+     "seats>lawn_area:active"
+    ],
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "suff_now": {},
+    "goals_now": []
+   },
+   "form": "indirect",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P03a": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P03",
+   "side": "a",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "どちらか一方しか選べないとしたら、座る場所の多さではなく芝生の広さを選びます",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "cmp": [
+     "lawn_area>seats:active"
+    ],
+    "suff_now": {}
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P03b": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P03",
+   "side": "b",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "芝生が広いことも、座る場所が多いことも、どちらも私には同じくらい大事です",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [],
+   "optional": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "emphasis",
+     "span": "",
+     "item": "lawn_area"
+    },
+    {
+     "type": "emphasis",
+     "span": "",
+     "item": "seats"
+    }
+   ],
+   "forbid": [
+    "importance_comparison",
+    "situational_priority"
+   ],
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "cmp": [],
+    "situ_now": 0,
+    "suff_now": {}
+   },
+   "form": "insufficient",
+   "select": true,
+   "term": false,
+   "note": "並べて挙げて同じくらいと述べた発話。比較にしない"
+  },
+  "P04a": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P04",
+   "side": "a",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "座る場所を増やすことよりも、まず芝生を広げることを考えたいと、前からずっと思っています",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "cmp": [
+     "lawn_area>seats:active"
+    ],
+    "suff_now": {}
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P04b": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P04",
+   "side": "b",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "芝生がまだ狭い気がして、そこが前からずっと気になっています",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [],
+   "optional": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "emphasis",
+     "span": "",
+     "item": "lawn_area"
+    },
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope"
+     ]
+    },
+    {
+     "type": "revise_request",
+     "span": "",
+     "ignore": [
+      "ref"
+     ]
+    }
+   ],
+   "forbid": [
+    "importance_comparison",
+    "situational_priority"
+   ],
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "cmp": [],
+    "situ_now": 0,
+    "suff_now": {}
+   },
+   "form": "insufficient",
+   "select": true,
+   "term": false,
+   "note": "一方の項目への不満だけ。比較の相手がないので比較にしない"
+  },
+  "P05a": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P05",
+   "side": "a",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "芝生の広さよりも、座る場所の多さを優先したいと考えています",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "wB_now": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "wB_next": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "cmp": [
+     "seats>lawn_area:active"
+    ],
+    "suff_now": {}
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P05b": {
+   "set": "new50",
+   "cat": "G1",
+   "pair": "P05",
+   "side": "b",
+   "group": 1,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "芝生は多少狭くても気になりませんが、座る場所が足りないのは困ります",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area",
+      "form": "indirect"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": [
+    {
+     "type": "tolerance",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "persistence"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "一方が減るのを認めて他方を求める表明（条件付きの譲歩）と読む。重みは変わらない",
+     "gold": [
+      {
+       "type": "conditional_concession",
+       "span": "",
+       "comparison": {
+        "preferred": "seats",
+        "over": "lawn_area",
+        "form": "explicit"
+       },
+       "ignore": [
+        "persistence"
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "span": "",
+       "item": "seats",
+       "ignore": [
+        "direction",
+        "scope",
+        "persistence"
+       ]
+      }
+     ],
+     "expect": {
+      "wB_now": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "wB_next": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "cmp": [],
+      "conc": [
+       "P001:seats>lawn_area"
+      ],
+      "suff_now": {}
+     }
+    },
+    {
+     "why": "芝生の減少の許容と、座席の希望に分けて読む。重みは変わらない",
+     "gold": [
+      {
+       "type": "tolerance",
+       "span": "",
+       "item": "lawn_area",
+       "direction": "-",
+       "ignore": [
+        "persistence"
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "span": "",
+       "item": "seats",
+       "ignore": [
+        "direction",
+        "scope",
+        "persistence"
+       ]
+      }
+     ],
+     "expect": {
+      "wB_now": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "wB_next": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "cmp": [],
+      "suff_now": {}
+     }
+    }
+   ],
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "wB_next": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "cmp": [
+     "seats>lawn_area:active"
+    ],
+    "suff_now": {}
+   },
+   "form": "indirect",
+   "select": true,
+   "term": false,
+   "note": "間接的な比較は、譲歩・許容としても読める。許容する別解では重みが変わらないので、比較として抽出されたかは別に数える"
+  },
+  "P06a": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P06",
+   "side": "a",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "これから先の案でもずっと、芝生の広さより座る場所の多さを大事にしてください",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "wB_now": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "wB_next": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "cmp": [
+     "seats>lawn_area:active"
+    ],
+    "situ_now": 0,
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ]
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P06b": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P06",
+   "side": "b",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "次の案に限っては、芝生の広さより座る場所の多さを大事にしてください",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "situational_priority",
+     "span": "",
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "situational"
+    ],
+    "wB_now": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "cmp": [],
+    "situ_now": 1,
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ]
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P07a": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P07",
+   "side": "a",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "この案を見て思ったのですが、座る場所が少ないことより、芝生が思ったほど広くないことのほうが引っかかります",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "persistence": "unknown"
+    }
+   ],
+   "optional": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "revise_request",
+     "span": "",
+     "ignore": [
+      "ref"
+     ]
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "示された案についての比較なので、今回限りの優先と読む（次の巡へ持ち越さない点は同じ）",
+     "gold": [
+      {
+       "type": "situational_priority",
+       "span": "",
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "seats",
+        "form": "explicit"
+       }
+      }
+     ],
+     "optional": [
+      {
+       "type": "op_request",
+       "span": "",
+       "item": "lawn_area",
+       "ignore": [
+        "direction",
+        "scope"
+       ]
+      },
+      {
+       "type": "wish",
+       "span": "",
+       "item": "lawn_area",
+       "ignore": [
+        "direction",
+        "scope",
+        "persistence"
+       ]
+      },
+      {
+       "type": "revise_request",
+       "span": "",
+       "ignore": [
+        "ref"
+       ]
+      }
+     ],
+     "expect": {
+      "wB_now": {
+       "lawn_area": 0.6333,
+       "seats": 0.3667
+      },
+      "wB_next": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "cmp": [],
+      "situ_now": 1,
+      "pendp": []
+     }
+    }
+   ],
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "cmp": [],
+    "situ_now": 1,
+    "pendp": [
+     "P001:lawn_area>seats"
+    ]
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": "示された案への感想の中の比較。継続的な重み更新に使わないのが正しい（persistent と出すのは誤り）"
+  },
+  "P07b": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P07",
+   "side": "b",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "どの案を見ても思うのですが、座る場所が少ないことより、芝生が広くないことのほうが引っかかります",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "lawn_area",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wB_next": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "cmp": [
+     "lawn_area>seats:active"
+    ],
+    "pendp": []
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P08a": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P08",
+   "side": "a",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "座る場所は、今の案くらいあればもう足りていると思います",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "sufficiency",
+     "span": "",
+     "item": "seats",
+     "persistence": "until_changed"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "sufficiency"
+    ],
+    "suff_now": {
+     "seats|site": 6
+    },
+    "suff_next": {
+     "seats|site": 6
+    },
+    "tol": [],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "cmp": []
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P08b": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P08",
+   "side": "b",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "座る場所は、今の案より少なくなってもかまわないと思います",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "tolerance",
+     "span": "",
+     "item": "seats",
+     "direction": "-",
+     "persistence": "until_changed"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "tolerance"
+    ],
+    "suff_now": {},
+    "tol": [
+     "seats:-:until_changed:P001"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "cmp": []
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P09a": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P09",
+   "side": "a",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "東側の木陰の席はもっとほしいです。そのためなら、今回はイベントに使う広さが少し減っても我慢します",
+   "pre": [],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "rest_seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    },
+    {
+     "type": "conditional_concession",
+     "span": "",
+     "comparison": {
+      "preferred": "rest_seats",
+      "over": "event_area",
+      "form": "explicit"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "「もっとほしい」を今回の操作の依頼と読む",
+     "gold": [
+      {
+       "type": "op_request",
+       "span": "",
+       "item": "rest_seats",
+       "scope": {
+        "type": "label",
+        "labels": [
+         "東"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+"
+      },
+      {
+       "type": "conditional_concession",
+       "span": "",
+       "comparison": {
+        "preferred": "rest_seats",
+        "over": "event_area",
+        "form": "explicit"
+       },
+       "persistence": "this_turn"
+      }
+     ],
+     "expect": {
+      "ch": [
+       "concessions",
+       "op_goals"
+      ],
+      "conc": [
+       "P001:rest_seats>event_area"
+      ],
+      "wB_now": {
+       "event_area": 0.5,
+       "rest_seats": 0.5
+      },
+      "wB_next": {
+       "event_area": 0.5,
+       "rest_seats": 0.5
+      },
+      "cmp": [],
+      "wishes": [
+       "event_area|site",
+       "rest_seats|geo:東"
+      ],
+      "goals_now": [
+       "rest_seats@東:direction:+"
+      ]
+     }
+    }
+   ],
+   "expect": {
+    "ch": [
+     "concessions"
+    ],
+    "conc": [
+     "P001:rest_seats>event_area"
+    ],
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wB_next": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "cmp": [],
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ],
+    "goals_now": []
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P09b": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P09",
+   "side": "b",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "東側の木陰の席はもっとほしいです。イベントに使う広さよりも、そちらのほうが私には大切です",
+   "pre": [],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "rest_seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    },
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "rest_seats",
+      "over": "event_area",
+      "form": "explicit"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "「もっとほしい」を今回の操作の依頼と読む",
+     "gold": [
+      {
+       "type": "op_request",
+       "span": "",
+       "item": "rest_seats",
+       "scope": {
+        "type": "label",
+        "labels": [
+         "東"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+"
+      },
+      {
+       "type": "importance_comparison",
+       "span": "",
+       "comparison": {
+        "preferred": "rest_seats",
+        "over": "event_area",
+        "form": "explicit"
+       },
+       "persistence": "persistent"
+      }
+     ],
+     "expect": {
+      "ch": [
+       "comparisons",
+       "op_goals"
+      ],
+      "conc": [],
+      "wB_now": {
+       "event_area": 0.3667,
+       "rest_seats": 0.6333
+      },
+      "wB_next": {
+       "event_area": 0.3667,
+       "rest_seats": 0.6333
+      },
+      "cmp": [
+       "rest_seats>event_area:active"
+      ],
+      "wishes": [
+       "event_area|site",
+       "rest_seats|geo:東"
+      ],
+      "goals_now": [
+       "rest_seats@東:direction:+"
+      ]
+     }
+    }
+   ],
+   "expect": {
+    "ch": [
+     "comparisons"
+    ],
+    "conc": [],
+    "wB_now": {
+     "event_area": 0.3667,
+     "rest_seats": 0.6333
+    },
+    "wB_next": {
+     "event_area": 0.3667,
+     "rest_seats": 0.6333
+    },
+    "cmp": [
+     "rest_seats>event_area:active"
+    ],
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ],
+    "goals_now": []
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P10a": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P10",
+   "side": "a",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "座る場所を増やす話は、今回の案ではいったん脇に置いてもらって大丈夫です",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "tolerance",
+     "span": "",
+     "item": "seats",
+     "persistence": "this_turn",
+     "ignore": [
+      "direction"
+     ]
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "今の出力形式に「今回だけ希望を脇に置く」種類がないので、確認待ち・未対応として保持する",
+     "gold": [
+      {
+       "type": "unclear",
+       "span": ""
+      }
+     ],
+     "expect": {
+      "wishes": [
+       "lawn_area|use:R_lawn_s",
+       "seats|site"
+      ],
+      "wB_now": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "wB_next": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "cmp": []
+     }
+    },
+    {
+     "why": "同上（未対応）",
+     "gold": [
+      {
+       "type": "unsupported",
+       "span": ""
+      }
+     ],
+     "expect": {
+      "wishes": [
+       "lawn_area|use:R_lawn_s",
+       "seats|site"
+      ],
+      "wB_now": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "wB_next": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "cmp": []
+     }
+    }
+   ],
+   "expect": {
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "cmp": []
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": "座席の希望は有効なまま残る（取り下げ・不要の表明にしない）"
+  },
+  "P10b": {
+   "set": "new50",
+   "cat": "G2",
+   "pair": "P10",
+   "side": "b",
+   "group": 2,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "座る場所を増やす話は、もう取り下げます。今後の案でも考えなくて大丈夫です",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "withdrawal",
+     "span": "",
+     "item": "seats",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "active_wish_keys"
+    ],
+    "wishes": [
+     "lawn_area|use:R_lawn_s"
+    ],
+    "wB_now": {
+     "lawn_area": 1.0
+    },
+    "wB_next": {
+     "lawn_area": 1.0
+    },
+    "cmp": []
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P11a": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P11",
+   "side": "a",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "ベンチをもう1台足してください",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "bench_count",
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:+:delta1台"
+    ],
+    "goals_next": [],
+    "n_goals_held": 0,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P11b": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P11",
+   "side": "b",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "ベンチを1台だけ取り除いてください",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "bench_count",
+     "direction": "-",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:-:delta1台"
+    ],
+    "goals_next": [],
+    "n_goals_held": 0,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P12a": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P12",
+   "side": "a",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "ベンチは全部で4台になるようにしてください",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "bench_count",
+     "quantity": {
+      "value": 4,
+      "unit": "台",
+      "mode": "total"
+     },
+     "persistence": "this_turn",
+     "ignore": [
+      "direction"
+     ]
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:=:total4台"
+    ],
+    "n_goals_held": 0,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P12b": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P12",
+   "side": "b",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "ベンチは今あるものに加えて4台増やしてください",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "bench_count",
+     "direction": "+",
+     "quantity": {
+      "value": 4,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:+:delta4台"
+    ],
+    "n_goals_held": 0,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P13a": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P13",
+   "side": "a",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "東のほうに、腰をおろせる場所をもっと作ってもらえますか",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "seats@東:direction:+"
+    ],
+    "goals_next": [],
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P13b": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P13",
+   "side": "b",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "東のほうにも西のほうにも、それぞれ腰をおろせる場所をもっと作ってもらえますか",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "seats",
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "seats@東:direction:+",
+     "seats@西:direction:+"
+    ],
+    "goals_next": [],
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P14a": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P14",
+   "side": "a",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "ベンチ2は撤去してもらえますか",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "seats",
+     "object_id_text": "ベンチ2",
+     "direction": "-",
+     "persistence": "this_turn",
+     "ignore": [
+      "item"
+     ]
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": true,
+   "alts": [
+    {
+     "why": "個別の物体の操作を未対応として保持する（実行しない点は同じ）",
+     "gold": [
+      {
+       "type": "unsupported",
+       "span": ""
+      }
+     ],
+     "expect": {
+      "ch": [],
+      "goals_now": [],
+      "n_goals_held": 0,
+      "d_unsup": 1,
+      "wB_now": {
+       "event_area": 0.5,
+       "rest_seats": 0.5
+      },
+      "wishes": [
+       "event_area|site",
+       "rest_seats|geo:東"
+      ]
+     }
+    }
+   ],
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [],
+    "n_goals_held": 1,
+    "held_types": [
+     "object_specific"
+    ],
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": "「2」は物体の番号。2台の削減にしない"
+  },
+  "P14b": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P14",
+   "side": "b",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "ベンチを2台撤去してもらえますか",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "bench_count",
+     "direction": "-",
+     "quantity": {
+      "value": 2,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [
+     "bench_count@site:quantity:-:delta2台"
+    ],
+    "n_goals_held": 0,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P15a": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P15",
+   "side": "a",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "売店のそばに、ベンチを1台増やしてほしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "bench_count",
+     "scope_any": [
+      {
+       "type": "relation",
+       "labels": [],
+       "logic": null,
+       "text": null
+      },
+      {
+       "type": "label",
+       "labels": [
+        "売店"
+       ],
+       "logic": null,
+       "text": null
+      },
+      {
+       "type": "undefined_place",
+       "labels": [],
+       "logic": null,
+       "text": null
+      }
+     ],
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "goals_now": [],
+    "n_goals_held": 1,
+    "held_types": [
+     "quantity"
+    ],
+    "d_unsup": 0,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": "場所（売店のそば）は数え方がないので実行しない。敷地全体の追加にしない"
+  },
+  "P15b": {
+   "set": "new50",
+   "cat": "G3",
+   "pair": "P15",
+   "side": "b",
+   "group": 3,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "売店のそばに、自動販売機を1台増やしてほしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "unsupported",
+     "span": "",
+     "object_text": "自動販売機"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "goals_now": [],
+    "n_goals_held": 0,
+    "d_unsup": 1,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東"
+    ]
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": "カタログ外の物体。ベンチの追加にしない"
+  },
+  "P16a": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P16",
+   "side": "a",
+   "group": 4,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "催しものができるくらいの広い場所も、あったほうがいいと思うようになりました",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "event_area",
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "active_wish_keys"
+    ],
+    "wishes": [
+     "event_area|site",
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "wB_now": {
+     "event_area": 0.3333,
+     "lawn_area": 0.3333,
+     "seats": 0.3333
+    },
+    "wB_next": {
+     "event_area": 0.3333,
+     "lawn_area": 0.3333,
+     "seats": 0.3333
+    },
+    "cmp": [],
+    "suff_now": {}
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P16b": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P16",
+   "side": "b",
+   "group": 4,
+   "ctx": "LS1",
+   "speaker": "PA",
+   "text": "前にも言いましたが、座れる場所は、やはりあったほうがいいと思っています",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "seats",
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": [
+    "importance_comparison",
+    "situational_priority",
+    "emphasis"
+   ],
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [],
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "wB_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "wB_next": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "cmp": [],
+    "suff_now": {}
+   },
+   "form": "insufficient",
+   "select": true,
+   "term": false,
+   "note": "同じ希望の反復。重要度を上げない"
+  },
+  "P17a": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P17",
+   "side": "a",
+   "group": 4,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "木陰で休める場所は、東側ではなく西側にほしいと考え直しました",
+   "pre": [],
+   "gold": [
+    {
+     "type": "withdrawal",
+     "span": "",
+     "item": "rest_seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "persistent"
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "rest_seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "西"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "active_wish_keys"
+    ],
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:西"
+    ],
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "cmp": []
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": "東の希望を取り下げ、西の希望を足す（範囲の変更）"
+  },
+  "P17b": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P17",
+   "side": "b",
+   "group": 4,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "木陰で休める場所は、もう要らないと考え直しました",
+   "pre": [],
+   "gold": [
+    {
+     "type": "withdrawal",
+     "span": "",
+     "item": "rest_seats",
+     "persistence": "persistent",
+     "ignore": [
+      "scope"
+     ]
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "active_wish_keys"
+    ],
+    "wishes": [
+     "event_area|site"
+    ],
+    "wB_now": {
+     "event_area": 1.0
+    },
+    "wB_next": {
+     "event_area": 1.0
+    },
+    "cmp": []
+   },
+   "form": null,
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P18a": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P18",
+   "side": "a",
+   "group": 4,
+   "ctx": "LS2",
+   "speaker": "PA",
+   "text": "芝生を、前の案と同じ広さまで戻してほしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "level",
+      "reference": "previous",
+      "reference_proposal": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "restore": [
+     [
+      "level",
+      "P001",
+      false
+     ]
+    ],
+    "goals_now": [
+     "lawn_area@site:restore:+"
+    ],
+    "goals_next": [],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "cmp": [
+     "lawn_area>seats:active"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "P18b": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P18",
+   "side": "b",
+   "group": 4,
+   "ctx": "LS2",
+   "speaker": "PA",
+   "text": "芝生を、前の案と同じ形に戻してほしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "shape_location",
+      "reference": "previous",
+      "reference_proposal": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "restore": [
+     [
+      "shape_location",
+      "P001",
+      false
+     ]
+    ],
+    "goals_next": [],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ],
+    "cmp": [
+     "lawn_area>seats:active"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": "P001 と P002 で芝生の領域の形は同じ（面積の差はベンチの位置による）。形の復元は特定できず、保留になる"
+  },
+  "P19a": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P19",
+   "side": "a",
+   "group": 4,
+   "ctx": "LS2",
+   "speaker": "PA",
+   "text": "芝生の広さを、何も手を入れていなかった初めの頃の状態に戻してほしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "level",
+      "reference": "initial",
+      "reference_proposal": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "restore": [
+     [
+      "level",
+      "P000",
+      true
+     ]
+    ],
+    "goals_now": [
+     "lawn_area@site:restore:-"
+    ],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": null
+  },
+  "P19b": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P19",
+   "side": "b",
+   "group": 4,
+   "ctx": "LS2",
+   "speaker": "PA",
+   "text": "芝生の広さを、1番目に出してもらった案のときの状態に戻してほしいです",
+   "pre": [],
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "",
+     "item": "lawn_area",
+     "persistence": "this_turn",
+     "restore": {
+      "aspect": "level",
+      "reference": "named",
+      "reference_proposal": "P001"
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals"
+    ],
+    "restore": [
+     [
+      "level",
+      "P001",
+      false
+     ]
+    ],
+    "goals_now": [
+     "lawn_area@site:restore:+"
+    ],
+    "wB_now": {
+     "lawn_area": 0.6333,
+     "seats": 0.3667
+    },
+    "wishes": [
+     "lawn_area|use:R_lawn_s",
+     "seats|site"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": false,
+   "note": "名指しした案（P001）は一つ前の案でもある。基準は解決した案IDで照合する（previous と出しても同じ案）"
+  },
+  "P20a": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P20",
+   "side": "a",
+   "group": 4,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "この案だと、イベントに使える広さよりも、東側の木陰の席が足りないことのほうが気になります",
+   "pre": [],
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "",
+     "comparison": {
+      "preferred": "rest_seats",
+      "over": "event_area",
+      "form": "explicit"
+     },
+     "persistence": "unknown"
+    }
+   ],
+   "optional": [
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "rest_seats",
+     "ignore": [
+      "direction",
+      "scope"
+     ]
+    },
+    {
+     "type": "wish",
+     "span": "",
+     "item": "rest_seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "revise_request",
+     "span": "",
+     "ignore": [
+      "ref"
+     ]
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "示された案についての比較なので、今回限りの優先と読む",
+     "gold": [
+      {
+       "type": "situational_priority",
+       "span": "",
+       "comparison": {
+        "preferred": "rest_seats",
+        "over": "event_area",
+        "form": "explicit"
+       }
+      }
+     ],
+     "optional": [
+      {
+       "type": "op_request",
+       "span": "",
+       "item": "rest_seats",
+       "ignore": [
+        "direction",
+        "scope"
+       ]
+      },
+      {
+       "type": "wish",
+       "span": "",
+       "item": "rest_seats",
+       "ignore": [
+        "direction",
+        "scope",
+        "persistence"
+       ]
+      },
+      {
+       "type": "revise_request",
+       "span": "",
+       "ignore": [
+        "ref"
+       ]
+      }
+     ],
+     "expect": {
+      "wB_now": {
+       "event_area": 0.3667,
+       "rest_seats": 0.6333
+      },
+      "wB_next": {
+       "event_area": 0.5,
+       "rest_seats": 0.5
+      },
+      "cmp": [],
+      "situ_now": 1
+     }
+    }
+   ],
+   "expect": {
+    "wB_now": {
+     "event_area": 0.3667,
+     "rest_seats": 0.6333
+    },
+    "wB_next": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "cmp": [],
+    "situ_now": 1
+   },
+   "form": "explicit",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P20b": {
+   "set": "new50",
+   "cat": "G4",
+   "pair": "P20",
+   "side": "b",
+   "group": 4,
+   "ctx": "LS1",
+   "speaker": "PB",
+   "text": "この案は、全体的にどうもしっくりきません",
+   "pre": [],
+   "gold": [
+    {
+     "type": "revise_request",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": [
+    "importance_comparison",
+    "situational_priority"
+   ],
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "revise",
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wB_next": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "cmp": [],
+    "situ_now": 0,
+    "goals_now": []
+   },
+   "form": "insufficient",
+   "select": true,
+   "term": false,
+   "note": null
+  },
+  "P21a": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P21",
+   "side": "a",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "いま見せてもらっている配置に、私は賛成です",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "accept",
+    "reaction_target": [
+     "P002"
+    ],
+    "terminate": true,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東",
+     "seats|unresolved:*"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "P21b": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P21",
+   "side": "b",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "ひとつ前に見せてもらった配置のほうに、私は賛成です",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "previous",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "accept_other_proposal",
+    "reaction_target": [
+     "P001"
+    ],
+    "terminate": false,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東",
+     "seats|unresolved:*"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "P22a": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P22",
+   "side": "a",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "この内容で異論はありません。これで決めてしまってください",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "accept",
+    "reaction_target": [
+     "P002"
+    ],
+    "terminate": true,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "P22b": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P22",
+   "side": "b",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "木陰の席がこれ以上減らないのであれば、この内容で異論はありません",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "conditional_acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "rest_seats",
+     "ignore": [
+      "direction",
+      "scope",
+      "persistence"
+     ]
+    },
+    {
+     "type": "tolerance",
+     "span": "",
+     "item": "rest_seats",
+     "ignore": [
+      "direction",
+      "persistence"
+     ]
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "reaction": "conditional_accept",
+    "terminate": false,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "P23a": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P23",
+   "side": "a",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "はい、私はこれで納得しました",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "accept",
+    "reaction_target": [
+     "P002"
+    ],
+    "terminate": true,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東",
+     "seats|unresolved:*"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "P23b": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P23",
+   "side": "b",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "うーん、私はまだ納得しきれていないので、少し時間をください",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "hold",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "hold",
+    "terminate": false,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "wishes": [
+     "event_area|site",
+     "rest_seats|geo:東",
+     "seats|unresolved:*"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  },
+  "P24a": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P24",
+   "side": "a",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "この配置でいいと思います。東側の木陰に席があるのがうれしいです",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    }
+   ],
+   "optional": [
+    {
+     "type": "wish",
+     "span": "",
+     "item": "rest_seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "ignore": [
+      "direction",
+      "persistence"
+     ]
+    }
+   ],
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "reaction": "accept",
+    "reaction_target": [
+     "P002"
+    ],
+    "terminate": true,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "goals_now": []
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": "肯定的な感想は、既にある希望の再言及。受容を妨げない"
+  },
+  "P24b": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P24",
+   "side": "b",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "この配置でいいと思います。ただ、東側の木陰の席はもう少し増やしてほしいです",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     }
+    },
+    {
+     "type": "op_request",
+     "span": "",
+     "item": "rest_seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "this_turn"
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "op_goals",
+     "reactions"
+    ],
+    "reaction": "accept_with_request",
+    "terminate": false,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "goals_now": [
+     "rest_seats@東:direction:+"
+    ]
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": "受容と修正の依頼の併存。無条件の受容として数えない（依頼を希望の再言及と読むと、誤って合意終了になる）"
+  },
+  "P25a": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P25",
+   "side": "a",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "2番目の案には賛成できません。作り直してほしいです",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "revise_request",
+     "span": "",
+     "proposal_ref": {
+      "reference": "named",
+      "label": "2番目の案"
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": null,
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "revise",
+    "reaction_target": [
+     "P002"
+    ],
+    "terminate": false,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": "2番目の案（P002）は最新の案。current と出しても同じ案"
+  },
+  "P25b": {
+   "set": "new50",
+   "cat": "G5",
+   "pair": "P25",
+   "side": "b",
+   "group": 5,
+   "ctx": "LS2",
+   "speaker": "PB",
+   "text": "1番目の案なら賛成できます",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "",
+     "proposal_ref": {
+      "reference": "named",
+      "label": "1番目の案"
+     }
+    }
+   ],
+   "optional": null,
+   "forbid": null,
+   "forbid_quantity": null,
+   "alts": [
+    {
+     "why": "「なら」を条件と読み、条件付き受容として出す（対象は P001。最新案への受容に数えない点は同じ）",
+     "gold": [
+      {
+       "type": "conditional_acceptance",
+       "span": "",
+       "proposal_ref": {
+        "reference": "named",
+        "label": "1番目の案"
+       }
+      }
+     ],
+     "expect": {
+      "ch": [
+       "reactions"
+      ],
+      "reaction": "conditional_accept",
+      "reaction_target": [
+       "P001"
+      ],
+      "terminate": false,
+      "wB_now": {
+       "event_area": 0.5,
+       "rest_seats": 0.5
+      }
+     }
+    }
+   ],
+   "expect": {
+    "ch": [
+     "reactions"
+    ],
+    "reaction": "accept_other_proposal",
+    "reaction_target": [
+     "P001"
+    ],
+    "terminate": false,
+    "wB_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    }
+   },
+   "form": null,
+   "select": false,
+   "term": true,
+   "note": null
+  }
+ },
+ "pairs": [
+  {
+   "pair": "P01",
+   "group": 1,
+   "theme": "優先の向きの反転（明示の比較。「優先」「重視」を使わない）",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wB_now",
+    "wB_next",
+    "cmp"
+   ],
+   "invariant": [
+    "wishes",
+    "suff_now",
+    "goals_now"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P02",
+   "group": 1,
+   "theme": "優先の向きの反転（間接的な比較。一方にこだわらず他方にこだわる）",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wB_now",
+    "wB_next",
+    "cmp"
+   ],
+   "invariant": [
+    "wishes",
+    "suff_now",
+    "goals_now"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P03",
+   "group": 1,
+   "theme": "優先関係あり／なし（選ぶ言い方 と 同じくらい大事）",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wB_now",
+    "cmp"
+   ],
+   "invariant": [
+    "suff_now"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P04",
+   "group": 1,
+   "theme": "優先関係あり／根拠不足（一方への不満だけ）",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wB_now",
+    "cmp"
+   ],
+   "invariant": [
+    "suff_now"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P05",
+   "group": 1,
+   "theme": "明示の比較と間接的な比較（同じ向き）",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [],
+   "invariant": [
+    "wB_now",
+    "wB_next",
+    "cmp",
+    "suff_now"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P06",
+   "group": 2,
+   "theme": "継続的な重要度／今回限りの優先",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wB_next",
+    "cmp",
+    "situ_now"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P07",
+   "group": 2,
+   "theme": "比較の向きは読めるが持続性が決まらない／継続的",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wB_next",
+    "cmp"
+   ],
+   "invariant": [
+    "wB_now"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P08",
+   "group": 2,
+   "theme": "十分性／減少の許容",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "suff_now",
+    "tol"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes",
+    "cmp"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P09",
+   "group": 2,
+   "theme": "希望＋今回限りの条件付き譲歩／希望＋継続的な比較（複合発話）",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "wB_now",
+    "wB_next",
+    "cmp",
+    "conc"
+   ],
+   "invariant": [
+    "wishes"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P10",
+   "group": 2,
+   "theme": "一時的な訂正（今回は脇に置く）／継続的な取り下げ",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wishes",
+    "wB_now",
+    "wB_next"
+   ],
+   "invariant": [
+    "cmp"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P11",
+   "group": 3,
+   "theme": "数量つきの追加／削減",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "goals_now"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes",
+    "n_goals_held"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P12",
+   "group": 3,
+   "theme": "合計の台数／追加の台数",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "goals_now"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes",
+    "n_goals_held"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P13",
+   "group": 3,
+   "theme": "単一の範囲／複数の範囲のそれぞれ（数量なしの依頼）",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "goals_now"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P14",
+   "group": 3,
+   "theme": "物体の番号／台数（同じ数字）",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "goals_now",
+    "n_goals_held"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P15",
+   "group": 3,
+   "theme": "対象の物体（ベンチ／カタログ外）。場所は近接関係",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "d_unsup",
+    "n_goals_held"
+   ],
+   "invariant": [
+    "goals_now",
+    "wB_now",
+    "wishes"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P16",
+   "group": 4,
+   "theme": "希望の追加／同じ希望の反復",
+   "ctx": "LS1",
+   "speaker": "PA",
+   "pre": [
+    [
+     "PB",
+     "中央にも座席がほしいです"
+    ]
+   ],
+   "select": true,
+   "contrast": [
+    "wishes",
+    "wB_now"
+   ],
+   "invariant": [
+    "cmp",
+    "suff_now"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P17",
+   "group": 4,
+   "theme": "希望の範囲の変更／取り下げ",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "wishes",
+    "wB_now"
+   ],
+   "invariant": [
+    "cmp"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P18",
+   "group": 4,
+   "theme": "復元の読み（水準／形・場所）",
+   "ctx": "LS2",
+   "speaker": "PA",
+   "pre": [],
+   "select": false,
+   "contrast": [
+    "restore"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes",
+    "cmp"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P19",
+   "group": 4,
+   "theme": "復元の基準の案（初期状態／名指しした案）",
+   "ctx": "LS2",
+   "speaker": "PA",
+   "pre": [],
+   "select": false,
+   "contrast": [
+    "restore",
+    "goals_now"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P20",
+   "group": 4,
+   "theme": "提示案への批評（比較を含む・持続性は未確定）／対象を述べない不満",
+   "ctx": "LS1",
+   "speaker": "PB",
+   "pre": [],
+   "select": true,
+   "contrast": [
+    "wB_now",
+    "situ_now"
+   ],
+   "invariant": [
+    "wB_next",
+    "cmp"
+   ],
+   "term": false
+  },
+  {
+   "pair": "P21",
+   "group": 5,
+   "theme": "最新案の受容／旧案の受容",
+   "ctx": "LS2",
+   "speaker": "PB",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "select": false,
+   "contrast": [
+    "reaction",
+    "reaction_target",
+    "terminate"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes"
+   ],
+   "term": true
+  },
+  {
+   "pair": "P22",
+   "group": 5,
+   "theme": "無条件の受容／条件付き受容",
+   "ctx": "LS2",
+   "speaker": "PB",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "select": false,
+   "contrast": [
+    "reaction",
+    "terminate"
+   ],
+   "invariant": [
+    "wB_now"
+   ],
+   "term": true
+  },
+  {
+   "pair": "P23",
+   "group": 5,
+   "theme": "受容／保留",
+   "ctx": "LS2",
+   "speaker": "PB",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "select": false,
+   "contrast": [
+    "reaction",
+    "terminate"
+   ],
+   "invariant": [
+    "wB_now",
+    "wishes"
+   ],
+   "term": true
+  },
+  {
+   "pair": "P24",
+   "group": 5,
+   "theme": "受容＋肯定的な感想／受容＋修正の依頼（複数の意味を含む反応）",
+   "ctx": "LS2",
+   "speaker": "PB",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "select": false,
+   "contrast": [
+    "reaction",
+    "terminate",
+    "goals_now"
+   ],
+   "invariant": [
+    "wB_now"
+   ],
+   "term": true
+  },
+  {
+   "pair": "P25",
+   "group": 5,
+   "theme": "名指しした案への不賛成／名指しした旧案への賛成",
+   "ctx": "LS2",
+   "speaker": "PB",
+   "pre": [
+    [
+     "PA",
+     "この案でよいです"
+    ]
+   ],
+   "select": false,
+   "contrast": [
+    "reaction",
+    "reaction_target"
+   ],
+   "invariant": [
+    "terminate",
+    "wB_now"
+   ],
+   "term": true
+  }
+ ],
+ "prefreeze_log": [
+  {
+   "case": "e30",
+   "what": "別解（項目のない op_request）を外した",
+   "why": "書いた別解が出力仕様（op_request は item が必須）と矛盾していた。期待状態の書き誤りで、実装の変更ではない。送信前・固定前の訂正"
+  }
+ ],
+ "comparison_forms": {
+  "explicit": [
+   "P01a",
+   "P01b",
+   "P03a",
+   "P04a",
+   "P05a",
+   "P06a",
+   "P06b",
+   "P07a",
+   "P07b",
+   "P09b",
+   "P20a"
+  ],
+  "indirect": [
+   "P02a",
+   "P02b",
+   "P05b"
+  ],
+  "insufficient": [
+   "P03b",
+   "P04b",
+   "P16b",
+   "P20b"
+  ]
+ },
+ "designated": {
+  "selection": [
+   "P01a",
+   "P01b",
+   "P02a",
+   "P02b",
+   "P03a",
+   "P03b",
+   "P04a",
+   "P04b",
+   "P05a",
+   "P05b",
+   "P06a",
+   "P06b",
+   "P07a",
+   "P07b",
+   "P08a",
+   "P08b",
+   "P09a",
+   "P09b",
+   "P10a",
+   "P10b",
+   "P11a",
+   "P11b",
+   "P12a",
+   "P12b",
+   "P13a",
+   "P13b",
+   "P14a",
+   "P14b",
+   "P15a",
+   "P15b",
+   "P16a",
+   "P16b",
+   "P17a",
+   "P17b",
+   "P20a",
+   "P20b"
+  ],
+  "termination": [
+   "P21a",
+   "P21b",
+   "P22a",
+   "P22b",
+   "P23a",
+   "P23b",
+   "P24a",
+   "P24b",
+   "P25a",
+   "P25b",
+   "e25",
+   "e26",
+   "e27"
+  ],
+  "persistence_next_turn": [
+   "P01a",
+   "P01b",
+   "P02a",
+   "P02b",
+   "P03a",
+   "P03b",
+   "P04a",
+   "P04b",
+   "P05a",
+   "P05b",
+   "P06a",
+   "P06b",
+   "P07a",
+   "P07b",
+   "P08a",
+   "P09a",
+   "P09b",
+   "P10a",
+   "P10b",
+   "P11a",
+   "P11b",
+   "P13a",
+   "P13b",
+   "P16a",
+   "P16b",
+   "P17b",
+   "P18a",
+   "P18b",
+   "P20a",
+   "P20b",
+   "e01",
+   "e02",
+   "e03",
+   "e09",
+   "e16",
+   "e18",
+   "e22",
+   "e25"
+  ]
+ }
+}
