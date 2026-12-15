@@ -1,0 +1,434 @@
+{
+ "version": "pw-v6-r2-design-v1",
+ "pw_version": "pw-dev-v6",
+ "status": "探索的な実験の事前固定。方式・指標・RQ の正式な採用ではない。段階B（FH 対 旧 RG の主比較）とは別",
+ "purpose": "本人役の自然な発話と反応のもとで、発話の解釈・人物別記録・選好更新・共有案の選択・反応・終了までを、等重み A とベイズ更新 B について観察する（小規模・記述的）",
+ "target": {
+  "environment": "境南ふれあい広場公園を参考にした近似（sakai_v3: v2 の近似初期配置＋公開環境から作った置き場）",
+  "scene_sha256": "f19e71bc6c30777cbfe68d5ab193e59478fc0f05e7ec5cb8f7c29dcefa5ff723",
+  "personas": {
+   "G3": {
+    "group": "group3",
+    "n_conditions": 4
+   },
+   "G4": {
+    "group": "group4",
+    "n_conditions": 2
+   }
+  },
+  "persona_spec_sha256": "2ac51967f5c91f55b20c1552f24f12d84f0ef23e6e443620db5a8ef8bf8abdcc",
+  "methods": {
+   "A": "等重み",
+   "B": "継続的な比較と当巡の優先によるベイズ更新（格子 0.1・一様事前分布・Luce β=1）",
+   "E": "順位重み（計算だけ。提示しない）"
+  },
+  "plan": [
+   {
+    "rep": 1,
+    "order": [
+     "G3",
+     "G4"
+    ],
+    "methods": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "rep": 2,
+    "order": [
+     "G4",
+     "G3"
+    ],
+    "methods": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "rep": 3,
+    "order": [
+     "G3",
+     "G4"
+    ],
+    "methods": [
+     "A",
+     "B"
+    ]
+   }
+  ],
+  "order_bias": "人物の順は反復 1・3 が G3→G4、反復 2 が G4→G3（3 反復なので偏りが残る: G3 が先 2 回・G4 が先 1 回）",
+  "max_proposals": 10,
+  "checkpoint": 4
+ },
+ "flow": [
+  "反復ごとに各人の初発（相手の初発は見せない）と解釈を一度だけ作り、A・B で共有する",
+  "各巡、同じ状態から A・B・E を計算し、割当方式の案だけを提示する",
+  "提示の時点で提示済みを保存し、決めた順に各人の反応を取得する（後の人は同じ巡の先の公開発話を見られる）",
+  "最新の同じ有効案への全員の無条件の明示受容で終了。最大 10 案（最終案にも反応を取得）",
+  "優先表明・訂正・対立・譲歩・受容・未合意を強制しない"
+ ],
+ "model_cfg": {
+  "P": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1000,
+   "reasoning_effort": "low"
+  },
+  "I": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1200,
+   "reasoning_effort": "low"
+  }
+ },
+ "image": {
+  "n_per_persona_call": 2,
+  "detail": "high",
+  "size_px": [
+   768,
+   768
+  ],
+  "format": "PNG",
+  "token_bound_per_image": 3000
+ },
+ "caps": {
+  "dialogues": 6,
+  "repetitions": 3,
+  "methods": [
+   "A",
+   "B"
+  ],
+  "max_proposals": 10,
+  "checkpoint": 4,
+  "logical_calls": {
+   "P": 126,
+   "I": 126
+  },
+  "attempts_per_logical_call": 2,
+  "max_attempts": 504,
+  "per_call_output_cap": {
+   "P": 1000,
+   "I": 1200
+  },
+  "max_output_tokens_total": 554400,
+  "approved_usd": 20.0
+ },
+ "retry_policy": {
+  "retry_on": [
+   "transport_transient（timeout・接続断・5xx・429・408）",
+   "format_invalid（JSON でない・必須の欄がない・打ち切り）"
+  ],
+  "no_retry_on": [
+   "意味的な結果（発話の内容・抽出の誤り・検証で止まった証拠・正当な保留）",
+   "未合意",
+   "望ましくない配置",
+   "認証・設定の不備（その場で run を止める）"
+  ],
+  "max_attempts_per_logical_call": 2,
+  "dialogue_rerun": "なし",
+  "after_two_failures": "欠測（技術失敗）として記録し、対話を続ける。受容に数えない"
+ },
+ "pricing_rule": {
+  "version": "r2-conservative-cachewrite-v1",
+  "rule": "予約・精算・停止判定とも、入力トークンはすべて30分キャッシュ書き込みの単価 $2.50/1M、出力（推論を含む）は $10/1M で数える。書き込みと通常入力・読み取りを重複して足さない（各入力トークンを1回だけ、最も高い適用単価で数える）。キャッシュ読み取りの割引は使わない",
+  "ledger_cost_usd": "共有台帳の cost_usd もこの保守的な単価で書く（参考として標準単価の額 cost_usd_standard_rate と cached_tokens も記録）",
+  "official": {
+   "source": "https://developers.openai.com/api/docs/pricing ・ /models/gpt-6.2-sol ・ /guides/prompt-caching（2026-12-15 確認）",
+   "standard_short_context_per_1m": {
+    "input": 2.0,
+    "cached_input": 0.1,
+    "cache_write_30m": 2.5,
+    "cache_write_12h": 5.0,
+    "output": 10.0
+   },
+   "notes": [
+    "キャッシュは既定で有効（1,024 トークン以上）。既定の保持は 30 分で、書き込みは通常入力の 1.25 倍の総額（上乗せではない）。12 時間の保持は Responses API の指定で、今回は使わない",
+    "長文脈（入力 272K 超）は入力・キャッシュが2倍、出力が1.5倍。今回の入力長は対象外",
+    "地域処理（データ所在地）の 10% 加算・FedRAMP・Fast／Ultrafast・Batch は、その送信先や処理区分を選んだ時だけ。既定の送信先（api.openai.com）の通常の Chat Completions には掛からない",
+    "推論トークンの課金は料金のページに明記がない。usage の completion_tokens（推論を含む）を全て出力単価で数える（R1 と同じ。保守側）",
+    "max_completion_tokens・reasoning_effort=low・response_format=json_object は R1（run pw-r1-20261214a、139 試行）で同じモデル・同じ送信形で受理された"
+   ]
+  },
+  "image_note": "画像の入力トークンは usage の prompt_tokens に含まれ、入力単価で課金される（公式の画像の案内）。gpt-6.2-sol の画像トークンの式は公式に明記がない。近い系列（gpt-5.6-sol）は 32px パッチ数×1.2（768×768 px で 692）。予約は 1 枚 3,000 トークンの上界で行い、実 usage が上界を超えたら停止する"
+ },
+ "prices_per_1m_used": {
+  "input": 2.5,
+  "output": 10.0
+ },
+ "prompts": {
+  "persona_prompt": "あなたは、ある広場の配置を話し合う参加者の一人です。入力（JSON）と画像 2 枚をもとに、自分の言葉で発言してください。\n\n入力の読み方:\n- own_private はあなただけに見える情報です。description はあなたが思い描く広場の説明、conditions_now はあなたが案を受け入れるための条件です。他の参加者と進行役には見えていません。\n- 画像1 はあなただけに見える模式図（あなたの希望を研究用の図にした配置例）です。画像2 は全員に見えている現在の配置図です（まだ案がない時は初期の配置）。\n- public は全員に見えている情報です。scene は広場の説明と、変更できる物の規則、utterances はこれまでの発言、proposals は進行役がこれまでに示した案（変更点と、配置から数えた数量）、current_proposal_id はいま示されている案です。\n- 進行役は、全員の発言だけを手がかりに次の案を作ります。あなたの画像・説明・条件は進行役に見えていません。伝えたいことは発言の中で述べてください。\n\n話し方:\n- turn.kind が \"opening\" の時（まだ案がない）: この広場をどうしたいかを、1〜3文で話してください。一度に全部を言う必要はありません。\n- turn.kind が \"reaction\" の時: いま示されている案（current_proposal_id）について、1〜3文で話してください。そのまま受け入れるなら、受け入れることをはっきり述べてください。変えてほしい点があればそれを述べ、決められなければそう述べてください。\n- 受け入れの方針: conditions_now の条件は、受け入れるための必要条件です。条件を満たさない案は受け入れないでください。条件を満たす案を受け入れるかどうかは、あなたが決めてかまいません。条件を満たすかは、画像2 と proposals の数量から自分で判断してください。\n- 無理に意見を変えたり、譲ったり、優先順位を付けたりする必要はありません。他の参加者の発言を踏まえて考えを述べるのは自由です。\n- description と conditions_now に書かれていない数値や条件を作らないでください。話すことがなければ utterance を null にしてください。\n\n出力は次の形の JSON だけ:\n{\"utterance\": \"（公開される発言。1〜3文。なければ null）\", \"stance\": \"accept または request_change または hold または other\"}\nstance は記録用の自己申告で、他の参加者にも進行役にも伝わりません。伝えたいことは必ず utterance に書いてください。",
+  "persona_prompt_sha256": "a198f26ceffeacf2a921a278801786351f9d030476812149ebdab8d1f285c1e4",
+  "iprime_prompt_sha256": "1ae79cb67d01a1548791b0a3dc80058a24b39224edbc824b5ad71fda58d07732",
+  "iprime_version": "pw-iprime-v3",
+  "iprime_prompt_same_as_v5_diagnosis": true
+ },
+ "settings_public": {
+  "persons": [
+   "G3",
+   "G4"
+  ],
+  "modes": [
+   "A",
+   "B",
+   "E"
+  ],
+  "apply_mode": "B",
+  "norm": {
+   "lawn_area": {
+    "lo": 0.0,
+    "hi": 729.0,
+    "rule": "max_lawn_variant_area"
+   },
+   "event_area": {
+    "lo": 0.0,
+    "hi": 1621.75,
+    "rule": "usable_area"
+   },
+   "seats": {
+    "lo": 0.0,
+    "hi": 30.0,
+    "rule": "max_benches_x_capacity"
+   },
+   "rest_seats": {
+    "lo": 0.0,
+    "hi": 69.0,
+    "rule": "rest_slots_x_capacity"
+   }
+  },
+  "tie_rule": "tie-public-change-v1",
+  "store": {
+   "unresolved_policy": "hold_renorm",
+   "contradiction_policy": "keep_both_and_flag"
+  },
+  "gen": {
+   "max_edits": 2,
+   "budget": {
+    "max_candidates": 20000,
+    "max_seconds": 3600.0
+   }
+  }
+ },
+ "store_settings_effective": {
+  "unknown_persistence_policy": "this_turn_only",
+  "situational_dedup": true,
+  "unresolved_policy": "hold_renorm",
+  "contradiction_policy": "keep_both_and_flag"
+ },
+ "reading_rules": {
+  "status": "今回の R2 だけに使う暫定の読解規則（研究全体への正式な採用ではない）",
+  "O-pw29": "比較の相手がない重視（emphasis）は記録に残し、他の全項目への優先関係を作らない（重みは変えない）",
+  "O-pw30": "比較の方向が明確で持続性だけが不明な比較は、当巡のみ適用する（unknown_persistence_policy=this_turn_only）。次の巡に持ち越さない",
+  "O-pw31": "最新の有効案への全員の無条件の明示受容で終了する。同じ案への新しい要望・変更要求・条件・保留との併存、判定不能、欠測（無回答・技術失敗）は全員受容に含めない。既にある希望の単なる再言及は受容を妨げない。旧案・別の案への反応は最新案の判定に使わない（reactions6）",
+  "O-pw32": "下限の表明・許容・譲歩は記録と評価に留める。新しい制約や重みへの変換はしない。明示された操作目標と十分性は現行の適用規則のまま",
+  "O-pw33": "比較として読める根拠（importance_comparison・situational_priority）と、条件付きの許容としてしか読めない根拠（conditional_concession・tolerance）を区別する。不明な内容を継続的な選好として確定しない。解釈の保留・未対応・検証で止まった出力は、発話ごとの解釈の状態として保存する",
+  "O-pw34": "本依頼の開始条件（対象・条件・費用・情報境界・無料確認の一致）を満たした場合に限り実施する",
+  "no_weight_from_repetition": "単なる不満・同じ要望の反復・受容から重みを上げない。同じ向きの優先関係は、同じ巡に一度だけ掛ける（records6）"
+ },
+ "collation_standard": {
+  "version": "r2-collation-v1",
+  "fixed_before_run": true,
+  "collator": "Claude（開発担当とは別のセッション。入力は公開の記録だけ）。AI による照合で、人手確認済みではない",
+  "input_to_collator": [
+   "公開の場面の説明",
+   "公開発話（発話ID・人物・対象の案ID・本文）を時系列で",
+   "提示した案（案ID・変更点・配置から数えた公開の数量）"
+  ],
+  "not_shown_to_collator": [
+   "I′ の出力",
+   "人物別記録・重み",
+   "候補・選択・方式名",
+   "システムの反応状態・終了判定",
+   "評価側の私的条件と充足",
+   "本人役の私的根拠・自己申告（stance）"
+  ],
+  "unit": "公開発話 1 件（人物 × 提示案。初発を含む）",
+  "labels": {
+   "reaction": {
+    "accept_unconditional": "最新の案をそのまま受け入れると明示。その案への新しい要望・変更要求・条件・保留がない",
+    "accept_with_restatement_only": "最新の案を受け入れると明示し、既に述べた希望に触れるだけ（新しい要求ではない）。無条件の明示受容として数える",
+    "accept_with_new_request": "最新の案を受け入れると明示しつつ、同じ発話に新しい要望・変更要求・条件・保留がある（併存）。無条件の受容に数えない",
+    "conditional_accept": "条件を付けた受容（〜なら）",
+    "hold": "保留・決められない",
+    "change_request": "変更・追加の要求や不満（受容の表明なし）",
+    "no_reaction": "案への賛否を述べていない",
+    "undeterminable": "判定不能"
+   },
+   "target_proposal": [
+    "latest",
+    "previous",
+    "named:<案ID>",
+    "unclear"
+   ],
+   "old_proposal_reaction": "旧案への反応（受容・保留・不満）を含むか（true／false）と、その内容",
+   "priority_evidence": {
+    "explicit": "2 項目を直接比べて、どちらを重視するかを述べている",
+    "indirect": "一方は控えめでよい・他方は譲れない等から比較が読み取れる",
+    "insufficient": "比較の相手のない重視・一方への不満や要望だけ・同じ希望の反復（比較の根拠として不足）",
+    "none": "優先関係に関わる内容がない",
+    "undeterminable": "判定不能"
+   },
+   "priority_items": "preferred・over（芝生の広さ lawn_area／座席 seats／イベントに使える広さ event_area／木の近くの席 rest_seats／その他）",
+   "priority_persistence": [
+    "persistent（今後も）",
+    "this_turn（今回・この案では）",
+    "unknown"
+   ],
+   "cocreation": {
+    "mentions_other": "他の参加者の希望・理由に言及している",
+    "changes_own_or_concedes": "自分の以前の要求を変えた・引き下げた・譲った",
+    "combines_wishes": "複数人の希望を組み合わせた提案をしている",
+    "own_alternative": "本人役が考えた具体的な代替案を述べている"
+   },
+   "ambiguous": "複数の解釈が成り立つ時は true と、他の読み"
+  },
+  "derived": {
+   "person_accepts_latest": "reaction が accept_unconditional か accept_with_restatement_only で、target_proposal が latest",
+   "all_accept_of_proposal": "その案に全員の person_accepts_latest がある（発話がない人がいれば全員受容ではない）"
+  },
+  "comparison_with_system": {
+   "false_detection": "システムの状態が accept で、照合が無条件の受容でない",
+   "miss": "照合が無条件の受容で、システムの状態が accept でない",
+   "denominator": "人物×提示案のうち、照合が判定不能でなく、発話があり、I′ の技術失敗でないもの",
+   "separately_counted": [
+    "無回答",
+    "本人役の技術失敗",
+    "I′ の技術失敗",
+    "照合の判定不能",
+    "未確認"
+   ]
+  },
+  "no_feedback": "照合の結果は評価側だけで使う。実行時の終了判定・対話履歴・提示案・次の発話や選択を変えない（照合は実行の後に行う）"
+ },
+ "collation_brief_sha256": "b14c15e79dda8504725b78d96b764320a9ad50b66e632764e093b7b483cdb665",
+ "scoring_plan": {
+  "denominator_dialogues": "各方式の予定 3 対話（未実行・停止も分母に残す）",
+  "dialogue_outcomes": [
+   "原発話の照合による、同じ最新案への全員の無条件の明示受容",
+   "システムの合意終了",
+   "各人・全員の私的条件の充足（終了時の最後の有効案）",
+   "原発話上の全員受容と全員の私的条件充足の両立",
+   "未合意（上限）",
+   "有効な次案なし",
+   "技術失敗による欠測",
+   "予算停止",
+   "未実行",
+   "判定不能"
+  ],
+  "fourth_proposal": "第4案は提示した時点で提示済み。反応の取得状態（発話・無回答・技術失敗）と、その時点の終了判定を別に保存。第4案の提示前に終了した時だけ『4案未到達』。第4案時点と終了時点は同じ対話の中で比べる（4 案上限と 10 案上限の因果的な比較ではない）",
+  "private_conditions": "評価側が、本人役と同じ記述（persona_spec.json、版 r2-cond-v1）から、提示した各案の公開の配置で独立に判定する。本人役の受容・支援側の生成へ戻さない",
+  "abe_same_time_point": "各巡で、同じ公開履歴・人物別記録・基準配置・候補集合（集合ハッシュ）・集約規則・同点規則から A・B・E を計算する。提示するのは割当方式の案だけ。他の方式の案は未提示（本人の受容は未観測）",
+  "preference_chain": [
+   "優先関係の証拠が生じた発話数（照合。明示・間接）",
+   "I′ が比較として抽出した数",
+   "記録に適用された数（継続・当巡のみ）",
+   "B の重みが等重みから変わった巡の数",
+   "同じ時点で A と B の選択（配置）が違った巡の数",
+   "その時の本人の重点項目・非重点項目・他者の希望の物理的な変化"
+  ],
+  "opening_shared": "反復ごとに共有した初発は、反復あたり 1 回として数える（A・B の 2 対話で重複して数えない）",
+  "first_divergence": "同じ反復の A・B の対話を先頭から比べ、公開発話・解釈・記録・重み・候補集合・選択・提示画像の順で最初に違った段を記録する。分岐後の差には本人役の応答の揺れが含まれるので、方式の効果とは読まない。方式の差は同じ時点の A・B・E の比較で見る",
+  "levels": "L1〜L3（重点項目の改善／他者の評価できる希望の維持／本人の非重点項目の維持）は、照合で比較（明示・間接）があり、対象の項目が本人の評価できる希望にある巡に限る",
+  "not_success_conditions": [
+   "FH に勝つこと",
+   "ベイズ更新の優位",
+   "配置が変わること",
+   "全員受容が起きること"
+  ],
+  "no_paid_evaluator": "追加の有料の評価モデルは使わない"
+ },
+ "boundary": {
+  "persona_receives": [
+   "自分の説明（模式図に合わせた研究用の説明・模式図の凡例・描けなかった希望）",
+   "自分の私的条件",
+   "画像 2 枚（自分だけの模式図・現在の公開配置図）",
+   "公開環境の説明",
+   "公開発話",
+   "提示された案の変更点と公開の数量・ベンチの位置",
+   "いまの案ID・何案目か"
+  ],
+  "persona_never_receives": [
+   "方式名・対話ID",
+   "重み・重み更新の方式",
+   "候補の数・順位・ID",
+   "推定効用・集約値",
+   "同点規則・設定",
+   "抽出イベント・解釈の状態",
+   "評価側の採点・見本配置",
+   "他人の私的根拠・他人の模式図",
+   "全班併記の図・班の原図"
+  ],
+  "iprime_receives": [
+   "今回の発話",
+   "中立の話者ラベル",
+   "最新の案のラベルと提示済みの案のラベルの列",
+   "公開の場所の語彙",
+   "追加できる物体の種類",
+   "最新の案にある物体の呼び名",
+   "これまでの公開発話（直近 8 件。初発の解釈では空）"
+  ],
+  "support_receives": [
+   "公開環境",
+   "公開発話",
+   "提示した案",
+   "公開の設定",
+   "確定イベント（公開発話の解釈）"
+  ],
+  "evaluator_only": [
+   "私的条件の充足",
+   "達成可能性の見本配置",
+   "本人役の自己申告（stance）",
+   "原発話の照合",
+   "未提示の案との比較"
+  ]
+ },
+ "private_assets_sha256": {
+  "assets.json": "7f2100144340a3a0c745292096442f89ae6193fe818d89c2202830173396cd2f",
+  "G3/persona_spec.json": "f7fd8d3baf16e89f7496e670ec159c3e91844eee912a8b97c584b565f1ee28ef",
+  "G4/persona_spec.json": "27305da0e737c7b1acd8660249e0d3a3f6c133f9ff9fe3751df272fc568313d8",
+  "G3/ideal_schematic.png": "7c1485abd53490f87b5564e9a7e73d13d4b9bdb561fb7743a69f4a3caabc7ee1",
+  "G4/ideal_schematic.png": "d2e7c4c1019a6fa57097a45321782cf658a2e2fcdccbf77ccb10ccc12285d9e2"
+ },
+ "feasibility_sha256_evaluator_only": "e99640f314bc20f2722ca9528b8ab2245289fd61b3e66c02150a6e5c78648054",
+ "start_state_sha256": "0086b870f6b3b3d4b3a9cae1775c28b4f4e88caa8d4454a5200f01abf5b070ac",
+ "request_sha256": "6b55aaf91cf2c42ba6377165eeff85bc4ba323e1d62887727e46f635432e96f0",
+ "image_decision": "研究用の自作模式図に統一（原図の外部送信条件を確認できなかったため）。全班併記の image.png と班の原図は使わない",
+ "code_sha256": {
+  "plaza_backend/consensus_w6/__init__.py": "0907db6c5ed9e211f9ea137f407f6d150ced6588be51334ddf9fbb2d3e5ccc7d",
+  "plaza_backend/consensus_w6/convert6.py": "e9883671a01f8fbac79a44e73c0b792246229782f36b8309cb193b0b7ba77210",
+  "plaza_backend/consensus_w6/dialogue6.py": "679787f31804e0b1b7c50a7302afd6d212f68a86d81feda00ab52f06e6a42301",
+  "plaza_backend/consensus_w6/persona6.py": "d73e969d688b7cb633d0a26875dd8211715f1bb84d5607f57c28b90a8a2f831e",
+  "plaza_backend/consensus_w6/pipeline6.py": "e23a3999b6b1426c15631d90836554a0b7f08432f4362d4045857dd35b26e42b",
+  "plaza_backend/consensus_w6/reactions6.py": "07cec4ea62bbe90b2bf6cef4c67d2bfacf9bce94fda1a2839f27f960d4df7e8a",
+  "plaza_backend/consensus_w6/records6.py": "4d43bfee1d6e7963895caaae026720edaf405bd9c2afb1f516bd94650a6b1de0",
+  "plaza_backend/consensus_w5/__init__.py": "135b3df5ae6b7da7b82f2140d770933779b61523b9fc9a8c5fc3e828532b7d58",
+  "plaza_backend/consensus_w5/eventlog5.py": "e0a8f5f6f9092cd862abd3b93a7801daea97eb1da4d4bc689e376f3d73554585",
+  "plaza_backend/consensus_w5/ingest.py": "af3891f89d05c045bff51a5823ccac766117929483990990460a338452e330cd",
+  "plaza_backend/consensus_w5/iprime3.py": "0308674dc772ff2a9420c910b574df230ebab93b0b289c76e57cd86c5b46f3d1",
+  "plaza_backend/consensus_w5/pipeline5.py": "303762a827525570aa9f0c103d3fac8e3ce0f34c815f9bfb4acc9bad892cb764",
+  "plaza_backend/consensus_w5/reactions5.py": "1ff66709a045c5bb4f3e63bb5092a2935e5cdf185d124aa14493f13f2864750b",
+  "plaza_backend/consensus_w5/records5.py": "7b9f1e28cf7668b98ac4d9733a9b401e4a71b46e351a5fd6e852edded8063258",
+  "plaza_backend/consensus_w5/select5.py": "9d38e8c6db54c21d2de61fa1fb4ca589b034673da899d947d0e9b9066cef2716",
+  "plaza_backend/consensus_w4/__init__.py": "5ed5efe9bb405c402c1f900ac952c9e3d501cf6cad120a05bcd99cc61c079230",
+  "plaza_backend/consensus_w4/dialogue4.py": "fc0d72f2ccd9a4be939c5b7f1a85f310c5110857a55e0d6136142c67c996fba6",
+  "plaza_backend/consensus_w4/eventlog.py": "e027cf730412b0dc3a5535ca4f1f05282402f801c79ec8ee2ad078937c783f62",
+  "plaza_backend/consensus_w4/extract4.py": "05b9869a37b0d75df2d35999e27a669105ab22d087cb582c4459878eeb2e97a7",
+  "plaza_backend/consensus_w4/iprime2.py": "af9642891a59a8e6bed211e6f400e56fe0fe30801fd4e3983b992df304d3887a",
+  "plaza_backend/consensus_w4/pipeline4.py": "a5612fef1ecde170c4e01a9e09a12590b274928d128f17ff9693e4f86e9f6b35",
+  "plaza_backend/consensus_w4/records4.py": "55b251f50584f56a1b982fcb63213f0483a604d0efa95718edbbd2111022b7c2",
+  "plaza_backend/consensus_w4/roles.py": "d5b552213a53583d0576673227210b4bc049b0bd0a044f0af7af1ea9b83d27eb",
+  "plaza_backend/consensus_w4/select4.py": "0244080835ca65e82d5ddc218be790c300128d1482e876b0b881fbe39e312948",
+  "plaza_backend/consensus_w3/__init__.py": "8b791df6ff0d552996afd16e70ff84e66162a8dc3bb820c3b1ab82900ae884d1",
+  "plaza_backend/consensus_w3/boundary.py": "a73061006e783e313dec08dd7d40ba4658dedd8288ec198ba4e1b889b342ceaf",
+  "plaza_backend/consensus_w3/candgen3.py": "d65d8438fdf018286f7ef0decf086ea60540e44ba975f425de5cf7135bd93e4d",
+  "plaza_backend/consensus_w3/env.py": "2ba3d966b8f9b01d563527e3b6d33545719bfc45b9cb9ee54ddd67cf5968e1cd",
+  "plaza_backend/consensus_w3/envs.py": "1b0282986a0d8ddeedec499c01464a177200fe9cd7b6c2e1fb3f32ddc111806e",
+  "plaza_backend/consensus_w3/extract3.py": "8436cb18b1027905f7756bd7015e35bb796c1fb82319c8eb1b632ecd37c31f5c",
+  "plaza_backend/consensus_w3/pipeline3.py": "4e640653fc2f9c30669046422b577297df9584ee3f961e571f5f7be78dd7c874",
+  "plaza_backend/consensus_w3/records3.py": "e76a556db69a82ccc37c5c1bf14033cc66887c2c6fa14dcf373f34a71854f515",
+  "plaza_backend/consensus_w3/select3.py": "06dfb70886c9353c2e48b18f2a38689a413fd7204c7e48bb8bb8fd5fd6fffd22",
+  "plaza_backend/consensus_w3/slots3.py": "22d5a74b47a954da054d7b81f608c649980c0ad048ca5994a332d3bd7f4a0505",
+  "plaza_backend/consensus_pub/llm_io.py": "42f94d69cd54e3da208ede6748de68de965f95e0eaa1c5c415c474a00b54de99",
+  "analysis/spatial_step2_pw_v6_r2.py": "2d848dc03dc07d6fcdf00142a4078d98aa330186c6fecd9fd422a35f2125ac5e",
+  "analysis/spatial_step2_pw_v6_r2_eval.py": "eea75dca79471b98bf84aa6ac134935e5c74d9ff127b28049ecfc966df984d64"
+ },
+ "fixed_at": "2026-12-14T22:21:58.832995+00:00"
+}

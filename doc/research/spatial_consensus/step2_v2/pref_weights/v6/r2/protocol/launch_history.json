@@ -1,0 +1,28 @@
+{
+ "note": "R2 の起動の経過（事実の記録）",
+ "launches": [
+  {
+   "run_id": "pw-r2-20261215a",
+   "approval": "approval_r2_pw-r2-20261215a.json",
+   "design_sha256": "1b7d5e6a6dc2d2d5eaaf3e4a1afedcf7691fb1299e122bf066e94f2b62639a9f",
+   "design_file": "design_superseded_before_first_launch.json",
+   "result": "最初の呼び出し（r1-open:P:G3:k00）が、手元の送信禁止の設定（PLAZA_API_DISABLED）により送信前に拒否された。送信 0・費用 0。共有台帳には未送信の行が 1 行（cost 0）",
+   "cause": "凍結した旧スクリプト（図の部品）が、実行の途中で初めて読み込まれた時に送信禁止の既定値 1 を入れ直した。起動時には未設定だった",
+   "kept": "保存先 runs/pw-r2-20261215a/ と承認記録は、この経過の記録として残す（再開・上書きしない）"
+  }
+ ],
+ "fix_before_any_send": [
+  "real の時・起動時に未設定だった時に限り、送信禁止の既定値を元（未設定）へ戻す処理を、図の部品の読み込み後と各送信の直前に置いた（unblock_if_real）",
+  "手元で拒否されて何も送っていない試行は、呼び出しを完了にせず取り消す（再開で送れる）。無料確認 c11・c15 を追加",
+  "実験条件・指示文・ペルソナの仕様・モデル設定・上限・採点と照合の基準は変えていない"
+ ],
+ "design_keys_changed": [
+  "code_sha256",
+  "fixed_at"
+ ],
+ "code_files_changed": [
+  "analysis/spatial_step2_pw_v6_r2.py"
+ ],
+ "design_sha256_new": "24f4a50f652ea0558febf23e91447b642388527a3cef11870d05352aaf7f09b3",
+ "next": "新しい run ID（pw-r2-20261215b）で承認記録を作り直して実行する。送信済みの対話はないので、対話の再実行には当たらない"
+}

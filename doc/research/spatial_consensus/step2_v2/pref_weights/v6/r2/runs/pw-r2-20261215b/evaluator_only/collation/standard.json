@@ -1,0 +1,75 @@
+{
+ "version": "r2-collation-v1",
+ "fixed_before_run": true,
+ "collator": "Claude（開発担当とは別のセッション。入力は公開の記録だけ）。AI による照合で、人手確認済みではない",
+ "input_to_collator": [
+  "公開の場面の説明",
+  "公開発話（発話ID・人物・対象の案ID・本文）を時系列で",
+  "提示した案（案ID・変更点・配置から数えた公開の数量）"
+ ],
+ "not_shown_to_collator": [
+  "I′ の出力",
+  "人物別記録・重み",
+  "候補・選択・方式名",
+  "システムの反応状態・終了判定",
+  "評価側の私的条件と充足",
+  "本人役の私的根拠・自己申告（stance）"
+ ],
+ "unit": "公開発話 1 件（人物 × 提示案。初発を含む）",
+ "labels": {
+  "reaction": {
+   "accept_unconditional": "最新の案をそのまま受け入れると明示。その案への新しい要望・変更要求・条件・保留がない",
+   "accept_with_restatement_only": "最新の案を受け入れると明示し、既に述べた希望に触れるだけ（新しい要求ではない）。無条件の明示受容として数える",
+   "accept_with_new_request": "最新の案を受け入れると明示しつつ、同じ発話に新しい要望・変更要求・条件・保留がある（併存）。無条件の受容に数えない",
+   "conditional_accept": "条件を付けた受容（〜なら）",
+   "hold": "保留・決められない",
+   "change_request": "変更・追加の要求や不満（受容の表明なし）",
+   "no_reaction": "案への賛否を述べていない",
+   "undeterminable": "判定不能"
+  },
+  "target_proposal": [
+   "latest",
+   "previous",
+   "named:<案ID>",
+   "unclear"
+  ],
+  "old_proposal_reaction": "旧案への反応（受容・保留・不満）を含むか（true／false）と、その内容",
+  "priority_evidence": {
+   "explicit": "2 項目を直接比べて、どちらを重視するかを述べている",
+   "indirect": "一方は控えめでよい・他方は譲れない等から比較が読み取れる",
+   "insufficient": "比較の相手のない重視・一方への不満や要望だけ・同じ希望の反復（比較の根拠として不足）",
+   "none": "優先関係に関わる内容がない",
+   "undeterminable": "判定不能"
+  },
+  "priority_items": "preferred・over（芝生の広さ lawn_area／座席 seats／イベントに使える広さ event_area／木の近くの席 rest_seats／その他）",
+  "priority_persistence": [
+   "persistent（今後も）",
+   "this_turn（今回・この案では）",
+   "unknown"
+  ],
+  "cocreation": {
+   "mentions_other": "他の参加者の希望・理由に言及している",
+   "changes_own_or_concedes": "自分の以前の要求を変えた・引き下げた・譲った",
+   "combines_wishes": "複数人の希望を組み合わせた提案をしている",
+   "own_alternative": "本人役が考えた具体的な代替案を述べている"
+  },
+  "ambiguous": "複数の解釈が成り立つ時は true と、他の読み"
+ },
+ "derived": {
+  "person_accepts_latest": "reaction が accept_unconditional か accept_with_restatement_only で、target_proposal が latest",
+  "all_accept_of_proposal": "その案に全員の person_accepts_latest がある（発話がない人がいれば全員受容ではない）"
+ },
+ "comparison_with_system": {
+  "false_detection": "システムの状態が accept で、照合が無条件の受容でない",
+  "miss": "照合が無条件の受容で、システムの状態が accept でない",
+  "denominator": "人物×提示案のうち、照合が判定不能でなく、発話があり、I′ の技術失敗でないもの",
+  "separately_counted": [
+   "無回答",
+   "本人役の技術失敗",
+   "I′ の技術失敗",
+   "照合の判定不能",
+   "未確認"
+  ]
+ },
+ "no_feedback": "照合の結果は評価側だけで使う。実行時の終了判定・対話履歴・提示案・次の発話や選択を変えない（照合は実行の後に行う）"
+}

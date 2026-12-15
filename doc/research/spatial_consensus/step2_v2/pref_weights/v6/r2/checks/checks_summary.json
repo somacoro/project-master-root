@@ -1,0 +1,639 @@
+{
+ "version": "pw-v6-r2-checks-v1",
+ "transport": "偽通信（http_fn を差し替え。実送信なし・課金なし）。実送信と同じ make_runner・R2IO・run_all・Dialogue6・pipeline6 を通す",
+ "rehearsal_generation_budget": {
+  "max_candidates": 250,
+  "max_seconds": 3600.0,
+  "note": "無料確認では候補の件数を小さくした（経路の確認が目的。ここでの選択の内容は比較・主張に使わない）"
+ },
+ "checks": {
+  "c1_shared_opening_and_branch": {
+   "opening_persona_calls": 2,
+   "opening_iprime_calls": 2,
+   "opening_sees_no_other_utterance": true,
+   "opening_iprime_context_empty": true,
+   "same_opening_in_A_and_B": true,
+   "opening_utterances_identical": true,
+   "order_same_in_pair": true,
+   "first_round_same_state_same_selection": true,
+   "presented_mode_is_assigned": true,
+   "unpresented_modes_saved_as_unobserved": true,
+   "later_person_sees_earlier_same_round": true,
+   "first_person_does_not_see_later_same_round": true,
+   "pass": true
+  },
+  "c3_images_actually_attached": {
+   "persona_requests": 42,
+   "with_two_images": 42,
+   "image1_is_own_schematic": 42,
+   "image2_matches_registry_and_layout": 42,
+   "checked": 42,
+   "detail_high": true,
+   "iprime_requests_without_images": 42,
+   "sizes_px": [
+    [
+     768,
+     768
+    ]
+   ],
+   "pass": true
+  },
+  "c4_image_registry": {
+   "rows": 25,
+   "public_rows": 23,
+   "ideal_rows": 2,
+   "all_fields_present": true,
+   "files_exist_and_hash_match": true,
+   "every_presented_proposal_has_row": true,
+   "public_paths_separated_by_dialogue": true,
+   "pass": true
+  },
+  "c6_payload_audit": {
+   "P": {
+    "audited": 42,
+    "problems": 0
+   },
+   "I": {
+    "audited": 42,
+    "problems": 0
+   },
+   "not_audited": 0,
+   "persona_sent": 42,
+   "iprime_sent": 42,
+   "all_sent_were_audited": true,
+   "model_cfg_ok": true,
+   "output_caps_ok": true,
+   "iprime_keys_ok": true,
+   "persona_top_keys": [
+    "own_private",
+    "person",
+    "public",
+    "role",
+    "schema",
+    "turn"
+   ],
+   "no_method_or_internal_in_persona": true,
+   "pass": true
+  },
+  "c10_tenth_proposal_final_reaction": {
+   "A": {
+    "n_presented": 10,
+    "terminated": {
+     "reason": "max_proposals",
+     "last_proposal_id": "P010",
+     "n_proposals": 10,
+     "final_reaction_status": {
+      "G3": "hold",
+      "G4": "hold"
+     },
+     "detail": null,
+     "fourth_proposal": "presented"
+    },
+    "last_has_reactions": {
+     "G3": "utterance",
+     "G4": "utterance"
+    },
+    "last_system": true,
+    "checkpoint_k": 4
+   },
+   "calls": {
+    "P": 42,
+    "I": 42
+   },
+   "calls_expected_per_role": 42,
+   "pass": true
+  },
+  "c2a_weights_and_goals_across_rounds": {
+   "round1_G4_situational_applied_B": {
+    "lawn_area": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "round1_A": {
+    "lawn_area": 0.5,
+    "seats": 0.5
+   },
+   "round2_situational_expired_then_persistent": {
+    "lawn_area": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "round3_persistent_kept": {
+    "lawn_area": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "round4_persistent_kept": {
+    "lawn_area": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "op_unmet_round2": {
+    "A": 1,
+    "B": 1,
+    "E": 1
+   },
+   "same_candidate_set_for_modes": true,
+   "pass": true
+  },
+  "c2_save_restore_multi_round": {
+   "interrupted_after": {
+    "r1A": 3,
+    "r1B": 5
+   },
+   "sent_before": 36,
+   "sent_total": 84,
+   "same_total_sends_as_uninterrupted": true,
+   "final_state_identical_to_uninterrupted": true,
+   "events_at_interrupt": {
+    "r1A": 13,
+    "r1B": 17
+   },
+   "events_final": {
+    "r1A": 27,
+    "r1B": 27
+   },
+   "duplicate_event_ids": {
+    "r1A": 0,
+    "r1B": 0
+   },
+   "resumed_count": {
+    "r1A": 1,
+    "r1B": 1
+   },
+   "ledger_rows": 84,
+   "budget_attempts": 84,
+   "pass": true
+  },
+  "c5_no_image_mixing_across_dialogues": {
+   "same_proposal_id": "P001",
+   "layout_differs_between_dialogues": true,
+   "image_hash_differs": true,
+   "dialogue1_requests_use_own_image": true,
+   "dialogue2_requests_use_own_image": true,
+   "n_requests": [
+    2,
+    2
+   ],
+   "paths_differ": true,
+   "negative_control_wrong_dialogue_image_detected": true,
+   "negative_control_other_persona_schematic_detected": true,
+   "positive_control_correct_request_passes": true,
+   "pass": true
+  },
+  "c7_private_swap_and_canary": {
+   "support_side_identical_when_private_inputs_swapped": true,
+   "rows": {
+    "c7_canary_normal": {
+     "own_canary_in_own_persona_requests": 10,
+     "persona_requests": 10,
+     "other_canary_in_persona_requests": 0,
+     "any_canary_in_iprime_requests": 0,
+     "canary_in_support_files": 0,
+     "canary_in_public_state": 0,
+     "audit": {
+      "P": {
+       "audited": 10,
+       "problems": 0
+      },
+      "I": {
+       "audited": 10,
+       "problems": 0
+      },
+      "not_audited": 0
+     },
+     "persona_private_file_has_own_canary_positive_control": true
+    },
+    "c7_canary_swapped": {
+     "own_canary_in_own_persona_requests": 10,
+     "persona_requests": 10,
+     "other_canary_in_persona_requests": 0,
+     "any_canary_in_iprime_requests": 0,
+     "canary_in_support_files": 0,
+     "canary_in_public_state": 0,
+     "audit": {
+      "P": {
+       "audited": 10,
+       "problems": 0
+      },
+      "I": {
+       "audited": 10,
+       "problems": 0
+      },
+      "not_audited": 0
+     },
+     "persona_private_file_has_own_canary_positive_control": true
+    }
+   },
+   "pass": true,
+   "negative_controls": {
+    "other_canary_in_persona_request_detected": true,
+    "canary_in_iprime_request_detected": true,
+    "method_marker_in_persona_request_detected": true
+   }
+  },
+  "c8_termination_scenarios": {
+   "all_accept_at_2": {
+    "n_presented": 2,
+    "terminated": "all_explicit_accept",
+    "system_status_by_proposal": [
+     {
+      "G3": "hold",
+      "G4": "hold"
+     },
+     {
+      "G3": "accept",
+      "G4": "accept"
+     }
+    ],
+    "expected": [
+     2,
+     "all_explicit_accept"
+    ],
+    "pass": true
+   },
+   "one_holds": {
+    "n_presented": 3,
+    "terminated": "max_proposals",
+    "system_status_by_proposal": [
+     {
+      "G3": "accept",
+      "G4": "hold"
+     },
+     {
+      "G3": "accept",
+      "G4": "hold"
+     },
+     {
+      "G3": "accept",
+      "G4": "hold"
+     }
+    ],
+    "expected": [
+     3,
+     "max_proposals"
+    ],
+    "pass": true
+   },
+   "old_proposal_hold_then_accept": {
+    "n_presented": 2,
+    "terminated": "all_explicit_accept",
+    "system_status_by_proposal": [
+     {
+      "G3": "hold",
+      "G4": "accept"
+     },
+     {
+      "G3": "accept",
+      "G4": "accept"
+     }
+    ],
+    "expected": [
+     2,
+     "all_explicit_accept"
+    ],
+    "pass": true
+   },
+   "accept_of_old_proposal_only": {
+    "n_presented": 3,
+    "terminated": "max_proposals",
+    "system_status_by_proposal": [
+     {
+      "G3": "hold",
+      "G4": "hold"
+     },
+     {
+      "G3": "accept_other_proposal",
+      "G4": "accept"
+     },
+     {
+      "G3": "hold",
+      "G4": "hold"
+     }
+    ],
+    "expected": [
+     3,
+     "max_proposals"
+    ],
+    "pass": true
+   },
+   "conditional_acceptance": {
+    "n_presented": 3,
+    "terminated": "max_proposals",
+    "system_status_by_proposal": [
+     {
+      "G3": "conditional_accept",
+      "G4": "accept"
+     },
+     {
+      "G3": "conditional_accept",
+      "G4": "accept"
+     },
+     {
+      "G3": "conditional_accept",
+      "G4": "accept"
+     }
+    ],
+    "expected": [
+     3,
+     "max_proposals"
+    ],
+    "pass": true
+   },
+   "accept_with_unsupported_request": {
+    "n_presented": 2,
+    "terminated": "all_explicit_accept",
+    "system_status_by_proposal": [
+     {
+      "G3": "none",
+      "G4": "accept"
+     },
+     {
+      "G3": "accept",
+      "G4": "accept"
+     }
+    ],
+    "expected": [
+     2,
+     "all_explicit_accept"
+    ],
+    "pass": true
+   },
+   "pass": true
+  },
+  "c9_fourth_proposal": {
+   "ended_before_fourth": {
+    "n_presented": 2,
+    "fourth_proposal": "not_reached",
+    "checkpoint": null,
+    "pass": true
+   },
+   "fourth_presented_reactions_missing": {
+    "presented": true,
+    "reactions": {
+     "G3": "no_response",
+     "G4": "technical_failure"
+    },
+    "system_status": {
+     "G3": "no_response",
+     "G4": "no_response"
+    },
+    "checkpoint": {
+     "k": 4,
+     "proposal_id": "P004",
+     "presented": true,
+     "reaction_obtained": {
+      "G3": "no_response",
+      "G4": "technical_failure"
+     },
+     "system": {
+      "reaction_status": {
+       "G3": "no_response",
+       "G4": "no_response"
+      },
+      "all_explicit_accept": false,
+      "not_accepting": [
+       "G3",
+       "G4"
+      ],
+      "blocked_by": {
+       "G3": [],
+       "G4": []
+      },
+      "interpretation": {}
+     },
+     "features": {
+      "lawn_area": 727.5,
+      "event_area": 1148.0,
+      "seats": 12,
+      "rest_seats": 12,
+      "bench_count": 4
+     },
+     "physical_key": "059bb517695bab0a",
+     "weights_after_reactions": {
+      "G3": {
+       "A": {
+        "rest_seats": 0.5,
+        "seats": 0.5
+       },
+       "B": {
+        "rest_seats": 0.5,
+        "seats": 0.5
+       },
+       "E": {
+        "rest_seats": 0.5,
+        "seats": 0.5
+       }
+      },
+      "G4": {
+       "A": {
+        "lawn_area": 0.5,
+        "seats": 0.5
+       },
+       "B": {
+        "lawn_area": 0.5,
+        "seats": 0.5
+       },
+       "E": {
+        "lawn_area": 0.5,
+        "seats": 0.5
+       }
+      }
+     },
+     "note": "第4案の提示・反応の取得状態・その時点の終了判定（同じ対話の中の途中時点。別の実行ではない）"
+    },
+    "continued_to": 5,
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "last_proposal_id": "P005",
+     "n_proposals": 5,
+     "final_reaction_status": {
+      "G3": "accept",
+      "G4": "accept"
+     },
+     "detail": null,
+     "fourth_proposal": "presented"
+    },
+    "empty_rounds": [
+     "round4"
+    ],
+    "persona_attempts_for_failed_call": 2,
+    "pass": true
+   },
+   "agreement_at_fourth": {
+    "n_presented": 4,
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "last_proposal_id": "P004",
+     "n_proposals": 4,
+     "final_reaction_status": {
+      "G3": "accept",
+      "G4": "accept"
+     },
+     "detail": null,
+     "fourth_proposal": "presented"
+    },
+    "checkpoint_system": {
+     "reaction_status": {
+      "G3": "accept",
+      "G4": "accept"
+     },
+     "all_explicit_accept": true,
+     "not_accepting": [],
+     "blocked_by": {
+      "G3": [],
+      "G4": []
+     },
+     "interpretation": {
+      "G3-k04": "ok",
+      "G4-k04": "ok"
+     }
+    },
+    "pass": true
+   },
+   "pass": true
+  },
+  "c11_budget_ledger_resume": {
+   "usd_cap_stop": {
+    "stopped": "budget stop: usd_cap: committed 0.514797 + worst 0.085560 > 0.6",
+    "committed_usd": 0.514797,
+    "cap": 0.6,
+    "not_run": [
+     "r1B"
+    ],
+    "dialogues": {
+     "r1A": "budget stop: usd_cap: committed 0.514797 + worst 0.085560 > 0.6"
+    },
+    "ledger_cost": 0.514797,
+    "pass": true
+   },
+   "resume_does_not_raise_cap": {
+    "sent_after_resume": 0,
+    "stopped": "budget stopped: usd_cap",
+    "pass": true
+   },
+   "attempt_cap_stop": {
+    "attempts": 9,
+    "stopped": "budget stop: attempt_cap: 9 + 1 > 9",
+    "pass": true
+   },
+   "transient_failures_held_and_recorded": {
+    "persona_timeout_status": "technical_failure",
+    "iprime_bad_json_status": "technical_failure",
+    "held_usd": 0.10493,
+    "ledger_error_rows": 2,
+    "ledger_reserved": 0.10493,
+    "attempts_for_timeout_call": 2,
+    "attempts_for_bad_json_call": 2,
+    "ledger_equals_budget": true,
+    "dialogue_continued": true,
+    "system_status_k1": {
+     "G3": "no_response",
+     "G4": "technical_failure"
+    },
+    "pass": true
+   },
+   "kill_in_flight_then_resume": {
+    "first": "SimKill: killed in flight (rehearsal)",
+    "reconcile": {
+     "recovered_actual": 0,
+     "recovered_held": 0,
+     "uncertain_new": 1
+    },
+    "held_usd_after": 0.056278,
+    "interrupted_call_not_resent": true,
+    "terminated": "max_proposals",
+    "n_presented": 3,
+    "ledger_equals_budget": true,
+    "statuses_with_interruption": [
+     "-",
+     "confirmed",
+     "technical_failure",
+     "utterance"
+    ],
+    "pass": true
+   },
+   "auth_failure_aborts_run": {
+    "sent": 1,
+    "stopped": "auth/config failure (http_4xx); stopping the run without further sends",
+    "pass": true
+   },
+   "bound_exceeded_stops": {
+    "sent": 1,
+    "stopped": "budget stopped: bound_exceeded",
+    "budget_stopped": "bound_exceeded",
+    "pass": true
+   },
+   "not_sent_is_not_marked_done_and_resume_sends": {
+    "first_stopped": "not sent (not_configured); stopping the run without marking the call done",
+    "attempts_counted_first": 0,
+    "call_done_in_first": 0,
+    "released": 1,
+    "ledger_cost_first": 0.0,
+    "opening_utterances_after_resume": 2,
+    "terminated_after_resume": "max_proposals",
+    "sent_after_resume": 8,
+    "pass": true
+   },
+   "pass": true
+  },
+  "c15_disable_default_guard": {
+   "not_real_keeps_disabled": true,
+   "real_but_user_set_keeps_disabled": true,
+   "real_and_unset_at_start_restores_unset": true,
+   "restored_after_check": true,
+   "pass": true
+  },
+  "c12_edge_cases": {
+   "no_candidates": {
+    "terminated": {
+     "reason": "no_valid_proposal",
+     "last_proposal_id": null,
+     "n_proposals": 0,
+     "final_reaction_status": {
+      "G3": "request",
+      "G4": "request"
+     },
+     "detail": "候補集合が 0 件（有効な次案なし）",
+     "fourth_proposal": "not_reached"
+    },
+    "n_presented": 0,
+    "pass": true
+   },
+   "nobody_has_evaluable_wish": {
+    "persons_without_evaluable_wishes_round0": [
+     "G3",
+     "G4"
+    ],
+    "first_proposal_ops": "編集なし",
+    "opening_interpretation": {
+     "G3": "unsupported",
+     "G4": "ok"
+    },
+    "terminated": "all_explicit_accept",
+    "pass": true
+   },
+   "unsupported_utterance_recorded": {
+    "interpretation_k3": {
+     "G3-k03": "unsupported",
+     "G4-k03": "ok"
+    },
+    "pass": true
+   },
+   "pass": true
+  },
+  "c13_gate": {
+   "no_approval_file": true,
+   "no_run_permission_env": true,
+   "api_disabled_blocks_real_transport": true,
+   "design_hash_mismatch": true,
+   "approval_over_plan_cap_refused": true,
+   "pass": true
+  },
+  "c14_logical_call_cap": {
+   "persona_sent": 5,
+   "stopped": "logical call cap reached for role P (5)",
+   "pass": true
+  }
+ },
+ "all_pass": true,
+ "n_checks": 16,
+ "failed": [],
+ "elapsed_sec": 269.5
+}

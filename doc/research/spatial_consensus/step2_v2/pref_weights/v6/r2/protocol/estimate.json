@@ -1,0 +1,132 @@
+{
+ "version": "pw-v6-r2-estimate-v1",
+ "basis": "10 案まで続いた 1 対話の送信本文を偽通信で実際に組み立てた（発話は長めの定型文。本人役の実際の発話長・画像の実トークンは未測定）",
+ "prices_per_1m_used": {
+  "input": 2.5,
+  "output": 10.0
+ },
+ "pricing_rule": "r2-conservative-cachewrite-v1",
+ "official_prices": {
+  "input": 2.0,
+  "cached_input": 0.1,
+  "cache_write_30m": 2.5,
+  "cache_write_12h": 5.0,
+  "output": 10.0
+ },
+ "image": {
+  "size_px": [
+   768,
+   768
+  ],
+  "detail": "high",
+  "n_per_persona_call": 2,
+  "tokens_per_image": {
+   "closest_family_patch32_x1.2": 692,
+   "tile512_high": 765,
+   "assumed_typical": 765,
+   "reservation_bound": 3000
+  },
+  "billing": "画像の入力トークンは usage の prompt_tokens に含まれ、入力単価で課金される（公式の画像の案内）。gpt-6.2-sol の画像トークンの式は公式に明記がない。近い系列（gpt-5.6-sol）は 32px パッチ数×1.2（768×768 px で 692）。予約は 1 枚 3,000 トークンの上界で行い、実 usage が上界を超えたら停止する"
+ },
+ "persona_text_bytes_by_k": {
+  "0": 9168,
+  "1": 11238,
+  "2": 13312,
+  "3": 15431,
+  "4": 17594,
+  "5": 19803,
+  "6": 22059,
+  "7": 24359,
+  "8": 26702,
+  "9": 29092,
+  "10": 31533
+ },
+ "persona_input_bound_by_k": {
+  "0": 15264,
+  "1": 17334,
+  "2": 19408,
+  "3": 21527,
+  "4": 23690,
+  "5": 25899,
+  "6": 28155,
+  "7": 30455,
+  "8": 32798,
+  "9": 35188,
+  "10": 37629
+ },
+ "iprime_bytes": {
+  "opening": 8351,
+  "reaction_max": 11548,
+  "reaction_by_k": {
+   "1": 9387,
+   "2": 10141,
+   "3": 10895,
+   "4": 11327,
+   "5": 11427,
+   "6": 11451,
+   "7": 11475,
+   "8": 11499,
+   "9": 11523,
+   "10": 11548
+  }
+ },
+ "assumed": {
+  "tokens_per_byte": 0.3,
+  "persona_output_tokens_typical": 150,
+  "iprime_output_tokens_typical": 250
+ },
+ "reservation_per_attempt_usd": {
+  "P_max": 0.104072,
+  "I_max": 0.04111
+ },
+ "typical_usd": {
+  "all_dialogues_end_at_4": {
+   "logical_calls": {
+    "P": 54,
+    "I": 54
+   },
+   "attempts": 108,
+   "usd": 1.3883
+  },
+  "all_dialogues_reach_10": {
+   "logical_calls": {
+    "P": 126,
+    "I": 126
+   },
+   "attempts": 252,
+   "usd": 3.9525
+  }
+ },
+ "realistic_worst_all_attempts_usd": {
+  "all_dialogues_reach_10": {
+   "logical_calls": {
+    "P": 126,
+    "I": 126
+   },
+   "attempts": 504,
+   "usd": 13.3671
+  }
+ },
+ "strict_bound_all_attempts_usd": {
+  "all_dialogues_reach_10": {
+   "logical_calls": {
+    "P": 126,
+    "I": 126
+   },
+   "attempts": 504,
+   "usd": 29.2219
+  }
+ },
+ "stop_cap_usd": 20.0,
+ "reading": "見込み（typical）、全試行・出力上限の現実的な最悪（realistic_worst）、全試行・予約の上界の入力・出力上限（strict）、実際の停止枠（$20.00）は別。停止枠は送信前の予約（本文のバイト上界＋画像 1 枚 3,000 トークン＋出力上限）で守る。一度の実施で 30 米ドル以上にならない",
+ "request_reference_usd": {
+  "typical_low": 3.36,
+  "typical_high": 3.79,
+  "plan_low": 11.15,
+  "plan_high": 12.01,
+  "note": "依頼に書かれた、入力長を確定する前の試算"
+ },
+ "within_stop_cap": true,
+ "expected_under_30_usd": true,
+ "strict_bound_vs_cap": "全試行・上界の計画値は停止枠を超えるが、予約で停止枠を守るので実費は枠を超えない（その場合は途中で停止する）"
+}
