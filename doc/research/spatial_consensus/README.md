@@ -1,5 +1,9 @@
 # 個人別の空間的希望による共有配置形成研究
 
+2026-12-19 更新　[統合稿の再照合と次の着手点](#resume-after-v7-integration)を参照。
+
+2026-12-16 更新（v7 後の統合）　既存の成果を研究課題ごとに整理し、修論第1〜7章に統合稿の節を足した（[現在地](#resume-after-v7-integration)、[論文管理](../../thesis_draft/README.md#chapter-status)、[決定記録](decisions_and_open_questions.md#thesis-integration-20261216)、[一次提出までの作業](research_plan.md#after-v7-integration)）。新規の研究 API・実験・コード変更はない。RQ・章構成・貢献は未採用のまま。
+
 2026-12-16 更新（pw-dev-v7）　v6・R2 の保存記録の再生と、無送信の事後検証（受容の判定、数量・単位、個別の移動、複数の比較証拠の統制診断、処理時間）を実施し、[結果](step2_v2/pref_weights/v7/results_v7_2026-12-16.md)・[保存値の再照合と訂正](experiments.md#sc2pw-v7-review)・[次の作業案](research_plan.md#pw-v7)を追加した。新規の研究 API の実行は 0 回。採用した方法・規則はない。
 
 2026-12-16 更新　[保存値の再照合と訂正](experiments.md#sc2pw-v6-review)を反映。発話を指定した v5 の分析と、別々に進む R2 の対話を区別する。次は[原稿の統合と無送信の検証案](research_plan.md#pw-v6)。新しい実験条件・採用判断は未確定。
@@ -34,7 +38,7 @@
 
 ## 現在地（証拠の強さを分離）
 
-最新の実装・比較・主張の範囲は[次の再開点](#resume-pw-v6)と[再照合](experiments.md#sc2pw-v6-review)を参照。以下の表は初期方式から pw-dev-v0 までの経過。
+最新の実装・比較・主張の範囲は[v7 後の統合](#resume-after-v7-integration)と[再照合](experiments.md#sc2pw-v7-review)を参照。以下の表は初期方式から pw-dev-v0 までの経過。
 
 | 区分 | 現状 |
 |---|---|
@@ -59,6 +63,17 @@
 ## 次の再開点
 
 12/8の相談用に準備した資料は[新方針の説明スライド](../../presentations/2026-12-08_spatial_consensus/output.pptx)と[発表原稿・出典](../../presentations/2026-12-08_spatial_consensus/manuscript.md)。当時の相談項目が採用されたかは決定記録で確認する。
+
+<a id="resume-after-v7-integration"></a>
+**12/19 統合稿の再照合**　[引用と本文の訂正](../../thesis_draft/README.md#chapter-status)、[R2 の反応・十分性の補足](experiments.md#sc2pw-r2-review-20261219)を反映。次は[通読稿の作成](research_plan.md#after-v7-integration)。新しい比較・採用・実装はない。
+
+**12/16 v7 後の統合の後の現在地**: 利用者の依頼に基づく文書の更新。新規の研究 API 0 回・0 ドル。コード・実験・テストは実行していない。
+
+- 実装: 変更なし。
+- 動作確認: 変更なし（v7 までの確認のまま）。Markdown のリンク・アンカーと、修論の数値と保存記録の対応を確認した。
+- 比較検証: 新しい比較はない。既存の実験を RQ ごとに対応付けた（修論第5章§5.0）。r2B の時点を原発話と照合して訂正した（[実験索引](experiments.md#sc2pw-v7-review)）。
+- 主張できる範囲: 修論第6章§6.0 に、支持される主張・条件付きの主張・未検証の主張を RQ ごとに整理した。ベイズ更新の優位、FH に対する優位、人の合意形成や共創の促進は主張しない。
+- 次の着手点: [一次提出までの作業](research_plan.md#after-v7-integration)と、[著者・指導教員の判断事項](decisions_and_open_questions.md#thesis-integration-20261216)。
 
 <a id="resume-pw-v7"></a>
 **12/16 pw-dev-v7 の後の現在地**: 依頼（[写し](step2_v2/pref_weights/v7/protocol/request_pw_v7_2026-12-16.md)）に基づく。[結果](step2_v2/pref_weights/v7/results_v7_2026-12-16.md)、[方法](step2_v2/pref_weights/v7/method_pw_v7.md)、[決定記録](decisions_and_open_questions.md#pw-v7-20261216)。v6 以前の保存結果・事前固定・凍結・台帳は変えていない。新規の研究 API の実行は 0 回・0 ドル。
