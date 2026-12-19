@@ -1,0 +1,608 @@
+{
+ "impl_sha": "616969952ec97f00",
+ "prereg_sha256": "8b8a864d2f31667e210858d83b5c646ff7aaba228eefb820de7d7dfb6c3de4b1",
+ "run_id": "pw-v11-20261219a",
+ "unit": "U2",
+ "kind": "artificial",
+ "api_calls": 0,
+ "part": "D_routes",
+ "cases": {
+  "D1 非数値の言い換え（まとまり）": {
+   "expected": "希望の意味（まとまり）を根拠部分から読む（②）",
+   "text": "南側にみんなで集まって座れる場所がほしいです",
+   "mock_output": [
+    {
+     "type": "wish",
+     "span": "南側にみんなで集まって座れる場所がほしいです",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent",
+     "understanding": "full"
+    }
+   ],
+   "status": "ok",
+   "events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope": "南",
+     "direction": "+",
+     "valid": "persistent",
+     "meaning": {
+      "mode": "gathering",
+      "also": [
+       "existence"
+      ],
+      "markers": {
+       "existence": [
+        "ほしい"
+       ],
+       "gathering": [
+        "みんなで",
+        "集ま"
+       ]
+      },
+      "min_word": false,
+      "undetermined_reason": null,
+      "acquired_by": "R2_added_rule"
+     },
+     "route": {
+      "content": "R1_structured",
+      "meaning": "R2_added_rule"
+     }
+    }
+   ],
+   "classes": [
+    "restated"
+   ],
+   "routes": [
+    "{\"content\": \"R1_structured\", \"meaning\": \"R2_added_rule\"}"
+   ],
+   "place_goals_read": [],
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": null
+  },
+  "D2 否定（追加しない）": {
+   "expected": "範囲への追加の依頼として読まない",
+   "text": "南側にはベンチを増やさないでほしいです",
+   "mock_output": [
+    {
+     "type": "op_request",
+     "span": "南側にはベンチを増やさないでほしいです",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "this_turn",
+     "understanding": "full"
+    }
+   ],
+   "status": "ok",
+   "events": [
+    {
+     "kind": "op_goal",
+     "item": "seats",
+     "scope": "南",
+     "direction": "maintain",
+     "valid": "this_turn",
+     "goal_type": "direction",
+     "usable": true,
+     "route": {
+      "content": "R1_structured"
+     }
+    },
+    {
+     "kind": "op_priority",
+     "valid": "this_turn",
+     "route": {
+      "content": "R2F_full_text"
+     },
+     "priority": "no_add"
+    }
+   ],
+   "classes": [
+    "op_goal",
+    "op_priority"
+   ],
+   "routes": [
+    "{\"content\": \"R1_structured\"}",
+    "{\"content\": \"R2F_full_text\"}"
+   ],
+   "place_goals_read": [],
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": null
+  },
+  "D3 条件付き": {
+   "expected": "条件付きの希望（適用条件つき）。無条件の希望にしない",
+   "text": "南西の階段そばのベンチを移すなら、南側の席は減らさないでほしいです",
+   "mock_output": [
+    {
+     "type": "wish",
+     "span": "南西の階段そばのベンチを移すなら、南側の席は減らさないでほしいです",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら",
+     "understanding": "full"
+    }
+   ],
+   "status": "ok",
+   "events": [
+    {
+     "kind": "conditional_wish",
+     "item": "seats",
+     "scope": "南",
+     "direction": "maintain",
+     "valid": "conditional",
+     "meaning": {
+      "mode": "undetermined",
+      "also": [],
+      "markers": {
+       "existence": [
+        "ほしい"
+       ],
+       "maintain": [
+        "減らさ"
+       ]
+      },
+      "min_word": false,
+      "undetermined_reason": "維持の語と、他の類型の語が併存する",
+      "acquired_by": "R2_added_rule"
+     },
+     "route": {
+      "content": "R1_structured",
+      "meaning": "R2_added_rule",
+      "applies_when": "R2_added_rule"
+     },
+     "applies_when": {
+      "type": "target_moved",
+      "object_id": "bench#3"
+     },
+     "cond_measure": "count"
+    },
+    {
+     "kind": "op_priority",
+     "valid": "this_turn",
+     "route": {
+      "content": "R2F_full_text"
+     },
+     "priority": "no_seat_decrease"
+    }
+   ],
+   "classes": [
+    "conditional_wish",
+    "op_priority"
+   ],
+   "routes": [
+    "{\"applies_when\": \"R2_added_rule\", \"content\": \"R1_structured\", \"meaning\": \"R2_added_rule\"}",
+    "{\"content\": \"R2F_full_text\"}"
+   ],
+   "place_goals_read": [],
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": null
+  },
+  "D4 操作の間の優先": {
+   "expected": "操作の間の優先（②または③）と移動の依頼",
+   "text": "席を増やすより、南西の階段そばのベンチを芝生の西の縁へ移してほしいです",
+   "mock_output": [
+    {
+     "type": "op_request",
+     "span": "席を増やすより、南西の階段そばのベンチを芝生の西の縁へ移してほしいです",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "西側の芝生の縁"
+     },
+     "persistence": "this_turn",
+     "understanding": "full"
+    }
+   ],
+   "status": "ok",
+   "events": [
+    {
+     "kind": "op_goal",
+     "item": "seats",
+     "scope": "site",
+     "valid": "this_turn",
+     "goal_type": "object_move",
+     "usable": true,
+     "route": {
+      "content": "R1_structured"
+     },
+     "move": {
+      "object_id": "bench#3",
+      "conditional": false,
+      "destination": {
+       "text": "西側の芝生の縁",
+       "side": "西",
+       "toward": null,
+       "lawn_edge": true,
+       "near_tree": false,
+       "passage_condition": false
+      }
+     }
+    },
+    {
+     "kind": "op_priority",
+     "valid": "this_turn",
+     "route": {
+      "content": "R2F_full_text"
+     },
+     "priority": "prefer_move_over_add"
+    }
+   ],
+   "classes": [
+    "object_move",
+    "op_priority"
+   ],
+   "routes": [
+    "{\"content\": \"R1_structured\"}",
+    "{\"content\": \"R2F_full_text\"}"
+   ],
+   "place_goals_read": [],
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": null
+  },
+  "D5 技術失敗（出力なし）": {
+   "expected": "記録なし（状態は技術失敗）。原発話全文からの補い（③）は対話処理の中で別に行う",
+   "text": "南西の階段そばのベンチを西側へ移すなら、通り道をふさがない位置に置き、南側にもベンチを足して全体で12席以上にしてほしいです。",
+   "mock_output": null,
+   "status": "technical_failure",
+   "events": [],
+   "classes": [],
+   "routes": [],
+   "place_goals_read": null,
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": [
+    {
+     "label": "南",
+     "matched": "南側にもベンチを足し",
+     "in_conditional_sentence": true,
+     "cond_object_text": "南西の階段そばのベンチ"
+    }
+   ]
+  },
+  "D6 抽出は成功したが、意味が構造化されていない": {
+   "expected": "状態は確定（技術失敗ではない）。原発話全文からの補い（③）は起動しない",
+   "text": "南西の階段そばのベンチを移すなら、通り道をふさがず、南側にもベンチを足してほしいです。",
+   "mock_output": [
+    {
+     "type": "unsupported",
+     "span": "南西の階段そばのベンチを移すなら、通り道をふさがず",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら",
+     "understanding": "full",
+     "topic": "通り道をふさがない配置"
+    }
+   ],
+   "status": "unsupported",
+   "events": [
+    {
+     "kind": "unsupported",
+     "valid": "conditional",
+     "usable": false,
+     "feature": "uncatalogued",
+     "route": {
+      "content": "R1_structured"
+     }
+    }
+   ],
+   "classes": [
+    "unsupported"
+   ],
+   "routes": [
+    "{\"content\": \"R1_structured\"}"
+   ],
+   "place_goals_read": [],
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": [
+    {
+     "label": "南",
+     "matched": "南側にもベンチを足し",
+     "in_conditional_sentence": true,
+     "cond_object_text": "南西の階段そばのベンチ"
+    }
+   ]
+  },
+  "D7 反復": {
+   "expected": "同じ希望の繰り返しでは重みが変わらない",
+   "text": "南側に座れる場所がほしいです",
+   "mock_output": [
+    {
+     "type": "wish",
+     "span": "南側に座れる場所がほしいです",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent",
+     "understanding": "full"
+    }
+   ],
+   "status": "ok",
+   "events": [
+    {
+     "kind": "wish",
+     "item": "seats",
+     "scope": "南",
+     "direction": "+",
+     "valid": "persistent",
+     "meaning": {
+      "mode": "existence",
+      "also": [],
+      "markers": {
+       "existence": [
+        "ほしい"
+       ]
+      },
+      "min_word": false,
+      "undetermined_reason": null,
+      "acquired_by": "R2_added_rule"
+     },
+     "route": {
+      "content": "R1_structured",
+      "meaning": "R2_added_rule"
+     }
+    }
+   ],
+   "classes": [
+    "restated"
+   ],
+   "routes": [
+    "{\"content\": \"R1_structured\", \"meaning\": \"R2_added_rule\"}"
+   ],
+   "place_goals_read": [],
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": null
+  },
+  "D8 不満・受容": {
+   "expected": "重みが変わらない",
+   "text": "このままでは賛成できません。この案でよいです",
+   "mock_output": [
+    {
+     "type": "revise_request",
+     "span": "このままでは賛成できません",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current"
+     },
+     "understanding": "full"
+    },
+    {
+     "type": "acceptance",
+     "span": "この案でよいです",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current"
+     },
+     "understanding": "full"
+    }
+   ],
+   "status": "ok",
+   "events": [
+    {
+     "kind": "plan_reaction",
+     "valid": "this_proposal",
+     "reaction": "revise",
+     "route": {
+      "content": "R1_structured"
+     }
+    },
+    {
+     "kind": "acceptance",
+     "valid": "this_proposal",
+     "reaction": "accept",
+     "route": {
+      "content": "R1_structured"
+     }
+    }
+   ],
+   "classes": [
+    "plan_reaction",
+    "acceptance"
+   ],
+   "routes": [
+    "{\"content\": \"R1_structured\"}"
+   ],
+   "place_goals_read": [],
+   "weights_G3_unchanged": true,
+   "weights_G3": {
+    "rest_seats": 0.5,
+    "seats": 0.5
+   },
+   "n_rejected": 0,
+   "full_text_reading_if_run": null
+  },
+  "D9 人工のイベント（④）": {
+   "class": "place_goal",
+   "recorded_as": [
+    "R3_artificial"
+   ],
+   "expected": "④として別に残る"
+  },
+  "D10 対話処理の中の原発話全文の補い（③。r2B の G3-k02）": {
+   "status_kept": [
+    "technical_failure"
+   ],
+   "events": [
+    {
+     "kind": "op_goal",
+     "item": null,
+     "scope": null,
+     "action": "apply",
+     "class": "object_move_held",
+     "acquired_by": "R2F_full_text",
+     "cond": null
+    },
+    {
+     "kind": "level_goal",
+     "item": "rest_seats",
+     "scope": "東",
+     "action": "apply_restated",
+     "class": "level_restated",
+     "acquired_by": "R2F_full_text",
+     "cond": null
+    },
+    {
+     "kind": "level_goal",
+     "item": "rest_seats",
+     "scope": "西",
+     "action": "apply_restated",
+     "class": "level_restated",
+     "acquired_by": "R2F_full_text",
+     "cond": null
+    },
+    {
+     "kind": "level_goal",
+     "item": "event_area",
+     "scope": "site",
+     "action": "hold",
+     "class": "held_record",
+     "acquired_by": "R2F_full_text",
+     "cond": null
+    },
+    {
+     "kind": "op_goal",
+     "item": "seats",
+     "scope": "site",
+     "action": "apply_restated",
+     "class": "op_goal",
+     "acquired_by": "R2F_full_text",
+     "cond": null
+    },
+    {
+     "kind": "place_goal",
+     "item": "seats",
+     "scope": "南",
+     "action": "apply",
+     "class": "place_goal",
+     "acquired_by": "R2F_full_text",
+     "cond": {
+      "in_conditional_sentence": true,
+      "object_id": "bench#3",
+      "note": "条件の語と同じ文にある。条件がこの句まで掛かるかは文面から決まらない"
+     }
+    }
+   ],
+   "place_goals_in_round": [
+    {
+     "person": "G3",
+     "scope": "南",
+     "action": "add",
+     "acquired_by": "R2F_full_text",
+     "cond": {
+      "in_conditional_sentence": true,
+      "object_id": "bench#3",
+      "note": "条件の語と同じ文にある。条件がこの句まで掛かるかは文面から決まらない"
+     },
+     "utterance_id": "G3-k02"
+    }
+   ]
+  }
+ },
+ "criteria": {
+  "D1 まとまりの意味が②で読まれる": true,
+  "D2 否定は、範囲への追加の依頼にならない": true,
+  "D3 条件付きの希望になり、継続する希望は増えない": true,
+  "D5 技術失敗は状態で区別され、記録を作らない": true,
+  "D6 構造化されていない抽出は、技術失敗と別の状態になる": true,
+  "D6 原発話全文には追加の依頼があるが、③は起動しない（記録されない）": true,
+  "D7・D8 反復・不満・受容で重みが変わらない": true,
+  "D9 人工のイベントは④として残る": true,
+  "D10 技術失敗の発話の追加の依頼が③で記録される": true
+ },
+ "routes": {
+  "①": "R1_structured",
+  "②": "R2_added_rule",
+  "③": "R2F_full_text",
+  "④": "R3_artificial"
+ },
+ "note": "模擬の抽出出力は開発担当が書いたもので、実LLM の抽出性能ではない。D6 は、I′ が成功したのに意味が構造化されなかった時に、今の規則では原発話全文を読まないことを示す対照（読み直す規則は未実装・未採用）"
+}

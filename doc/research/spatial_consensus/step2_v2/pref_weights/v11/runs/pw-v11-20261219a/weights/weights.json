@@ -1,0 +1,2690 @@
+{
+ "impl_sha": "616969952ec97f00",
+ "prereg_sha256": "8b8a864d2f31667e210858d83b5c646ff7aaba228eefb820de7d7dfb6c3de4b1",
+ "run_id": "pw-v11-20261219a",
+ "unit": "U6",
+ "kind": "posthoc と reproduction",
+ "api_calls": 0,
+ "wish_types": [
+  {
+   "type": "継続する希望（増やす・減らす向き）",
+   "enters": "効用",
+   "how": "項目の満足度 s に重みを掛けて推定効用 U に入る。未達数には入らない",
+   "weight_can_matter": true
+  },
+  {
+   "type": "希望の意味（存在・まとまり。規則 meaning_eval）",
+   "enters": "効用",
+   "how": "満足度を代理評価（存在・まとまり）に替える。未達数には入らない",
+   "weight_can_matter": true
+  },
+  {
+   "type": "十分性（もう十分）",
+   "enters": "効用",
+   "how": "満足度に上限を付ける（基準量より上を評価しない）。未達数には入らない",
+   "weight_can_matter": true
+  },
+  {
+   "type": "最低水準・数量の下限（規則 level）",
+   "enters": "未達数",
+   "how": "満たさない時に未達 1 件。希望が同じ項目にあれば、効用にも線形の満足度で入る（両方）",
+   "weight_can_matter": "同じ未達数の候補の間だけ"
+  },
+  {
+   "type": "維持（減らさない。規則 maintain）",
+   "enters": "未達数",
+   "how": "基準案より下がると未達 1 件",
+   "weight_can_matter": "同じ未達数の候補の間だけ"
+  },
+  {
+   "type": "今回の操作の依頼（数量・向き）",
+   "enters": "未達数",
+   "how": "依頼の向き・数量を満たさない時に未達 1 件。その巡だけ",
+   "weight_can_matter": "同じ未達数の候補の間だけ"
+  },
+  {
+   "type": "指定した物体の移動（規則 move）",
+   "enters": "未達数",
+   "how": "移動・接近・関係のうち規則で選んだものを満たさない時に未達。その巡だけ",
+   "weight_can_matter": "同じ未達数の候補の間だけ"
+  },
+  {
+   "type": "条件付きの希望（移すなら…。規則 cond_wish）",
+   "enters": "未達数（適用される候補だけ）",
+   "how": "対象を動かす候補だけで数える。動かさない候補は対象外",
+   "weight_can_matter": "同じ未達数の候補の間だけ"
+  },
+  {
+   "type": "範囲への追加の依頼（v11。規則 add_place）",
+   "enters": "未達数",
+   "how": "その範囲への追加の有無（または席数の純増）を満たさない時に未達。その巡だけ",
+   "weight_can_matter": "同じ未達数の候補の間だけ"
+  },
+  {
+   "type": "通り道・周回（v11。規則 path）",
+   "enters": "対象外（diag）／未達数（count）",
+   "how": "diag では記録だけ。count では、対象を動かす候補の周回の未達を数える",
+   "weight_can_matter": false
+  },
+  {
+   "type": "操作の間の優先（規則 op_priority）",
+   "enters": "未達数",
+   "how": "優先された操作を使わない候補に未達（edits の読み）",
+   "weight_can_matter": "同じ未達数の候補の間だけ"
+  },
+  {
+   "type": "項目の間の比較（A より B を優先）",
+   "enters": "重み",
+   "how": "B はベイズ更新、E は順位から重みを作り、効用を通じてだけ選択に効く。未達数には入らない",
+   "weight_can_matter": true
+  },
+  {
+   "type": "受容・不満・反復",
+   "enters": "対象外",
+   "how": "重みも未達数も変えない。全員の受容は終了の判定にだけ使う",
+   "weight_can_matter": false
+  },
+  {
+   "type": "撤回・変更",
+   "enters": "記録の無効化",
+   "how": "対応する希望・水準・十分性を無効にする。以後の効用・未達数から外れる",
+   "weight_can_matter": false
+  }
+ ],
+ "selection_order": "（幾何違反あり, 未達数, round(F+M, 9), 編集数, 同点規則）。今回、順序は変えていない",
+ "r2B": {
+  "round2": {
+   "case": "r2B_round2",
+   "label": "r2B・基準案 P002・INT-C（比較の証拠なし）",
+   "n_candidates": 5479,
+   "n_geom_ok": 5479,
+   "min_unmet": 1,
+   "n_in_min_unmet_tier": 21,
+   "n_distinct_totals_in_tier_B": 3,
+   "unmet_histogram": {
+    "1": 21,
+    "2": 1291,
+    "3": 2056,
+    "4": 1733,
+    "5": 332,
+    "6": 46
+   },
+   "persons": {
+    "G3": {
+     "n_evaluable_items": 1,
+     "items": [
+      "seats"
+     ],
+     "ceiling": {
+      "seats": {
+       "n_s_eq_1": 20,
+       "n_s_eq_0": 0,
+       "n_distinct_s": 2,
+       "n_distinct_s_in_min_unmet_tier": 1
+      }
+     },
+     "tradeoff_all": [],
+     "tradeoff_in_min_unmet_tier": [],
+     "comparisons_recorded": 0,
+     "weights": {
+      "A": {
+       "seats": 1.0
+      },
+      "B": {
+       "seats": 1.0
+      },
+      "E": {
+       "seats": 1.0
+      }
+     },
+     "weights_differ_between_modes": false
+    },
+    "G4": {
+     "n_evaluable_items": 2,
+     "items": [
+      "lawn_area",
+      "seats"
+     ],
+     "ceiling": {
+      "lawn_area": {
+       "n_s_eq_1": 0,
+       "n_s_eq_0": 128,
+       "n_distinct_s": 27,
+       "n_distinct_s_in_min_unmet_tier": 3
+      },
+      "seats": {
+       "n_s_eq_1": 0,
+       "n_s_eq_0": 0,
+       "n_distinct_s": 3,
+       "n_distinct_s_in_min_unmet_tier": 1
+      }
+     },
+     "tradeoff_all": [
+      {
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "correlation": -0.125,
+       "both_at_max_in_one_candidate": true,
+       "tradeoff": false,
+       "note": null
+      }
+     ],
+     "tradeoff_in_min_unmet_tier": [
+      {
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "correlation": null,
+       "both_at_max_in_one_candidate": true,
+       "tradeoff": false,
+       "note": null
+      }
+     ],
+     "comparisons_recorded": 0,
+     "weights": {
+      "A": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "B": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "E": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "weights_differ_between_modes": false
+    }
+   },
+   "chosen_by_mode": {
+    "A": "P003_00731",
+    "B": "P003_00731",
+    "E": "P003_00731"
+   },
+   "modes_agree": true,
+   "reference_candidates": [
+    {
+     "cand_id": "P003_00731",
+     "ops_text": "+bench#4@K_T1、bench#3→K_T2",
+     "n_edits": 2,
+     "unmet": 1,
+     "M": 0.0002,
+     "by_mode": {
+      "A": {
+       "U": {
+        "G3": 0.5,
+        "G4": 0.648971
+       },
+       "total": 0.92819315,
+       "shared_rank": 1,
+       "own_rank_alone": {
+        "G3": 21,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      },
+      "B": {
+       "U": {
+        "G3": 0.5,
+        "G4": 0.648971
+       },
+       "total": 0.92819315,
+       "shared_rank": 1,
+       "own_rank_alone": {
+        "G3": 21,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      },
+      "E": {
+       "U": {
+        "G3": 0.5,
+        "G4": 0.648971
+       },
+       "total": 0.92819315,
+       "shared_rank": 1,
+       "own_rank_alone": {
+        "G3": 21,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      }
+     }
+    },
+    {
+     "cand_id": "P003_02141",
+     "ops_text": "+bench#4@K_T24、+bench#5@K_T26",
+     "n_edits": 2,
+     "unmet": 2,
+     "M": 0.0002,
+     "by_mode": {
+      "A": {
+       "U": {
+        "G3": 1.0,
+        "G4": 0.648971
+       },
+       "total": 0.526788145,
+       "shared_rank": 22,
+       "own_rank_alone": {
+        "G3": 1,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": null,
+        "G4": null
+       }
+      },
+      "B": {
+       "U": {
+        "G3": 1.0,
+        "G4": 0.648971
+       },
+       "total": 0.526788145,
+       "shared_rank": 22,
+       "own_rank_alone": {
+        "G3": 1,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": null,
+        "G4": null
+       }
+      },
+      "E": {
+       "U": {
+        "G3": 1.0,
+        "G4": 0.648971
+       },
+       "total": 0.526788145,
+       "shared_rank": 22,
+       "own_rank_alone": {
+        "G3": 1,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": null,
+        "G4": null
+       }
+      }
+     }
+    },
+    {
+     "cand_id": "P003_02967",
+     "ops_text": "+bench#4@VB_siteS_120、bench#3→K_T2",
+     "n_edits": 2,
+     "unmet": 1,
+     "M": 0.0002,
+     "by_mode": {
+      "A": {
+       "U": {
+        "G3": 0.5,
+        "G4": 0.648971
+       },
+       "total": 0.92819315,
+       "shared_rank": 2,
+       "own_rank_alone": {
+        "G3": 21,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      },
+      "B": {
+       "U": {
+        "G3": 0.5,
+        "G4": 0.648971
+       },
+       "total": 0.92819315,
+       "shared_rank": 2,
+       "own_rank_alone": {
+        "G3": 21,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      },
+      "E": {
+       "U": {
+        "G3": 0.5,
+        "G4": 0.648971
+       },
+       "total": 0.92819315,
+       "shared_rank": 2,
+       "own_rank_alone": {
+        "G3": 21,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      }
+     }
+    }
+   ],
+   "artificial_weight_grid": {
+    "step": 0.1,
+    "n_points": 11,
+    "n_distinct_choices_current_order": 1,
+    "choices_current_order": {
+     "P003_00731": 11
+    },
+    "n_distinct_choices_without_unmet_first": 1,
+    "choices_without_unmet_first": {
+     "P003_02141": 11
+    }
+   },
+   "reachable_weights": {
+    "A": {
+     "weights": {
+      "G3": {
+       "seats": 1.0
+      },
+      "G4": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "chosen": "P003_00731",
+     "chosen_without_unmet_first": "P003_02141"
+    },
+    "B": {
+     "weights": {
+      "G3": {
+       "seats": 1.0
+      },
+      "G4": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "chosen": "P003_00731",
+     "chosen_without_unmet_first": "P003_02141"
+    },
+    "E": {
+     "weights": {
+      "G3": {
+       "seats": 1.0
+      },
+      "G4": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "chosen": "P003_00731",
+     "chosen_without_unmet_first": "P003_02141"
+    }
+   },
+   "aux_without_unmet_first_changes_choice": {
+    "A": true,
+    "B": true,
+    "E": true
+   },
+   "edit_cost_and_ties": {
+    "n_same_key_as_chosen": 19,
+    "chosen_n_edits": 2,
+    "M_chosen": 0.0002,
+    "decided_by": "F+M（0.928193044 対 次点 0.928663518）、同点 19 件は同点規則"
+   },
+   "rescore_check": {
+    "A": {
+     "chosen_same": true,
+     "max_total_diff": 3.1299999991851735e-07
+    },
+    "B": {
+     "chosen_same": true,
+     "max_total_diff": 3.1299999991851735e-07
+    },
+    "E": {
+     "chosen_same": true,
+     "max_total_diff": 3.1299999991851735e-07
+    }
+   },
+   "conditions_at_choice_sources": [
+    "level:min",
+    "move10:move_request_unit"
+   ]
+  },
+  "round5": {
+   "case": "r2B_round5",
+   "label": "r2B・基準案 P005・INT-C（比較の証拠なし）",
+   "n_candidates": 18661,
+   "n_geom_ok": 18661,
+   "min_unmet": 1,
+   "n_in_min_unmet_tier": 150,
+   "n_distinct_totals_in_tier_B": 11,
+   "unmet_histogram": {
+    "1": 150,
+    "2": 13276,
+    "3": 3850,
+    "4": 1385
+   },
+   "persons": {
+    "G3": {
+     "n_evaluable_items": 1,
+     "items": [
+      "seats"
+     ],
+     "ceiling": {
+      "seats": {
+       "n_s_eq_1": 14972,
+       "n_s_eq_0": 0,
+       "n_distinct_s": 2,
+       "n_distinct_s_in_min_unmet_tier": 1
+      }
+     },
+     "tradeoff_all": [],
+     "tradeoff_in_min_unmet_tier": [],
+     "comparisons_recorded": 0,
+     "weights": {
+      "A": {
+       "seats": 1.0
+      },
+      "B": {
+       "seats": 1.0
+      },
+      "E": {
+       "seats": 1.0
+      }
+     },
+     "weights_differ_between_modes": false
+    },
+    "G4": {
+     "n_evaluable_items": 2,
+     "items": [
+      "lawn_area",
+      "seats"
+     ],
+     "ceiling": {
+      "lawn_area": {
+       "n_s_eq_1": 0,
+       "n_s_eq_0": 260,
+       "n_distinct_s": 27,
+       "n_distinct_s_in_min_unmet_tier": 6
+      },
+      "seats": {
+       "n_s_eq_1": 0,
+       "n_s_eq_0": 0,
+       "n_distinct_s": 3,
+       "n_distinct_s_in_min_unmet_tier": 2
+      }
+     },
+     "tradeoff_all": [
+      {
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "correlation": -0.1492,
+       "both_at_max_in_one_candidate": true,
+       "tradeoff": false,
+       "note": null
+      }
+     ],
+     "tradeoff_in_min_unmet_tier": [
+      {
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "correlation": 0.7493,
+       "both_at_max_in_one_candidate": true,
+       "tradeoff": false,
+       "note": null
+      }
+     ],
+     "comparisons_recorded": 0,
+     "weights": {
+      "A": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "B": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      },
+      "E": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "weights_differ_between_modes": false
+    }
+   },
+   "chosen_by_mode": {
+    "A": "P006_00090",
+    "B": "P006_00090",
+    "E": "P006_00090"
+   },
+   "modes_agree": true,
+   "reference_candidates": [
+    {
+     "cand_id": "P006_00090",
+     "ops_text": "bench#3→K_T2",
+     "n_edits": 1,
+     "unmet": 1,
+     "M": 0.0001,
+     "by_mode": {
+      "A": {
+       "U": {
+        "G3": 1.0,
+        "G4": 0.948971
+       },
+       "total": 0.092031919,
+       "shared_rank": 1,
+       "own_rank_alone": {
+        "G3": 1,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      },
+      "B": {
+       "U": {
+        "G3": 1.0,
+        "G4": 0.948971
+       },
+       "total": 0.092031919,
+       "shared_rank": 1,
+       "own_rank_alone": {
+        "G3": 1,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      },
+      "E": {
+       "U": {
+        "G3": 1.0,
+        "G4": 0.948971
+       },
+       "total": 0.092031919,
+       "shared_rank": 1,
+       "own_rank_alone": {
+        "G3": 1,
+        "G4": 1
+       },
+       "own_rank_alone_in_tier": {
+        "G3": 1,
+        "G4": 1
+       }
+      }
+     }
+    }
+   ],
+   "artificial_weight_grid": {
+    "step": 0.1,
+    "n_points": 11,
+    "n_distinct_choices_current_order": 1,
+    "choices_current_order": {
+     "P006_00090": 11
+    },
+    "n_distinct_choices_without_unmet_first": 1,
+    "choices_without_unmet_first": {
+     "P006_00000": 11
+    }
+   },
+   "reachable_weights": {
+    "A": {
+     "weights": {
+      "G3": {
+       "seats": 1.0
+      },
+      "G4": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "chosen": "P006_00090",
+     "chosen_without_unmet_first": "P006_00000"
+    },
+    "B": {
+     "weights": {
+      "G3": {
+       "seats": 1.0
+      },
+      "G4": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "chosen": "P006_00090",
+     "chosen_without_unmet_first": "P006_00000"
+    },
+    "E": {
+     "weights": {
+      "G3": {
+       "seats": 1.0
+      },
+      "G4": {
+       "lawn_area": 0.5,
+       "seats": 0.5
+      }
+     },
+     "chosen": "P006_00090",
+     "chosen_without_unmet_first": "P006_00000"
+    }
+   },
+   "aux_without_unmet_first_changes_choice": {
+    "A": true,
+    "B": true,
+    "E": true
+   },
+   "edit_cost_and_ties": {
+    "n_same_key_as_chosen": 1,
+    "chosen_n_edits": 1,
+    "M_chosen": 0.0001,
+    "decided_by": "F+M（0.09203168 対 次点 0.09213168）"
+   },
+   "rescore_check": {
+    "A": {
+     "chosen_same": true,
+     "max_total_diff": 3.519999999812562e-07
+    },
+    "B": {
+     "chosen_same": true,
+     "max_total_diff": 3.519999999812562e-07
+    },
+    "E": {
+     "chosen_same": true,
+     "max_total_diff": 3.519999999812562e-07
+    }
+   },
+   "conditions_at_choice_sources": [
+    "cond10:cond_destination:near_tree",
+    "cond10:cond_keep_gathering",
+    "level:min",
+    "move10:move_request_unit"
+   ]
+  }
+ },
+ "L_shape_2items": {
+  "D1": {
+   "label": "L字型・通常形",
+   "candidate_set_ok": true,
+   "evidence_sets": {
+    "none": {
+     "case": "L_D1_none",
+     "label": "L字型・通常形・2 項目・PB の比較 none",
+     "n_candidates": 340,
+     "n_geom_ok": 340,
+     "min_unmet": 0,
+     "n_in_min_unmet_tier": 340,
+     "n_distinct_totals_in_tier_B": 337,
+     "unmet_histogram": {
+      "0": 340
+     },
+     "persons": {
+      "PA": {
+       "n_evaluable_items": 2,
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "ceiling": {
+        "lawn_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 17,
+         "n_distinct_s_in_min_unmet_tier": 17
+        },
+        "seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 4,
+         "n_distinct_s": 5,
+         "n_distinct_s_in_min_unmet_tier": 5
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.1143,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.1143,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "B": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "E": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      },
+      "PB": {
+       "n_evaluable_items": 2,
+       "items": [
+        "event_area",
+        "rest_seats"
+       ],
+       "ceiling": {
+        "event_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 142,
+         "n_distinct_s_in_min_unmet_tier": 142
+        },
+        "rest_seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 112,
+         "n_distinct_s": 4,
+         "n_distinct_s_in_min_unmet_tier": 4
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0463,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0463,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "B": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "E": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      }
+     },
+     "chosen_by_mode": {
+      "A": "P002_00128",
+      "B": "P002_00128",
+      "E": "P002_00128"
+     },
+     "modes_agree": true,
+     "reference_candidates": [
+      {
+       "cand_id": "P002_00128",
+       "ops_text": "+bench#3@VT_T4W_013、bench#2→VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        }
+       }
+      }
+     ],
+     "artificial_weight_grid": {
+      "step": 0.1,
+      "n_points": 121,
+      "n_distinct_choices_current_order": 9,
+      "choices_current_order": {
+       "P002_00108": 60,
+       "P002_00111": 6,
+       "P002_00189": 7,
+       "P002_00128": 39,
+       "P002_00131": 4,
+       "P002_00227": 2,
+       "P002_00031": 1,
+       "P002_00027": 1,
+       "P002_00273": 1
+      },
+      "n_distinct_choices_without_unmet_first": 9,
+      "choices_without_unmet_first": {
+       "P002_00108": 60,
+       "P002_00128": 39,
+       "P002_00189": 7,
+       "P002_00111": 6,
+       "P002_00131": 4,
+       "P002_00227": 2,
+       "P002_00031": 1,
+       "P002_00027": 1,
+       "P002_00273": 1
+      }
+     },
+     "reachable_weights": {
+      "A": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00128",
+       "chosen_without_unmet_first": "P002_00128"
+      },
+      "B": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00128",
+       "chosen_without_unmet_first": "P002_00128"
+      },
+      "E": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00128",
+       "chosen_without_unmet_first": "P002_00128"
+      }
+     },
+     "aux_without_unmet_first_changes_choice": {
+      "A": false,
+      "B": false,
+      "E": false
+     },
+     "edit_cost_and_ties": {
+      "n_same_key_as_chosen": 1,
+      "chosen_n_edits": 2,
+      "M_chosen": 0.0002,
+      "decided_by": "F+M（0.786131796 対 次点 0.7932754）"
+     },
+     "rescore_check": {
+      "A": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "B": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "E": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      }
+     },
+     "same_as_v7_saved": {
+      "A": true,
+      "B": true,
+      "E": true
+     },
+     "A_vs_B_shared_differs": false
+    },
+    "event_area>rest_seats": {
+     "case": "L_D1_event_area>rest_seats",
+     "label": "L字型・通常形・2 項目・PB の比較 event_area>rest_seats",
+     "n_candidates": 340,
+     "n_geom_ok": 340,
+     "min_unmet": 0,
+     "n_in_min_unmet_tier": 340,
+     "n_distinct_totals_in_tier_B": 337,
+     "unmet_histogram": {
+      "0": 340
+     },
+     "persons": {
+      "PA": {
+       "n_evaluable_items": 2,
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "ceiling": {
+        "lawn_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 17,
+         "n_distinct_s_in_min_unmet_tier": 17
+        },
+        "seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 4,
+         "n_distinct_s": 5,
+         "n_distinct_s_in_min_unmet_tier": 5
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.1143,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.1143,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "B": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "E": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      },
+      "PB": {
+       "n_evaluable_items": 2,
+       "items": [
+        "event_area",
+        "rest_seats"
+       ],
+       "ceiling": {
+        "event_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 142,
+         "n_distinct_s_in_min_unmet_tier": 142
+        },
+        "rest_seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 112,
+         "n_distinct_s": 4,
+         "n_distinct_s_in_min_unmet_tier": 4
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0463,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0463,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "B": {
+         "event_area": 0.6333333333,
+         "rest_seats": 0.3666666667
+        },
+        "E": {
+         "event_area": 0.6666666667,
+         "rest_seats": 0.3333333333
+        }
+       },
+       "weights_differ_between_modes": true
+      }
+     },
+     "chosen_by_mode": {
+      "A": "P002_00128",
+      "B": "P002_00128",
+      "E": "P002_00128"
+     },
+     "modes_agree": true,
+     "reference_candidates": [
+      {
+       "cand_id": "P002_00128",
+       "ops_text": "+bench#3@VT_T4W_013、bench#2→VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.6423585
+         },
+         "total": 0.71328454,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.65643
+         },
+         "total": 0.69691886,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        }
+       }
+      }
+     ],
+     "artificial_weight_grid": {
+      "step": 0.1,
+      "n_points": 121,
+      "n_distinct_choices_current_order": 9,
+      "choices_current_order": {
+       "P002_00108": 60,
+       "P002_00111": 6,
+       "P002_00189": 7,
+       "P002_00128": 39,
+       "P002_00131": 4,
+       "P002_00227": 2,
+       "P002_00031": 1,
+       "P002_00027": 1,
+       "P002_00273": 1
+      },
+      "n_distinct_choices_without_unmet_first": 9,
+      "choices_without_unmet_first": {
+       "P002_00108": 60,
+       "P002_00128": 39,
+       "P002_00189": 7,
+       "P002_00111": 6,
+       "P002_00131": 4,
+       "P002_00227": 2,
+       "P002_00031": 1,
+       "P002_00027": 1,
+       "P002_00273": 1
+      }
+     },
+     "reachable_weights": {
+      "A": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00128",
+       "chosen_without_unmet_first": "P002_00128"
+      },
+      "B": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.6333333333,
+         "rest_seats": 0.3666666667
+        }
+       },
+       "chosen": "P002_00128",
+       "chosen_without_unmet_first": "P002_00128"
+      },
+      "E": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.6666666667,
+         "rest_seats": 0.3333333333
+        }
+       },
+       "chosen": "P002_00128",
+       "chosen_without_unmet_first": "P002_00128"
+      }
+     },
+     "aux_without_unmet_first_changes_choice": {
+      "A": false,
+      "B": false,
+      "E": false
+     },
+     "edit_cost_and_ties": {
+      "n_same_key_as_chosen": 1,
+      "chosen_n_edits": 2,
+      "M_chosen": 0.0002,
+      "decided_by": "F+M（0.713284339 対 次点 0.722359457）"
+     },
+     "rescore_check": {
+      "A": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "B": {
+       "chosen_same": true,
+       "max_total_diff": 5.859999999691112e-07
+      },
+      "E": {
+       "chosen_same": true,
+       "max_total_diff": 6.04999999986866e-07
+      }
+     },
+     "same_as_v7_saved": {
+      "A": true,
+      "B": true,
+      "E": true
+     },
+     "A_vs_B_shared_differs": false
+    },
+    "rest_seats>event_area": {
+     "case": "L_D1_rest_seats>event_area",
+     "label": "L字型・通常形・2 項目・PB の比較 rest_seats>event_area",
+     "n_candidates": 340,
+     "n_geom_ok": 340,
+     "min_unmet": 0,
+     "n_in_min_unmet_tier": 340,
+     "n_distinct_totals_in_tier_B": 337,
+     "unmet_histogram": {
+      "0": 340
+     },
+     "persons": {
+      "PA": {
+       "n_evaluable_items": 2,
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "ceiling": {
+        "lawn_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 17,
+         "n_distinct_s_in_min_unmet_tier": 17
+        },
+        "seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 4,
+         "n_distinct_s": 5,
+         "n_distinct_s_in_min_unmet_tier": 5
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.1143,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.1143,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "B": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "E": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      },
+      "PB": {
+       "n_evaluable_items": 2,
+       "items": [
+        "event_area",
+        "rest_seats"
+       ],
+       "ceiling": {
+        "event_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 142,
+         "n_distinct_s_in_min_unmet_tier": 142
+        },
+        "rest_seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 112,
+         "n_distinct_s": 4,
+         "n_distinct_s_in_min_unmet_tier": 4
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0463,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0463,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "B": {
+         "event_area": 0.3666666667,
+         "rest_seats": 0.6333333333
+        },
+        "E": {
+         "event_area": 0.3333333333,
+         "rest_seats": 0.6666666667
+        }
+       },
+       "weights_differ_between_modes": true
+      }
+     },
+     "chosen_by_mode": {
+      "A": "P002_00128",
+      "B": "P002_00108",
+      "E": "P002_00108"
+     },
+     "modes_agree": false,
+     "reference_candidates": [
+      {
+       "cand_id": "P002_00128",
+       "ops_text": "+bench#3@VT_T4W_013、bench#2→VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5297865
+         },
+         "total": 0.866143346,
+         "shared_rank": 2,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.515715
+         },
+         "total": 0.886703572,
+         "shared_rank": 2,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        }
+       }
+      },
+      {
+       "cand_id": "P002_00108",
+       "ops_text": "+bench#3@VT_T4W_013、+bench#4@VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.745791,
+          "PB": 0.556771
+         },
+         "total": 0.793275861,
+         "shared_rank": 2,
+         "own_rank_alone": {
+          "PA": 7,
+          "PB": 2
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 7,
+          "PB": 2
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.745791,
+          "PB": 0.508298733
+         },
+         "total": 0.865287191,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 7,
+          "PB": 2
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 7,
+          "PB": 2
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.745791,
+          "PB": 0.496180667
+         },
+         "total": 0.883371885,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 7,
+          "PB": 2
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 7,
+          "PB": 2
+         }
+        }
+       }
+      }
+     ],
+     "artificial_weight_grid": {
+      "step": 0.1,
+      "n_points": 121,
+      "n_distinct_choices_current_order": 9,
+      "choices_current_order": {
+       "P002_00108": 60,
+       "P002_00111": 6,
+       "P002_00189": 7,
+       "P002_00128": 39,
+       "P002_00131": 4,
+       "P002_00227": 2,
+       "P002_00031": 1,
+       "P002_00027": 1,
+       "P002_00273": 1
+      },
+      "n_distinct_choices_without_unmet_first": 9,
+      "choices_without_unmet_first": {
+       "P002_00108": 60,
+       "P002_00128": 39,
+       "P002_00189": 7,
+       "P002_00111": 6,
+       "P002_00131": 4,
+       "P002_00227": 2,
+       "P002_00031": 1,
+       "P002_00027": 1,
+       "P002_00273": 1
+      }
+     },
+     "reachable_weights": {
+      "A": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00128",
+       "chosen_without_unmet_first": "P002_00128"
+      },
+      "B": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.3666666667,
+         "rest_seats": 0.6333333333
+        }
+       },
+       "chosen": "P002_00108",
+       "chosen_without_unmet_first": "P002_00108"
+      },
+      "E": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.3333333333,
+         "rest_seats": 0.6666666667
+        }
+       },
+       "chosen": "P002_00108",
+       "chosen_without_unmet_first": "P002_00108"
+      }
+     },
+     "aux_without_unmet_first_changes_choice": {
+      "A": false,
+      "B": false,
+      "E": false
+     },
+     "edit_cost_and_ties": {
+      "n_same_key_as_chosen": 1,
+      "chosen_n_edits": 2,
+      "M_chosen": 0.0002,
+      "decided_by": "F+M（0.86528682 対 次点 0.866143211）"
+     },
+     "rescore_check": {
+      "A": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "B": {
+       "chosen_same": true,
+       "max_total_diff": 3.950000000418896e-07
+      },
+      "E": {
+       "chosen_same": true,
+       "max_total_diff": 3.699999999717818e-07
+      }
+     },
+     "same_as_v7_saved": {
+      "A": true,
+      "B": true,
+      "E": true
+     },
+     "A_vs_B_shared_differs": true
+    }
+   }
+  },
+  "D2": {
+   "label": "L字型・部分形あり",
+   "candidate_set_ok": true,
+   "evidence_sets": {
+    "none": {
+     "case": "L_D2_none",
+     "label": "L字型・部分形あり・2 項目・PB の比較 none",
+     "n_candidates": 376,
+     "n_geom_ok": 376,
+     "min_unmet": 0,
+     "n_in_min_unmet_tier": 376,
+     "n_distinct_totals_in_tier_B": 372,
+     "unmet_histogram": {
+      "0": 376
+     },
+     "persons": {
+      "PA": {
+       "n_evaluable_items": 2,
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "ceiling": {
+        "lawn_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 20,
+         "n_distinct_s_in_min_unmet_tier": 20
+        },
+        "seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 4,
+         "n_distinct_s": 5,
+         "n_distinct_s_in_min_unmet_tier": 5
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.109,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.109,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "B": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "E": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      },
+      "PB": {
+       "n_evaluable_items": 2,
+       "items": [
+        "event_area",
+        "rest_seats"
+       ],
+       "ceiling": {
+        "event_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 142,
+         "n_distinct_s_in_min_unmet_tier": 142
+        },
+        "rest_seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 122,
+         "n_distinct_s": 4,
+         "n_distinct_s_in_min_unmet_tier": 4
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0671,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0671,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "B": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "E": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      }
+     },
+     "chosen_by_mode": {
+      "A": "P002_00164",
+      "B": "P002_00164",
+      "E": "P002_00164"
+     },
+     "modes_agree": true,
+     "reference_candidates": [
+      {
+       "cand_id": "P002_00164",
+       "ops_text": "+bench#3@VT_T4W_013、bench#2→VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        }
+       }
+      }
+     ],
+     "artificial_weight_grid": {
+      "step": 0.1,
+      "n_points": 121,
+      "n_distinct_choices_current_order": 9,
+      "choices_current_order": {
+       "P002_00144": 60,
+       "P002_00147": 6,
+       "P002_00225": 7,
+       "P002_00164": 39,
+       "P002_00167": 4,
+       "P002_00263": 2,
+       "P002_00032": 1,
+       "P002_00028": 1,
+       "P002_00309": 1
+      },
+      "n_distinct_choices_without_unmet_first": 9,
+      "choices_without_unmet_first": {
+       "P002_00144": 60,
+       "P002_00164": 39,
+       "P002_00225": 7,
+       "P002_00147": 6,
+       "P002_00167": 4,
+       "P002_00263": 2,
+       "P002_00032": 1,
+       "P002_00028": 1,
+       "P002_00309": 1
+      }
+     },
+     "reachable_weights": {
+      "A": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00164",
+       "chosen_without_unmet_first": "P002_00164"
+      },
+      "B": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00164",
+       "chosen_without_unmet_first": "P002_00164"
+      },
+      "E": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00164",
+       "chosen_without_unmet_first": "P002_00164"
+      }
+     },
+     "aux_without_unmet_first_changes_choice": {
+      "A": false,
+      "B": false,
+      "E": false
+     },
+     "edit_cost_and_ties": {
+      "n_same_key_as_chosen": 1,
+      "chosen_n_edits": 2,
+      "M_chosen": 0.0002,
+      "decided_by": "F+M（0.786131796 対 次点 0.7932754）"
+     },
+     "rescore_check": {
+      "A": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "B": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "E": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      }
+     },
+     "same_as_v7_saved": {
+      "A": true,
+      "B": true,
+      "E": true
+     },
+     "A_vs_B_shared_differs": false
+    },
+    "event_area>rest_seats": {
+     "case": "L_D2_event_area>rest_seats",
+     "label": "L字型・部分形あり・2 項目・PB の比較 event_area>rest_seats",
+     "n_candidates": 376,
+     "n_geom_ok": 376,
+     "min_unmet": 0,
+     "n_in_min_unmet_tier": 376,
+     "n_distinct_totals_in_tier_B": 372,
+     "unmet_histogram": {
+      "0": 376
+     },
+     "persons": {
+      "PA": {
+       "n_evaluable_items": 2,
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "ceiling": {
+        "lawn_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 20,
+         "n_distinct_s_in_min_unmet_tier": 20
+        },
+        "seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 4,
+         "n_distinct_s": 5,
+         "n_distinct_s_in_min_unmet_tier": 5
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.109,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.109,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "B": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "E": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      },
+      "PB": {
+       "n_evaluable_items": 2,
+       "items": [
+        "event_area",
+        "rest_seats"
+       ],
+       "ceiling": {
+        "event_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 142,
+         "n_distinct_s_in_min_unmet_tier": 142
+        },
+        "rest_seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 122,
+         "n_distinct_s": 4,
+         "n_distinct_s_in_min_unmet_tier": 4
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0671,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0671,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "B": {
+         "event_area": 0.6333333333,
+         "rest_seats": 0.3666666667
+        },
+        "E": {
+         "event_area": 0.6666666667,
+         "rest_seats": 0.3333333333
+        }
+       },
+       "weights_differ_between_modes": true
+      }
+     },
+     "chosen_by_mode": {
+      "A": "P002_00164",
+      "B": "P002_00164",
+      "E": "P002_00164"
+     },
+     "modes_agree": true,
+     "reference_candidates": [
+      {
+       "cand_id": "P002_00164",
+       "ops_text": "+bench#3@VT_T4W_013、bench#2→VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.6423585
+         },
+         "total": 0.71328454,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.65643
+         },
+         "total": 0.69691886,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        }
+       }
+      }
+     ],
+     "artificial_weight_grid": {
+      "step": 0.1,
+      "n_points": 121,
+      "n_distinct_choices_current_order": 9,
+      "choices_current_order": {
+       "P002_00144": 60,
+       "P002_00147": 6,
+       "P002_00225": 7,
+       "P002_00164": 39,
+       "P002_00167": 4,
+       "P002_00263": 2,
+       "P002_00032": 1,
+       "P002_00028": 1,
+       "P002_00309": 1
+      },
+      "n_distinct_choices_without_unmet_first": 9,
+      "choices_without_unmet_first": {
+       "P002_00144": 60,
+       "P002_00164": 39,
+       "P002_00225": 7,
+       "P002_00147": 6,
+       "P002_00167": 4,
+       "P002_00263": 2,
+       "P002_00032": 1,
+       "P002_00028": 1,
+       "P002_00309": 1
+      }
+     },
+     "reachable_weights": {
+      "A": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00164",
+       "chosen_without_unmet_first": "P002_00164"
+      },
+      "B": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.6333333333,
+         "rest_seats": 0.3666666667
+        }
+       },
+       "chosen": "P002_00164",
+       "chosen_without_unmet_first": "P002_00164"
+      },
+      "E": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.6666666667,
+         "rest_seats": 0.3333333333
+        }
+       },
+       "chosen": "P002_00164",
+       "chosen_without_unmet_first": "P002_00164"
+      }
+     },
+     "aux_without_unmet_first_changes_choice": {
+      "A": false,
+      "B": false,
+      "E": false
+     },
+     "edit_cost_and_ties": {
+      "n_same_key_as_chosen": 1,
+      "chosen_n_edits": 2,
+      "M_chosen": 0.0002,
+      "decided_by": "F+M（0.713284339 対 次点 0.722359457）"
+     },
+     "rescore_check": {
+      "A": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "B": {
+       "chosen_same": true,
+       "max_total_diff": 5.859999999691112e-07
+      },
+      "E": {
+       "chosen_same": true,
+       "max_total_diff": 6.04999999986866e-07
+      }
+     },
+     "same_as_v7_saved": {
+      "A": true,
+      "B": true,
+      "E": true
+     },
+     "A_vs_B_shared_differs": false
+    },
+    "rest_seats>event_area": {
+     "case": "L_D2_rest_seats>event_area",
+     "label": "L字型・部分形あり・2 項目・PB の比較 rest_seats>event_area",
+     "n_candidates": 376,
+     "n_geom_ok": 376,
+     "min_unmet": 0,
+     "n_in_min_unmet_tier": 376,
+     "n_distinct_totals_in_tier_B": 372,
+     "unmet_histogram": {
+      "0": 376
+     },
+     "persons": {
+      "PA": {
+       "n_evaluable_items": 2,
+       "items": [
+        "lawn_area",
+        "seats"
+       ],
+       "ceiling": {
+        "lawn_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 20,
+         "n_distinct_s_in_min_unmet_tier": 20
+        },
+        "seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 4,
+         "n_distinct_s": 5,
+         "n_distinct_s_in_min_unmet_tier": 5
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.109,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "lawn_area",
+          "seats"
+         ],
+         "correlation": 0.109,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "B": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "E": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        }
+       },
+       "weights_differ_between_modes": false
+      },
+      "PB": {
+       "n_evaluable_items": 2,
+       "items": [
+        "event_area",
+        "rest_seats"
+       ],
+       "ceiling": {
+        "event_area": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 0,
+         "n_distinct_s": 142,
+         "n_distinct_s_in_min_unmet_tier": 142
+        },
+        "rest_seats": {
+         "n_s_eq_1": 0,
+         "n_s_eq_0": 122,
+         "n_distinct_s": 4,
+         "n_distinct_s_in_min_unmet_tier": 4
+        }
+       },
+       "tradeoff_all": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0671,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "tradeoff_in_min_unmet_tier": [
+        {
+         "items": [
+          "event_area",
+          "rest_seats"
+         ],
+         "correlation": 0.0671,
+         "both_at_max_in_one_candidate": false,
+         "tradeoff": true,
+         "note": "二つの項目の最大を同時に取る候補がない"
+        }
+       ],
+       "comparisons_recorded": 0,
+       "weights": {
+        "A": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        },
+        "B": {
+         "event_area": 0.3666666667,
+         "rest_seats": 0.6333333333
+        },
+        "E": {
+         "event_area": 0.3333333333,
+         "rest_seats": 0.6666666667
+        }
+       },
+       "weights_differ_between_modes": true
+      }
+     },
+     "chosen_by_mode": {
+      "A": "P002_00164",
+      "B": "P002_00144",
+      "E": "P002_00144"
+     },
+     "modes_agree": false,
+     "reference_candidates": [
+      {
+       "cand_id": "P002_00164",
+       "ops_text": "+bench#3@VT_T4W_013、bench#2→VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5860725
+         },
+         "total": 0.786131952,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.5297865
+         },
+         "total": 0.866143346,
+         "shared_rank": 2,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.683291,
+          "PB": 0.515715
+         },
+         "total": 0.886703572,
+         "shared_rank": 2,
+         "own_rank_alone": {
+          "PA": 57,
+          "PB": 1
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 57,
+          "PB": 1
+         }
+        }
+       }
+      },
+      {
+       "cand_id": "P002_00144",
+       "ops_text": "+bench#3@VT_T4W_013、+bench#4@VB_siteS_047",
+       "n_edits": 2,
+       "unmet": 0,
+       "M": 0.0002,
+       "by_mode": {
+        "A": {
+         "U": {
+          "PA": 0.745791,
+          "PB": 0.556771
+         },
+         "total": 0.793275861,
+         "shared_rank": 2,
+         "own_rank_alone": {
+          "PA": 7,
+          "PB": 2
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 7,
+          "PB": 2
+         }
+        },
+        "B": {
+         "U": {
+          "PA": 0.745791,
+          "PB": 0.508298733
+         },
+         "total": 0.865287191,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 7,
+          "PB": 2
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 7,
+          "PB": 2
+         }
+        },
+        "E": {
+         "U": {
+          "PA": 0.745791,
+          "PB": 0.496180667
+         },
+         "total": 0.883371885,
+         "shared_rank": 1,
+         "own_rank_alone": {
+          "PA": 7,
+          "PB": 2
+         },
+         "own_rank_alone_in_tier": {
+          "PA": 7,
+          "PB": 2
+         }
+        }
+       }
+      }
+     ],
+     "artificial_weight_grid": {
+      "step": 0.1,
+      "n_points": 121,
+      "n_distinct_choices_current_order": 9,
+      "choices_current_order": {
+       "P002_00144": 60,
+       "P002_00147": 6,
+       "P002_00225": 7,
+       "P002_00164": 39,
+       "P002_00167": 4,
+       "P002_00263": 2,
+       "P002_00032": 1,
+       "P002_00028": 1,
+       "P002_00309": 1
+      },
+      "n_distinct_choices_without_unmet_first": 9,
+      "choices_without_unmet_first": {
+       "P002_00144": 60,
+       "P002_00164": 39,
+       "P002_00225": 7,
+       "P002_00147": 6,
+       "P002_00167": 4,
+       "P002_00263": 2,
+       "P002_00032": 1,
+       "P002_00028": 1,
+       "P002_00309": 1
+      }
+     },
+     "reachable_weights": {
+      "A": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.5,
+         "rest_seats": 0.5
+        }
+       },
+       "chosen": "P002_00164",
+       "chosen_without_unmet_first": "P002_00164"
+      },
+      "B": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.3666666667,
+         "rest_seats": 0.6333333333
+        }
+       },
+       "chosen": "P002_00144",
+       "chosen_without_unmet_first": "P002_00144"
+      },
+      "E": {
+       "weights": {
+        "PA": {
+         "lawn_area": 0.5,
+         "seats": 0.5
+        },
+        "PB": {
+         "event_area": 0.3333333333,
+         "rest_seats": 0.6666666667
+        }
+       },
+       "chosen": "P002_00144",
+       "chosen_without_unmet_first": "P002_00144"
+      }
+     },
+     "aux_without_unmet_first_changes_choice": {
+      "A": false,
+      "B": false,
+      "E": false
+     },
+     "edit_cost_and_ties": {
+      "n_same_key_as_chosen": 1,
+      "chosen_n_edits": 2,
+      "M_chosen": 0.0002,
+      "decided_by": "F+M（0.86528682 対 次点 0.866143211）"
+     },
+     "rescore_check": {
+      "A": {
+       "chosen_same": true,
+       "max_total_diff": 4.94000000017536e-07
+      },
+      "B": {
+       "chosen_same": true,
+       "max_total_diff": 3.950000000418896e-07
+      },
+      "E": {
+       "chosen_same": true,
+       "max_total_diff": 3.699999999717818e-07
+      }
+     },
+     "same_as_v7_saved": {
+      "A": true,
+      "B": true,
+      "E": true
+     },
+     "A_vs_B_shared_differs": true
+    }
+   }
+  }
+ },
+ "L_shape_all_same_as_v7": true,
+ "L_shape_evidence_sets_where_modes_differ": [
+  [
+   "D1",
+   "rest_seats>event_area"
+  ],
+  [
+   "D2",
+   "rest_seats>event_area"
+  ]
+ ],
+ "rescore_checks_ok": true,
+ "wall_sec": 76.2,
+ "rescore_note": "重みを替えた計算は、保存した項目別の満足度（小数 6 桁）から効用を作り直す近似。到達した重み（A・B・E）で、選択が元の採点と一致し、総費用の差が 1e-6 未満であることを確かめている",
+ "note": "人工の重み（格子）は、実際の更新規則で到達した重み（A・B・E）とは別の診断。未達数を鍵から外した選択（without_unmet_first）は補助の記録で、新しい集約方式の導入ではない。r2B は比較の証拠がない保存対話で、重み更新の有効性は判定しない"
+}

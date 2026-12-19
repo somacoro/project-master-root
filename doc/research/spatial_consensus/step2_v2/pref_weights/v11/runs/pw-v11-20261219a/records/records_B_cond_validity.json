@@ -1,0 +1,698 @@
+{
+ "impl_sha": "616969952ec97f00",
+ "prereg_sha256": "8b8a864d2f31667e210858d83b5c646ff7aaba228eefb820de7d7dfb6c3de4b1",
+ "run_id": "pw-v11-20261219a",
+ "unit": "U2",
+ "kind": "artificial",
+ "api_calls": 0,
+ "part": "B_cond_validity",
+ "design": "G3 が P002 で「移すなら、南側の席は減らさない」「移すなら、西側の木の近く」と述べる。P003＝対象を動かさずに増設した人工の案、P004＝対象を K_T2 へ動かした人工の案",
+ "applied_table（条件付きの希望, 移動する場合の移動先）": {
+  "v10": {
+   "P002": [
+    true,
+    true
+   ],
+   "P003": [
+    true,
+    false
+   ],
+   "P004": [
+    true,
+    false
+   ]
+  },
+  "this_turn": {
+   "P002": [
+    true,
+    true
+   ],
+   "P003": [
+    false,
+    false
+   ],
+   "P004": [
+    false,
+    false
+   ]
+  },
+  "until_moved": {
+   "P002": [
+    true,
+    true
+   ],
+   "P003": [
+    true,
+    true
+   ],
+   "P004": [
+    false,
+    false
+   ]
+  }
+ },
+ "expected": {
+  "v10": {
+   "P002": [
+    true,
+    true
+   ],
+   "P003": [
+    true,
+    false
+   ],
+   "P004": [
+    true,
+    false
+   ]
+  },
+  "this_turn": {
+   "P002": [
+    true,
+    true
+   ],
+   "P003": [
+    false,
+    false
+   ],
+   "P004": [
+    false,
+    false
+   ]
+  },
+  "until_moved": {
+   "P002": [
+    true,
+    true
+   ],
+   "P003": [
+    true,
+    true
+   ],
+   "P004": [
+    false,
+    false
+   ]
+  }
+ },
+ "detail": {
+  "v10": {
+   "events": [
+    {
+     "kind": "conditional_wish",
+     "item": "seats",
+     "scope": "南",
+     "direction": "maintain",
+     "valid": "conditional",
+     "meaning": {
+      "mode": "undetermined",
+      "also": [],
+      "markers": {
+       "existence": [
+        "ほしい"
+       ],
+       "maintain": [
+        "減らさ"
+       ]
+      },
+      "min_word": false,
+      "undetermined_reason": "維持の語と、他の類型の語が併存する",
+      "acquired_by": "R2_added_rule"
+     },
+     "route": {
+      "content": "R1_structured",
+      "meaning": "R2_added_rule",
+      "applies_when": "R2_added_rule"
+     },
+     "applies_when": {
+      "type": "target_moved",
+      "object_id": "bench#3"
+     },
+     "cond_measure": "count"
+    },
+    {
+     "kind": "op_goal",
+     "item": "rest_seats",
+     "scope": "site",
+     "valid": "this_turn",
+     "goal_type": "object_move",
+     "usable": false,
+     "needs_clarification": "移す場合の条件として述べられた（移動の依頼ではない。保持するだけ）",
+     "route": {
+      "content": "R1_structured"
+     },
+     "move": {
+      "object_id": "bench#3",
+      "conditional": true,
+      "destination": {
+       "text": "西側の木の近く",
+       "side": "西",
+       "toward": null,
+       "lawn_edge": false,
+       "near_tree": true,
+       "passage_condition": false
+      }
+     }
+    },
+    {
+     "kind": "op_priority",
+     "valid": "this_turn",
+     "route": {
+      "content": "R2F_full_text"
+     },
+     "priority": "no_seat_decrease"
+    }
+   ],
+   "by_base": {
+    "P002": {
+     "cond_condition_applied_to_mover": true,
+     "conditional_destination_applied_to_mover": true,
+     "n_conditional_moves": 1,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [
+      null,
+      false,
+      false
+     ],
+     "mover_conditions": [
+      {
+       "source": "move10",
+       "record_kind": "move_request_unit",
+       "person": "G3",
+       "met": true,
+       "valid": "this_turn",
+       "key": [
+        "move_unit",
+        "G3",
+        "G3-b1"
+       ]
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_keep_count",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": false,
+       "applies": true,
+       "value": 6,
+       "valid": "conditional",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        "None",
+        "9",
+        "P002",
+        "('target_moved', 'bench#3')"
+       ]
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_destination:near_tree",
+       "person": "G3",
+       "met": true,
+       "applies": true,
+       "valid": "conditional",
+       "key": [
+        "cond_dest",
+        "G3",
+        "bench#3",
+        "near_tree",
+        "西"
+       ]
+      }
+     ]
+    },
+    "P003": {
+     "cond_condition_applied_to_mover": true,
+     "conditional_destination_applied_to_mover": false,
+     "n_conditional_moves": 0,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [
+      false
+     ],
+     "mover_conditions": [
+      {
+       "source": "cond10",
+       "record_kind": "cond_keep_count",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": false,
+       "applies": true,
+       "value": 9,
+       "valid": "conditional",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        "None",
+        "12",
+        "P003",
+        "('target_moved', 'bench#3')"
+       ]
+      }
+     ]
+    },
+    "P004": {
+     "cond_condition_applied_to_mover": true,
+     "conditional_destination_applied_to_mover": false,
+     "n_conditional_moves": 0,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [
+      false
+     ],
+     "mover_conditions": [
+      {
+       "source": "cond10",
+       "record_kind": "cond_keep_count",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": true,
+       "applies": true,
+       "value": 9,
+       "valid": "conditional",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        "None",
+        "9",
+        "P004",
+        "('target_moved', 'bench#3')"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "this_turn": {
+   "events": [
+    {
+     "kind": "conditional_wish",
+     "item": "seats",
+     "scope": "南",
+     "direction": "maintain",
+     "valid": "conditional",
+     "meaning": {
+      "mode": "undetermined",
+      "also": [],
+      "markers": {
+       "existence": [
+        "ほしい"
+       ],
+       "maintain": [
+        "減らさ"
+       ]
+      },
+      "min_word": false,
+      "undetermined_reason": "維持の語と、他の類型の語が併存する",
+      "acquired_by": "R2_added_rule"
+     },
+     "route": {
+      "content": "R1_structured",
+      "meaning": "R2_added_rule",
+      "applies_when": "R2_added_rule"
+     },
+     "applies_when": {
+      "type": "target_moved",
+      "object_id": "bench#3"
+     },
+     "cond_measure": "count"
+    },
+    {
+     "kind": "op_goal",
+     "item": "rest_seats",
+     "scope": "site",
+     "valid": "this_turn",
+     "goal_type": "object_move",
+     "usable": false,
+     "needs_clarification": "移す場合の条件として述べられた（移動の依頼ではない。保持するだけ）",
+     "route": {
+      "content": "R1_structured"
+     },
+     "move": {
+      "object_id": "bench#3",
+      "conditional": true,
+      "destination": {
+       "text": "西側の木の近く",
+       "side": "西",
+       "toward": null,
+       "lawn_edge": false,
+       "near_tree": true,
+       "passage_condition": false
+      }
+     }
+    },
+    {
+     "kind": "op_priority",
+     "valid": "this_turn",
+     "route": {
+      "content": "R2F_full_text"
+     },
+     "priority": "no_seat_decrease"
+    }
+   ],
+   "by_base": {
+    "P002": {
+     "cond_condition_applied_to_mover": true,
+     "conditional_destination_applied_to_mover": true,
+     "n_conditional_moves": 1,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [
+      null,
+      false,
+      false
+     ],
+     "mover_conditions": [
+      {
+       "source": "move10",
+       "record_kind": "move_request_unit",
+       "person": "G3",
+       "met": true,
+       "valid": "this_turn",
+       "key": [
+        "move_unit",
+        "G3",
+        "G3-b1"
+       ]
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_keep_count",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": false,
+       "applies": true,
+       "value": 6,
+       "valid": "conditional",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        "None",
+        "9",
+        "P002",
+        "('target_moved', 'bench#3')"
+       ]
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_destination:near_tree",
+       "person": "G3",
+       "met": true,
+       "applies": true,
+       "valid": "conditional",
+       "key": [
+        "cond_dest",
+        "G3",
+        "bench#3",
+        "near_tree",
+        "西"
+       ]
+      }
+     ]
+    },
+    "P003": {
+     "cond_condition_applied_to_mover": false,
+     "conditional_destination_applied_to_mover": false,
+     "n_conditional_moves": 0,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [
+      {
+       "record": "conditional_condition",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "object_id": "bench#3",
+       "stated_at": "P002",
+       "reason": "expired_this_turn_only"
+      }
+     ],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [],
+     "mover_conditions": []
+    },
+    "P004": {
+     "cond_condition_applied_to_mover": false,
+     "conditional_destination_applied_to_mover": false,
+     "n_conditional_moves": 0,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [
+      {
+       "record": "conditional_condition",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "object_id": "bench#3",
+       "stated_at": "P002",
+       "reason": "expired_this_turn_only"
+      }
+     ],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [],
+     "mover_conditions": []
+    }
+   }
+  },
+  "until_moved": {
+   "events": [
+    {
+     "kind": "conditional_wish",
+     "item": "seats",
+     "scope": "南",
+     "direction": "maintain",
+     "valid": "conditional",
+     "meaning": {
+      "mode": "undetermined",
+      "also": [],
+      "markers": {
+       "existence": [
+        "ほしい"
+       ],
+       "maintain": [
+        "減らさ"
+       ]
+      },
+      "min_word": false,
+      "undetermined_reason": "維持の語と、他の類型の語が併存する",
+      "acquired_by": "R2_added_rule"
+     },
+     "route": {
+      "content": "R1_structured",
+      "meaning": "R2_added_rule",
+      "applies_when": "R2_added_rule"
+     },
+     "applies_when": {
+      "type": "target_moved",
+      "object_id": "bench#3"
+     },
+     "cond_measure": "count"
+    },
+    {
+     "kind": "op_goal",
+     "item": "rest_seats",
+     "scope": "site",
+     "valid": "this_turn",
+     "goal_type": "object_move",
+     "usable": false,
+     "needs_clarification": "移す場合の条件として述べられた（移動の依頼ではない。保持するだけ）",
+     "route": {
+      "content": "R1_structured"
+     },
+     "move": {
+      "object_id": "bench#3",
+      "conditional": true,
+      "destination": {
+       "text": "西側の木の近く",
+       "side": "西",
+       "toward": null,
+       "lawn_edge": false,
+       "near_tree": true,
+       "passage_condition": false
+      }
+     }
+    },
+    {
+     "kind": "op_priority",
+     "valid": "this_turn",
+     "route": {
+      "content": "R2F_full_text"
+     },
+     "priority": "no_seat_decrease"
+    }
+   ],
+   "by_base": {
+    "P002": {
+     "cond_condition_applied_to_mover": true,
+     "conditional_destination_applied_to_mover": true,
+     "n_conditional_moves": 1,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [
+      null,
+      false,
+      false
+     ],
+     "mover_conditions": [
+      {
+       "source": "move10",
+       "record_kind": "move_request_unit",
+       "person": "G3",
+       "met": true,
+       "valid": "this_turn",
+       "key": [
+        "move_unit",
+        "G3",
+        "G3-b1"
+       ]
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_keep_count",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": false,
+       "applies": true,
+       "value": 6,
+       "valid": "conditional",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        "None",
+        "9",
+        "P002",
+        "('target_moved', 'bench#3')"
+       ]
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_destination:near_tree",
+       "person": "G3",
+       "met": true,
+       "applies": true,
+       "valid": "conditional",
+       "key": [
+        "cond_dest",
+        "G3",
+        "bench#3",
+        "near_tree",
+        "西"
+       ]
+      }
+     ]
+    },
+    "P003": {
+     "cond_condition_applied_to_mover": true,
+     "conditional_destination_applied_to_mover": true,
+     "n_conditional_moves": 1,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [
+      false,
+      false
+     ],
+     "mover_conditions": [
+      {
+       "source": "cond10",
+       "record_kind": "cond_keep_count",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": false,
+       "applies": true,
+       "value": 9,
+       "valid": "conditional",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        "None",
+        "12",
+        "P003",
+        "('target_moved', 'bench#3')"
+       ]
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_destination:near_tree",
+       "person": "G3",
+       "met": true,
+       "applies": true,
+       "valid": "conditional",
+       "key": [
+        "cond_dest",
+        "G3",
+        "bench#3",
+        "near_tree",
+        "西"
+       ]
+      }
+     ]
+    },
+    "P004": {
+     "cond_condition_applied_to_mover": false,
+     "conditional_destination_applied_to_mover": false,
+     "n_conditional_moves": 0,
+     "n_unconditional_move_wishes": 0,
+     "not_applied": [
+      {
+       "record": "conditional_destination",
+       "person": "G3",
+       "object_id": "bench#3",
+       "stated_at": "P002",
+       "reason": "expired_target_already_moved"
+      },
+      {
+       "record": "conditional_condition",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "object_id": "bench#3",
+       "stated_at": "P002",
+       "reason": "expired_target_already_moved"
+      }
+     ],
+     "non_mover_unmet_from_these": 0,
+     "non_mover_applies": [],
+     "mover_conditions": []
+    }
+   }
+  }
+ },
+ "criteria": {
+  "v10: 条件と移動先の適用（P002・P003（未移動）・P004（移動済））が想定どおり": true,
+  "this_turn: 条件と移動先の適用（P002・P003（未移動）・P004（移動済））が想定どおり": true,
+  "until_moved: 条件と移動先の適用（P002・P003（未移動）・P004（移動済））が想定どおり": true,
+  "対象を動かさない候補では数えない": true,
+  "本人の無条件の移動の依頼に変換されない": true
+ },
+ "note": "持続するかは発話から決まらない。this_turn と until_moved は読みの違う診断条件で、どちらも採用していない"
+}

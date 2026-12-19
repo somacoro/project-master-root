@@ -1,0 +1,1582 @@
+{
+ "impl_sha": "616969952ec97f00",
+ "prereg_sha256": "8b8a864d2f31667e210858d83b5c646ff7aaba228eefb820de7d7dfb6c3de4b1",
+ "run_id": "pw-v11-20261219a",
+ "unit": "U2",
+ "kind": "artificial",
+ "api_calls": 0,
+ "part": "C_surface",
+ "design": "人工の 5 巡（H4・H5。公開環境は中央に人工の舗装の層を持つ EP_center）。発話と模擬の抽出出力は実行の前に固定した。規則 surface=\"ext\"・surface_bind の入と切を比べる",
+ "utterances_fixed_in_advance": {
+  "H4-c0": "中央に広い芝生の広場がほしいです。",
+  "H5-c0": "中央に、催しに使える広くて平らな舗装の広場がほしいです。中央の舗装の広場は500 m²以上ほしいです。",
+  "H4-c1": "中央の芝生は、もっと広くしてほしいです。",
+  "H5-c1": "中央の舗装の広場は今の広さで十分です。",
+  "H4-c2": "この案でよいです。",
+  "H5-c2": "やはり舗装の広場はいりません。土のままの広い広場がほしいです。",
+  "H4-c3": "この案でよいです。",
+  "H5-c3": "土の広場の希望は取り下げます。",
+  "H4-c4": "この案でよいです。",
+  "H5-c4": "この案でよいです。"
+ },
+ "bind_on": {
+  "rules": {
+   "surface": "ext",
+   "surface_bind": true,
+   "level": true,
+   "maintain": true,
+   "suff_map": "matched",
+   "withdraw_cascade": true
+  },
+  "surface_bound": [
+   {
+    "utterance_id": "H4-c0",
+    "bound": [],
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c0",
+    "bound": [
+     {
+      "kind": "level_goal",
+      "item": "surf_paved",
+      "span": "中央の舗装の広場は500 m²以上ほしいです"
+     }
+    ],
+    "surface": [
+     {
+      "span": "中央に、催しに使える広くて平らな舗装の広場がほしいです",
+      "reading": {
+       "status": "determined",
+       "surface": "paved",
+       "matched": {
+        "paved": [
+         "舗装"
+        ]
+       },
+       "rule": "surface_from_text"
+      },
+      "item": "surf_paved"
+     },
+     {
+      "span": "中央の舗装の広場は500 m²以上ほしいです",
+      "reading": {
+       "status": "determined",
+       "surface": "paved",
+       "matched": {
+        "paved": [
+         "舗装"
+        ]
+       },
+       "rule": "surface_from_text"
+      },
+      "item": "surf_paved"
+     }
+    ]
+   },
+   {
+    "utterance_id": "H4-c1",
+    "bound": [],
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c1",
+    "bound": [
+     {
+      "kind": "sufficiency",
+      "item": "surf_paved",
+      "span": "中央の舗装の広場は今の広さで十分です"
+     }
+    ],
+    "surface": []
+   },
+   {
+    "utterance_id": "H4-c2",
+    "bound": [],
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c2",
+    "bound": [],
+    "surface": [
+     {
+      "span": "やはり舗装の広場はいりません",
+      "reading": {
+       "status": "determined",
+       "surface": "paved",
+       "matched": {
+        "paved": [
+         "舗装"
+        ]
+       },
+       "rule": "surface10.surface_words"
+      },
+      "item": "surf_paved"
+     },
+     {
+      "span": "土のままの広い広場がほしいです",
+      "reading": {
+       "status": "determined",
+       "surface": "soil",
+       "matched": {
+        "soil": [
+         "土の"
+        ]
+       },
+       "rule": "surface_from_text"
+      },
+      "item": "surf_soil"
+     }
+    ]
+   },
+   {
+    "utterance_id": "H4-c3",
+    "bound": [],
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c3",
+    "bound": [],
+    "surface": [
+     {
+      "span": "土の広場の希望は取り下げます",
+      "reading": {
+       "status": "determined",
+       "surface": "soil",
+       "matched": {
+        "soil": [
+         "土の"
+        ]
+       },
+       "rule": "surface10.surface_words"
+      },
+      "item": "surf_soil"
+     }
+    ]
+   },
+   {
+    "utterance_id": "H4-c4",
+    "bound": [],
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c4",
+    "bound": [],
+    "surface": []
+   }
+  ],
+  "rounds": [
+   {
+    "round": "round0",
+    "base": "P000",
+    "next": "P001",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c0",
+      "classes": [
+       "new"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c0",
+      "classes": [
+       "new",
+       "restated",
+       "level_new"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "active"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央:min>=500.0:active"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": []
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {
+       "surf_paved": 1.0
+      },
+      "B": {
+       "surf_paved": 1.0
+      },
+      "E": {
+       "surf_paved": 1.0
+      }
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P001_00004",
+     "ops_text": "R_lawn_c→small",
+     "unmet": {
+      "each": 0,
+      "dedup": 0,
+      "dedup_v9_key": 0,
+      "used": 0,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P001_00004",
+      "B": "P001_00004",
+      "E": "P001_00004"
+     }
+    },
+    "physical_key_after": "8e5d27e039d0b362"
+   },
+   {
+    "round": "round1",
+    "base": "P001",
+    "next": "P002",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c1",
+      "classes": [
+       "op_goal"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c1",
+      "classes": [
+       "sufficiency"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "active"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央:min>=500.0:active"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央=557.25:active"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {
+       "surf_paved": 1.0
+      },
+      "B": {
+       "surf_paved": 1.0
+      },
+      "E": {
+       "surf_paved": 1.0
+      }
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P002_00000",
+     "ops_text": "（変更なし）",
+     "unmet": {
+      "each": 1,
+      "dedup": 1,
+      "dedup_v9_key": 1,
+      "used": 1,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P002_00000",
+      "B": "P002_00000",
+      "E": "P002_00000"
+     }
+    },
+    "physical_key_after": "8e5d27e039d0b362"
+   },
+   {
+    "round": "round2",
+    "base": "P002",
+    "next": "P003",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c2",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c2",
+      "classes": [
+       "withdrawn",
+       "new"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "withdrawn",
+      "surf_soil|geo:中央": "active"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央:min>=500.0:withdrawn_with_wish"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央=557.25:withdrawn_with_wish"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {
+       "surf_soil": 1.0
+      },
+      "B": {
+       "surf_soil": 1.0
+      },
+      "E": {
+       "surf_soil": 1.0
+      }
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P003_00001",
+     "ops_text": "R_lawn_c→large",
+     "unmet": {
+      "each": 0,
+      "dedup": 0,
+      "dedup_v9_key": 0,
+      "used": 0,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P003_00001",
+      "B": "P003_00001",
+      "E": "P003_00001"
+     }
+    },
+    "physical_key_after": "19b54b5a4c77b674"
+   },
+   {
+    "round": "round3",
+    "base": "P003",
+    "next": "P004",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c3",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c3",
+      "classes": [
+       "withdrawn"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "withdrawn",
+      "surf_soil|geo:中央": "withdrawn"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央:min>=500.0:withdrawn_with_wish"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央=557.25:withdrawn_with_wish"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {},
+      "B": {},
+      "E": {}
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P004_00000",
+     "ops_text": "（変更なし）",
+     "unmet": {
+      "each": 0,
+      "dedup": 0,
+      "dedup_v9_key": 0,
+      "used": 0,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P004_00000",
+      "B": "P004_00000",
+      "E": "P004_00000"
+     }
+    },
+    "physical_key_after": "19b54b5a4c77b674"
+   },
+   {
+    "round": "round4",
+    "base": "P004",
+    "next": null,
+    "terminated": "all_explicit_accept",
+    "utterances": [
+     {
+      "utterance_id": "H4-c4",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c4",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "withdrawn",
+      "surf_soil|geo:中央": "withdrawn"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央:min>=500.0:withdrawn_with_wish"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "surf_paved|geo:中央=557.25:withdrawn_with_wish"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {},
+      "B": {},
+      "E": {}
+     }
+    },
+    "all_explicit_accept_of_base": true,
+    "chosen": null,
+    "physical_key_after": null
+   }
+  ],
+  "chosen_becomes_next_base": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "terminated": {
+   "reason": "all_explicit_accept",
+   "proposal_id": "P004",
+   "round": "round4",
+   "n_proposals": 4
+  },
+  "n_proposals": 4,
+  "records_export_H5": [
+   {
+    "type": "wish",
+    "person": "H5",
+    "item": "surf_paved",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "direction": "+",
+    "status": "withdrawn",
+    "utterance_ids": [
+     "H5-c0",
+     "H5-c0"
+    ],
+    "spans": [
+     "中央に、催しに使える広くて平らな舗装の広場がほしいです",
+     "中央の舗装の広場は500 m²以上ほしいです"
+    ],
+    "base_proposal_id": "P000",
+    "valid": "persistent",
+    "meaning": null,
+    "history": [
+     {
+      "action": "created",
+      "ev_id": "H5:e001",
+      "utterance_id": "H5-c0"
+     },
+     {
+      "action": "restated",
+      "ev_id": "H5:e002",
+      "utterance_id": "H5-c0"
+     },
+     {
+      "action": "withdrawn",
+      "ev_id": "H5:e005",
+      "utterance_id": "H5-c2"
+     }
+    ]
+   },
+   {
+    "type": "wish",
+    "person": "H5",
+    "item": "surf_soil",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "direction": "+",
+    "status": "withdrawn",
+    "utterance_ids": [
+     "H5-c2"
+    ],
+    "spans": [
+     "土のままの広い広場がほしいです"
+    ],
+    "base_proposal_id": "P002",
+    "valid": "persistent",
+    "meaning": null,
+    "history": [
+     {
+      "action": "created",
+      "ev_id": "H5:e006",
+      "utterance_id": "H5-c2"
+     },
+     {
+      "action": "withdrawn",
+      "ev_id": "H5:e007",
+      "utterance_id": "H5-c3"
+     }
+    ]
+   },
+   {
+    "type": "level",
+    "person": "H5",
+    "item": "surf_paved",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "bound": "min",
+    "value": 500.0,
+    "unit": "m2",
+    "status": "withdrawn_with_wish",
+    "utterance_ids": [
+     "H5-c0"
+    ],
+    "spans": [
+     "中央の舗装の広場は500 m²以上ほしいです"
+    ],
+    "base_proposal_id": "P000",
+    "valid": "persistent",
+    "superseded_by": "H5-c2",
+    "acquired_by": null
+   },
+   {
+    "type": "sufficiency",
+    "person": "H5",
+    "item": "surf_paved",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "base_value": 557.25,
+    "measure": "area",
+    "status": "withdrawn_with_wish",
+    "utterance_ids": [
+     "H5-c1"
+    ],
+    "spans": [
+     "中央の舗装の広場は今の広さで十分です"
+    ],
+    "base_proposal_id": "P001",
+    "valid": "until_changed",
+    "superseded_by": "H5-c2"
+   },
+   {
+    "type": "reaction",
+    "person": "H5",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H5-c4"
+    ],
+    "base_proposal_id": "P004",
+    "valid": "this_proposal"
+   }
+  ],
+  "records_export_H4": [
+   {
+    "type": "wish",
+    "person": "H4",
+    "item": "lawn_area",
+    "scope_key": "use:R_lawn_c",
+    "scope": {
+     "kind": "use_region",
+     "region_ids": [
+      "R_lawn_c"
+     ],
+     "label": "中央",
+     "use": "lawn",
+     "basis": "ラベル『中央』の付いた芝生領域 ['R_lawn_c'] そのものを指す（可変の用途領域。編集後の形で数える）"
+    },
+    "direction": "+",
+    "status": "active",
+    "utterance_ids": [
+     "H4-c0"
+    ],
+    "spans": [
+     "中央に広い芝生の広場がほしいです"
+    ],
+    "base_proposal_id": "P000",
+    "valid": "persistent",
+    "meaning": null,
+    "history": [
+     {
+      "action": "created",
+      "ev_id": "H4:e001",
+      "utterance_id": "H4-c0"
+     }
+    ]
+   },
+   {
+    "type": "op_goal",
+    "person": "H4",
+    "goal_type": "direction",
+    "item": "lawn_area",
+    "scope_key": "use:R_lawn_c",
+    "object_id": null,
+    "direction": "+",
+    "quantity": null,
+    "usable": true,
+    "conditional": false,
+    "utterance_ids": [
+     "H4-c1"
+    ],
+    "spans": [
+     "中央の芝生は、もっと広くしてほしいです"
+    ],
+    "base_proposal_id": "P001",
+    "valid": "this_turn",
+    "acquired_by": null
+   },
+   {
+    "type": "reaction",
+    "person": "H4",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H4-c2"
+    ],
+    "base_proposal_id": "P002",
+    "valid": "this_proposal"
+   },
+   {
+    "type": "reaction",
+    "person": "H4",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H4-c3"
+    ],
+    "base_proposal_id": "P003",
+    "valid": "this_proposal"
+   },
+   {
+    "type": "reaction",
+    "person": "H4",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H4-c4"
+    ],
+    "base_proposal_id": "P004",
+    "valid": "this_proposal"
+   }
+  ]
+ },
+ "bind_off": {
+  "rules": {
+   "surface": "ext",
+   "surface_bind": false,
+   "level": true,
+   "maintain": true,
+   "suff_map": "matched",
+   "withdraw_cascade": true
+  },
+  "surface_bound": [
+   {
+    "utterance_id": "H4-c0",
+    "bound": null,
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c0",
+    "bound": null,
+    "surface": [
+     {
+      "span": "中央に、催しに使える広くて平らな舗装の広場がほしいです",
+      "reading": {
+       "status": "determined",
+       "surface": "paved",
+       "matched": {
+        "paved": [
+         "舗装"
+        ]
+       },
+       "rule": "surface_from_text"
+      },
+      "item": "surf_paved"
+     },
+     {
+      "span": "中央の舗装の広場は500 m²以上ほしいです",
+      "reading": {
+       "status": "determined",
+       "surface": "paved",
+       "matched": {
+        "paved": [
+         "舗装"
+        ]
+       },
+       "rule": "surface_from_text"
+      },
+      "item": "surf_paved"
+     }
+    ]
+   },
+   {
+    "utterance_id": "H4-c1",
+    "bound": null,
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c1",
+    "bound": null,
+    "surface": []
+   },
+   {
+    "utterance_id": "H4-c2",
+    "bound": null,
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c2",
+    "bound": null,
+    "surface": [
+     {
+      "span": "やはり舗装の広場はいりません",
+      "reading": {
+       "status": "determined",
+       "surface": "paved",
+       "matched": {
+        "paved": [
+         "舗装"
+        ]
+       },
+       "rule": "surface10.surface_words"
+      },
+      "item": "surf_paved"
+     },
+     {
+      "span": "土のままの広い広場がほしいです",
+      "reading": {
+       "status": "determined",
+       "surface": "soil",
+       "matched": {
+        "soil": [
+         "土の"
+        ]
+       },
+       "rule": "surface_from_text"
+      },
+      "item": "surf_soil"
+     }
+    ]
+   },
+   {
+    "utterance_id": "H4-c3",
+    "bound": null,
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c3",
+    "bound": null,
+    "surface": [
+     {
+      "span": "土の広場の希望は取り下げます",
+      "reading": {
+       "status": "determined",
+       "surface": "soil",
+       "matched": {
+        "soil": [
+         "土の"
+        ]
+       },
+       "rule": "surface10.surface_words"
+      },
+      "item": "surf_soil"
+     }
+    ]
+   },
+   {
+    "utterance_id": "H4-c4",
+    "bound": null,
+    "surface": []
+   },
+   {
+    "utterance_id": "H5-c4",
+    "bound": null,
+    "surface": []
+   }
+  ],
+  "rounds": [
+   {
+    "round": "round0",
+    "base": "P000",
+    "next": "P001",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c0",
+      "classes": [
+       "new"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c0",
+      "classes": [
+       "new",
+       "restated",
+       "level_new"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "active"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央:min>=500.0:active"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": []
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {
+       "surf_paved": 1.0
+      },
+      "B": {
+       "surf_paved": 1.0
+      },
+      "E": {
+       "surf_paved": 1.0
+      }
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P001_00004",
+     "ops_text": "R_lawn_c→small",
+     "unmet": {
+      "each": 0,
+      "dedup": 0,
+      "dedup_v9_key": 0,
+      "used": 0,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P001_00004",
+      "B": "P001_00004",
+      "E": "P001_00004"
+     }
+    },
+    "physical_key_after": "8e5d27e039d0b362"
+   },
+   {
+    "round": "round1",
+    "base": "P001",
+    "next": "P002",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c1",
+      "classes": [
+       "op_goal"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c1",
+      "classes": [
+       "sufficiency"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "active"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央:min>=500.0:active"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央=726.25:active"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {
+       "surf_paved": 1.0
+      },
+      "B": {
+       "surf_paved": 1.0
+      },
+      "E": {
+       "surf_paved": 1.0
+      }
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P002_00001",
+     "ops_text": "R_lawn_c→large",
+     "unmet": {
+      "each": 0,
+      "dedup": 0,
+      "dedup_v9_key": 0,
+      "used": 0,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P002_00001",
+      "B": "P002_00001",
+      "E": "P002_00001"
+     }
+    },
+    "physical_key_after": "19b54b5a4c77b674"
+   },
+   {
+    "round": "round2",
+    "base": "P002",
+    "next": "P003",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c2",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c2",
+      "classes": [
+       "withdrawn",
+       "new"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "withdrawn",
+      "surf_soil|geo:中央": "active"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央:min>=500.0:active"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央=726.25:active"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {
+       "surf_soil": 1.0
+      },
+      "B": {
+       "surf_soil": 1.0
+      },
+      "E": {
+       "surf_soil": 1.0
+      }
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P003_00000",
+     "ops_text": "（変更なし）",
+     "unmet": {
+      "each": 0,
+      "dedup": 0,
+      "dedup_v9_key": 0,
+      "used": 0,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P003_00000",
+      "B": "P003_00000",
+      "E": "P003_00000"
+     }
+    },
+    "physical_key_after": "19b54b5a4c77b674"
+   },
+   {
+    "round": "round3",
+    "base": "P003",
+    "next": "P004",
+    "terminated": null,
+    "utterances": [
+     {
+      "utterance_id": "H4-c3",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c3",
+      "classes": [
+       "withdrawn"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "withdrawn",
+      "surf_soil|geo:中央": "withdrawn"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央:min>=500.0:active"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央=726.25:active"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {},
+      "B": {},
+      "E": {}
+     }
+    },
+    "all_explicit_accept_of_base": false,
+    "chosen": {
+     "cand_id": "P004_00000",
+     "ops_text": "（変更なし）",
+     "unmet": {
+      "each": 0,
+      "dedup": 0,
+      "dedup_v9_key": 0,
+      "used": 0,
+      "not_applicable": 0
+     },
+     "by_mode": {
+      "A": "P004_00000",
+      "B": "P004_00000",
+      "E": "P004_00000"
+     }
+    },
+    "physical_key_after": "19b54b5a4c77b674"
+   },
+   {
+    "round": "round4",
+    "base": "P004",
+    "next": null,
+    "terminated": "all_explicit_accept",
+    "utterances": [
+     {
+      "utterance_id": "H4-c4",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     },
+     {
+      "utterance_id": "H5-c4",
+      "classes": [
+       "acceptance"
+      ],
+      "status": "ok"
+     }
+    ],
+    "wishes": {
+     "H4": {
+      "lawn_area|use:R_lawn_c": "active"
+     },
+     "H5": {
+      "surf_paved|geo:中央": "withdrawn",
+      "surf_soil|geo:中央": "withdrawn"
+     }
+    },
+    "levels": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央:min>=500.0:active"
+     ]
+    },
+    "sufficiency": {
+     "H4": [],
+     "H5": [
+      "event_area|geo:中央=726.25:active"
+     ]
+    },
+    "weights": {
+     "H4": {
+      "A": {
+       "lawn_area": 1.0
+      },
+      "B": {
+       "lawn_area": 1.0
+      },
+      "E": {
+       "lawn_area": 1.0
+      }
+     },
+     "H5": {
+      "A": {},
+      "B": {},
+      "E": {}
+     }
+    },
+    "all_explicit_accept_of_base": true,
+    "chosen": null,
+    "physical_key_after": null
+   }
+  ],
+  "chosen_becomes_next_base": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "terminated": {
+   "reason": "all_explicit_accept",
+   "proposal_id": "P004",
+   "round": "round4",
+   "n_proposals": 4
+  },
+  "n_proposals": 4,
+  "records_export_H5": [
+   {
+    "type": "wish",
+    "person": "H5",
+    "item": "surf_paved",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "direction": "+",
+    "status": "withdrawn",
+    "utterance_ids": [
+     "H5-c0",
+     "H5-c0"
+    ],
+    "spans": [
+     "中央に、催しに使える広くて平らな舗装の広場がほしいです",
+     "中央の舗装の広場は500 m²以上ほしいです"
+    ],
+    "base_proposal_id": "P000",
+    "valid": "persistent",
+    "meaning": null,
+    "history": [
+     {
+      "action": "created",
+      "ev_id": "H5:e001",
+      "utterance_id": "H5-c0"
+     },
+     {
+      "action": "restated",
+      "ev_id": "H5:e002",
+      "utterance_id": "H5-c0"
+     },
+     {
+      "action": "withdrawn",
+      "ev_id": "H5:e005",
+      "utterance_id": "H5-c2"
+     }
+    ]
+   },
+   {
+    "type": "wish",
+    "person": "H5",
+    "item": "surf_soil",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "direction": "+",
+    "status": "withdrawn",
+    "utterance_ids": [
+     "H5-c2"
+    ],
+    "spans": [
+     "土のままの広い広場がほしいです"
+    ],
+    "base_proposal_id": "P002",
+    "valid": "persistent",
+    "meaning": null,
+    "history": [
+     {
+      "action": "created",
+      "ev_id": "H5:e006",
+      "utterance_id": "H5-c2"
+     },
+     {
+      "action": "withdrawn",
+      "ev_id": "H5:e007",
+      "utterance_id": "H5-c3"
+     }
+    ]
+   },
+   {
+    "type": "level",
+    "person": "H5",
+    "item": "event_area",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "bound": "min",
+    "value": 500.0,
+    "unit": "m2",
+    "status": "active",
+    "utterance_ids": [
+     "H5-c0"
+    ],
+    "spans": [
+     "中央の舗装の広場は500 m²以上ほしいです"
+    ],
+    "base_proposal_id": "P000",
+    "valid": "persistent",
+    "superseded_by": null,
+    "acquired_by": null
+   },
+   {
+    "type": "sufficiency",
+    "person": "H5",
+    "item": "event_area",
+    "scope_key": "geo:中央",
+    "scope": {
+     "kind": "geographic",
+     "label": "中央",
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+    },
+    "base_value": 726.25,
+    "measure": "area",
+    "status": "active",
+    "utterance_ids": [
+     "H5-c1"
+    ],
+    "spans": [
+     "中央の舗装の広場は今の広さで十分です"
+    ],
+    "base_proposal_id": "P001",
+    "valid": "until_changed",
+    "superseded_by": null
+   },
+   {
+    "type": "reaction",
+    "person": "H5",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H5-c4"
+    ],
+    "base_proposal_id": "P004",
+    "valid": "this_proposal"
+   }
+  ],
+  "records_export_H4": [
+   {
+    "type": "wish",
+    "person": "H4",
+    "item": "lawn_area",
+    "scope_key": "use:R_lawn_c",
+    "scope": {
+     "kind": "use_region",
+     "region_ids": [
+      "R_lawn_c"
+     ],
+     "label": "中央",
+     "use": "lawn",
+     "basis": "ラベル『中央』の付いた芝生領域 ['R_lawn_c'] そのものを指す（可変の用途領域。編集後の形で数える）"
+    },
+    "direction": "+",
+    "status": "active",
+    "utterance_ids": [
+     "H4-c0"
+    ],
+    "spans": [
+     "中央に広い芝生の広場がほしいです"
+    ],
+    "base_proposal_id": "P000",
+    "valid": "persistent",
+    "meaning": null,
+    "history": [
+     {
+      "action": "created",
+      "ev_id": "H4:e001",
+      "utterance_id": "H4-c0"
+     }
+    ]
+   },
+   {
+    "type": "op_goal",
+    "person": "H4",
+    "goal_type": "direction",
+    "item": "lawn_area",
+    "scope_key": "use:R_lawn_c",
+    "object_id": null,
+    "direction": "+",
+    "quantity": null,
+    "usable": true,
+    "conditional": false,
+    "utterance_ids": [
+     "H4-c1"
+    ],
+    "spans": [
+     "中央の芝生は、もっと広くしてほしいです"
+    ],
+    "base_proposal_id": "P001",
+    "valid": "this_turn",
+    "acquired_by": null
+   },
+   {
+    "type": "reaction",
+    "person": "H4",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H4-c2"
+    ],
+    "base_proposal_id": "P002",
+    "valid": "this_proposal"
+   },
+   {
+    "type": "reaction",
+    "person": "H4",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H4-c3"
+    ],
+    "base_proposal_id": "P003",
+    "valid": "this_proposal"
+   },
+   {
+    "type": "reaction",
+    "person": "H4",
+    "reaction": "accept",
+    "utterance_ids": [
+     "H4-c4"
+    ],
+    "base_proposal_id": "P004",
+    "valid": "this_proposal"
+   }
+  ]
+ },
+ "criteria": {
+  "最低水準が地表別の項目（surf_paved）に付く": true,
+  "十分性が地表別の項目（surf_paved）に付く": true,
+  "撤回で、同じ人物・項目・範囲の水準と十分性だけが無効になる": true,
+  "別人（H4）の芝生の希望は残る": true,
+  "撤回と同じ発話の受容がない巡では終了しない（既存の終了規則）": true,
+  "変更後の希望（土）が追加される": true,
+  "選んだ案が次の基準案になる": true,
+  "全員の受容で終了する": true,
+  "対応付けを切ると、水準と十分性は地表を区別しない項目（event_area）に付き、舗装の希望の撤回の後も有効なまま残る": true
+ },
+ "note": "人工の発話への選択の良し悪しは見ない。舗装の層は研究者が置いた人工の層で、舗装を新設する編集操作はない"
+}
