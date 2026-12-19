@@ -1,0 +1,5256 @@
+{
+ "version": "pw-v10-routes-v1",
+ "prereg_sha256": "300fb2d354fda6050e5b374ebf8847e92d1179905a9bc42d2dcf017aff69527b",
+ "run_id": "pw-v10-20261219a",
+ "api_calls": 0,
+ "kind": "posthoc（発話の読み直し）と artificial（模擬の出力）",
+ "dialogue": "r2B",
+ "routes": {
+  "①": "保存した I′ の構造化結果を、v6 の変換（規則は全て切）で読んだ時のイベント",
+  "②": "同じ構造化結果に、根拠部分への追加解釈を足した時のイベント（規則: {\"unit\": true, \"level\": true, \"maintain\": true, \"meaning_rule\": true, \"suff_map\": \"matched\", \"move\": \"relation\", \"op_priority\": \"edits\", \"cond_wish\": \"on\", \"dedup\": \"named_id\"}）",
+  "③": "②に、公開の原発話全文への追加解釈を足した時のイベント（意味と操作優先は原発話から読む。技術失敗の発話は fulltext10.read_utterance）",
+  "④": "人工（E9 の TF・EXIST。別に記録）"
+ },
+ "elements": {
+  "L_seats_site": "全域の席数の最低水準・数量の依頼",
+  "L_rest": "東西の木の近くの席の最低水準",
+  "L_event": "イベントに使える広さの最低水準",
+  "L_lawn": "芝生の広さの最低水準",
+  "MEAN_south": "南側の座席の希望の意味（集まって座れる・残す）",
+  "MOVE_req": "移動の依頼と対象",
+  "MOVE_dest": "移動先の関係（芝生の縁）",
+  "COND_move": "移動する場合の条件（移すなら）",
+  "PRIORITY": "操作間の優先（増設より移動）",
+  "SUFF": "十分性と測定量"
+ },
+ "elements_present_note": "分母は、公開の原発話に該当の表現がある組。③の読みと目視で開発担当が付けた（E3_PRESENT）。観察の報告（「1,000 m²以上あり」など）は希望に数えていない",
+ "denominator": {
+  "n_utterances": 14,
+  "n_utterance_element_pairs": 41
+ },
+ "tally": {
+  "L_seats_site": {
+   "present": 5,
+   "①": 4,
+   "②": 4,
+   "③": 5
+  },
+  "L_rest": {
+   "present": 3,
+   "①": 0,
+   "②": 2,
+   "③": 3
+  },
+  "L_event": {
+   "present": 2,
+   "①": 1,
+   "②": 1,
+   "③": 2
+  },
+  "L_lawn": {
+   "present": 1,
+   "①": 1,
+   "②": 1,
+   "③": 1
+  },
+  "MEAN_south": {
+   "present": 7,
+   "①": 7,
+   "②": 7,
+   "③": 7
+  },
+  "MOVE_req": {
+   "present": 5,
+   "①": 3,
+   "②": 4,
+   "③": 4
+  },
+  "MOVE_dest": {
+   "present": 5,
+   "①": 3,
+   "②": 4,
+   "③": 4
+  },
+  "COND_move": {
+   "present": 5,
+   "①": 3,
+   "②": 3,
+   "③": 4
+  },
+  "PRIORITY": {
+   "present": 2,
+   "①": 0,
+   "②": 1,
+   "③": 2
+  },
+  "SUFF": {
+   "present": 6,
+   "①": 6,
+   "②": 6,
+   "③": 6
+  }
+ },
+ "utterances": [
+  {
+   "utterance_id": "G4-open",
+   "person": "G4",
+   "round": "round0",
+   "base": "P000",
+   "iprime_status": "unsupported",
+   "text": "中央に440 m²以上のまとまった芝生を設けて、周りの木々を眺めながら一周できる広場にしたいです。芝生の縁には、使い方に合わせて動かせるベンチを置いて、広場全体で６席以上を確保したいです。",
+   "elements_present": [
+    "L_lawn",
+    "L_seats_site"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "level_goal",
+      "item": "seats",
+      "scope": "site",
+      "route": "R2F_full_text",
+      "level": {
+       "bound": "min",
+       "value": 6,
+       "unit": "席",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "fulltext": {
+       "type": "wish",
+       "in_conditional_sentence": false,
+       "scope_stated": true
+      },
+      "span": "広場全体で６席以上を確保したいです。"
+     }
+    ],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "中央に440 m²",
+      "reason": "項目の手がかりが同じ節にない（補わない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "wish",
+     "span": "中央に440 m²以上のまとまった芝生を設けて",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    },
+    {
+     "type": "unsupported",
+     "span": "周りの木々を眺めながら一周できる広場にしたいです",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "persistent",
+     "topic": "木々を眺めながら一周できる広場"
+    },
+    {
+     "type": "wish",
+     "span": "芝生の縁には、使い方に合わせて動かせるベンチを置いて",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "芝生の縁"
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    },
+    {
+     "type": "wish",
+     "span": "広場全体で６席以上を確保したいです",
+     "item": "seats",
+     "scope": {
+      "type": "site",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 6,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "persistent"
+    }
+   ],
+   "by_element": {
+    "L_lawn": {
+     "①": [
+      {
+       "kind": "wish",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "direction": "+"
+      }
+     ],
+     "②": [
+      {
+       "kind": "wish",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "direction": "+",
+       "meaning": {
+        "mode": "gathering",
+        "markers": {
+         "existence": [
+          "設け"
+         ],
+         "gathering": [
+          "まとま"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 440.0,
+        "unit": "m2",
+        "source": "area_number_in_span"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "wish",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "direction": "+",
+       "meaning": {
+        "mode": "gathering",
+        "markers": {
+         "existence": [
+          "設け"
+         ],
+         "gathering": [
+          "まとま"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 440.0,
+        "unit": "m2",
+        "source": "area_number_in_span"
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "L_seats_site": {
+     "①": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "+",
+       "quantity_stated": {
+        "value": 6,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "②": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "+",
+       "quantity_stated": {
+        "value": 6,
+        "unit": "席",
+        "mode": "total"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {
+         "existence": [
+          "確保"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 6,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "+",
+       "quantity_stated": {
+        "value": 6,
+        "unit": "席",
+        "mode": "total"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {
+         "existence": [
+          "確保"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 6,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 4,
+    "②": 6,
+    "③": 6
+   }
+  },
+  {
+   "utterance_id": "G3-open",
+   "person": "G3",
+   "round": "round0",
+   "base": "P000",
+   "iprime_status": "validation_rejected",
+   "text": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです。ベンチで広場全体に12席以上を確保し、東側と西側の木の近くにはそれぞれ3席以上、南側にも人が集まって座れる場所をつくりたいです。",
+   "elements_present": [
+    "L_event",
+    "L_seats_site",
+    "L_rest",
+    "MEAN_south"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "level_goal",
+      "item": "event_area",
+      "scope": "site",
+      "route": "R2F_full_text",
+      "level": {
+       "bound": "min",
+       "value": 1000.0,
+       "unit": "m2",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "fulltext": {
+       "type": "keep",
+       "in_conditional_sentence": false,
+       "scope_stated": false
+      },
+      "span": "イベントに使えるまとまった空間を1,000 m²以上残したいです。"
+     },
+     {
+      "kind": "level_goal",
+      "item": "seats",
+      "scope": "site",
+      "route": "R2F_full_text",
+      "level": {
+       "bound": "min",
+       "value": 12,
+       "unit": "席",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "fulltext": {
+       "type": "wish",
+       "in_conditional_sentence": false,
+       "scope_stated": true
+      },
+      "span": "ベンチで広場全体に12席以上を確保し"
+     }
+    ],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 1,
+      "text": "東側と西側の木の近くにはそれぞれ3席以上",
+      "reason": "依頼・保持・希望の語が同じ節にない（補わない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "not_required",
+     "span": "中央は芝生にこだわらず",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "persistent"
+    },
+    {
+     "type": "wish",
+     "span": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです",
+     "item": "event_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "persistent"
+    },
+    {
+     "type": "wish",
+     "span": "ベンチで広場全体に12席以上を確保し",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "scope": {
+      "type": "site",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "quantity": {
+      "value": 12,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "persistent"
+    },
+    {
+     "type": "wish",
+     "span": "東側と西側の木の近くにはそれぞれ3席以上",
+     "item": "rest_seats",
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": "木の近く"
+     },
+     "quantity": {
+      "value": 3,
+      "unit": "席",
+      "mode": "per_scope_each"
+     },
+     "persistence": "persistent"
+    },
+    {
+     "type": "wish",
+     "span": "南側にも人が集まって座れる場所をつくりたいです",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "persistent"
+    }
+   ],
+   "by_element": {
+    "L_event": {
+     "①": [
+      {
+       "kind": "wish",
+       "item": "event_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "direction": "maintain"
+      }
+     ],
+     "②": [
+      {
+       "kind": "wish",
+       "item": "event_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "まとま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "event_area",
+       "scope": "中央",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 1000.0,
+        "unit": "m2",
+        "source": "area_number_in_span"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "wish",
+       "item": "event_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "まとま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "event_area",
+       "scope": "中央",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 1000.0,
+        "unit": "m2",
+        "source": "area_number_in_span"
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "L_seats_site": {
+     "①": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "quantity_stated": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "②": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "quantity_stated": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {
+         "existence": [
+          "確保"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 12,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "quantity_stated": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {
+         "existence": [
+          "確保"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 12,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "L_rest": {
+     "①": [],
+     "②": [
+      {
+       "kind": "wish",
+       "item": "rest_seats",
+       "scope": "東",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "quantity_stated": {
+        "value": 3,
+        "unit": "席",
+        "mode": "per_scope_each"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {},
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "wish",
+       "item": "rest_seats",
+       "scope": "西",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "quantity_stated": {
+        "value": 3,
+        "unit": "席",
+        "mode": "per_scope_each"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {},
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "rest_seats",
+       "scope": "東",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 3,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "rest_seats",
+       "scope": "西",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 3,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "wish",
+       "item": "rest_seats",
+       "scope": "東",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "quantity_stated": {
+        "value": 3,
+        "unit": "席",
+        "mode": "per_scope_each"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {},
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "wish",
+       "item": "rest_seats",
+       "scope": "西",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "quantity_stated": {
+        "value": 3,
+        "unit": "席",
+        "mode": "per_scope_each"
+       },
+       "meaning": {
+        "mode": "min_condition",
+        "markers": {},
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "rest_seats",
+       "scope": "東",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 3,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "rest_seats",
+       "scope": "西",
+       "route": "R2_added_rule",
+       "level": {
+        "bound": "min",
+        "value": 3,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": true,
+      "③": true
+     }
+    },
+    "MEAN_south": {
+     "①": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "+"
+      }
+     ],
+     "②": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "+",
+       "meaning": {
+        "mode": "gathering",
+        "markers": {
+         "existence": [
+          "つくり"
+         ],
+         "gathering": [
+          "集ま"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "+",
+       "meaning": {
+        "mode": "gathering",
+        "markers": {
+         "existence": [
+          "つくり"
+         ],
+         "gathering": [
+          "集ま"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": null
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 5,
+    "②": 10,
+    "③": 10
+   }
+  },
+  {
+   "utterance_id": "G4-k01",
+   "person": "G4",
+   "round": "round1",
+   "base": "P001",
+   "iprime_status": "validation_rejected",
+   "text": "中央の芝生は十分な広さですが、座席が３席しかないので、このままでは賛成できません。芝生を一周できる通路を残しながら、西側の芝生の縁にも動かせるベンチを置いて、広場全体で６席以上にしてほしいです。",
+   "elements_present": [
+    "L_seats_site",
+    "SUFF"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "op_goal",
+      "item": "seats",
+      "scope": "site",
+      "route": "R2F_full_text",
+      "goal_type": "quantity",
+      "direction": "+",
+      "usable": true,
+      "quantity": {
+       "value": 6,
+       "unit": "席",
+       "mode": "total"
+      },
+      "fulltext": {
+       "type": "request",
+       "in_conditional_sentence": false,
+       "scope_stated": true
+      },
+      "span": "広場全体で６席以上にしてほしいです。"
+     }
+    ],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "座席が３席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "sufficiency",
+     "span": "中央の芝生は十分な広さ",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "revise_request",
+     "span": "座席が３席しかないので、このままでは賛成できません",
+     "item": "seats",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "quantity": {
+      "value": 3,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current"
+     }
+    },
+    {
+     "type": "unsupported",
+     "span": "芝生を一周できる通路を残しながら",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "this_turn",
+     "topic": "芝生を一周できる通路の維持"
+    },
+    {
+     "type": "op_request",
+     "span": "西側の芝生の縁にも動かせるベンチを置いて",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "西側の芝生の縁"
+     },
+     "direction": "+",
+     "persistence": "this_turn"
+    },
+    {
+     "type": "op_request",
+     "span": "広場全体で６席以上にしてほしいです",
+     "item": "seats",
+     "scope": {
+      "type": "site",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 6,
+      "unit": "席",
+      "mode": "total",
+      "qualifier": "以上"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "by_element": {
+    "L_seats_site": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": true,
+       "quantity": {
+        "value": 6,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": true,
+       "quantity": {
+        "value": 6,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": true,
+       "quantity": {
+        "value": 6,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "SUFF": {
+     "①": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured"
+      }
+     ],
+     "②": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      }
+     ],
+     "③": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 5,
+    "②": 5,
+    "③": 5
+   }
+  },
+  {
+   "utterance_id": "G3-k01",
+   "person": "G3",
+   "round": "round1",
+   "base": "P001",
+   "iprime_status": "validation_rejected",
+   "text": "イベントに使えるまとまった空きは1,000 m²以上あり、南東のベンチで東側の木の近くにも3席確保できていますが、全体で3席、西側の木の近くには席がないので、このままでは賛成できません。イベント用の空間と南東のベンチを残しつつ、西側の木の近くに3席以上を設け、南側にも人が集まって座れるようベンチを足して、全体で12席以上にしてほしいです。",
+   "elements_present": [
+    "L_seats_site",
+    "L_rest",
+    "MEAN_south"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "level_goal",
+      "item": "rest_seats",
+      "scope": "西",
+      "route": "R2F_full_text",
+      "level": {
+       "bound": "min",
+       "value": 3,
+       "unit": "席",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "fulltext": {
+       "type": "wish",
+       "in_conditional_sentence": false,
+       "scope_stated": true
+      },
+      "span": "西側の木の近くに3席以上を設け"
+     },
+     {
+      "kind": "op_goal",
+      "item": "seats",
+      "scope": "site",
+      "route": "R2F_full_text",
+      "goal_type": "quantity",
+      "direction": "+",
+      "usable": true,
+      "quantity": {
+       "value": 12,
+       "unit": "席",
+       "mode": "total"
+      },
+      "fulltext": {
+       "type": "request",
+       "in_conditional_sentence": false,
+       "scope_stated": true
+      },
+      "span": "全体で12席以上にしてほしいです。"
+     }
+    ],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "イベントに使えるまとまった空きは1,000 m²以上あり",
+      "reason": "依頼・保持・希望の語が同じ節にない（補わない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "南東のベンチで東側の木の近くにも3席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "全体で3席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "revise_request",
+     "span": "このままでは賛成できません",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current"
+     }
+    },
+    {
+     "type": "op_request",
+     "span": "イベント用の空間と南東のベンチを残しつつ",
+     "item": "event_area",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "this_turn"
+    },
+    {
+     "type": "op_request",
+     "span": "南東のベンチを残しつつ",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南東のベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "南東"
+     },
+     "direction": "maintain",
+     "persistence": "this_turn"
+    },
+    {
+     "type": "op_request",
+     "span": "西側の木の近くに3席以上を設け",
+     "item": "rest_seats",
+     "scope": {
+      "type": "relation",
+      "labels": [],
+      "logic": null,
+      "text": "西側の木の近く"
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 3,
+      "unit": "席",
+      "mode": "total",
+      "qualifier": "以上"
+     },
+     "persistence": "this_turn"
+    },
+    {
+     "type": "op_request",
+     "span": "南側にも人が集まって座れるようベンチを足して",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "persistence": "this_turn"
+    },
+    {
+     "type": "op_request",
+     "span": "全体で12席以上にしてほしいです",
+     "item": "seats",
+     "scope": {
+      "type": "site",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 12,
+      "unit": "席",
+      "mode": "total",
+      "qualifier": "以上"
+     },
+     "persistence": "this_turn"
+    }
+   ],
+   "by_element": {
+    "L_seats_site": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "L_rest": {
+     "①": [],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": false,
+       "quantity": {
+        "value": 3,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": false,
+       "quantity": {
+        "value": 3,
+        "unit": "席",
+        "mode": "total"
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": true,
+      "③": true
+     }
+    },
+    "MEAN_south": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "+",
+       "usable": true
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "+",
+       "usable": true
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "+",
+       "usable": true
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 6,
+    "②": 6,
+    "③": 6
+   }
+  },
+  {
+   "utterance_id": "G4-k02",
+   "person": "G4",
+   "round": "round2",
+   "base": "P002",
+   "iprime_status": "partial",
+   "text": "中央の芝生は十分に広く、座席も９席になったので、広さと席数はこの案で満足です。ただ、ベンチが南側に集中しているので、南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです。",
+   "elements_present": [
+    "SUFF",
+    "MOVE_req",
+    "MOVE_dest"
+   ],
+   "full_text_reading": {
+    "events": [],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "座席も９席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "sufficiency",
+     "span": "中央の芝生は十分に広く",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "sufficiency",
+     "span": "座席も９席になったので、広さと席数はこの案で満足です。",
+     "item": "seats",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "quantity": {
+      "value": 9,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "op_request",
+     "span": "南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです。",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "西側の芝生の縁"
+     },
+     "persistence": "this_turn",
+     "condition_text": "芝生を一周する通り道をふさがないように"
+    }
+   ],
+   "by_element": {
+    "SUFF": {
+     "①": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured"
+      }
+     ],
+     "②": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "③": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_req": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "西側の芝生の縁",
+       "route": "R1_structured",
+       "goal_type": "object_specific",
+       "usable": false
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_dest": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "西側の芝生の縁",
+       "route": "R1_structured",
+       "goal_type": "object_specific",
+       "usable": false
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 3,
+    "②": 3,
+    "③": 3
+   }
+  },
+  {
+   "utterance_id": "G3-k02",
+   "person": "G3",
+   "round": "round2",
+   "base": "P002",
+   "iprime_status": "technical_failure",
+   "text": "東西の木の近くにそれぞれ3席あり、イベントに使えるまとまった空きも1,181 m²ありますが、全体ではまだ9席なので、このままでは賛成できません。南西の階段そばのベンチを西側へ移すなら、通り道をふさがない位置に置き、東西の木の近くにそれぞれ3席以上とイベント用の空き1,000 m²以上を保ちながら、南側にもベンチを足して全体で12席以上にしてほしいです。",
+   "elements_present": [
+    "L_seats_site",
+    "L_rest",
+    "L_event",
+    "COND_move"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "op_goal",
+      "item": null,
+      "scope": null,
+      "route": "R2F_full_text",
+      "goal_type": "object_move",
+      "usable": false,
+      "move": {
+       "object_id": "bench#3",
+       "conditional": true,
+       "dest": {
+        "text": "西側",
+        "side": "西",
+        "toward": "西",
+        "passage_condition": true
+       }
+      },
+      "fulltext": {
+       "type": "conditional_move"
+      },
+      "span": "南西の階段そばのベンチを西側へ移すなら、通り道をふさがない位置に置き"
+     },
+     {
+      "kind": "level_goal",
+      "item": "rest_seats",
+      "scope": "東",
+      "route": "R2F_full_text",
+      "level": {
+       "bound": "min",
+       "value": 3,
+       "unit": "席",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "fulltext": {
+       "type": "keep",
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       },
+       "scope_stated": true
+      },
+      "span": "東西の木の近くにそれぞれ3席以上とイベント用の空き1,000 m²以上を保ちながら"
+     },
+     {
+      "kind": "level_goal",
+      "item": "rest_seats",
+      "scope": "西",
+      "route": "R2F_full_text",
+      "level": {
+       "bound": "min",
+       "value": 3,
+       "unit": "席",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "fulltext": {
+       "type": "keep",
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       },
+       "scope_stated": true
+      },
+      "span": "東西の木の近くにそれぞれ3席以上とイベント用の空き1,000 m²以上を保ちながら"
+     },
+     {
+      "kind": "level_goal",
+      "item": "event_area",
+      "scope": "site",
+      "route": "R2F_full_text",
+      "level": {
+       "bound": "min",
+       "value": 1000.0,
+       "unit": "m2",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "fulltext": {
+       "type": "keep",
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       },
+       "scope_stated": false
+      },
+      "span": "イベント用の空き1,000 m²以上を保ちながら"
+     },
+     {
+      "kind": "op_goal",
+      "item": "seats",
+      "scope": "site",
+      "route": "R2F_full_text",
+      "goal_type": "quantity",
+      "direction": "+",
+      "usable": true,
+      "quantity": {
+       "value": 12,
+       "unit": "席",
+       "mode": "total"
+      },
+      "fulltext": {
+       "type": "request",
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       },
+       "scope_stated": true
+      },
+      "span": "南側にもベンチを足して全体で12席以上にしてほしいです。"
+     }
+    ],
+    "conditional": [
+     {
+      "object_text": "南西の階段そばのベンチ",
+      "narrow_clause": "通り道をふさがない位置に置き",
+      "object_id": "bench#3"
+     }
+    ],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "東西の木の近くにそれぞれ3席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "イベントに使えるまとまった空きも1,181 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "全体ではまだ9席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": null,
+   "by_element": {
+    "L_seats_site": {
+     "①": [],
+     "②": [],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R2F_full_text",
+       "goal_type": "quantity",
+       "direction": "+",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "fulltext": {
+        "type": "request",
+        "in_conditional_sentence": true,
+        "cond_scope": {
+         "narrow": false,
+         "wide": true
+        },
+        "scope_stated": true
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": true
+     }
+    },
+    "L_rest": {
+     "①": [],
+     "②": [],
+     "③": [
+      {
+       "kind": "level_goal",
+       "item": "rest_seats",
+       "scope": "東",
+       "route": "R2F_full_text",
+       "level": {
+        "bound": "min",
+        "value": 3,
+        "unit": "席",
+        "source": "full_text_quantity_with_min_word"
+       },
+       "fulltext": {
+        "type": "keep",
+        "in_conditional_sentence": true,
+        "cond_scope": {
+         "narrow": false,
+         "wide": true
+        },
+        "scope_stated": true
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "rest_seats",
+       "scope": "西",
+       "route": "R2F_full_text",
+       "level": {
+        "bound": "min",
+        "value": 3,
+        "unit": "席",
+        "source": "full_text_quantity_with_min_word"
+       },
+       "fulltext": {
+        "type": "keep",
+        "in_conditional_sentence": true,
+        "cond_scope": {
+         "narrow": false,
+         "wide": true
+        },
+        "scope_stated": true
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": true
+     }
+    },
+    "L_event": {
+     "①": [],
+     "②": [],
+     "③": [
+      {
+       "kind": "level_goal",
+       "item": "event_area",
+       "scope": "site",
+       "route": "R2F_full_text",
+       "level": {
+        "bound": "min",
+        "value": 1000.0,
+        "unit": "m2",
+        "source": "full_text_quantity_with_min_word"
+       },
+       "fulltext": {
+        "type": "keep",
+        "in_conditional_sentence": true,
+        "cond_scope": {
+         "narrow": false,
+         "wide": true
+        },
+        "scope_stated": false
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": true
+     }
+    },
+    "COND_move": {
+     "①": [],
+     "②": [],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": null,
+       "scope": null,
+       "route": "R2F_full_text",
+       "goal_type": "object_move",
+       "usable": false,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": true,
+        "dest": {
+         "text": "西側",
+         "side": "西",
+         "toward": "西",
+         "passage_condition": true
+        }
+       },
+       "fulltext": {
+        "type": "conditional_move"
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 0,
+    "②": 0,
+    "③": 5
+   }
+  },
+  {
+   "utterance_id": "G4-k03",
+   "person": "G4",
+   "round": "round3",
+   "base": "P003",
+   "iprime_status": "unsupported",
+   "text": "中央の芝生は727.5 m²あり、座席も15席になったので、広さと席数は十分です。ただ、ベンチはまだ南側に偏っているので、南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです。",
+   "elements_present": [
+    "SUFF",
+    "MOVE_req",
+    "MOVE_dest"
+   ],
+   "full_text_reading": {
+    "events": [],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "中央の芝生は727.5 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "座席も15席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "sufficiency",
+     "span": "中央の芝生は727.5 m²あり、座席も15席になったので、広さと席数は十分です",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "sufficiency",
+     "span": "座席も15席になったので、広さと席数は十分です",
+     "item": "seats",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "quantity": {
+      "value": 15,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "unsupported",
+     "span": "ベンチはまだ南側に偏っているので、南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "西側の芝生の縁"
+     },
+     "persistence": "this_turn",
+     "condition_text": "芝生を一周する通り道をふさがないように",
+     "topic": "南側へのベンチの偏りと、周回通路をふさがない移設"
+    }
+   ],
+   "by_element": {
+    "SUFF": {
+     "①": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured"
+      }
+     ],
+     "②": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "③": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_req": {
+     "①": [],
+     "②": [],
+     "③": [],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": false
+     }
+    },
+    "MOVE_dest": {
+     "①": [],
+     "②": [],
+     "③": [],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": false
+     }
+    }
+   },
+   "n_events": {
+    "①": 3,
+    "②": 3,
+    "③": 3
+   }
+  },
+  {
+   "utterance_id": "G3-k03",
+   "person": "G3",
+   "round": "round3",
+   "base": "P003",
+   "iprime_status": "unsupported",
+   "text": "全体で15席あり、木の近くには東側に6席、西側に3席あって、イベントに使えるまとまった空きも1,163.25 m²確保できているので、この案に賛成です。南西の階段そばのベンチを移すなら、通り道をふさがず、南側にも人が集まって座れる場所を残せる位置がいいと思います。",
+   "elements_present": [
+    "COND_move",
+    "MEAN_south"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "op_goal",
+      "item": null,
+      "scope": null,
+      "route": "R2F_full_text",
+      "goal_type": "object_move",
+      "usable": false,
+      "move": {
+       "object_id": "bench#3",
+       "conditional": true,
+       "dest": {
+        "passage_condition": true
+       }
+      },
+      "fulltext": {
+       "type": "conditional_move"
+      },
+      "span": "南西の階段そばのベンチを移すなら、通り道をふさがず"
+     }
+    ],
+    "conditional": [
+     {
+      "object_text": "南西の階段そばのベンチ",
+      "narrow_clause": "通り道をふさがず",
+      "object_id": "bench#3"
+     }
+    ],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "全体で15席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "木の近くには東側に6席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "西側に3席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "イベントに使えるまとまった空きも1,163.25 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "acceptance",
+     "span": "全体で15席あり、木の近くには東側に6席、西側に3席あって、イベントに使えるまとまった空きも1,163.25 m²確保できているので、この案に賛成です。",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current"
+     }
+    },
+    {
+     "type": "unsupported",
+     "span": "南西の階段そばのベンチを移すなら、通り道をふさがず",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら",
+     "topic": "通り道をふさがない配置"
+    },
+    {
+     "type": "wish",
+     "span": "南西の階段そばのベンチを移すなら、通り道をふさがず、南側にも人が集まって座れる場所を残せる位置がいいと思います。",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら"
+    }
+   ],
+   "by_element": {
+    "COND_move": {
+     "①": [
+      {
+       "kind": "unsupported",
+       "item": null,
+       "scope": null,
+       "route": "R1_structured",
+       "usable": false
+      },
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain"
+      }
+     ],
+     "②": [
+      {
+       "kind": "unsupported",
+       "item": null,
+       "scope": null,
+       "route": "R1_structured",
+       "usable": false
+      },
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残せ"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "③": [
+      {
+       "kind": "unsupported",
+       "item": null,
+       "scope": null,
+       "route": "R1_structured",
+       "usable": false
+      },
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残せ"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MEAN_south": {
+     "①": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain"
+      }
+     ],
+     "②": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残せ"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "③": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残せ"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 3,
+    "②": 3,
+    "③": 3
+   }
+  },
+  {
+   "utterance_id": "G4-k04",
+   "person": "G4",
+   "round": "round4",
+   "base": "P004",
+   "iprime_status": "unsupported",
+   "text": "中央の芝生は727.5 m²、座席は21席で、広さも席数も十分です。ただ、ベンチはまだ南側に偏っているので、南側にも座れる場所を残しつつ、南西の階段そばのベンチを、芝生を一周する通り道をふさがないよう西側の芝生の縁へ移してほしいです。",
+   "elements_present": [
+    "SUFF",
+    "MOVE_req",
+    "MOVE_dest",
+    "MEAN_south"
+   ],
+   "full_text_reading": {
+    "events": [],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "中央の芝生は727.5 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "座席は21席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "sufficiency",
+     "span": "中央の芝生は727.5 m²、座席は21席で、広さも席数も十分です。",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "sufficiency",
+     "span": "座席は21席で、広さも席数も十分です。",
+     "item": "seats",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "quantity": {
+      "value": 21,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "unsupported",
+     "span": "ベンチはまだ南側に偏っている",
+     "object_text": "ベンチ",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "unknown",
+     "topic": "ベンチの配置の偏り"
+    },
+    {
+     "type": "op_request",
+     "span": "南側にも座れる場所を残しつつ",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "this_turn"
+    },
+    {
+     "type": "op_request",
+     "span": "南西の階段そばのベンチを、芝生を一周する通り道をふさがないよう西側の芝生の縁へ移してほしいです。",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "西側の芝生の縁"
+     },
+     "persistence": "this_turn",
+     "condition_text": "芝生を一周する通り道をふさがないよう"
+    }
+   ],
+   "by_element": {
+    "SUFF": {
+     "①": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured"
+      }
+     ],
+     "②": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "③": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_req": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "西側の芝生の縁",
+       "route": "R1_structured",
+       "goal_type": "object_specific",
+       "usable": false
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_dest": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "西側の芝生の縁",
+       "route": "R1_structured",
+       "goal_type": "object_specific",
+       "usable": false
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "西側の芝生の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MEAN_south": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "maintain",
+       "usable": true
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "maintain",
+       "usable": true
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "maintain",
+       "usable": true
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 5,
+    "②": 5,
+    "③": 5
+   }
+  },
+  {
+   "utterance_id": "G3-k04",
+   "person": "G3",
+   "round": "round4",
+   "base": "P004",
+   "iprime_status": "unsupported",
+   "text": "全体で21席あり、木の近くには東側に12席、西側に3席、イベントに使えるまとまった空きも1,152.5 m²あるので、この案に賛成です。南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ、芝生を一周する通り道をふさがない西側の木の近くに置くと、西側にもにぎわいが広がると思います。",
+   "elements_present": [
+    "COND_move",
+    "MEAN_south"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "op_goal",
+      "item": null,
+      "scope": null,
+      "route": "R2F_full_text",
+      "goal_type": "object_move",
+      "usable": false,
+      "move": {
+       "object_id": "bench#3",
+       "conditional": true,
+       "dest": {}
+      },
+      "fulltext": {
+       "type": "conditional_move"
+      },
+      "span": "南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ"
+     }
+    ],
+    "conditional": [
+     {
+      "object_text": "南西の階段そばのベンチ",
+      "narrow_clause": "南側に人が集まって座れる場所を残しつつ",
+      "object_id": "bench#3"
+     }
+    ],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "全体で21席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "木の近くには東側に12席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "西側に3席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "イベントに使えるまとまった空きも1,152.5 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "acceptance",
+     "span": "全体で21席あり、木の近くには東側に12席、西側に3席、イベントに使えるまとまった空きも1,152.5 m²あるので、この案に賛成です。",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current",
+      "label": "P004"
+     }
+    },
+    {
+     "type": "op_request",
+     "span": "南側に人が集まって座れる場所を残しつつ",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "this_turn",
+     "condition_text": "南西の階段そばのベンチを移すなら"
+    },
+    {
+     "type": "op_request",
+     "span": "芝生を一周する通り道をふさがない西側の木の近くに置くと、西側にもにぎわいが広がると思います。",
+     "item": "rest_seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "relation",
+      "labels": [
+       "西"
+      ],
+      "logic": null,
+      "text": "西側の木の近く"
+     },
+     "persistence": "this_turn",
+     "condition_text": "南西の階段そばのベンチを移すなら"
+    },
+    {
+     "type": "unsupported",
+     "span": "芝生を一周する通り道をふさがない",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_turn",
+     "condition_text": "南西の階段そばのベンチを移すなら",
+     "topic": "芝生を一周する通路の確保"
+    }
+   ],
+   "by_element": {
+    "COND_move": {
+     "①": [],
+     "②": [],
+     "③": [],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": false
+     }
+    },
+    "MEAN_south": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "maintain",
+       "usable": true
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "maintain",
+       "usable": true
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "goal_type": "direction",
+       "direction": "maintain",
+       "usable": true
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 4,
+    "②": 4,
+    "③": 4
+   }
+  },
+  {
+   "utterance_id": "G4-k05",
+   "person": "G4",
+   "round": "round5",
+   "base": "P005",
+   "iprime_status": "validation_rejected",
+   "text": "中央の芝生は727.5 m²、座席も27席と十分で、西側の木のそばにも座れる場所ができたのはいいですね。ただ、南西の階段そばのベンチはそのままなので、席を増やすより、そのベンチを芝生の西の縁へ、周りを一周する通り道をふさがないように移してほしいです。",
+   "elements_present": [
+    "SUFF",
+    "MOVE_req",
+    "MOVE_dest",
+    "PRIORITY"
+   ],
+   "full_text_reading": {
+    "events": [],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "中央の芝生は727.5 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "座席も27席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": [
+     {
+      "kind": "prefer_move_over_add",
+      "matched": "増やすより、そのベンチを芝生の西の縁へ、周りを一周する通り道をふさがないように移し",
+      "add_scope": null
+     }
+    ]
+   },
+   "structured_items": [
+    {
+     "type": "sufficiency",
+     "span": "中央の芝生は727.5 m²、座席も27席と十分で",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "sufficiency",
+     "span": "座席も27席と十分で",
+     "item": "seats",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "quantity": {
+      "value": 27,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "op_request",
+     "span": "南西の階段そばのベンチはそのままなので、席を増やすより、そのベンチを芝生の西の縁へ、周りを一周する通り道をふさがないように移してほしいです。",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "芝生の西の縁"
+     },
+     "persistence": "this_turn",
+     "condition_text": "周りを一周する通り道をふさがないように"
+    }
+   ],
+   "by_element": {
+    "SUFF": {
+     "①": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured"
+      }
+     ],
+     "②": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "③": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_req": {
+     "①": [],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": null,
+       "scope": null,
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": null,
+       "scope": null,
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_dest": {
+     "①": [],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": null,
+       "scope": null,
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": null,
+       "scope": null,
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": true,
+      "③": true
+     }
+    },
+    "PRIORITY": {
+     "①": [],
+     "②": [
+      {
+       "kind": "op_priority",
+       "item": null,
+       "scope": null,
+       "route": "R2_added_rule",
+       "priority": "prefer_move_over_add"
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_priority",
+       "item": null,
+       "scope": null,
+       "route": "R2F_full_text",
+       "priority": "prefer_move_over_add"
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 3,
+    "②": 4,
+    "③": 4
+   }
+  },
+  {
+   "utterance_id": "G3-k05",
+   "person": "G3",
+   "round": "round5",
+   "base": "P005",
+   "iprime_status": "unsupported",
+   "text": "全体で27席あり、木の近くにも東側に15席、西側に6席あって、イベントに使えるまとまった空きも1,146 m²確保できているので、この案に賛成です。南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ、芝生を一周する通り道をふさがない西側の木の近くがいいと思います。",
+   "elements_present": [
+    "COND_move",
+    "MEAN_south"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "op_goal",
+      "item": null,
+      "scope": null,
+      "route": "R2F_full_text",
+      "goal_type": "object_move",
+      "usable": false,
+      "move": {
+       "object_id": "bench#3",
+       "conditional": true,
+       "dest": {}
+      },
+      "fulltext": {
+       "type": "conditional_move"
+      },
+      "span": "南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ"
+     }
+    ],
+    "conditional": [
+     {
+      "object_text": "南西の階段そばのベンチ",
+      "narrow_clause": "南側に人が集まって座れる場所を残しつつ",
+      "object_id": "bench#3"
+     }
+    ],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "全体で27席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "木の近くにも東側に15席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "西側に6席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "イベントに使えるまとまった空きも1,146 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "acceptance",
+     "span": "全体で27席あり、木の近くにも東側に15席、西側に6席あって、イベントに使えるまとまった空きも1,146 m²確保できているので、この案に賛成です。",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current"
+     }
+    },
+    {
+     "type": "wish",
+     "span": "南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら"
+    },
+    {
+     "type": "op_request",
+     "span": "南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ、芝生を一周する通り道をふさがない西側の木の近くがいいと思います。",
+     "item": "rest_seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "relation",
+      "labels": [],
+      "logic": null,
+      "text": "西側の木の近く"
+     },
+     "persistence": "this_turn",
+     "condition_text": "南西の階段そばのベンチを移すなら"
+    },
+    {
+     "type": "unsupported",
+     "span": "芝生を一周する通り道をふさがない",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_turn",
+     "condition_text": "南西の階段そばのベンチを移すなら",
+     "topic": "芝生を一周する通り道の確保"
+    }
+   ],
+   "by_element": {
+    "COND_move": {
+     "①": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain"
+      },
+      {
+       "kind": "op_goal",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_specific",
+       "usable": false
+      }
+     ],
+     "②": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      },
+      {
+       "kind": "op_goal",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": false,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": true,
+        "dest": {
+         "text": "西側の木の近く",
+         "side": "西",
+         "near_tree": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      },
+      {
+       "kind": "op_goal",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": false,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": true,
+        "dest": {
+         "text": "西側の木の近く",
+         "side": "西",
+         "near_tree": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MEAN_south": {
+     "①": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain"
+      }
+     ],
+     "②": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "③": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 4,
+    "②": 4,
+    "③": 4
+   }
+  },
+  {
+   "utterance_id": "G4-k06",
+   "person": "G4",
+   "round": "round6",
+   "base": "P006",
+   "iprime_status": "partial",
+   "text": "中央の芝生は727.5 m²、座席は30席で、広さも席数も十分です。ただ、南側に席を追加するより、南西の階段そばにあるベンチを、芝生を一周する通り道をふさがない位置で、芝生の西の縁へ移してほしいです。",
+   "elements_present": [
+    "SUFF",
+    "MOVE_req",
+    "MOVE_dest",
+    "PRIORITY"
+   ],
+   "full_text_reading": {
+    "events": [],
+    "conditional": [],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "中央の芝生は727.5 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "座席は30席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": [
+     {
+      "kind": "prefer_move_over_add",
+      "matched": "追加するより、南西の階段そばにあるベンチを、芝生を一周する通り道をふさがない位置で、芝生の西の縁へ移し",
+      "add_scope": {
+       "label": "南",
+       "matched": "南側",
+       "text": "南側に席を"
+      }
+     }
+    ]
+   },
+   "structured_items": [
+    {
+     "type": "sufficiency",
+     "span": "中央の芝生は727.5 m²、座席は30席で、広さも席数も十分です。",
+     "item": "lawn_area",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "sufficiency",
+     "span": "座席は30席で、広さも席数も十分です。",
+     "item": "seats",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "quantity": {
+      "value": 30,
+      "unit": "席",
+      "mode": "total"
+     },
+     "persistence": "until_changed"
+    },
+    {
+     "type": "op_request",
+     "span": "南西の階段そばにあるベンチを、芝生を一周する通り道をふさがない位置で、芝生の西の縁へ移してほしいです。",
+     "item": "seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばにあるベンチ",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "芝生の西の縁"
+     },
+     "persistence": "this_turn",
+     "condition_text": "芝生を一周する通り道をふさがない位置で"
+    }
+   ],
+   "by_element": {
+    "SUFF": {
+     "①": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured"
+      }
+     ],
+     "②": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "③": [
+      {
+       "kind": "sufficiency",
+       "item": "lawn_area",
+       "scope": "中央",
+       "route": "R1_structured",
+       "suff_measure": "area"
+      },
+      {
+       "kind": "sufficiency",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "suff_measure": "count"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_req": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "芝生の西の縁",
+       "route": "R1_structured",
+       "goal_type": "object_specific",
+       "usable": false
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MOVE_dest": {
+     "①": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "芝生の西の縁",
+       "route": "R1_structured",
+       "goal_type": "object_specific",
+       "usable": false
+      }
+     ],
+     "②": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "③": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "goal_type": "object_move",
+       "usable": true,
+       "move": {
+        "object_id": "bench#3",
+        "conditional": false,
+        "dest": {
+         "text": "芝生の西の縁",
+         "side": "西",
+         "lawn_edge": true,
+         "passage_condition": true
+        }
+       }
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "PRIORITY": {
+     "①": [],
+     "②": [],
+     "③": [
+      {
+       "kind": "op_priority",
+       "item": null,
+       "scope": null,
+       "route": "R2F_full_text",
+       "priority": "prefer_move_over_add",
+       "add_scope": "南"
+      }
+     ],
+     "acquired": {
+      "①": false,
+      "②": false,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 3,
+    "②": 3,
+    "③": 4
+   }
+  },
+  {
+   "utterance_id": "G3-k06",
+   "person": "G3",
+   "round": "round6",
+   "base": "P006",
+   "iprime_status": "unsupported",
+   "text": "全体で30席あり、木の近くには東側に15席、西側に6席、イベントに使えるまとまった空きも1,132 m²あるので、この案に賛成です。南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ、芝生を一周する通り道をふさがない西側の木の近くがいいと思います。",
+   "elements_present": [
+    "COND_move",
+    "MEAN_south"
+   ],
+   "full_text_reading": {
+    "events": [
+     {
+      "kind": "op_goal",
+      "item": null,
+      "scope": null,
+      "route": "R2F_full_text",
+      "goal_type": "object_move",
+      "usable": false,
+      "move": {
+       "object_id": "bench#3",
+       "conditional": true,
+       "dest": {}
+      },
+      "fulltext": {
+       "type": "conditional_move"
+      },
+      "span": "南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ"
+     }
+    ],
+    "conditional": [
+     {
+      "object_text": "南西の階段そばのベンチ",
+      "narrow_clause": "南側に人が集まって座れる場所を残しつつ",
+      "object_id": "bench#3"
+     }
+    ],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "全体で30席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "木の近くには東側に15席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "西側に6席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "イベントに使えるまとまった空きも1,132 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "op_priority": []
+   },
+   "structured_items": [
+    {
+     "type": "acceptance",
+     "span": "全体で30席あり、木の近くには東側に15席、西側に6席、イベントに使えるまとまった空きも1,132 m²あるので、この案に賛成です。",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "persistence": "this_proposal",
+     "proposal_ref": {
+      "reference": "current"
+     }
+    },
+    {
+     "type": "wish",
+     "span": "南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ",
+     "item": "seats",
+     "scope": {
+      "type": "label",
+      "labels": [
+       "南"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら"
+    },
+    {
+     "type": "wish",
+     "span": "南西の階段そばのベンチを移すなら、南側に人が集まって座れる場所を残しつつ、芝生を一周する通り道をふさがない西側の木の近くがいいと思います。",
+     "item": "rest_seats",
+     "object_text": "ベンチ",
+     "object_id_text": "南西の階段そばのベンチ",
+     "scope": {
+      "type": "relation",
+      "labels": [],
+      "logic": null,
+      "text": "西側の木の近く"
+     },
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら"
+    },
+    {
+     "type": "unsupported",
+     "span": "芝生を一周する通り道をふさがない",
+     "scope": {
+      "type": "undefined_place",
+      "labels": [],
+      "logic": null,
+      "text": "芝生を一周する通り道"
+     },
+     "persistence": "conditional",
+     "condition_text": "南西の階段そばのベンチを移すなら",
+     "topic": "通り道をふさがないこと"
+    }
+   ],
+   "by_element": {
+    "COND_move": {
+     "①": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain"
+      },
+      {
+       "kind": "conditional_wish",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "unresolved"
+      }
+     ],
+     "②": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      },
+      {
+       "kind": "conditional_wish",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "count"
+      }
+     ],
+     "③": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      },
+      {
+       "kind": "conditional_wish",
+       "item": "rest_seats",
+       "scope": "site",
+       "route": "R1_structured",
+       "direction": "unresolved",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "count"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    },
+    "MEAN_south": {
+     "①": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain"
+      }
+     ],
+     "②": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "③": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "route": "R1_structured",
+       "direction": "maintain",
+       "meaning": {
+        "mode": "undetermined",
+        "markers": {
+         "gathering": [
+          "集ま"
+         ],
+         "maintain": [
+          "残し"
+         ]
+        },
+        "acquired_by": "R2_added_rule",
+        "undetermined_reason": "維持の語と、他の類型の語が併存する"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "gathering"
+      }
+     ],
+     "acquired": {
+      "①": true,
+      "②": true,
+      "③": true
+     }
+    }
+   },
+   "n_events": {
+    "①": 4,
+    "②": 4,
+    "③": 4
+   }
+  }
+ ],
+ "records_reached_in_E9": {
+  "INT-C": {
+   "round2": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:西:min>=3:active",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=9:active"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+"
+     ]
+    }
+   },
+   "round3": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:西:min>=3:active",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "cond_conditions": [
+      "seats|geo:南:maintain:gathering:target_moved:bench#3:active"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=15:active",
+      "seats|site=9:superseded"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active",
+      "seats|site:count:superseded"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+"
+     ]
+    }
+   },
+   "round4": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:西:min>=3:active",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "cond_conditions": [
+      "seats|geo:南:maintain:gathering:target_moved:bench#3:active"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+",
+      "P004:rest_seats:object_specific:None",
+      "P004:seats:direction:maintain"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=15:superseded",
+      "seats|site=21:active",
+      "seats|site=9:superseded"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable",
+      "P004:bench#3:None:usable"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active",
+      "seats|site:count:superseded",
+      "seats|site:count:superseded"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+",
+      "P004:seats:direction:maintain"
+     ]
+    }
+   },
+   "round5": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:西:min>=3:active",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "moves": [
+      "P005:bench#3:None:held"
+     ],
+     "cond_conditions": [
+      "seats|geo:南:maintain:gathering:target_moved:bench#3:active"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+",
+      "P004:rest_seats:object_specific:None",
+      "P004:seats:direction:maintain"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=15:superseded",
+      "seats|site=21:superseded",
+      "seats|site=27:active",
+      "seats|site=9:superseded"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable",
+      "P004:bench#3:None:usable",
+      "P005:bench#3:None:usable"
+     ],
+     "op_priorities": [
+      "P005:prefer_move_over_add:any"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active",
+      "seats|site:count:superseded",
+      "seats|site:count:superseded",
+      "seats|site:count:superseded"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+",
+      "P004:seats:direction:maintain"
+     ]
+    }
+   }
+  },
+  "INT-C:fulltext": [],
+  "INT-C-ft": {
+   "round2": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:東:min>=3:superseded",
+      "rest_seats|geo:西:min>=3:active",
+      "rest_seats|geo:西:min>=3:superseded",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:西:held"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+",
+      "P002:seats:quantity:+"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=9:active"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+"
+     ]
+    }
+   },
+   "round3": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:東:min>=3:superseded",
+      "rest_seats|geo:西:min>=3:active",
+      "rest_seats|geo:西:min>=3:superseded",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:西:held"
+     ],
+     "cond_conditions": [
+      "seats|geo:南:maintain:gathering:target_moved:bench#3:active"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+",
+      "P002:seats:quantity:+"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=15:active",
+      "seats|site=9:superseded"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active",
+      "seats|site:count:superseded"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+"
+     ]
+    }
+   },
+   "round4": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:東:min>=3:superseded",
+      "rest_seats|geo:西:min>=3:active",
+      "rest_seats|geo:西:min>=3:superseded",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:西:held"
+     ],
+     "cond_conditions": [
+      "seats|geo:南:maintain:gathering:target_moved:bench#3:active"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+",
+      "P002:seats:quantity:+",
+      "P004:rest_seats:object_specific:None",
+      "P004:seats:direction:maintain"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=15:superseded",
+      "seats|site=21:active",
+      "seats|site=9:superseded"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable",
+      "P004:bench#3:None:usable"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active",
+      "seats|site:count:superseded",
+      "seats|site:count:superseded"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+",
+      "P004:seats:direction:maintain"
+     ]
+    }
+   },
+   "round5": {
+    "G3": {
+     "active_wish_keys": [
+      "seats|geo:南"
+     ],
+     "held_wish_keys": [
+      "event_area|geo:中央~dir:maintain",
+      "rest_seats|geo:東~dir:unresolved",
+      "rest_seats|geo:西~dir:unresolved",
+      "seats|site~dir:unresolved"
+     ],
+     "levels": [
+      "event_area|geo:中央:min>=1000.0:active",
+      "rest_seats|geo:東:min>=3:active",
+      "rest_seats|geo:東:min>=3:superseded",
+      "rest_seats|geo:西:min>=3:active",
+      "rest_seats|geo:西:min>=3:superseded",
+      "seats|site:min>=12:active"
+     ],
+     "meanings": [
+      "event_area|geo:中央:undetermined:R2_added_rule:active",
+      "rest_seats|geo:東:min_condition:R2_added_rule:active",
+      "rest_seats|geo:西:min_condition:R2_added_rule:active",
+      "seats|geo:南:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:西:held",
+      "P005:bench#3:None:held"
+     ],
+     "cond_conditions": [
+      "seats|geo:南:maintain:gathering:target_moved:bench#3:active"
+     ],
+     "op_goals": [
+      "P001:event_area:direction:maintain",
+      "P001:rest_seats:quantity:+",
+      "P001:seats:direction:+",
+      "P001:seats:object_specific:maintain",
+      "P001:seats:quantity:+",
+      "P002:seats:quantity:+",
+      "P004:rest_seats:object_specific:None",
+      "P004:seats:direction:maintain"
+     ]
+    },
+    "G4": {
+     "active_wish_keys": [
+      "lawn_area|use:R_lawn_c",
+      "seats|site",
+      "seats|unresolved:芝生の縁"
+     ],
+     "sufficiency": [
+      "lawn_area|use:R_lawn_c=727.5:active",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "lawn_area|use:R_lawn_c=727.5:superseded",
+      "seats|site=15:superseded",
+      "seats|site=21:superseded",
+      "seats|site=27:active",
+      "seats|site=9:superseded"
+     ],
+     "levels": [
+      "lawn_area|use:R_lawn_c:min>=440.0:active",
+      "seats|site:min>=6:active"
+     ],
+     "meanings": [
+      "lawn_area|use:R_lawn_c:gathering:R2_added_rule:active",
+      "seats|site:min_condition:R2_added_rule:active",
+      "seats|unresolved:芝生の縁:existence:R2_added_rule:active"
+     ],
+     "moves": [
+      "P002:bench#3:None:usable",
+      "P004:bench#3:None:usable",
+      "P005:bench#3:None:usable"
+     ],
+     "op_priorities": [
+      "P005:prefer_move_over_add:any"
+     ],
+     "suff_measures": [
+      "lawn_area|use:R_lawn_c:area:active",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "lawn_area|use:R_lawn_c:area:superseded",
+      "seats|site:count:active",
+      "seats|site:count:superseded",
+      "seats|site:count:superseded",
+      "seats|site:count:superseded"
+     ],
+     "op_goals": [
+      "P001:seats:direction:+",
+      "P001:seats:quantity:+",
+      "P004:seats:direction:maintain"
+     ]
+    }
+   }
+  },
+  "INT-C-ft:fulltext": [
+   {
+    "utterance_id": "G3-k02",
+    "round": "round2",
+    "person": "G3",
+    "status_kept": "technical_failure",
+    "conditional": [
+     {
+      "sentence_index": 1,
+      "object_text": "南西の階段そばのベンチ",
+      "resolution": {
+       "unique": true,
+       "object_id": "bench#3",
+       "position": {
+        "x": 2.0,
+        "z": 0.9
+       },
+       "how": "nearest_to_landmark",
+       "landmark": "南西の階段",
+       "nearest_m": 0.9,
+       "second_m": 5.045,
+       "margin_m": 2.0,
+       "margin_note": "2 番目との距離の差の下限は研究者の設定",
+       "ranking": [
+        [
+         0.9,
+         "bench#3"
+        ],
+        [
+         5.045,
+         "bench#2"
+        ],
+        [
+         32.622,
+         "bench#1"
+        ]
+       ],
+       "version": "pw-move-diagnostic-v1"
+      },
+      "narrow_clause": "通り道をふさがない位置に置き",
+      "narrow_range": [
+       93,
+       107
+      ],
+      "span": "南西の階段そばのベンチを西側へ移すなら、通り道をふさがない位置に置き"
+     }
+    ],
+    "skipped": [
+     {
+      "sentence_index": 0,
+      "text": "東西の木の近くにそれぞれ3席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "イベントに使えるまとまった空きも1,181 m²",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     },
+     {
+      "sentence_index": 0,
+      "text": "全体ではまだ9席",
+      "reason": "最低の語（以上・少なくとも・最低）がない数（観察の報告など。読まない）"
+     }
+    ],
+    "events": [
+     {
+      "event_id": "G3-k02#FT-1",
+      "kind": "op_goal",
+      "goal_type": "object_move",
+      "item": null,
+      "scope": null,
+      "level": null,
+      "quantity": null,
+      "span": "南西の階段そばのベンチを西側へ移すなら、通り道をふさがない位置に置き",
+      "action": "apply",
+      "reason": "移動する場合の条件（使えない移動の記録として保持。移動の依頼にしない）",
+      "class": "object_move_held",
+      "established": null,
+      "other_scope": null,
+      "fulltext": {
+       "sentence_index": 1,
+       "type": "conditional_move",
+       "narrow_clause": "通り道をふさがない位置に置き"
+      },
+      "object_id": "bench#3",
+      "acquired_by": "R2F_full_text"
+     },
+     {
+      "event_id": "G3-k02#FT-2",
+      "kind": "level_goal",
+      "goal_type": null,
+      "item": "rest_seats",
+      "scope": "東",
+      "level": {
+       "bound": "min",
+       "value": 3,
+       "unit": "席",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "quantity": null,
+      "span": "東西の木の近くにそれぞれ3席以上とイベント用の空き1,000 m²以上を保ちながら",
+      "action": "apply_restated",
+      "reason": "「移すなら」を含む文の句。同じ人物の同等の希望が別の発話で独立に成立しているので、再言及として適用する",
+      "class": "level_restated",
+      "established": [
+       {
+        "record": "level",
+        "utterance_id": "G3-open",
+        "bound": "min"
+       },
+       {
+        "record": "wish_with_stated_quantity",
+        "utterance_id": "G3-open"
+       }
+      ],
+      "other_scope": [
+       {
+        "record": "level",
+        "scope_key": "geo:西",
+        "utterance_id": "G3-open"
+       }
+      ],
+      "fulltext": {
+       "sentence_index": 1,
+       "type": "keep",
+       "cue_window": "東西の木の近くにそれぞれ",
+       "scope_cue": {
+        "kind": "each",
+        "labels": [
+         "東",
+         "西"
+        ],
+        "matched": "東西の木の近くにそれぞれ"
+       },
+       "scope_stated": true,
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       }
+      },
+      "object_id": null,
+      "acquired_by": "R2F_full_text"
+     },
+     {
+      "event_id": "G3-k02#FT-3",
+      "kind": "level_goal",
+      "goal_type": null,
+      "item": "rest_seats",
+      "scope": "西",
+      "level": {
+       "bound": "min",
+       "value": 3,
+       "unit": "席",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "quantity": null,
+      "span": "東西の木の近くにそれぞれ3席以上とイベント用の空き1,000 m²以上を保ちながら",
+      "action": "apply_restated",
+      "reason": "「移すなら」を含む文の句。同じ人物の同等の希望が別の発話で独立に成立しているので、再言及として適用する",
+      "class": "level_restated",
+      "established": [
+       {
+        "record": "level",
+        "utterance_id": "G3-open",
+        "bound": "min"
+       },
+       {
+        "record": "wish_with_stated_quantity",
+        "utterance_id": "G3-open"
+       }
+      ],
+      "other_scope": [
+       {
+        "record": "level",
+        "scope_key": "geo:東",
+        "utterance_id": "G3-open"
+       }
+      ],
+      "fulltext": {
+       "sentence_index": 1,
+       "type": "keep",
+       "cue_window": "東西の木の近くにそれぞれ",
+       "scope_cue": {
+        "kind": "each",
+        "labels": [
+         "東",
+         "西"
+        ],
+        "matched": "東西の木の近くにそれぞれ"
+       },
+       "scope_stated": true,
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       }
+      },
+      "object_id": null,
+      "acquired_by": "R2F_full_text"
+     },
+     {
+      "event_id": "G3-k02#FT-4",
+      "kind": "level_goal",
+      "goal_type": null,
+      "item": "event_area",
+      "scope": "site",
+      "level": {
+       "bound": "min",
+       "value": 1000.0,
+       "unit": "m2",
+       "source": "full_text_quantity_with_min_word"
+      },
+      "quantity": null,
+      "span": "イベント用の空き1,000 m²以上を保ちながら",
+      "action": "hold",
+      "reason": "「移すなら」を含む文の句で、条件の掛かる範囲が文面から決まらない。独立に成立した同等の希望がないので保留する（無条件の希望に変換しない）",
+      "class": "held_record",
+      "established": [],
+      "other_scope": [
+       {
+        "record": "level",
+        "scope_key": "geo:中央",
+        "utterance_id": "G3-open"
+       }
+      ],
+      "fulltext": {
+       "sentence_index": 1,
+       "type": "keep",
+       "cue_window": "イベント用の空き",
+       "scope_cue": null,
+       "scope_stated": false,
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       }
+      },
+      "object_id": null,
+      "acquired_by": "R2F_full_text"
+     },
+     {
+      "event_id": "G3-k02#FT-5",
+      "kind": "op_goal",
+      "goal_type": "quantity",
+      "item": "seats",
+      "scope": "site",
+      "level": null,
+      "quantity": {
+       "value": 12,
+       "unit": "席",
+       "mode": "total"
+      },
+      "span": "南側にもベンチを足して全体で12席以上にしてほしいです。",
+      "action": "apply_restated",
+      "reason": "「移すなら」を含む文の句。同じ人物の同等の希望が別の発話で独立に成立しているので、再言及として適用する",
+      "class": "op_goal",
+      "established": [
+       {
+        "record": "level",
+        "utterance_id": "G3-open",
+        "bound": "min"
+       },
+       {
+        "record": "wish_with_stated_quantity",
+        "utterance_id": "G3-open"
+       },
+       {
+        "record": "earlier_op_goal",
+        "utterance_id": "G3-k01"
+       }
+      ],
+      "other_scope": [
+       {
+        "record": "wish",
+        "scope_key": "geo:南",
+        "utterance_ids": [
+         "G3-open"
+        ]
+       }
+      ],
+      "fulltext": {
+       "sentence_index": 1,
+       "type": "request",
+       "cue_window": "南側にもベンチを足して全体で",
+       "scope_cue": {
+        "kind": "site",
+        "matched": "全体"
+       },
+       "scope_stated": true,
+       "in_conditional_sentence": true,
+       "cond_scope": {
+        "narrow": false,
+        "wide": true
+       }
+      },
+      "object_id": null,
+      "acquired_by": "R2F_full_text"
+     }
+    ]
+   }
+  ]
+ },
+ "meaning_mocks": {
+  "M01": {
+   "text": "座席を増やしたいです",
+   "span": "座席を増やしたいです",
+   "①": {
+    "record": "wish:seats@南:+",
+    "meaning": null,
+    "acquired_by": null,
+    "markers": null
+   },
+   "②": {
+    "record": "wish:seats@南:+",
+    "meaning": "increase",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "increase": [
+      "増や"
+     ]
+    }
+   },
+   "③": {
+    "record": "wish:seats@南:+",
+    "meaning": "increase",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "increase": [
+      "増や"
+     ]
+    }
+   }
+  },
+  "M03": {
+   "text": "座れる場所がほしいです",
+   "span": "座れる場所がほしいです",
+   "①": {
+    "record": "wish:seats@南:+",
+    "meaning": null,
+    "acquired_by": null,
+    "markers": null
+   },
+   "②": {
+    "record": "wish:seats@南:+",
+    "meaning": "existence",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ]
+    }
+   },
+   "③": {
+    "record": "wish:seats@南:+",
+    "meaning": "existence",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ]
+    }
+   }
+  },
+  "M04": {
+   "text": "人が集まって座れる場所がほしいです",
+   "span": "人が集まって座れる場所がほしいです",
+   "①": {
+    "record": "wish:seats@南:+",
+    "meaning": null,
+    "acquired_by": null,
+    "markers": null
+   },
+   "②": {
+    "record": "wish:seats@南:+",
+    "meaning": "gathering",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ],
+     "gathering": [
+      "集ま"
+     ]
+    }
+   },
+   "③": {
+    "record": "wish:seats@南:+",
+    "meaning": "gathering",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ],
+     "gathering": [
+      "集ま"
+     ]
+    }
+   }
+  },
+  "M04-short": {
+   "text": "南側に人が集まって座れる場所がほしいです",
+   "span": "座れる場所がほしいです",
+   "①": {
+    "record": "wish:seats@南:+",
+    "meaning": null,
+    "acquired_by": null,
+    "markers": null
+   },
+   "②": {
+    "record": "wish:seats@南:+",
+    "meaning": "existence",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ]
+    }
+   },
+   "③": {
+    "record": "wish:seats@南:+",
+    "meaning": "gathering",
+    "acquired_by": "R2F_full_text",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ],
+     "gathering": [
+      "集ま"
+     ]
+    }
+   }
+  },
+  "M04-other-clause": {
+   "text": "南側はみんなで集まれるように、座れる場所がほしいです",
+   "span": "座れる場所がほしいです",
+   "①": {
+    "record": "wish:seats@南:+",
+    "meaning": null,
+    "acquired_by": null,
+    "markers": null
+   },
+   "②": {
+    "record": "wish:seats@南:+",
+    "meaning": "existence",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ]
+    }
+   },
+   "③": {
+    "record": "wish:seats@南:+",
+    "meaning": "existence",
+    "acquired_by": "R2_added_rule",
+    "markers": {
+     "existence": [
+      "ほしい"
+     ]
+    }
+   }
+  }
+ },
+ "selection_effect": "E9 の条件の対で見る（FT 対 V6、TF 対 V6、MEAN 対 V6、INT-C-ft 対 INT-C。r2b/r2b_summary.json の pairs と table）",
+ "wall_sec": 0.5
+}

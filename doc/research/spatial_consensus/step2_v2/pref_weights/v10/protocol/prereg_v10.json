@@ -1,0 +1,746 @@
+{
+ "version": "pw-v10-prereg-v1",
+ "saved_at": "2026-12-19T18:21:36+09:00",
+ "status": "v10 の新しい規則を保存記録に当てた結果を見る前に保存した。保存の時点で見ていたのは、v6・R2 の保存記録（発話・I′ の保存応答・提示案列）、v7・v8・v9 の保存結果と結果書（メインチャットの訂正後）、既存のコード、v10 のコアの実装、および「規則を全て切った v10 が v9 の全て切と同じ記録・選択になる」ことの手早い確認（r2B の round2・5、r1A の round2）だけである。新しい規則を入れた選択結果は見ていない",
+ "scope": "実装、単体テスト、保存結果の再生、人工対照、無送信の統合診断、集計、図示、修論・正本の更新まで。新規の研究 API 0 回・0 米ドル。実LLM の抽出・本人役の対話・人の実験・外部サービスへの送信・外部文献の照会・コミット・プッシュはしない。規則の正式採用を決めるものではない。望ましい方式差を得るための閾値調整や場面の選び直しはしない。差がない結果・期待と反対の結果も保存し、条件を事後に調整して差し替えない",
+ "request": "protocol/request_pw_v10_2026-12-19.md",
+ "start_state": "protocol/start_state_pw_v10.json",
+ "run_id": "pw-v10-20261219a",
+ "kinds": {
+  "reproduction": "旧版と同じ条件で保存値を再現する確認（回帰）",
+  "posthoc": "既存の実験結果を知った上での、保存記録を使う探索的診断。独立した確認実験ではない",
+  "artificial": "人工対照による機構の動作確認。実抽出の経路・本人役の反応・支援側の記録に正解情報を入れない。通常の取得経路（①〜③）と分けて記録する",
+  "future": "将来の確認用比較（今回は設計だけ。実施しない）"
+ },
+ "known_results_note": "r2B の P002〜P005 は v6〜v9 で繰り返し調べた場面で、結果を知っている。今回の条件は依頼が指定したもので、場面は選び直していない。ここでの比較は全て事後・探索的であり、開発例として扱う。将来の確認用比較には別の入力を使う（E16）",
+ "posthoc_additions_rule": "この条件書の保存後に足した条件・集計は、追加した理由とともに結果書の「事後追加」の節と各出力の posthoc_addition 欄に分けて記録する",
+ "acquisition_routes": {
+  "①R1_structured": "保存済みの I′ の構造化結果（type・item・scope・direction・quantity・persistence・condition_text・object_id_text）",
+  "②R2_added_rule": "I′ が切り出した公開の根拠部分（span 等の自由記述）への追加解釈",
+  "③R2F_full_text": "公開の原発話全文への追加解釈（fulltext10）。根拠部分を節の境界まで広げる読みと、I′ の技術失敗の発話の補い",
+  "④R3_artificial": "正しい意味を人工的に与える機構確認（通常の取得経路と分ける）",
+  "recorded_separately": [
+   "取得の成功（その経路で読めたか）",
+   "記録の成功（人物別の記録に入ったか）",
+   "採点への反映（満足度・効用・未達数のどれかが変わる経路に入ったか）",
+   "選択への影響（同じ候補集合で選択案が替わったか）"
+  ]
+ },
+ "unchanged": [
+  "ベイズ更新の尤度・事前分布（B）",
+  "順位重み（E）・等重み（A）",
+  "人物間の集約（不満の平均＋滑らかな最大、τ=0.05）",
+  "満足度の尺度（場面で固定）",
+  "候補生成の列挙規則（candgen3。名指しの ID の重複除去は別条件として明示）",
+  "I′ の指示文と出力仕様（pw-iprime-v3）",
+  "編集費用 0.0001×編集数 と同点規則 tie-public-change-v1（参照条件。感度として切替を別条件に置く）",
+  "受容の判定（V0。今回の主題ではない）"
+ ],
+ "researcher_settings": {
+  "exist_min_seats": 3,
+  "cluster_dist_m": 3.5,
+  "cluster_min_seats": 6,
+  "edge_theta_m": 1.5,
+  "closer_eps_m": 0.1,
+  "edge_tie_m": 0.05,
+  "object_margin_m": 2.0,
+  "near_max_m": 5.0,
+  "passage_widths_m": [
+   1.0,
+   1.5,
+   2.0
+  ],
+  "passage_band_m": 4.0,
+  "lambda_edit": 0.0001,
+  "tie_rule": "tie-public-change-v1",
+  "note": "全て研究者の設定で、本人の必須条件ではない。v9 と同じ値を使い、今回は変えない。妥当性は未検証"
+ },
+ "inputs": {
+  "r2_run": "doc/research/spatial_consensus/step2_v2/pref_weights/v6/r2/runs/pw-r2-20261215b",
+  "v7_run": ".../v7/runs/pw-v7-20261216a",
+  "v8_run": ".../v8/runs/pw-v8-20261219a",
+  "v9_run": ".../v9/runs/pw-v9-20261219a",
+  "candidate_sets": "R2 の候補集合 25 件は旧版の規則で作り直し、保存した集合ハッシュ・件数と照合する（作業用の場所。v9 と同じ）。名指しの ID を区別する集合は move9.generate_named で作り、件数・物理配置数・鍵を記録する",
+  "code_new": "plaza_backend/consensus_w10/、analysis/spatial_step2_pw_v10*.py、tests/test_spatial_step2_pw_w10*.py",
+  "hashes": "start_state_pw_v10.json（旧コード 143 件、入力 1,872 件、文書 19 件、台帳 8,819 行）"
+ },
+ "rules10": "plaza_backend/consensus_w10/rules10.py（v9 の 8 規則＋v10 の 12 規則。全て既定は切）",
+ "E1_regression": {
+  "kind": "reproduction",
+  "purpose": "v10 の対話処理が、規則を全て切ると v6・R2 の保存値を、v9 と同じ規則を入れると v9 の保存値を再現することを確かめる",
+  "inputs": "R2 の 6 対話（巡の記録 66 件、次案を選んだ 60 巡 × A・B・E）。v9 の D5 の 6 条件（G0・G-R2・G-R3-exist・G-R3-gather・S-first・TF）× r2B の 4 時点。v9 の D2 の r2B（C3 の再構築・当該巡）。v9 の D3 の r1A の round2",
+  "criteria": [
+   "巡の記録の 8 欄が保存値と一致（記録の版の名前だけを除く）66/66",
+   "選択 ID・総費用・F・人物別の推定効用・同点数・上位 5 件が一致 180/180",
+   "保存した I′ の応答を規則を全て切って読み直したイベント本体が v6 と一致",
+   "v9 の D5 の 6 条件 × 4 時点で、選択 ID と全候補の採点のハッシュ（A・B・E）が v9 の保存値と一致",
+   "r1A の round2 の変更なしの候補の未達が、記録ごと 2 件・同等は 1 件（v9 の D3）"
+  ],
+  "undecidable": "一致しない欄は、欄と差の内容をそのまま保存する。無理に合わせない",
+  "denominator": "上の件数"
+ },
+ "E2_unmet_counting": {
+  "kind": "artificial と posthoc",
+  "decision_item": "O-pw52",
+  "purpose": "同じ人物・同じ評価時点で意味上同等な未達条件を 1 件に数える条件（dedup）を統合候補とし、従来の数え方（each）と比べる。元の記録は残す",
+  "key": "（比較演算子, 人物, 測定量, 項目, 範囲の鍵, 単位の類, 閾値, 参照案, 適用条件）。席と人は同じ類、台・m² は別の類",
+  "artificial_cases": {
+   "U1": "同じ人物の同じ条件が、最低水準と今回の操作目標の両方にある → dedup 1 件",
+   "U2": "別人の同じ条件 → 2 件のまま",
+   "U3": "別の項目（座席と木の近くの席）→ 2 件",
+   "U4": "別の範囲（全域と南）→ 2 件",
+   "U5": "単なる包含関係（12 席以上と 9 席以上）→ 2 件",
+   "U6": "単位の類が違う（12 台と 12 席）→ 2 件",
+   "U7": "参照案の違う相対的な条件 → 2 件",
+   "U8": "無条件の希望と、同じ項目・範囲の条件付きの希望（適用条件あり）→ 統合しない。適用対象外の候補では条件付きの側を数えない"
+  },
+  "posthoc": "r1A の round2（v9 の D3 の再現）と、E9 の各条件での未達数の内訳（each・dedup・v9 の鍵）",
+  "fixed": "候補集合・記録・効用・集約・同点規則。変えるのは数え方だけ",
+  "expected": "U1 だけが 1 件に統合され、U2〜U8 は統合されない",
+  "undecidable": "鍵を作れない条件（個別の物体の依頼など）は 1 件ずつ数え、理由を残す"
+ },
+ "E3_acquisition_routes": {
+  "kind": "posthoc と artificial",
+  "decision_item": "O-pw53",
+  "purpose": "希望の意味・最低水準・条件付きの移動・操作間の優先・十分性の測定量が、取得経路 ①〜④ のどれで取得でき、記録・採点・選択のどこまで届くかを分けて記録する",
+  "inputs": "r2B の round0〜6 の 14 発話（共有の初発 2 件を含む）の公開の原発話と、保存した I′ の応答。v8 の模擬の出力（M01・M03・M04 と、M04 の根拠部分を短く切った変種）",
+  "elements": [
+   "全域の席数の最低水準",
+   "東西の木の近くの席の最低水準",
+   "イベントに使える広さの最低水準と範囲",
+   "南側の座席の希望の意味（存在・増加・まとまり）",
+   "移動の依頼の対象と移動先",
+   "移動する場合の条件（移すなら）",
+   "操作間の優先（増設より移動）と増設の側の範囲",
+   "十分性の測定量"
+  ],
+  "denominator": "発話 × 要素のうち、公開の原発話に該当の表現がある組（該当の有無は、③の読みと目視で開発担当が付ける。付けた一覧を保存する）",
+  "selection_effect": "E9 の条件のうち、その経路だけを足した条件（FT・TF・MEAN・INT-C と INT-C-ft の対）の選択の差で見る",
+  "expected": "①は構造化項目にある要素だけ。操作間の優先は①にない。技術失敗の G3-k02 は①②とも取得 0 件で、③が公開の原発話から読める類型だけを取得する。④は人工と明記する",
+  "undecidable": "③で読めなかった要素は「読めない」と記録し、補わない。③で読めたが条件の掛かる範囲が決まらない記録は保留にする"
+ },
+ "E4_sufficiency_mapping": {
+  "kind": "artificial",
+  "purpose": "総席数の十分性、特定範囲の席数の十分性、まとまりに対する十分性を区別し、同じ対象・測定量・範囲の評価にだけ反映されることを確かめる。v9 の人工対照 C4（十分性がまとまりの代理評価に効かない）を引き継ぐ",
+  "start": "v9 の D6 と同じ（r2B の round2 までの保存応答を、最低水準・維持・希望の意味の規則つきで読み直した記録。round3 の G3 の発話を人工の模擬出力に置き換える）",
+  "cases": {
+   "S1": "全域の席数の十分性（数つき）",
+   "S2": "南側の席数の十分性（数つき）",
+   "S3": "南側のまとまりの十分性（集まって座れる場所はもう十分）",
+   "S4": "測定量の語のない十分性（南側はもう十分）",
+   "S5": "席数の語とまとまりの語が併存する十分性"
+  },
+  "compare": "suff_map の legacy と matched、G3 の南側の座席の評価が線形（meaning_eval 切）とまとまり（入）の 2×2",
+  "fixed": "候補集合（r2B の round3）・他の記録・重み・集約・編集費用・同点規則",
+  "expected": "matched では、S1 は全域の席数の評価だけ、S2 は南側の席数の評価だけ、S3 はまとまりの代理評価だけに反映される。S4・S5 は未確定として保存され、どの評価にも反映されない。席数の十分性は、まとまりの評価に転用されない。受容だけ・最低条件だけからは十分性を作らない（v9 の D6 の C5 と同じ記録になること）",
+  "undecidable": "まとまりの十分性の基準量（述べた時の基準案での最大のまとまりの席数）が計算できない時は反映せず、理由を残す"
+ },
+ "E5_lifecycle": {
+  "kind": "artificial",
+  "purpose": "希望の追加・変更・撤回の時に、意味・最低水準・維持の下限・十分性・操作目標・条件付きの希望のうち、何が残り何が無効になるかを確かめる",
+  "sequence": "人工の発話列（模擬の出力）: 希望の追加 → 意味の記録 → 最低水準 → 十分性 → 条件付きの希望 → 同じ項目・範囲の別人の希望 → 別の範囲の希望 → 意味の変更 → 撤回",
+  "compare": "withdraw_cascade の切（v9 と同じ）と入",
+  "expected": "切: 撤回で無効になるのは希望と意味だけ。入: 同じ人物・項目・範囲の最低水準・維持の下限・十分性・条件付きの希望も無効になる。どちらでも、別人・別の範囲の記録と、項目間の比較は変わらない。記録は消さず、状態と履歴に残す",
+  "not_adopted": "どちらを採るかは決めない（判断材料）"
+ },
+ "E6_move_connection": {
+  "kind": "posthoc と artificial",
+  "owner": "担当 M（prereg_v10_move.json に詳細）",
+  "decision_items": [
+   "O-pw38",
+   "O-pw45",
+   "O-pw49",
+   "O-pw54"
+  ],
+  "purpose": "v9 の個別移動の診断（別処理）を対話処理に接続し、記録・候補生成・採点・選択が同じ結果になることと、同じ物理配置で対象の ID の位置が違う候補を取り違えないことを確かめる",
+  "targets": "r2B の T1（P002→P003）と T2（P005→P006）",
+  "criteria": "対話処理の経路で、v9 の保存値（move_T1.json・move_T2.json の K0・K1・K2・K3・P・K1P・K3P・K3Ps。名指し ID と旧版の鍵）と同じ選択になる。名指しがない巡では旧版と同じ候補集合・選択になる"
+ },
+ "E7_conditional_move_wish": {
+  "kind": "posthoc",
+  "owner": "担当 M",
+  "purpose": "「移すなら」の条件付きの希望を、対象を移動する候補に限って適用する別条件を作り、使う場合と使わない場合を最小限の切替で比べる",
+  "targets": "r2B の P003〜P005 の G3 の発話（G3-k03・k04・k05）。中心は P005",
+  "fixed": "同じ候補集合・同じ他の記録・同じ評価条件。G3 の既存の継続希望と効用は両条件で同じ",
+  "expected": "対象を移動しない候補では、条件付きの希望は適用対象外で、達成にも未達にも数えない。条件付きの希望を無条件の移動要求・継続希望に変換しない",
+  "report": "条件を使わなくても満たされた場合と、使ったことで未達数・評価値・順位・選択が変わった場合を分ける。両条件の選択案を同じ公開希望・幾何の基準で事後照合する"
+ },
+ "E8_op_priority": {
+  "kind": "posthoc",
+  "owner": "担当 M",
+  "purpose": "「増設より移動」を、候補が実際に含む編集から判定する。移動先の評価がない場合の影響（K0 対 P）と、移動先まで評価した場合の追加の効果（K3 対 K3P）を分ける",
+  "targets": "選択への影響は G4-k05・P005。G4-k06（P006）は、構造化出力・根拠部分・公開の原発話全文からの取得と記録の確認に使う。P006 は既に上限（ベンチ 10 台・30 席）なので、増設と移動を比べられる候補があるかを先に確かめ、なければ観察機会なしとする（上限・編集規則は変えない）",
+  "classes": "移動だけ／増設だけ／併用／変更なし。増設禁止・増席禁止・減席禁止とは別の種類として扱う",
+  "sensitivity": "厳しい読み（K3Ps）は感度確認。本人の真の意図とは確定しない。差を出すために数え方や集約を変えない"
+ },
+ "E9_r2b_integrated": {
+  "kind": "posthoc（一部 artificial）",
+  "purpose": "r2B の P002〜P005 で、人物別の記録・評価・個別移動・条件付きの希望・数え方を個別に、また主要な組合せと統合条件で切り替え、選択差の原因を説明できる最小限の比較を行う",
+  "dialogue": "r2B（v6・R2 の run pw-r2-20261215b。方式 B で実施）",
+  "rounds": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "baseline": "V6（旧版。保存した選択と実際の提示案を再現する）",
+  "two_modes": {
+   "rebuild": "実際に提示した案列を固定し、初発から保存した I′ の応答を条件の規則で読み直して状態を再構築する（event_source=reinterpret）",
+   "local": "当該巡の変更前の状態（保存した確定イベント）を固定し、その巡の発話だけを条件の規則で読み直す 1 巡の比較（reinterpret_round）",
+   "note": "解釈を変えない条件（DD・SM・S-first・同点規則・編集費用）は、両方とも確定イベントの再生になる。旧履歴から選択が分岐した後や、別の終了規則なら既に終了している時点の値は、元の履歴の上の局所診断である。未提示案への本人役の反応・受容は推定しない"
+  },
+  "fixed": "同じ公開履歴・基準配置（実際に提示した P002〜P005）、重みの方式 A・B・E、人物間の集約、満足度の尺度、研究者の設定値。候補集合は、物理配置の重複除去の条件では保存した集合（保存ハッシュと一致）、名指し ID の条件では同じ列挙規則で ID の位置を鍵に足した集合",
+  "conditions": {
+   "V6": {
+    "rules": {},
+    "label": "旧版（規則は全て切。v6・R2 の実行時と同じ。v9 の G0）",
+    "kind": "reproduction"
+   },
+   "Q": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true
+    },
+    "label": "単位＋最低水準＋維持（v7 の C3）",
+    "kind": "posthoc"
+   },
+   "MEAN": {
+    "rules": {
+     "meaning_rule": true,
+     "meaning_eval": true
+    },
+    "label": "希望の意味を根拠部分から読み（②）、対応する代理評価を使う（v9 の G-R2）",
+    "kind": "posthoc"
+   },
+   "EXIST": {
+    "rules": {
+     "meaning_eval": true
+    },
+    "meaning_override": "existence",
+    "label": "G3 の南側の座席を存在の希望として人工に与える（④。v9 の G-R3-exist）",
+    "kind": "artificial"
+   },
+   "DD": {
+    "rules": {
+     "unmet_count": "dedup"
+    },
+    "label": "未達の数え方だけを、同等の条件は 1 件にする",
+    "kind": "posthoc"
+   },
+   "SM": {
+    "rules": {
+     "suff_map": "matched"
+    },
+    "label": "十分性を、対応する測定量の評価にだけ反映する",
+    "kind": "posthoc"
+   },
+   "S-first": {
+    "rules": {},
+    "suff_override": "first",
+    "label": "G4 の全体の座席の十分性の基準量を最初の 9 席に保つ（v8 の診断条件）",
+    "kind": "posthoc"
+   },
+   "TF": {
+    "rules": {},
+    "artificial": "TF",
+    "label": "技術失敗した G3-k02 に、全体で 12 席以上の操作目標を人工に与える（④。v9 の TF）",
+    "kind": "artificial"
+   },
+   "FT": {
+    "rules": {
+     "fulltext_fill": true
+    },
+    "label": "技術失敗した G3-k02 を、公開の原発話全文の追加解釈で補う（③）。他は旧版",
+    "kind": "posthoc"
+   },
+   "V6+ID": {
+    "rules": {
+     "dedup": "named_id"
+    },
+    "label": "名指しの ID を区別する重複除去だけ（移動は数えない。v9 の K0・名指し ID）",
+    "kind": "posthoc"
+   },
+   "MV": {
+    "rules": {
+     "dedup": "named_id",
+     "move": "relation"
+    },
+    "label": "個別の移動（対象を動かし、移動先の関係を満たす）を数える（v9 の K3・名指し ID）",
+    "kind": "posthoc"
+   },
+   "MV-phys": {
+    "rules": {
+     "move": "relation"
+    },
+    "label": "MV を、物理配置だけの重複除去で（v9 の K3・旧版の鍵）",
+    "kind": "posthoc"
+   },
+   "PR": {
+    "rules": {
+     "dedup": "named_id",
+     "op_priority": "edits"
+    },
+    "label": "操作間の優先だけ（候補の編集から判定。v9 の P）",
+    "kind": "posthoc"
+   },
+   "MV+PR": {
+    "rules": {
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits"
+    },
+    "label": "個別の移動＋操作間の優先（v9 の K3P）",
+    "kind": "posthoc"
+   },
+   "CW": {
+    "rules": {
+     "dedup": "named_id",
+     "cond_wish": "on"
+    },
+    "label": "移動する場合の条件付きの希望だけ",
+    "kind": "posthoc"
+   },
+   "MV+PR+CW": {
+    "rules": {
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "label": "個別の移動＋操作間の優先＋条件付きの希望（他の記録は旧版のまま）",
+    "kind": "posthoc"
+   },
+   "INT-A": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched"
+    },
+    "label": "人物別の記録と評価の統合（単位・最低水準・維持・希望の意味・未達の数え方・十分性の対応）",
+    "kind": "posthoc"
+   },
+   "INT-B": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits"
+    },
+    "label": "INT-A＋個別の移動＋操作間の優先（名指し ID）",
+    "kind": "posthoc"
+   },
+   "INT-C": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "label": "統合条件: INT-B＋移動する場合の条件付きの希望",
+    "kind": "posthoc"
+   },
+   "INT-C-ft": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on",
+     "fulltext_fill": true,
+     "priority_source": "full_text",
+     "meaning_source": "full_text"
+    },
+    "label": "INT-C に、公開の原発話全文の追加解釈（③）を足す",
+    "kind": "posthoc"
+   },
+   "INT-C[linear]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": false,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "label": "INT-C で、席の評価を従来の線形のままにする",
+    "kind": "posthoc"
+   },
+   "INT-C[exist]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "meaning_override": "existence",
+    "label": "INT-C で、G3 の南側の座席を存在の希望として人工に与える（④）",
+    "kind": "artificial"
+   },
+   "INT-C[each]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "each",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "label": "INT-C で、未達を記録ごとに数える",
+    "kind": "posthoc"
+   },
+   "INT-C[per_check]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on",
+     "move_count": "per_check"
+    },
+    "label": "INT-C で、移動の依頼を確認項目ごとに数える",
+    "kind": "posthoc"
+   },
+   "INT-C[strict]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits_strict",
+     "cond_wish": "on"
+    },
+    "label": "感度: 操作間の優先の厳しい読み（増設を含めば未達。v9 の K3Ps に当たる）",
+    "kind": "posthoc（感度）"
+   },
+   "INT-C[gather-th]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on",
+     "cond_gather": "threshold"
+    },
+    "label": "感度: 条件付きの「集まりを残す」を、研究者設定の 6 席以上で判定する",
+    "kind": "posthoc（感度）"
+   },
+   "INT-C[legacy-suff]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "legacy",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "label": "INT-C で、十分性の対応を v9 までのままにする",
+    "kind": "posthoc"
+   },
+   "INT-C[tie-legacy]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "select_settings": {
+     "tie_rule": "candidate_order"
+    },
+    "label": "INT-C で、同点規則を旧来の候補の順にする",
+    "kind": "posthoc（感度）"
+   },
+   "INT-C[M0]": {
+    "rules": {
+     "unit": true,
+     "level": true,
+     "maintain": true,
+     "meaning_rule": true,
+     "meaning_eval": true,
+     "unmet_count": "dedup",
+     "suff_map": "matched",
+     "dedup": "named_id",
+     "move": "relation",
+     "op_priority": "edits",
+     "cond_wish": "on"
+    },
+    "select_settings": {
+     "lambda_edit": 0.0
+    },
+    "label": "INT-C で、編集費用の係数を 0 にする",
+    "kind": "posthoc（感度）"
+   },
+   "V6[tie-legacy]": {
+    "rules": {},
+    "select_settings": {
+     "tie_rule": "candidate_order"
+    },
+    "label": "旧版で、同点規則を旧来の候補の順にする",
+    "kind": "posthoc（感度）"
+   },
+   "V6[M0]": {
+    "rules": {},
+    "select_settings": {
+     "lambda_edit": 0.0
+    },
+    "label": "旧版で、編集費用の係数を 0 にする",
+    "kind": "posthoc（感度）"
+   }
+  },
+  "pairs_for_attribution": [
+   [
+    "V6",
+    "V6+ID",
+    "候補集合（ID を区別する重複除去）だけの影響"
+   ],
+   [
+    "V6+ID",
+    "PR",
+    "移動先の評価がない場合の操作優先の影響（v9 の K0 対 P）"
+   ],
+   [
+    "MV-phys",
+    "MV",
+    "重複除去の鍵の影響"
+   ],
+   [
+    "MV",
+    "MV+PR",
+    "移動先まで評価した場合の操作優先の追加効果（v9 の K3 対 K3P）"
+   ],
+   [
+    "MV+PR",
+    "MV+PR+CW",
+    "条件付きの希望の影響（他の記録は旧版）"
+   ],
+   [
+    "INT-A",
+    "INT-B",
+    "統合した記録の上での個別移動と操作優先"
+   ],
+   [
+    "INT-B",
+    "INT-C",
+    "統合した記録の上での条件付きの希望"
+   ],
+   [
+    "INT-C",
+    "INT-C-ft",
+    "取得経路 ③ の影響"
+   ],
+   [
+    "INT-C[linear]",
+    "INT-C",
+    "席の評価（線形とまとまり）"
+   ],
+   [
+    "INT-C[exist]",
+    "INT-C",
+    "席の評価（存在とまとまり）"
+   ],
+   [
+    "INT-C[each]",
+    "INT-C",
+    "未達の数え方"
+   ],
+   [
+    "INT-C[legacy-suff]",
+    "INT-C",
+    "十分性の対応"
+   ],
+   [
+    "INT-C[tie-legacy]",
+    "INT-C",
+    "同点規則"
+   ],
+   [
+    "INT-C[M0]",
+    "INT-C",
+    "編集費用"
+   ]
+  ],
+  "outputs_per_condition_round": [
+   "記録（水準・意味・十分性と測定量・移動の依頼・操作優先・条件付きの希望）",
+   "選択案と区分（現状維持／移動だけ／増設だけ／併用／その他）、編集",
+   "区分ごとの候補数と最上位の候補（物理量・満足度・人物別の推定効用・未達条件・F・M・総費用・順位）",
+   "選択を決めた鍵（幾何・未達数・F+M・同点規則）と同点の数",
+   "実際に提示した案の順位と、同じか",
+   "物理量: 全域・南側の席数、南側の最大のまとまり、東西の木の近くの席、イベントに使える広さ（全域と中央を別欄）、芝生の広さ",
+   "A・B・E の選択の一致",
+   "全候補の採点のハッシュ"
+  ],
+  "p002": "G3-k02 の技術失敗を保持する。原発話にある 12 席以上・東西の木の近くの席・イベント用の空き・条件付きの移動を、③で再取得した結果（FT・INT-C-ft）と人工の補い（TF）に分けて記録する。まとまりだけを改善しても全域 12 席以上を満たすとは扱わない（別の条件として数える）",
+  "p005": "G4-k05 の増設より移動、G3-k05 の現在案への受容・移動する場合の南側の集まり・西側の木の近く・周回を分ける。対象だけを K_T2 へ移す案（v9 で南側 27→24 席、G3 の線形の満足度 0.9→0.8）を全条件で追う（担当 M の E11 と対応）",
+  "report_separately": [
+   "本人の重点希望の改善",
+   "他者の希望の維持",
+   "明示条件の充足",
+   "代理評価上の達成",
+   "候補が存在しない場合と、存在しても選ばれない場合（候補集合にないことを物理的な両立不能とは扱わない）"
+  ],
+  "expected": "方向の期待は置かない。V6 は保存値を再現する。v9 と同じ規則の条件（Q・MEAN・EXIST・S-first・TF・V6+ID・MV・PR・MV+PR）は v9 の保存値と同じ選択になる（E1・E6 の回帰）",
+  "undecidable": "判定できない条件（範囲が未確定・通り道・周回）は未評価として残し、達成にも未達にも数えない。全候補で同じ値になる条件は、順位に影響しないと明記する"
+ },
+ "E10_event_area_scope": {
+  "kind": "posthoc",
+  "purpose": "G3 のイベントに使える広さの希望について、原発話・I′ の構造化結果・追加規則の最低水準・記録の範囲・実際に測定した範囲・本人役が述べた値を照合する",
+  "sources": [
+   "G3-open の原発話",
+   "v6 の I′ の構造化結果（範囲・数量・評価可能性）",
+   "v7 以降の追加規則で取得した最低水準",
+   "人物別の記録に保持された範囲",
+   "実際に測定・採点した範囲",
+   "G3-k02・G3-k05 で本人役が述べた値",
+   "v7 結果書 §4.2、v7 の quantity/rounds/r2B_round5.json、v9 の switches/switches_r2B.json"
+  ],
+  "measure": "P002〜P005 の基準案・実際に提示した次案・各条件の選択案について、全域と中央のイベントに使える広さを別欄で示す。中央の範囲の幾何的な上限（27 m 四方＝729 m²）と、候補集合の中の最大値を示す",
+  "classify": [
+   "範囲の解釈に由来する未達（記録の範囲では全候補が未達になる）",
+   "全候補で同じ判定になり順位に影響しない条件",
+   "移動・集まり等との両立可能性（候補集合の中での同時達成の有無）"
+  ],
+  "not_done": "既存の範囲を自動的に変えない。全域の値と本人役の発話が一致しても、本人の意図した範囲を全域とは確定しない"
+ },
+ "E11_target_only_move": {
+  "kind": "posthoc",
+  "owner": "担当 M",
+  "purpose": "P005 で対象のベンチ（bench#3）だけを K_T2 へ移す案について、まとまり・縁・木の近く・席数・面積・周回を別々に確かめる",
+  "items": [
+   "移動前後の南側の最大のまとまりの席数と、構成するベンチ・位置",
+   "元の 9 席のまとまりが保持されたか（同じベンチが同じ群に残るか）",
+   "研究者設定の 6 席以上の達成と、9 席の維持の違い",
+   "西の縁への接近と達成",
+   "西側の木の近くへの移動の達成",
+   "全域・南側・木の近くの席数と、イベントに使える広さ（全域・中央）",
+   "回遊条件の変化と、実際に周回できるか（基準案で周回できない場合、非悪化を達成としない。未対応の希望は未評価として残す）"
+  ]
+ },
+ "E12_surface_connection": {
+  "kind": "artificial と posthoc",
+  "owner": "担当 S（prereg_v10_surface.json に詳細）",
+  "decision_items": [
+   "O-pw41",
+   "O-pw50",
+   "O-pw55"
+  ],
+  "purpose": "地表の希望を人物別に記録・変更・撤回し、候補ごとの幾何評価・効用・共有案の選択まで対話処理で通す。同じ公開環境（EP_center）で、一般のイベント面積と硬質舗装のまとまりの面積を切り替え、評価項目の変更と環境の変更の影響を分ける",
+  "note": "各人 1 項目の 4 班型 × 5 班型は地表評価の機構確認で、ベイズ更新の有効性の確認には使わない。研究者が足した舗装の層と、実資料の記載を混同しない"
+ },
+ "E13_env_vs_candidates": {
+  "kind": "artificial",
+  "owner": "担当 S",
+  "purpose": "公開環境の定義（固定する地理的範囲・地表の層・尺度の上限）と、探索に使う候補集合を分ける。基本候補 CS0 を含む拡張候補 CS1 で、共通候補の測定値・満足度・人物別の効用・集約値・編集費用が同じ評価定義で一致することを確かめる",
+  "expected": "共通候補の値は全て一致する。候補の追加による順位・第一候補の変化は許容する。評価範囲が候補集合間で一貫していることと、その範囲が原発話の意味に対応していることは、別々に確かめる",
+  "not_done": "大規模な芝生形状の追加、通路の生成、任意の領域分割は実装しない"
+ },
+ "E14_multi_round": {
+  "kind": "artificial",
+  "purpose": "実際に選んだ案を次巡の基準案にする経路（提示済みの案がない実行）を、少数の人工の複数巡の例で確かめる",
+  "design": "R2 の公開環境。round0 は公開の初期配置に対する発話、round1 以降は、選ばれた案を見て開発担当が書いた人工の発話（模擬の出力）。旧対話の後続発話を、新しい案への反応として流用しない",
+  "criteria": [
+   "選んだ案が適用され、次巡の基準案・候補生成・名指しの対象の特定がその案から行われる",
+   "同じ発話を二重に適用しない",
+   "名指しの ID の位置を含む鍵が巡をまたいで一貫する",
+   "全員の受容で終了する"
+  ]
+ },
+ "E15_weights_path": {
+  "kind": "reproduction",
+  "purpose": "既存の A・B・E の重み更新と選択が、統合後も同じ経路で動くことを確かめる（新しい比較はしない）",
+  "inputs": "v7 の統制診断（L 字型の敷地、複数の評価項目、優先表明あり・なしの入力）の保存結果",
+  "criteria": "同じ入力を v10 の採点（規則は全て切、および INT-A の規則）に通した時、重み・選択 ID が v7 の保存値と一致する。差が出たら、その入力と差を保存する"
+ },
+ "U10": {
+  "purpose": "v9 の検査を再利用し、v10 で足した入力項目・候補・評価・記録・診断用の引数を含め、私的情報が支援側へ流入しないことを確かめる",
+  "checks": [
+   "支援処理の入力実体（6 対話）の検証と、私的条件の文の走査",
+   "run_support10 の全引数の出所",
+   "consensus_w10 の各モジュールの静的な確認（私的条件・本人役・評価側のモジュールやファイルを読まない。ファイル・通信の呼び出しがない）",
+   "v10 の出力（evaluator_only 以外）に私的条件の文がない",
+   "全班併記の image.png を入力に使わない",
+   "③の追加解釈が読むのは公開の原発話だけ"
+  ]
+ },
+ "E16_future_comparison": {
+  "kind": "future",
+  "purpose": "将来の CS0・CS1 × A・B・E の統制比較と自然対話の設計案を更新する（今回は実施しない）。開発例（r2B など）と確認用の入力を分ける"
+ },
+ "figures": [
+  "P002 と P005 の配置比較図（同じ視点・縮尺。基準案・実際に提示した次案・各条件の選択案・対象だけを動かす案）",
+  "条件 × 時点の選択の一覧図"
+ ],
+ "cost": {
+  "api_calls": 0,
+  "usd": 0.0,
+  "note": "PLAZA_API_DISABLED=1 で実行する。python-backend/test.py は起動しない。既存の API 判断の委任・過去の承認枠は使わない"
+ }
+}

@@ -1,0 +1,1221 @@
+{
+ "version": "pw-v10-unmet-v1",
+ "prereg_sha256": "300fb2d354fda6050e5b374ebf8847e92d1179905a9bc42d2dcf017aff69527b",
+ "run_id": "pw-v10-20261219a",
+ "api_calls": 0,
+ "kind": "artificial",
+ "context": {
+  "dialogue": "r2B",
+  "base": "P002",
+  "n_candidates": 3991,
+  "base_features": {
+   "lawn_area": 727.5,
+   "event_area": 1181.0,
+   "seats": 9,
+   "rest_seats": 6,
+   "bench_count": 3
+  },
+  "note": "効用は、保存した確定イベント（round2 まで）から作った人物モデル（方式 B）。その上に、模擬の出力から作った人工の条件だけを足す"
+ },
+ "key_definition": "（比較演算子, 人物, 測定量, 項目, 範囲の鍵, 単位の類, 閾値, 参照案, 適用条件）",
+ "cases": {
+  "U1": {
+   "label": "同じ人物の同じ条件が、継続的な最低水準と今回の操作目標の両方にある",
+   "expected": "dedup で 1 件",
+   "applied": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-u0",
+     "text": "12席以上ほしい",
+     "events": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "persistent",
+       "quantity_stated": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "site",
+       "valid": "persistent",
+       "level": {
+        "bound": "min",
+        "value": 12,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       },
+       "route": {
+        "content": "R2_added_rule"
+       }
+      }
+     ],
+     "classes": [
+      "new_scope",
+      "level_new"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    },
+    {
+     "person": "G3",
+     "utterance_id": "G3-u1",
+     "text": "全体で12席以上にしてほしい",
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      }
+     ],
+     "classes": [
+      "op_goal"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    }
+   ],
+   "n_op_goals": 2,
+   "n_levels": 1,
+   "no_edit": {
+    "each": 2,
+    "dedup": 1,
+    "dedup_v9_key": 1,
+    "conditions": [
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "object_specific",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "unresolved:西側の芝生の縁",
+      "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+      "utterance_id": "G4-k02"
+     },
+     {
+      "source": "level",
+      "record_kind": "min",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u0"
+     }
+    ],
+    "duplicates": [
+     {
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "n_records": 2,
+      "sources": [
+       "op_goal:G3:e014",
+       "level:G3:e013"
+      ],
+      "utterance_ids": [
+       "G3-u0",
+       "G3-u1"
+      ]
+     }
+    ]
+   },
+   "n_candidates_each_ne_dedup": 2730,
+   "same_choice": true,
+   "chosen": {
+    "each": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    },
+    "dedup": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    }
+   },
+   "merged": true,
+   "as_expected": true
+  },
+  "U2": {
+   "label": "別人の同じ条件",
+   "expected": "統合しない",
+   "applied": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-u1",
+     "text": "全体で12席以上にしてほしい",
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      }
+     ],
+     "classes": [
+      "op_goal"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    },
+    {
+     "person": "G4",
+     "utterance_id": "G4-u1",
+     "text": "全体で12席以上にしてほしい",
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      }
+     ],
+     "classes": [
+      "op_goal"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    }
+   ],
+   "n_op_goals": 3,
+   "n_levels": 0,
+   "no_edit": {
+    "each": 2,
+    "dedup": 2,
+    "dedup_v9_key": 2,
+    "conditions": [
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "object_specific",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "unresolved:西側の芝生の縁",
+      "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+      "utterance_id": "G4-k02"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G4",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G4-u1"
+     }
+    ],
+    "duplicates": []
+   },
+   "n_candidates_each_ne_dedup": 0,
+   "same_choice": true,
+   "chosen": {
+    "each": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    },
+    "dedup": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    }
+   },
+   "merged": false,
+   "as_expected": true
+  },
+  "U3": {
+   "label": "別の項目（座席と木の近くの席）",
+   "expected": "統合しない",
+   "applied": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-u1",
+     "text": "全体で12席以上にしてほしい。木の近くの席は12席以上にしてほしい",
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      },
+      {
+       "kind": "op_goal",
+       "item": "rest_seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      }
+     ],
+     "classes": [
+      "op_goal",
+      "op_goal"
+     ],
+     "validation": {
+      "n_items": 2,
+      "n_rejected": 0,
+      "errors": []
+     }
+    }
+   ],
+   "n_op_goals": 3,
+   "n_levels": 0,
+   "no_edit": {
+    "each": 2,
+    "dedup": 2,
+    "dedup_v9_key": 2,
+    "conditions": [
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "rest_seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "rest_seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 6,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "object_specific",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "unresolved:西側の芝生の縁",
+      "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+      "utterance_id": "G4-k02"
+     }
+    ],
+    "duplicates": []
+   },
+   "n_candidates_each_ne_dedup": 0,
+   "same_choice": true,
+   "chosen": {
+    "each": {
+     "cand_id": "P003_01210",
+     "ops_text": "+bench#4@K_T6、+bench#5@K_T25",
+     "unmet": 0
+    },
+    "dedup": {
+     "cand_id": "P003_01210",
+     "ops_text": "+bench#4@K_T6、+bench#5@K_T25",
+     "unmet": 0
+    }
+   },
+   "merged": false,
+   "as_expected": true
+  },
+  "U4": {
+   "label": "別の範囲（全域と南）",
+   "expected": "統合しない",
+   "applied": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-u0",
+     "text": "12席以上ほしい",
+     "events": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "persistent",
+       "quantity_stated": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "site",
+       "valid": "persistent",
+       "level": {
+        "bound": "min",
+        "value": 12,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       },
+       "route": {
+        "content": "R2_added_rule"
+       }
+      }
+     ],
+     "classes": [
+      "new_scope",
+      "level_new"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    },
+    {
+     "person": "G3",
+     "utterance_id": "G3-u1",
+     "text": "南側は12席以上にしてほしい",
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "南",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      }
+     ],
+     "classes": [
+      "op_goal"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    }
+   ],
+   "n_op_goals": 2,
+   "n_levels": 1,
+   "no_edit": {
+    "each": 2,
+    "dedup": 2,
+    "dedup_v9_key": 2,
+    "conditions": [
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "geo:南",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "object_specific",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "unresolved:西側の芝生の縁",
+      "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+      "utterance_id": "G4-k02"
+     },
+     {
+      "source": "level",
+      "record_kind": "min",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u0"
+     }
+    ],
+    "duplicates": []
+   },
+   "n_candidates_each_ne_dedup": 0,
+   "same_choice": true,
+   "chosen": {
+    "each": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    },
+    "dedup": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    }
+   },
+   "merged": false,
+   "as_expected": true
+  },
+  "U5": {
+   "label": "単なる包含関係（12 席以上と 10 席以上）",
+   "expected": "統合しない",
+   "applied": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-u0",
+     "text": "12席以上ほしい",
+     "events": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "persistent",
+       "quantity_stated": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "site",
+       "valid": "persistent",
+       "level": {
+        "bound": "min",
+        "value": 12,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       },
+       "route": {
+        "content": "R2_added_rule"
+       }
+      }
+     ],
+     "classes": [
+      "new_scope",
+      "level_new"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    },
+    {
+     "person": "G3",
+     "utterance_id": "G3-u1",
+     "text": "全体で10席以上にしてほしい",
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 10,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      }
+     ],
+     "classes": [
+      "op_goal"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    }
+   ],
+   "n_op_goals": 2,
+   "n_levels": 1,
+   "no_edit": {
+    "each": 2,
+    "dedup": 2,
+    "dedup_v9_key": 2,
+    "conditions": [
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       10.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "object_specific",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "unresolved:西側の芝生の縁",
+      "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+      "utterance_id": "G4-k02"
+     },
+     {
+      "source": "level",
+      "record_kind": "min",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u0"
+     }
+    ],
+    "duplicates": []
+   },
+   "n_candidates_each_ne_dedup": 0,
+   "same_choice": true,
+   "chosen": {
+    "each": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    },
+    "dedup": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    }
+   },
+   "merged": false,
+   "as_expected": true
+  },
+  "U6": {
+   "label": "単位の類が違う（台と席。項目も別になる）",
+   "expected": "統合しない",
+   "applied": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-u1",
+     "text": "全体で12席以上にしてほしい。ベンチは12台にしてほしい",
+     "events": [
+      {
+       "kind": "op_goal",
+       "item": "seats",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      },
+      {
+       "kind": "op_goal",
+       "item": "bench_count",
+       "scope": "site",
+       "direction": "+",
+       "valid": "this_turn",
+       "goal_type": "quantity",
+       "usable": true,
+       "quantity": {
+        "value": 12,
+        "unit": "台",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      }
+     ],
+     "classes": [
+      "op_goal",
+      "op_goal"
+     ],
+     "validation": {
+      "n_items": 2,
+      "n_rejected": 0,
+      "errors": []
+     }
+    }
+   ],
+   "n_op_goals": 3,
+   "n_levels": 0,
+   "no_edit": {
+    "each": 2,
+    "dedup": 2,
+    "dedup_v9_key": 2,
+    "conditions": [
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "site",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "site",
+       "seat",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 9,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "quantity",
+      "person": "G3",
+      "item": "bench_count",
+      "scope_key": "site",
+      "key": [
+       "eq",
+       "G3",
+       "count",
+       "bench_count",
+       "site",
+       "bench",
+       12.0,
+       null,
+       null
+      ],
+      "met": false,
+      "value": 3,
+      "utterance_id": "G3-u1"
+     },
+     {
+      "source": "op_goal",
+      "record_kind": "object_specific",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "unresolved:西側の芝生の縁",
+      "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+      "utterance_id": "G4-k02"
+     }
+    ],
+    "duplicates": []
+   },
+   "n_candidates_each_ne_dedup": 0,
+   "same_choice": true,
+   "chosen": {
+    "each": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 1
+    },
+    "dedup": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 1
+    }
+   },
+   "merged": false,
+   "as_expected": true
+  },
+  "U7": {
+   "label": "参照案の違う相対的な条件（条件の鍵を直接作って確かめる）",
+   "expected": "統合しない",
+   "how": "条件の鍵を直接作った（保存記録の round2 では、参照案の違う相対的な条件を自然に作れないため）",
+   "different_reference": {
+    "each": 2,
+    "dedup": 2
+   },
+   "same_reference_control": {
+    "each": 2,
+    "dedup": 1
+   },
+   "merged": false,
+   "as_expected": true
+  },
+  "U8": {
+   "label": "無条件の最低水準と、同じ項目・範囲の条件付きの希望（対象を移動する時だけ）",
+   "expected": "統合しない。対象を移動しない候補では条件付きの側を数えない",
+   "applied": [
+    {
+     "person": "G3",
+     "utterance_id": "G3-u0",
+     "text": "南側は9席以上ほしい",
+     "events": [
+      {
+       "kind": "wish",
+       "item": "seats",
+       "scope": "南",
+       "direction": "+",
+       "valid": "persistent",
+       "quantity_stated": {
+        "value": 9,
+        "unit": "席",
+        "mode": "total"
+       },
+       "route": {
+        "content": "R1_structured"
+       }
+      },
+      {
+       "kind": "level_goal",
+       "item": "seats",
+       "scope": "南",
+       "valid": "persistent",
+       "level": {
+        "bound": "min",
+        "value": 9,
+        "unit": "席",
+        "source": "quantity_with_min_word"
+       },
+       "route": {
+        "content": "R2_added_rule"
+       }
+      }
+     ],
+     "classes": [
+      "restated",
+      "level_new"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    },
+    {
+     "person": "G3",
+     "utterance_id": "G3-u1",
+     "text": "南西の階段そばのベンチを移すなら、南側の席は減らさないでほしい",
+     "events": [
+      {
+       "kind": "conditional_wish",
+       "item": "seats",
+       "scope": "南",
+       "direction": "maintain",
+       "valid": "conditional",
+       "route": {
+        "content": "R1_structured",
+        "applies_when": "R2_added_rule"
+       },
+       "applies_when": {
+        "type": "target_moved",
+        "object_id": "bench#3"
+       },
+       "cond_measure": "count"
+      }
+     ],
+     "classes": [
+      "conditional_wish"
+     ],
+     "validation": {
+      "n_items": 1,
+      "n_rejected": 0,
+      "errors": []
+     }
+    }
+   ],
+   "n_op_goals": 1,
+   "n_levels": 1,
+   "no_edit": {
+    "each": 0,
+    "dedup": 0,
+    "dedup_v9_key": 0,
+    "conditions": [
+     {
+      "source": "op_goal",
+      "record_kind": "object_specific",
+      "person": "G4",
+      "item": "seats",
+      "scope_key": "unresolved:西側の芝生の縁",
+      "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+      "utterance_id": "G4-k02"
+     },
+     {
+      "source": "level",
+      "record_kind": "min",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "key": [
+       "ge",
+       "G3",
+       "count",
+       "seats",
+       "geo:南",
+       "seat",
+       9.0,
+       null,
+       null
+      ],
+      "met": true,
+      "value": 9,
+      "utterance_id": "G3-u0"
+     },
+     {
+      "source": "cond10",
+      "record_kind": "cond_keep_count",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "applies": false,
+      "utterance_id": "G3-u1"
+     }
+    ],
+    "duplicates": []
+   },
+   "n_candidates_each_ne_dedup": 0,
+   "same_choice": true,
+   "chosen": {
+    "each": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    },
+    "dedup": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "unmet": 0
+    }
+   },
+   "merged": false,
+   "conditional": {
+    "target_id": "bench#3",
+    "n_candidates_moving_target": 1612,
+    "n_not_moving": 2379,
+    "not_moving_all_not_applicable": true,
+    "moving_met": 326,
+    "moving_unmet": 1286,
+    "probe_both_unmet": {
+     "cand_id": "P003_00105",
+     "ops_text": "bench#3→K_T5",
+     "each": 2,
+     "dedup": 2,
+     "conditions": [
+      {
+       "source": "op_goal",
+       "record_kind": "object_specific",
+       "person": "G4",
+       "item": "seats",
+       "scope_key": "unresolved:西側の芝生の縁",
+       "skipped": "個別の物体を指した操作は、今の操作目標で表せない（台数の増減に変換しない）",
+       "utterance_id": "G4-k02"
+      },
+      {
+       "source": "level",
+       "record_kind": "min",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        "seat",
+        9.0,
+        null,
+        null
+       ],
+       "met": false,
+       "value": 6,
+       "utterance_id": "G3-u0"
+      },
+      {
+       "source": "cond10",
+       "record_kind": "cond_keep_count",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "key": [
+        "ge",
+        "G3",
+        "count",
+        "seats",
+        "geo:南",
+        null,
+        9,
+        "P002",
+        [
+         "target_moved",
+         "bench#3"
+        ]
+       ],
+       "met": false,
+       "applies": true,
+       "value": 6,
+       "utterance_id": "G3-u1"
+      }
+     ]
+    },
+    "cond_vs_unconditional": [
+     {
+      "conditional": {
+       "item": "seats",
+       "scope_key": "geo:南",
+       "direction": "maintain",
+       "measure": "count",
+       "applies_when": "target_moved",
+       "object_id": "bench#3",
+       "utterance_ids": [
+        "G3-u1"
+       ],
+       "status": "active"
+      },
+      "unconditional_wish": {
+       "status": "active",
+       "direction": "+",
+       "utterance_ids": [
+        "G3-open",
+        "G3-u0"
+       ],
+       "meaning": null
+      },
+      "unconditional_levels": [
+       {
+        "bound": "min",
+        "value": 9,
+        "utterance_id": "G3-u0"
+       }
+      ],
+      "same_condition": false,
+      "differences": [
+       "向き（無条件 +／条件付き maintain）",
+       "適用条件（無条件は全ての候補／条件付きは対象を移動する候補だけ）",
+       "参照（無条件の増加は尺度上の量／条件付きの維持は移動前の基準案の値）"
+      ],
+      "note": "条件付きの希望は、無条件の希望・水準と同じ達成条件には数えない（適用条件が違う）。無条件の記録はそのまま有効"
+     }
+    ]
+   },
+   "as_expected": true
+  }
+ },
+ "all_as_expected": true,
+ "posthoc": {
+  "r1A_round2": "E1 の回帰（regress/regress_summary.json の v9_D3_r1A_round2）で、変更なしの候補の未達が記録ごと 2 件・同等は 1 件であることを確かめた",
+  "r2B": "E9 の各条件の未達数の内訳（each・dedup・v9 の鍵）は r2b/ の各ファイルにある"
+ },
+ "wall_sec": 4.6
+}

@@ -1,0 +1,1747 @@
+{
+ "version": "pw-v10-env-definitions-v1",
+ "kind": "artificial（評価定義の確認用の人工の追加候補）",
+ "prereg_sha256": {
+  "prereg_v10": "300fb2d354fda6050e5b374ebf8847e92d1179905a9bc42d2dcf017aff69527b",
+  "prereg_v10_surface": "cd8cb78ae24fb0dcd50a1622d131e9431819ead2339652dd00031d36eafcaa2e"
+ },
+ "run_id": "pw-v10-20261219a",
+ "api_calls": 0,
+ "owner": "担当 S",
+ "definition_sources": [
+  {
+   "definition": "地理的範囲 東・西・南・北",
+   "computed_from": "敷地の矩形の中線（中央通路がある場面は通路の端）",
+   "depends_on_candidates": false,
+   "code": "consensus_w2/geo.py geo_scopes"
+  },
+  {
+   "definition": "地理的範囲 外周",
+   "computed_from": "敷地の縁から 4.0 m（研究者の設定）",
+   "depends_on_candidates": false,
+   "code": "consensus_w2/geo.py geo_scopes"
+  },
+  {
+   "definition": "地理的範囲 中央",
+   "computed_from": "『中央』ラベルの領域（通路以外）の、初期の形と全ての形の候補の外接矩形",
+   "depends_on_candidates": true,
+   "how": "形の候補が外接矩形の外へ出ると広がる",
+   "code": "consensus_w2/geo.py geo_scopes"
+  },
+  {
+   "definition": "尺度の上限 lawn_area",
+   "computed_from": "芝生の形の候補の最大の面積（max_lawn_variant_area）",
+   "depends_on_candidates": true,
+   "how": "より大きい形の候補を足すと上がり、同じ芝生の満足度が下がる",
+   "code": "consensus_w/scene_w.py Scene.normalization"
+  },
+  {
+   "definition": "尺度の上限 event_area",
+   "computed_from": "数える用途の領域の和集合（芝生は全ての形の候補を含む）から通路・植栽を除いた面積（usable_area）",
+   "depends_on_candidates": true,
+   "how": "形の候補が、数える用途の地面の外へ出る時だけ変わる（地面の中に収まる候補では変わらない）",
+   "code": "consensus_w/scene_w.py Scene.normalization"
+  },
+  {
+   "definition": "尺度の上限 seats",
+   "computed_from": "編集権限のベンチの上限 × 定員",
+   "depends_on_candidates": false,
+   "code": "consensus_w/scene_w.py Scene.normalization"
+  },
+  {
+   "definition": "尺度の上限 rest_seats",
+   "computed_from": "木の近くの置き場の数 × 定員（rest_slots_x_capacity）",
+   "depends_on_candidates": true,
+   "how": "木の近くの置き場を足すと上がる",
+   "code": "consensus_w/scene_w.py Scene.normalization"
+  },
+  {
+   "definition": "人工の舗装の層の領域（EP_center）",
+   "computed_from": "『中央』の矩形",
+   "depends_on_candidates": true,
+   "how": "中央の矩形が広がると、舗装の領域も広がる",
+   "code": "analysis（v9: models_for）／surface10.paved_center_layer"
+  },
+  {
+   "definition": "地表別の項目の尺度の上限",
+   "computed_from": "event_area の上限と同じ値",
+   "depends_on_candidates": true,
+   "how": "event_area の上限に連動する",
+   "code": "consensus_w9/surface9.py SurfaceEvaluator"
+  },
+  {
+   "definition": "置き場の属性（中央の内外・芝生の形の候補に覆われるか）",
+   "computed_from": "置き場を作った時点の中央の矩形と形の候補（spec に保存済みの値）",
+   "depends_on_candidates": true,
+   "how": "形の候補を足しても保存済みの属性は更新されない（評価には使っていない。置き場の間引きにだけ使う）",
+   "code": "consensus_w3/slots3.py"
+  },
+  {
+   "definition": "特徴量（芝生・イベント・座席・木の近くの席の値そのもの）",
+   "computed_from": "配置（領域の現在の形と物体）と設定",
+   "depends_on_candidates": false,
+   "code": "consensus_w/scene_w.py Scene.features"
+  }
+ ],
+ "candidate_sets": {
+  "CS0": "基本（芝生の形 5 種・置き場 35）",
+  "CS1a": "＋芝生の形『wide』（7≦x≦36・7≦z≦34、783 m²）",
+  "CS1b": "＋木の近くの置き場 1 つ（K_X_T1S x=3.06 z=33.28）",
+  "CS1": "両方"
+ },
+ "added_variant": {
+  "wide": {
+   "type": "rect",
+   "x0": 7.0,
+   "z0": 7.0,
+   "x1": 36.0,
+   "z1": 34.0
+  },
+  "area_m2": 783.0
+ },
+ "added_slot": {
+  "id": "K_X_T1S",
+  "x": 3.06,
+  "z": 33.28,
+  "yaw_deg": 180.0,
+  "near_tree": true,
+  "note": "人工の追加候補（T1 の S 側 2.25 m）",
+  "family": "artificial_extra"
+ },
+ "values": {
+  "CS0": {
+   "with_settings_norm": {
+    "spec_hash": "17bd4923b044814d",
+    "scopes": {
+     "東": {
+      "rect": [
+       21.25,
+       0.0,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "x",
+       ">",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "西": {
+      "rect": [
+       0.0,
+       0.0,
+       21.25,
+       41.5
+      ],
+      "strict": [
+       "x",
+       "<",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "中央": {
+      "rect": [
+       8.0,
+       7.0,
+       35.0,
+       34.0
+      ],
+      "strict": null,
+      "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+      "kind": "geographic",
+      "rect_area_m2": 729.0
+     },
+     "北": {
+      "rect": [
+       0.0,
+       20.75,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "z",
+       ">",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "南": {
+      "rect": [
+       0.0,
+       0.0,
+       42.5,
+       20.75
+      ],
+      "strict": [
+       "z",
+       "<",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "外周": {
+      "perimeter_m": 4.0,
+      "strict": null,
+      "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+      "kind": "geographic"
+     }
+    },
+    "center_rect": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "center_area_m2": 729.0,
+    "norm_computed_from_spec": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_in_settings": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_used_without_freeze": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "variant_regions": [
+     {
+      "region_id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": 0.0,
+       "small": 169.0,
+       "mid": 441.0,
+       "large": 729.0,
+       "octagon": 657.0
+      },
+      "max_variant_area": 729.0,
+      "bbox": [
+       8.0,
+       7.0,
+       35.0,
+       34.0
+      ]
+     }
+    ],
+    "n_slots": 35,
+    "n_slots_near_tree": 23,
+    "paved_center_layer_rect": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "surface_norm_hi": 1621.75
+   },
+   "check_against_env": {
+    "ok": true,
+    "differences_in_env_part": [],
+    "changed_base_variants": [],
+    "changed_base_slots": [],
+    "missing_base_slots": [],
+    "added_variants": {},
+    "added_slots": [],
+    "is_superset_of_base_candidates": true
+   }
+  },
+  "CS1a": {
+   "with_settings_norm": {
+    "spec_hash": "0deffc697b738d14",
+    "scopes": {
+     "東": {
+      "rect": [
+       21.25,
+       0.0,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "x",
+       ">",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "西": {
+      "rect": [
+       0.0,
+       0.0,
+       21.25,
+       41.5
+      ],
+      "strict": [
+       "x",
+       "<",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "中央": {
+      "rect": [
+       7.0,
+       7.0,
+       36.0,
+       34.0
+      ],
+      "strict": null,
+      "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+      "kind": "geographic",
+      "rect_area_m2": 783.0
+     },
+     "北": {
+      "rect": [
+       0.0,
+       20.75,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "z",
+       ">",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "南": {
+      "rect": [
+       0.0,
+       0.0,
+       42.5,
+       20.75
+      ],
+      "strict": [
+       "z",
+       "<",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "外周": {
+      "perimeter_m": 4.0,
+      "strict": null,
+      "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+      "kind": "geographic"
+     }
+    },
+    "center_rect": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ],
+    "center_area_m2": 783.0,
+    "norm_computed_from_spec": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 783.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_in_settings": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_used_without_freeze": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "variant_regions": [
+     {
+      "region_id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": 0.0,
+       "small": 169.0,
+       "mid": 441.0,
+       "large": 729.0,
+       "octagon": 657.0,
+       "wide": 783.0
+      },
+      "max_variant_area": 783.0,
+      "bbox": [
+       7.0,
+       7.0,
+       36.0,
+       34.0
+      ]
+     }
+    ],
+    "n_slots": 35,
+    "n_slots_near_tree": 23,
+    "paved_center_layer_rect": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ],
+    "surface_norm_hi": 1621.75
+   },
+   "check_against_env": {
+    "ok": true,
+    "differences_in_env_part": [],
+    "changed_base_variants": [],
+    "changed_base_slots": [],
+    "missing_base_slots": [],
+    "added_variants": {
+     "R_lawn_c": [
+      "wide"
+     ]
+    },
+    "added_slots": [],
+    "is_superset_of_base_candidates": true
+   }
+  },
+  "CS1b": {
+   "with_settings_norm": {
+    "spec_hash": "3da37be8a104686c",
+    "scopes": {
+     "東": {
+      "rect": [
+       21.25,
+       0.0,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "x",
+       ">",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "西": {
+      "rect": [
+       0.0,
+       0.0,
+       21.25,
+       41.5
+      ],
+      "strict": [
+       "x",
+       "<",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "中央": {
+      "rect": [
+       8.0,
+       7.0,
+       35.0,
+       34.0
+      ],
+      "strict": null,
+      "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+      "kind": "geographic",
+      "rect_area_m2": 729.0
+     },
+     "北": {
+      "rect": [
+       0.0,
+       20.75,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "z",
+       ">",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "南": {
+      "rect": [
+       0.0,
+       0.0,
+       42.5,
+       20.75
+      ],
+      "strict": [
+       "z",
+       "<",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "外周": {
+      "perimeter_m": 4.0,
+      "strict": null,
+      "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+      "kind": "geographic"
+     }
+    },
+    "center_rect": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "center_area_m2": 729.0,
+    "norm_computed_from_spec": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 72.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_in_settings": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_used_without_freeze": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "variant_regions": [
+     {
+      "region_id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": 0.0,
+       "small": 169.0,
+       "mid": 441.0,
+       "large": 729.0,
+       "octagon": 657.0
+      },
+      "max_variant_area": 729.0,
+      "bbox": [
+       8.0,
+       7.0,
+       35.0,
+       34.0
+      ]
+     }
+    ],
+    "n_slots": 36,
+    "n_slots_near_tree": 24,
+    "paved_center_layer_rect": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "surface_norm_hi": 1621.75
+   },
+   "check_against_env": {
+    "ok": true,
+    "differences_in_env_part": [],
+    "changed_base_variants": [],
+    "changed_base_slots": [],
+    "missing_base_slots": [],
+    "added_variants": {},
+    "added_slots": [
+     "K_X_T1S"
+    ],
+    "is_superset_of_base_candidates": true
+   }
+  },
+  "CS1": {
+   "with_settings_norm": {
+    "spec_hash": "a3ec43c08163fb39",
+    "scopes": {
+     "東": {
+      "rect": [
+       21.25,
+       0.0,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "x",
+       ">",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "西": {
+      "rect": [
+       0.0,
+       0.0,
+       21.25,
+       41.5
+      ],
+      "strict": [
+       "x",
+       "<",
+       21.25
+      ],
+      "basis": "敷地の東西の中線 x=21.25",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "中央": {
+      "rect": [
+       7.0,
+       7.0,
+       36.0,
+       34.0
+      ],
+      "strict": null,
+      "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+      "kind": "geographic",
+      "rect_area_m2": 783.0
+     },
+     "北": {
+      "rect": [
+       0.0,
+       20.75,
+       42.5,
+       41.5
+      ],
+      "strict": [
+       "z",
+       ">",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "南": {
+      "rect": [
+       0.0,
+       0.0,
+       42.5,
+       20.75
+      ],
+      "strict": [
+       "z",
+       "<",
+       20.75
+      ],
+      "basis": "敷地の南北の中線 z=20.75",
+      "kind": "geographic",
+      "rect_area_m2": 881.875
+     },
+     "外周": {
+      "perimeter_m": 4.0,
+      "strict": null,
+      "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+      "kind": "geographic"
+     }
+    },
+    "center_rect": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ],
+    "center_area_m2": 783.0,
+    "norm_computed_from_spec": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 783.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 72.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_in_settings": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "norm_used_without_freeze": {
+     "lawn_area": {
+      "lo": 0.0,
+      "hi": 729.0,
+      "rule": "max_lawn_variant_area"
+     },
+     "event_area": {
+      "lo": 0.0,
+      "hi": 1621.75,
+      "rule": "usable_area"
+     },
+     "seats": {
+      "lo": 0.0,
+      "hi": 30.0,
+      "rule": "max_benches_x_capacity"
+     },
+     "rest_seats": {
+      "lo": 0.0,
+      "hi": 69.0,
+      "rule": "rest_slots_x_capacity"
+     }
+    },
+    "variant_regions": [
+     {
+      "region_id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": 0.0,
+       "small": 169.0,
+       "mid": 441.0,
+       "large": 729.0,
+       "octagon": 657.0,
+       "wide": 783.0
+      },
+      "max_variant_area": 783.0,
+      "bbox": [
+       7.0,
+       7.0,
+       36.0,
+       34.0
+      ]
+     }
+    ],
+    "n_slots": 36,
+    "n_slots_near_tree": 24,
+    "paved_center_layer_rect": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ],
+    "surface_norm_hi": 1621.75
+   },
+   "check_against_env": {
+    "ok": true,
+    "differences_in_env_part": [],
+    "changed_base_variants": [],
+    "changed_base_slots": [],
+    "missing_base_slots": [],
+    "added_variants": {
+     "R_lawn_c": [
+      "wide"
+     ]
+    },
+    "added_slots": [
+     "K_X_T1S"
+    ],
+    "is_superset_of_base_candidates": true
+   }
+  }
+ },
+ "changed_without_freeze": {
+  "CS1a": {
+   "地理的範囲 中央": {
+    "CS0": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "CS1a": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ],
+    "area_m2": [
+     729.0,
+     783.0
+    ]
+   },
+   "尺度の上限 lawn_area（場面から計算する場合）": {
+    "CS0": 729.0,
+    "CS1a": 783.0
+   },
+   "人工の舗装の層の領域（中央の矩形から作る場合）": {
+    "CS0": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "CS1a": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ]
+   }
+  },
+  "CS1b": {
+   "尺度の上限 rest_seats（場面から計算する場合）": {
+    "CS0": 69.0,
+    "CS1b": 72.0
+   },
+   "木の近くの置き場の数": {
+    "CS0": 23,
+    "CS1b": 24
+   }
+  },
+  "CS1": {
+   "地理的範囲 中央": {
+    "CS0": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "CS1": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ],
+    "area_m2": [
+     729.0,
+     783.0
+    ]
+   },
+   "尺度の上限 lawn_area（場面から計算する場合）": {
+    "CS0": 729.0,
+    "CS1": 783.0
+   },
+   "尺度の上限 rest_seats（場面から計算する場合）": {
+    "CS0": 69.0,
+    "CS1": 72.0
+   },
+   "人工の舗装の層の領域（中央の矩形から作る場合）": {
+    "CS0": [
+     8.0,
+     7.0,
+     35.0,
+     34.0
+    ],
+    "CS1": [
+     7.0,
+     7.0,
+     36.0,
+     34.0
+    ]
+   },
+   "木の近くの置き場の数": {
+    "CS0": 23,
+    "CS1": 24
+   }
+  }
+ },
+ "frozen_context": {
+  "CS0": {
+   "scopes": {
+    "東": {
+     "rect": [
+      21.25,
+      0.0,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "x",
+      ">",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "西": {
+     "rect": [
+      0.0,
+      0.0,
+      21.25,
+      41.5
+     ],
+     "strict": [
+      "x",
+      "<",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "中央": {
+     "rect": [
+      8.0,
+      7.0,
+      35.0,
+      34.0
+     ],
+     "strict": null,
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+     "kind": "geographic",
+     "rect_area_m2": 729.0
+    },
+    "北": {
+     "rect": [
+      0.0,
+      20.75,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "z",
+      ">",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "南": {
+     "rect": [
+      0.0,
+      0.0,
+      42.5,
+      20.75
+     ],
+     "strict": [
+      "z",
+      "<",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "外周": {
+     "perimeter_m": 4.0,
+     "strict": null,
+     "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+     "kind": "geographic"
+    }
+   },
+   "norm": {
+    "lawn_area": {
+     "lo": 0.0,
+     "hi": 729.0,
+     "rule": "max_lawn_variant_area"
+    },
+    "event_area": {
+     "lo": 0.0,
+     "hi": 1621.75,
+     "rule": "usable_area"
+    },
+    "seats": {
+     "lo": 0.0,
+     "hi": 30.0,
+     "rule": "max_benches_x_capacity"
+    },
+    "rest_seats": {
+     "lo": 0.0,
+     "hi": 69.0,
+     "rule": "rest_slots_x_capacity"
+    }
+   },
+   "surface_layers": [
+    {
+     "type": "rect",
+     "x0": 8.0,
+     "z0": 7.0,
+     "x1": 35.0,
+     "z1": 34.0
+    }
+   ],
+   "surface_norm_hi": 1621.75,
+   "scopes_recomputed_center": [
+    8.0,
+    7.0,
+    35.0,
+    34.0
+   ]
+  },
+  "CS1a": {
+   "scopes": {
+    "東": {
+     "rect": [
+      21.25,
+      0.0,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "x",
+      ">",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "西": {
+     "rect": [
+      0.0,
+      0.0,
+      21.25,
+      41.5
+     ],
+     "strict": [
+      "x",
+      "<",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "中央": {
+     "rect": [
+      8.0,
+      7.0,
+      35.0,
+      34.0
+     ],
+     "strict": null,
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+     "kind": "geographic",
+     "rect_area_m2": 729.0
+    },
+    "北": {
+     "rect": [
+      0.0,
+      20.75,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "z",
+      ">",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "南": {
+     "rect": [
+      0.0,
+      0.0,
+      42.5,
+      20.75
+     ],
+     "strict": [
+      "z",
+      "<",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "外周": {
+     "perimeter_m": 4.0,
+     "strict": null,
+     "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+     "kind": "geographic"
+    }
+   },
+   "norm": {
+    "lawn_area": {
+     "lo": 0.0,
+     "hi": 729.0,
+     "rule": "max_lawn_variant_area"
+    },
+    "event_area": {
+     "lo": 0.0,
+     "hi": 1621.75,
+     "rule": "usable_area"
+    },
+    "seats": {
+     "lo": 0.0,
+     "hi": 30.0,
+     "rule": "max_benches_x_capacity"
+    },
+    "rest_seats": {
+     "lo": 0.0,
+     "hi": 69.0,
+     "rule": "rest_slots_x_capacity"
+    }
+   },
+   "surface_layers": [
+    {
+     "type": "rect",
+     "x0": 8.0,
+     "z0": 7.0,
+     "x1": 35.0,
+     "z1": 34.0
+    }
+   ],
+   "surface_norm_hi": 1621.75,
+   "scopes_recomputed_center": [
+    7.0,
+    7.0,
+    36.0,
+    34.0
+   ]
+  },
+  "CS1b": {
+   "scopes": {
+    "東": {
+     "rect": [
+      21.25,
+      0.0,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "x",
+      ">",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "西": {
+     "rect": [
+      0.0,
+      0.0,
+      21.25,
+      41.5
+     ],
+     "strict": [
+      "x",
+      "<",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "中央": {
+     "rect": [
+      8.0,
+      7.0,
+      35.0,
+      34.0
+     ],
+     "strict": null,
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+     "kind": "geographic",
+     "rect_area_m2": 729.0
+    },
+    "北": {
+     "rect": [
+      0.0,
+      20.75,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "z",
+      ">",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "南": {
+     "rect": [
+      0.0,
+      0.0,
+      42.5,
+      20.75
+     ],
+     "strict": [
+      "z",
+      "<",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "外周": {
+     "perimeter_m": 4.0,
+     "strict": null,
+     "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+     "kind": "geographic"
+    }
+   },
+   "norm": {
+    "lawn_area": {
+     "lo": 0.0,
+     "hi": 729.0,
+     "rule": "max_lawn_variant_area"
+    },
+    "event_area": {
+     "lo": 0.0,
+     "hi": 1621.75,
+     "rule": "usable_area"
+    },
+    "seats": {
+     "lo": 0.0,
+     "hi": 30.0,
+     "rule": "max_benches_x_capacity"
+    },
+    "rest_seats": {
+     "lo": 0.0,
+     "hi": 69.0,
+     "rule": "rest_slots_x_capacity"
+    }
+   },
+   "surface_layers": [
+    {
+     "type": "rect",
+     "x0": 8.0,
+     "z0": 7.0,
+     "x1": 35.0,
+     "z1": 34.0
+    }
+   ],
+   "surface_norm_hi": 1621.75,
+   "scopes_recomputed_center": [
+    8.0,
+    7.0,
+    35.0,
+    34.0
+   ]
+  },
+  "CS1": {
+   "scopes": {
+    "東": {
+     "rect": [
+      21.25,
+      0.0,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "x",
+      ">",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "西": {
+     "rect": [
+      0.0,
+      0.0,
+      21.25,
+      41.5
+     ],
+     "strict": [
+      "x",
+      "<",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "中央": {
+     "rect": [
+      8.0,
+      7.0,
+      35.0,
+      34.0
+     ],
+     "strict": null,
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+     "kind": "geographic",
+     "rect_area_m2": 729.0
+    },
+    "北": {
+     "rect": [
+      0.0,
+      20.75,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "z",
+      ">",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "南": {
+     "rect": [
+      0.0,
+      0.0,
+      42.5,
+      20.75
+     ],
+     "strict": [
+      "z",
+      "<",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "外周": {
+     "perimeter_m": 4.0,
+     "strict": null,
+     "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+     "kind": "geographic"
+    }
+   },
+   "norm": {
+    "lawn_area": {
+     "lo": 0.0,
+     "hi": 729.0,
+     "rule": "max_lawn_variant_area"
+    },
+    "event_area": {
+     "lo": 0.0,
+     "hi": 1621.75,
+     "rule": "usable_area"
+    },
+    "seats": {
+     "lo": 0.0,
+     "hi": 30.0,
+     "rule": "max_benches_x_capacity"
+    },
+    "rest_seats": {
+     "lo": 0.0,
+     "hi": 69.0,
+     "rule": "rest_slots_x_capacity"
+    }
+   },
+   "surface_layers": [
+    {
+     "type": "rect",
+     "x0": 8.0,
+     "z0": 7.0,
+     "x1": 35.0,
+     "z1": 34.0
+    }
+   ],
+   "surface_norm_hi": 1621.75,
+   "scopes_recomputed_center": [
+    7.0,
+    7.0,
+    36.0,
+    34.0
+   ]
+  }
+ },
+ "frozen_same_for_all_candidate_sets": true,
+ "public_env": {
+  "version": "pw-env-candidates-v1",
+  "name": "EP_center",
+  "scene_id": "sakaiminami_approx",
+  "fixed": {
+   "scopes": {
+    "東": {
+     "rect": [
+      21.25,
+      0.0,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "x",
+      ">",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "西": {
+     "rect": [
+      0.0,
+      0.0,
+      21.25,
+      41.5
+     ],
+     "strict": [
+      "x",
+      "<",
+      21.25
+     ],
+     "basis": "敷地の東西の中線 x=21.25",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "中央": {
+     "rect": [
+      8.0,
+      7.0,
+      35.0,
+      34.0
+     ],
+     "strict": null,
+     "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）",
+     "kind": "geographic",
+     "rect_area_m2": 729.0
+    },
+    "北": {
+     "rect": [
+      0.0,
+      20.75,
+      42.5,
+      41.5
+     ],
+     "strict": [
+      "z",
+      ">",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "南": {
+     "rect": [
+      0.0,
+      0.0,
+      42.5,
+      20.75
+     ],
+     "strict": [
+      "z",
+      "<",
+      20.75
+     ],
+     "basis": "敷地の南北の中線 z=20.75",
+     "kind": "geographic",
+     "rect_area_m2": 881.875
+    },
+    "外周": {
+     "perimeter_m": 4.0,
+     "strict": null,
+     "basis": "敷地の縁から 4.0 m 以内（研究者の設定）",
+     "kind": "geographic"
+    }
+   },
+   "norm": {
+    "lawn_area": {
+     "lo": 0.0,
+     "hi": 729.0,
+     "rule": "max_lawn_variant_area"
+    },
+    "event_area": {
+     "lo": 0.0,
+     "hi": 1621.75,
+     "rule": "usable_area"
+    },
+    "seats": {
+     "lo": 0.0,
+     "hi": 30.0,
+     "rule": "max_benches_x_capacity"
+    },
+    "rest_seats": {
+     "lo": 0.0,
+     "hi": 69.0,
+     "rule": "rest_slots_x_capacity"
+    }
+   },
+   "norm_source": "settings.norm（公開の設定に明記された尺度）",
+   "surface_layers": [
+    {
+     "id": "A_paved_center",
+     "surface": "paved",
+     "shape": {
+      "type": "rect",
+      "x0": 8.0,
+      "z0": 7.0,
+      "x1": 35.0,
+      "z1": 34.0
+     },
+     "artificial": true,
+     "basis": "人工の環境条件 EP_center: 地理的範囲『中央』（凍結した矩形）を硬質舗装とする。研究者の設定で、班の図・説明 JSON・市の資料に基づく現況ではない"
+    }
+   ],
+   "surface_norm_hi": 1621.75,
+   "regions": [
+    {
+     "id": "R_ground",
+     "use": "paving",
+     "labels": [
+      "土の広場（近似）"
+     ]
+    },
+    {
+     "id": "R_out_nw",
+     "use": "outside",
+     "labels": [
+      "北西の斜めの縁の外（近似）"
+     ]
+    },
+    {
+     "id": "R_out_se",
+     "use": "outside",
+     "labels": [
+      "南東の斜めの縁の外（近似）"
+     ]
+    },
+    {
+     "id": "R_toilet",
+     "use": "facility",
+     "labels": [
+      "トイレ"
+     ]
+    }
+   ],
+   "n_trees": 29
+  },
+  "editable": {
+   "regions_with_shape_candidates": [
+    {
+     "id": "R_lawn_c",
+     "use": "lawn",
+     "labels": [
+      "中央"
+     ],
+     "variants_in_base": [
+      "large",
+      "mid",
+      "none",
+      "octagon",
+      "small"
+     ]
+    }
+   ],
+   "objects": "ベンチ（追加・移動・撤去。編集権限の範囲）"
+  },
+  "candidate_fields": [
+   "initial.regions[*].variants（形の候補の追加）",
+   "slots（置き場の追加）"
+  ],
+  "fingerprint": "2168e494cf98eebd91496437e639ff21cf58643e3410e93094f4b8e3e02e68d0"
+ },
+ "negative_control": {
+  "tree_moved": {
+   "ok": false,
+   "rejected_by_context": true
+  },
+  "site_width": {
+   "ok": false,
+   "rejected_by_context": true
+  },
+  "setting_min_width": {
+   "ok": false,
+   "rejected_by_context": true
+  },
+  "base_variant_changed": {
+   "ok": false,
+   "rejected_by_context": true
+  },
+  "base_slot_removed": {
+   "ok": false,
+   "rejected_by_context": true
+  }
+ },
+ "wall_sec": 0.3,
+ "note": "R2 の設定には尺度（settings.norm）が明記されているので、既存の文脈でも尺度は変わらない。尺度を設定に持たない環境では、場面から計算した値になり、候補の追加で変わる"
+}

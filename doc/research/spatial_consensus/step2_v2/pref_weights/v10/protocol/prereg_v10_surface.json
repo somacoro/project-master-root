@@ -1,0 +1,218 @@
+{
+ "version": "pw-v10-prereg-surface-v1",
+ "saved_at": "2026-12-19T18:30:27+09:00",
+ "parent": {
+  "file": "prereg_v10.json",
+  "sha256": "300fb2d354fda6050e5b374ebf8847e92d1179905a9bc42d2dcf017aff69527b",
+  "sections": [
+   "E12_surface_connection",
+   "E13_env_vs_candidates"
+  ]
+ },
+ "owner": "担当 S（地表別評価の接続と、公開環境の定義と候補集合の分離）",
+ "status": "E12・E13 の計算の前に保存した。保存の時点で見ていたのは、v9 の地表の診断の保存結果（contrasts・shape_table・mechanism_4x5・weights_trace と結果書 §6）、既存のコード（consensus_w・w2・w3・w7・w9 と v10 のコア）、公開の環境定義（境南の近似。芝生の形の候補 5 種、置き場 35、尺度）、メインの動作確認で surface=True の経路が r2B の round2 で例外なく動いたこと（選択 ID 1 件）だけである。v10 の地表の条件の結果は見ていない",
+ "scope": "無送信（新規の研究 API 0 回・0 米ドル）。発話は開発担当が書いた人工の文と、出力仕様に沿って書いた模擬の抽出出力で、実LLM の抽出でも本人役の反応でもない。採用する環境・条件は確定しない。差を出すための閾値調整はしない。条件書の保存後に足した条件は、理由とともに事後追加として分ける",
+ "kinds": {
+  "reproduction": "v9 の保存値を対話処理の経路で再現する確認",
+  "artificial": "人工対照（機構の動作確認）",
+  "posthoc": "既存の候補集合の上での、結果を知った後の探索的な比較"
+ },
+ "known_values_note": "v9 の形の表（EP_center の中央の硬質舗装: なし 726.25・小 557.25・中/大/八角形 0 m²）と、v9 の機構確認の選択（Sa は芝生『大』、Sb は『小』）を知っている。下の許容条件の閾値は、この表を知った上で置いた人工の設定である",
+ "public_env": {
+  "base": "R2 の公開環境（境南の近似 sakaiminami_approx。v6 の spatial_step2_pw_v6_r2.env()）",
+  "E0": "既存の環境のまま（地面 R_ground は注記により土。硬質舗装はない）",
+  "EP_center": "人工の環境条件。地理的範囲『中央』（凍結した矩形 8≦x≦35・7≦z≦34）を硬質舗装とする層を足す。研究者の設定で、班の図・説明・市の資料に基づく現況ではない（v9 と同じ層）",
+  "surface_attribution": "土・芝生・硬質舗装・不明の四つ（surface9 の規則。用途 paving の注記なしは不明）",
+  "persons": {
+   "H4": "4 班型の人工の人物（中央に広い芝生）",
+   "H5": "5 班型の人工の人物（中央に催しに使える舗装の広場）"
+  },
+  "materials": "班別の資料は今回開かない。資料の照合は v9 の evaluator_only/materials_check.json を参照するだけで、処理の入力にしない。1〜4 班は実資料に由来、5〜7 班は AI 合成案"
+ },
+ "researcher_settings": {
+  "event_min_width_m": 6.0,
+  "obstacle_clearance_m": 0.5,
+  "grid_m": 0.5,
+  "connectivity": "4 近傍",
+  "surface_norm_hi": "event_area と同じ上限 1,621.75 m²（固定）",
+  "lambda_edit": 0.0001,
+  "tie_rule": "tie-public-change-v1",
+  "aggregation": "不満の平均＋滑らかな最大（τ=0.05）",
+  "note": "全て研究者の設定で、本人の必須条件ではない。v9 と同じ値。今回は変えない"
+ },
+ "acquisition_routes": {
+  "①": "I′ の構造化項目。地表の欄はない（event_area・lawn_area までしか区別できない）",
+  "②": "根拠部分の地表の語（舗装・タイル・石畳・固い地面／土の／芝生）を surface9.surface_from_text で読み、event_area の希望を surf_* に付け替える",
+  "④": "地表別の項目のイベントを人工に与える（通常の取得経路と分けて記録する）",
+  "③": "今回の地表の診断では使わない"
+ },
+ "E12": {
+  "A_connection": {
+   "kind": "reproduction",
+   "purpose": "v9 で別処理だった 4 班型 × 5 班型の機構確認を、対話処理（run_support10）の経路で通し、記録・評価・選択が v9 の保存値と同じになることを確かめる",
+   "inputs": "時点 T0（公開の初期配置 P000、候補 736 件＝R2 の r1A の round0 の集合）と T1（r2B の実際の提示案 P002、候補 3,991 件＝r2B の round2 の集合）。候補集合は旧版の規則で作り直し、保存した集合ハッシュと照合する",
+   "conditions": {
+    "Sa": "E0・規則 surface 切（H4＝lawn_area@中央、H5＝event_area@中央）",
+    "Sb_R2": "EP_center・規則 surface 入（H5 を ② で surf_paved@中央 に付け替え）",
+    "Sb_R3": "EP_center・surf_paved@中央 を ④ で与える",
+    "Sc": "E0・surf_paved@中央 を ④ で与える"
+   },
+   "criteria": "4 条件 × 2 時点 × A・B・E の 24 件で、選択 ID・総費用・人物別の推定効用が v9 の mechanism_4x5.json と一致する。記録の有効な希望（項目・範囲・向き・取得経路）も一致する",
+   "denominator": 24,
+   "undecidable": "一致しない組は差の内容をそのまま保存する"
+  },
+  "B_switch_2x2": {
+   "kind": "artificial（T0）と posthoc（T1。既存の提示案と候補集合の上）",
+   "purpose": "同じ公開環境の中で評価項目だけを切り替えた時の影響と、環境だけを替えた時の影響を分ける",
+   "factors": {
+    "environment": [
+     "E0",
+     "EP_center"
+    ],
+    "H5_item": [
+     "event_area@中央（規則 surface 切）",
+     "surf_paved@中央（規則 surface 入。同じ人工の発話・同じ模擬の抽出出力を ② で読む）"
+    ]
+   },
+   "fixed": "H5 の発話と模擬の抽出出力、H4 の希望（lawn_area@中央）、候補集合、評価範囲（凍結した中央）、尺度、集約、編集費用、同点規則、重みの方式",
+   "cells": {
+    "E0×event_area": "v9 の Sa と同じ",
+    "E0×surf_paved": "v9 の Sc に当たる（取得は ②）。硬質舗装がなく全候補 0 になり得る。そのまま記録する",
+    "EP_center×event_area": "新規。環境だけを替えた対照",
+    "EP_center×surf_paved": "v9 の Sb_R2 と同じ"
+   },
+   "effects": {
+    "item_within_EP_center": "EP_center×event_area 対 EP_center×surf_paved",
+    "environment_with_item_fixed": "E0×event_area 対 EP_center×event_area、E0×surf_paved 対 EP_center×surf_paved"
+   },
+   "tolerance": {
+    "purpose": "明示された許容条件内の成立を見るための人工の条件。H5 が硬質舗装のまとまりの最低水準を述べたと仮定する（④。最低水準の規則を入れる）",
+    "thresholds_m2": [
+     500,
+     600
+    ],
+    "note": "閾値は v9 の形の表を知った上で置いた（500＝形『小』まで満たす、600＝『なし』だけ満たす）。②の経路では、最低水準は付け替え前の event_area に付く（コアの未対応。E12-C で確認する）"
+   },
+   "outputs": [
+    "同一候補（芝生の形だけを替えた 5 案と基準案）の測定値: 芝生の広さ、イベントに使える広さ（全域・中央）、地表別の面積（中央の土・芝生・硬質舗装）",
+    "各人の満足度と推定効用",
+    "選択案・決めた鍵・A・B・E の一致",
+    "基準案からの変化の区分ごとの候補数: 双方の改善／片方の改善と他方の維持／一方の改善と他方の悪化／双方の維持／それ以外",
+    "基準案が既に上限にある人物（候補集合の中の最大値・尺度の上限）",
+    "許容条件を満たし、相手が改善する候補の数"
+   ],
+   "expected": "環境だけを替えても、一般のイベント面積の値・評価・選択は変わらない（EP_center×event_area は E0×event_area と全候補で同じ）。項目を替えると H5 の値が芝生の形で分かれる。E0×surf_paved は全候補 0。方向（どの形が選ばれるか）の期待は置かない",
+   "caveat": "各人 1 項目なので A・B・E の重みは同じ 1.0 になる。地表評価の機構確認であり、ベイズ更新の有効性の確認には使わない"
+  },
+  "C_dialogue": {
+   "kind": "artificial",
+   "purpose": "地表の希望の記録・変更・撤回が、対話処理の中で人物別の記録・評価・選択に通ることと、選んだ案が次の基準案になる経路を確かめる",
+   "env": "EP_center。提示済みの案は与えない（選んだ案を次の基準案にする）。候補は各巡の基準案から旧版の列挙規則で作る",
+   "utterances_fixed_in_advance": {
+    "H4-d0": "中央に広い芝生の広場がほしいです",
+    "H5-d0": "中央に、催しに使える広くて平らな舗装の広場がほしいです",
+    "H4-d1": "中央の芝生は、もっと広くしてほしいです。",
+    "H5-d1": "やはり舗装の広場はいりません。土のままの広い広場がほしいです。",
+    "H4-d2": "この案でよいです。",
+    "H5-d2": "土の広場の希望は取り下げます。この案でよいです。"
+   },
+   "utterance_note": "人工の文と模擬の抽出出力は、結果を見る前にここで固定する。選ばれた案への本人役の反応ではない。旧対話の発話は使わない",
+   "mock_outputs": {
+    "H4-d0": "wish lawn_area 中央 +",
+    "H5-d0": "wish event_area 中央 +（根拠部分に『舗装』）",
+    "H4-d1": "op_request lawn_area 中央 +",
+    "H5-d1": "withdrawal event_area 中央（根拠部分『やはり舗装の広場はいりません』）＋ wish event_area 中央 +（根拠部分『土のままの広い広場がほしいです』）",
+    "H4-d2": "acceptance",
+    "H5-d2": "withdrawal event_area 中央（根拠部分『土の広場の希望は取り下げます』）＋ acceptance"
+   },
+   "conditions": {
+    "D-off": "規則 surface 切（地表を区別しない。参照）",
+    "D-core": "規則 surface 入・コアのまま（付け替えは希望だけ）",
+    "D-ext": "規則 surface 入・担当 S の拡張（撤回・不要の表明も地表別の項目に付け替える）を当てた条件。コアには未反映で、その旨を出力に記す",
+    "D-art": "④: H5 の地表別のイベント（希望・撤回）を人工に与える"
+   },
+   "record_per_round": [
+    "人物別の有効な希望（項目・範囲・向き・状態・取得経路）",
+    "記録の変更の分類",
+    "重み A・B・E（項目の集合の変化による再正規化と、比較による更新を区別）",
+    "候補数・選択案・各人の値と推定効用",
+    "適用した案が次の基準案になったか",
+    "終了の理由"
+   ],
+   "expected": "D-core では、希望の付け替え（②）は働くが、撤回は event_area のままなので surf_paved の希望は残る（未対応の確認）。D-ext と D-art は同じ有効な希望・同じ選択になる。D-off では舗装から土への変更が記録上は同じ項目の撤回と再追加になる。round2 で両者が受容して終了する",
+   "undecidable": "地表の語が複数の類型に当たる・当たらない根拠部分は付け替えず、既存の項目のまま印を付ける"
+  },
+  "D_regression": {
+   "kind": "reproduction",
+   "purpose": "規則 surface を切ると既存の値・選択が変わらないこと、入れても地表の語のない発話では変わらないことを確かめる",
+   "inputs": "r2B の round2（保存した選択 ID と照合）と、T0・T1 の全候補での surf_any（全域）＝既存の event_area の一致",
+   "criteria": "選択 ID・全候補の採点のハッシュが一致。不一致 0 件"
+  },
+  "known_gaps_to_check": [
+   "維持・最低水準の規則と地表の付け替えを同時に入れると、v7 の水準は付け替え前の event_area に付く",
+   "地表別の項目の十分性の基準量は未対応",
+   "②の撤回・不要の表明は付け替えられない（D-core で確認し、D-ext で拡張を試す）"
+  ]
+ },
+ "E13": {
+  "A_definitions": {
+   "kind": "artificial",
+   "purpose": "候補の形や置き場を足した時に、意図せず変わる評価定義を列挙する",
+   "method": "基本の候補集合 CS0（芝生の形 5 種・置き場 35）と、拡張した候補集合 CS1a（芝生の形『wide』＝矩形 7≦x≦36・7≦z≦34 を 1 つ足す）、CS1b（木の近くの置き場を 1 つ足す）、CS1（両方）について、同じ計算規則で定義の値を出して比べる",
+   "definitions_checked": [
+    "地理的範囲（東・西・南・北・中央・外周）の矩形",
+    "尺度の上限 lawn_area（max_lawn_variant_area）・event_area（usable_area）・seats（max_benches_x_capacity）・rest_seats（rest_slots_x_capacity）",
+    "設定に尺度が明記されている場合（R2 の settings.norm）と、場面から計算する場合",
+    "EP_center の舗装の層の領域（中央の矩形から作る場合）",
+    "地表別の項目の尺度の上限（event_area と同じ値を使う）",
+    "置き場の属性（中央の内外・芝生の形の候補に覆われるか）"
+   ],
+   "cs1_note": "『wide』と追加の置き場は、評価定義の確認のための人工の候補で、採用する候補ではない。大規模な芝生形状の追加・通路の生成・任意の領域分割は実装しない"
+  },
+  "B_separation": {
+   "kind": "artificial",
+   "purpose": "公開環境の定義（固定する地理的範囲・地表の層・尺度）と、探索に使う候補集合（形の候補・置き場）を分ける部品を作り、CS0 ⊂ CS1 で共通候補の値が一致することを確かめる",
+   "component": "consensus_w10/surface10.py の PublicEnv。基準の環境定義から範囲・尺度・地表の層を凍結し、候補集合の spec で文脈を作る時に注入する。候補集合の spec が環境定義と違ってよいのは、領域の形の候補と置き場だけ（それ以外の違いは拒否する）",
+   "fixed_vs_editable": "固定: 敷地・除外する用途の領域・木・出入口・地理的範囲・地表の層・尺度。編集で変わる: 形の候補を持つ領域（芝生）の現在の形、ベンチ",
+   "inputs": "基準案 P000（ベンチなし）と r2B の P002（ベンチ 3 台）から、CS0 と CS1 で候補を作る（最大 2 編集。旧版の列挙規則）。共通候補は物理配置の鍵で対応付ける",
+   "contexts": {
+    "frozen": "PublicEnv で凍結した範囲・尺度・地表の層",
+    "naive_scopes": "CS1 の spec から範囲を作り直す（尺度は設定の値のまま）。舗装の層は作り直した中央から作る",
+    "naive_all": "範囲も尺度も CS1 の spec から作り直す"
+   },
+   "person_models": [
+    "H4（lawn_area@中央の芝生領域）と H5（event_area@中央、および surf_paved@中央）の人工の人物",
+    "r2B の初発までの保存した確定イベントから作った G3・G4 の記録（複数項目）"
+   ],
+   "compare_on_common": [
+    "特徴量（芝生・イベント・座席・木の近くの席）",
+    "範囲つきの値（中央のイベント面積・中央の席・東西南北の席）",
+    "地表別の面積（中央の硬質舗装・芝生・土）",
+    "満足度",
+    "人物別の推定効用（A・B・E）",
+    "集約値 F",
+    "編集費用 M",
+    "総費用"
+   ],
+   "criteria": "frozen では、共通候補の全ての欄が CS0 と CS1 で一致する（不一致 0 件）。naive の二つは対照で、不一致の件数と欄を記録する。候補の追加による順位・第一候補の変化は許容し、記録する",
+   "denominator": "共通候補の数 × 欄"
+  },
+  "C_scope_meaning": {
+   "kind": "posthoc（定義の整理）",
+   "purpose": "評価範囲が候補集合の間で一貫していることと、その範囲が原発話の意味に対応していることを別々に確かめる",
+   "consistency": "凍結した範囲の矩形が CS0 と CS1 の文脈で同じか",
+   "correspondence": "範囲ごとに、定義の出所・面積・その範囲で数えられる量の幾何的な上限を出し、公開の原発話にある数量（例: r2B の G3 の初発『中央…イベントに使える空間を 1,000 m² 以上』）が、その範囲の定義の下で満たし得るかを見る",
+   "not_done": "範囲の定義を自動で変えない。本人の意図した範囲を確定しない。r2B の測定値の照合はメインの E10 が担当する"
+  }
+ },
+ "reproduce": [
+  "cd python-backend",
+  "PLAZA_API_DISABLED=1 python analysis/spatial_step2_pw_v10_surface.py all",
+  "PLAZA_API_DISABLED=1 python -m unittest tests.test_spatial_step2_pw_w10_surface"
+ ],
+ "outputs": "runs/pw-v10-20261219a/surface/（connect_reproduction・switch_2x2・dialogue_records・regression）と env/（definitions・cs_consistency・scope_meaning）",
+ "cost": {
+  "api_calls": 0,
+  "usd": 0.0
+ }
+}

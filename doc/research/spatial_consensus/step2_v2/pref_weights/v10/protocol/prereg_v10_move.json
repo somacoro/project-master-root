@@ -1,0 +1,301 @@
+{
+ "version": "pw-v10-prereg-move-v1",
+ "parent": "prereg_v10.json（sha 300fb2d354fda6050e5b374ebf8847e92d1179905a9bc42d2dcf017aff69527b）の E6・E7・E8・E11 の詳細",
+ "owner": "担当 M",
+ "saved_at": "2026-12-19T18:30:38+09:00",
+ "run_id": "pw-v10-20261219a",
+ "status": "v10 の対話処理で移動・操作間の優先・条件付きの希望を入れた結果を集計する前に保存した。保存の時点で見ていたのは、v6・R2 の保存記録（公開発話・I′ の保存応答・確定イベント・提示案列）、v9 の D7 の保存値（move_T1.json・move_T2.json・move_summary.json・move_passage_diagnostic.json）、v10 のコアのコード、メインの動作確認の出力（統合条件＋③で r2B の round2・5 を 1 回動かした時の選択 ID と未達数 1 行ずつ。例外が出ないことの確認）だけである",
+ "kinds": {
+  "reproduction": "v9 の保存値を、対話処理の経路で再現する確認",
+  "posthoc": "保存記録の上の探索的診断（結果を知っている場面。独立した確認ではない）",
+  "artificial": "人工対照（機構の動作確認）"
+ },
+ "common": {
+  "dialogue": "r2B（v6・R2 の run pw-r2-20261215b。方式 B で実施）",
+  "call": "analysis/spatial_step2_pw_v10.py の run10（pipeline10.run_support10）。event_source=reinterpret（初発から保存した I′ の応答を読み直し、実際の提示案列を固定）。対象の巡だけ選択を計算する",
+  "rules_scope": "移動に関係する規則だけを入れる（dedup・move・move_count・op_priority・priority_source・cond_wish・cond_gather）。単位・最低水準・維持・希望の意味・未達の数え方・十分性の対応は切のまま（v9 の D7 が v7 の RULES_MOVE_ONLY で状態を作ったのと同じ）。統合条件での結果はメインの E9",
+  "candidate_sets": {
+   "physical": "保存した集合（旧版の規則で作り直し、保存ハッシュ・件数と照合）",
+   "named_id": "同じ列挙で、重複除去の鍵に名指しの ID の位置を足した集合（move9.generate_named。件数・物理配置数・鍵を記録し、v9 の保存値 5,479 件・18,661 件と照合）"
+  },
+  "fixed": "公開履歴・基準配置、重みの方式（A・B・E）、人物間の集約、満足度の尺度、編集費用 0.0001×編集数、同点規則 tie-public-change-v1、受容の判定 V0",
+  "settings": {
+   "edge_theta_m": 1.5,
+   "edge_theta_sensitivity_m": [
+    1.0,
+    2.0
+   ],
+   "closer_eps_m": 0.1,
+   "edge_tie_m": 0.05,
+   "object_margin_m": 2.0,
+   "near_max_m": 5.0,
+   "tree_near_m": "場面の rest_tree_dist_m（既存の『木の近く』）",
+   "cluster_dist_m": 3.5,
+   "cluster_dist_sensitivity_m": 5.0,
+   "cluster_min_seats": 6,
+   "passage_widths_m": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "passage_band_m": 4.0,
+   "note": "全て研究者の設定（v9 と同じ値）。今回は変えない"
+  },
+  "not_done": [
+   "未提示案への本人役の反応・受容の推定",
+   "差を出すための閾値・数え方・集約の変更",
+   "上限・編集規則の変更",
+   "通り道・周回の達成判定（未対応のまま。診断だけ）"
+  ],
+  "posthoc_additions_rule": "この条件書の保存後に足した条件・集計は、理由とともに出力の posthoc_additions と下書きの「事後追加」に分ける"
+ },
+ "E6_move_connection": {
+  "kind": "reproduction（v9 の D7）と artificial（ID の取り違えの確認）",
+  "purpose": "v9 が別処理で行った個別移動の診断を、対話処理（記録 → 候補生成 → 採点 → 選択）で再現できるか、同じ物理配置で対象の ID の位置が違う候補を取り違えないかを確かめる",
+  "targets": {
+   "T1": "round2（基準案 P002 → P003）",
+   "T2": "round5（基準案 P005 → P006）"
+  },
+  "baseline": "v9 の保存値（v9/runs/pw-v9-20261219a/move/move_T1.json・move_T2.json の conditions）",
+  "condition_map": {
+   "K0": {
+    "physical": {},
+    "named_id": {
+     "dedup": "named_id"
+    }
+   },
+   "K1": {
+    "physical": {
+     "move": "moved"
+    },
+    "named_id": {
+     "move": "moved",
+     "dedup": "named_id"
+    }
+   },
+   "K2": {
+    "physical": {
+     "move": "closer"
+    },
+    "named_id": {
+     "move": "closer",
+     "dedup": "named_id"
+    }
+   },
+   "K3": {
+    "physical": {
+     "move": "relation"
+    },
+    "named_id": {
+     "move": "relation",
+     "dedup": "named_id"
+    }
+   },
+   "P": {
+    "physical": {
+     "op_priority": "edits"
+    },
+    "named_id": {
+     "op_priority": "edits",
+     "dedup": "named_id"
+    }
+   },
+   "K1P": {
+    "physical": {
+     "move": "moved",
+     "op_priority": "edits"
+    },
+    "named_id": {
+     "move": "moved",
+     "op_priority": "edits",
+     "dedup": "named_id"
+    }
+   },
+   "K3P": {
+    "physical": {
+     "move": "relation",
+     "op_priority": "edits"
+    },
+    "named_id": {
+     "move": "relation",
+     "op_priority": "edits",
+     "dedup": "named_id"
+    }
+   },
+   "K3Ps": {
+    "physical": {
+     "move": "relation",
+     "op_priority": "edits_strict"
+    },
+    "named_id": {
+     "move": "relation",
+     "op_priority": "edits_strict",
+     "dedup": "named_id"
+    }
+   },
+   "K2c": {
+    "physical": {
+     "move": "closer",
+     "move_count": "per_check"
+    },
+    "named_id": {
+     "move": "closer",
+     "move_count": "per_check",
+     "dedup": "named_id"
+    }
+   },
+   "K3c": {
+    "physical": {
+     "move": "relation",
+     "move_count": "per_check"
+    },
+    "named_id": {
+     "move": "relation",
+     "move_count": "per_check",
+     "dedup": "named_id"
+    }
+   },
+   "K3Pc": {
+    "physical": {
+     "move": "relation",
+     "op_priority": "edits",
+     "move_count": "per_check"
+    },
+    "named_id": {
+     "move": "relation",
+     "op_priority": "edits",
+     "move_count": "per_check",
+     "dedup": "named_id"
+    }
+   }
+  },
+  "excluded": "K1Pb（両方の目標がある時だけ働く優先）は v10 の規則にないので対象外",
+  "varied": "重複除去の鍵（2）× 数える確認項目・優先・数え方（11）",
+  "denominator": "2 時点 × 2 集合 × 11 条件 ＝ 44 組（方式 B）。A・E は v9 に保存値がないので、B との一致だけを記録する",
+  "criteria_B": [
+   "選択案の物理配置の鍵と編集（対象の ID の行き先を含む）が同じ",
+   "選択案の未達数・総費用（F+M）・同点の数が同じ",
+   "未達 0 件の候補数が同じ",
+   "全候補の（候補 ID・順位・未達数・総費用）のハッシュが同じ（v9 の名指し集合の候補 ID の接頭辞 n を除いて比べる）"
+  ],
+  "expected": "44 組とも一致する。一致しない組は、欄と差をそのまま保存する（合わせ込まない）",
+  "id_checks": {
+   "I1_generation": "名指し集合には、物理配置の鍵が同じで ID の位置を含む鍵が違う候補の組があり、物理配置の集合にはない（件数を記録）",
+   "I2_scoring": "同じ物理配置で対象の行き先が違う 2 候補は、人物別の推定効用と F は同じで、移動の確認項目（c2〜c4）と達成条件は各候補自身の ID の位置から判定される",
+   "I3_cache_key": "候補集合のキャッシュの鍵は、名指しの ID の有無・基準案での位置で変わる。名指しがなければ旧版の鍵の内容と同じ",
+   "I4_presented_match": "人工対照: 実際の入力の次案（P006）を、ある候補と物理配置が同じで対象の ID の位置が違う配置に置き換える。物理配置の照合（same_as_presented）は真、ID を含む照合（same_identity_as_presented）は偽になり、提示案の行は ID の位置が同じ候補を指す。置き換えない時は従来と同じ",
+   "I5_execution": "次案が与えられていない入力（P005 まで）で round5 を実行し、選んだ案を適用した配置で、対象の ID が選んだ候補の行き先にある（identity_key_after が選んだ候補の鍵と同じ）",
+   "I6_choice_comparison": "条件間・版間で選択が同じかの判定を、物理配置の鍵だけで行う場合と、ID の位置を含めて行う場合を並べる（v9 の T2 の旧版の鍵の K1 と名指しの K1 は物理配置が同じで対象の行き先が違う）",
+   "I7_no_named": "名指しのない巡では、dedup=named_id でも旧版と同じ候補集合・選択になる。r2B の round0・1 と、R2 の全 6 対話の選択した全巡（名指しのある巡は一覧にし、照合の分母から外す）",
+   "I8_value_cache": "範囲つきの値のキャッシュ（物理配置の鍵）は ID に依らない値にだけ使う。まとまりを構成するベンチの ID・対象の位置は候補自身の状態から数える（ID を入れ替えた 2 候補で確かめる）"
+  },
+  "undecidable": "v9 に保存値のない量（A・E）は照合せず記録する"
+ },
+ "E7_conditional_move_wish": {
+  "kind": "posthoc（一部 artificial）",
+  "purpose": "G3 の「移すなら」の条件付きの希望を、対象を移動する候補に限って適用する条件（cond_wish=on）を、使わない場合と最小限の切替で比べる",
+  "targets": "round3（P003。G3-k03）・round4（P004。G3-k04）・round5（P005。G3-k05）。中心は P005",
+  "denominator": "3 時点。各時点の名指し集合の全候補",
+  "acquisition": "3 発話それぞれについて、条件付きの希望（南側の集まりを残す）と移動する場合の移動先（西側の木の近く）が、① I′ の構造化結果、② 根拠部分・condition_text への追加解釈、③ 公開の原発話全文（fulltext10 の読み。技術失敗ではないので適用はしない）で取得できるかを別々に記録する",
+  "comparison": {
+   "pairs": [
+    [
+     "ID",
+     "ID+CW",
+     "条件付きの希望だけ"
+    ],
+    [
+     "MV",
+     "MV+CW",
+     "個別の移動（対象を動かし移動先の関係を満たす）を数えた上で"
+    ],
+    [
+     "MV+PR",
+     "MV+PR+CW",
+     "操作間の優先も数えた上で"
+    ]
+   ],
+   "how": "on の条件で対話処理を動かし、同じ巡・同じ候補集合・同じ人物モデル・同じ名指しの ID のまま、条件付きの希望の達成条件だけを外して採点し直した結果を off とする（採点の中の最小の切替）。P004・P005 では、cond_wish=off で対話処理を動かした結果と一致することも確かめる",
+   "sensitivity": "cond_gather の keep_base（基準案の最大のまとまりの席数以上）と threshold（研究者設定の 6 席以上）。両方の値を全候補で記録する"
+  },
+  "fixed": "候補集合（名指し集合）、他の記録（希望・水準・十分性・操作目標・移動の依頼）、重み、G3 の継続希望と効用、集約、編集費用、同点規則",
+  "checks": [
+   "対象を移動しない候補では、条件付きの希望は適用対象外（applies=False・met=None）で、on と off の未達数が全て同じ",
+   "人物別の推定効用は on と off で全候補とも同じ（条件付きの希望は効用に入らない）",
+   "条件付きの希望が、無条件の希望・最低水準・操作目標・移動の依頼の記録を増やしていない（on と off の記録の差は、条件付きの希望の適用条件の一覧だけ）",
+   "適用条件・対象が未確定の記録は保留（skipped）で、どちらにも数えない"
+  ],
+  "report": [
+   "off の選択案が、条件付きの希望を使わなくても満たしていた／適用対象外だった／満たしていなかった",
+   "on にしたことで変わった未達数の分布・順位の変わった候補数・選択",
+   "両条件の選択案の、同じ公開希望・幾何の基準での事後照合（下の共通の照合項目）"
+  ],
+  "common_collation_items": [
+   "対象を動かしたか・行き先",
+   "芝生の西の縁への接近（c3）と関係の達成（c4）",
+   "西側の木の近く",
+   "全域・南側の席数、東西の木の近くの席",
+   "南側の最大のまとまりの席数（3.5 m。参考 5.0 m）と、基準案の値以上か・6 席以上か",
+   "イベントに使える広さ（全域・中央）、芝生の広さ",
+   "通り道の診断（loop_clear。達成判定にしない）",
+   "人物別の推定効用（方式 B）"
+  ],
+  "known_before_computation": "G3-k04 の保存応答では、「移すなら」の付いた「南側に人が集まって座れる場所を残しつつ」が今回の依頼（op_request）として構造化され、v6 の確定イベントでは条件なしの今回の操作目標（南の座席を保つ）になっている（condition_text は依頼では使われない）。条件付きの希望の記録は G3-k04 からは作られない",
+  "k04_contrast": {
+   "kind": "artificial（開発担当の読み替え。規則ではない）",
+   "what": "round4 で、G3-k04 のこの操作目標を (a) 実行時どおり無条件で数える、(b) 数えない、(c) 対象を移動する候補にだけ適用する、の 3 通りで採点し直す（同じ候補集合・人物モデル）。コアに規則がないので採点の中の診断としてだけ行い、記録は変えない"
+  },
+  "expected": "方向の期待は置かない。上の checks は機構として成り立つはず。差がない結果もそのまま保存する",
+  "undecidable": "通り道・周回の条件は未対応（未評価）。移動先が向きだけ・未対応の条件付きの移動は skipped"
+ },
+ "E8_op_priority": {
+  "kind": "posthoc（一部 artificial）",
+  "purpose": "「増設より移動」を候補が実際に含む編集から判定し、移動先の評価がない場合の影響（K0 対 P）と、移動先まで評価した場合の追加の効果（K3 対 K3P）を分ける",
+  "target": "round5（P005。G4-k05）。名指し集合。E6 の K0・P・K3・K3P・K3Ps・K3c・K3Pc を使う",
+  "classes": "現状維持／移動だけ／増設だけ／移動と増設の併用／その他（削除を含む等）。移動だけ・併用は、対象を動かしたかでも分ける",
+  "outputs": [
+   "区分ごとの候補の有無と件数",
+   "区分ごとの最上位の候補（物理量・項目別の満足度・人物別の推定効用・未達条件・F・M・総費用・順位・選択案と比べて下になった鍵）",
+   "選択案と同点の数、同点規則で決まったか"
+  ],
+  "implication_check": "各候補で「操作間の優先は未達だが、同じ発話の移動の確認項目は全て達成」の件数を数える。併用を許す読みでは、優先の未達（対象を動かさずに増設）は c2 の未達を含むので 0 件になるはず。0 件なら、一つの発話を 1 件に数える限り優先は未達数を変えない。確認項目ごとに数える場合（K3c 対 K3Pc）と厳しい読み（K3Ps）は別に示す",
+  "K3_vs_K3P": "全候補の（順位・未達数・総費用）が A・B・E とも一致するかを確かめる（v9 では B で一致）",
+  "G4-k06": {
+   "acquisition": "round6 の G4-k06 について、① I′ の構造化項目（欄なし）、② 依頼の根拠部分、③ 公開の原発話全文、での取得と、記録（増設の側の範囲『南』の保持。全域の増設禁止に読み替えない）を確かめる",
+   "opportunity": "P006 からの候補（保存した集合と名指し集合）に、増設を含む候補があるか、南側への増設を含む候補があるかを先に数える。なければ観察機会なしとし、選択への影響は調べない（上限 10 台・30 席と編集規則は変えない）。あれば ID と PR（原発話全文）を比べる"
+  },
+  "scope_mechanism": {
+   "kind": "artificial",
+   "what": "P005 の候補で、範囲つきの優先（増設の側が南）と範囲なしの優先の判定を並べる（北に増設して対象を動かさない候補は、範囲つきでは未達にならない）。人工の記録（開発担当が与える。G4-k06 の発話を P005 への反応としては使わない）"
+  },
+  "sensitivity": "厳しい読み（edits_strict）は感度確認。本人の真の意図とは確定しない",
+  "expected": "方向の期待は置かない。差がない結果もそのまま保存する"
+ },
+ "E11_target_only_move": {
+  "kind": "posthoc",
+  "purpose": "P005 で対象のベンチ（bench#3）だけを K_T2 へ移す案について、まとまり・縁・木の近く・席数・面積・周回を別々に確かめる",
+  "candidate": "名指し集合の中の、編集が「対象を K_T2 へ移す」1 件だけの候補。比較として、基準案 P005、実際に提示した P006、E6 の各条件の選択案",
+  "items": [
+   "移動前後の南側の最大のまとまりの席数・構成するベンチ・位置（3.5 m。参考 5.0 m。候補自身の状態から数える）",
+   "元のまとまりのベンチが、移動後も一つのまとまりに残るか。対象がそのまとまりの一員だったか",
+   "研究者設定の 6 席以上の達成と、基準案の席数（9 席）の維持の違い",
+   "芝生の西の縁への接近（c3）と関係の達成（c4。θ=1.5 m、感度 1.0・2.0 m）",
+   "西側の木の近くへの移動の達成（既存の『木の近く』の距離と、西の範囲）",
+   "全域・南側・東西の木の近くの席数、イベントに使える広さ（全域と中央を別欄）、芝生の広さ",
+   "人物別の項目別の満足度・推定効用の変化（v9 の参照: 南側 27→24 席、G3 の線形の満足度 0.9→0.8）",
+   "通り道の診断（loop_clear。幅 1.0・1.5・2.0 m、帯 4.0 m）: 基準案と移動後で一周できるか、通れるセル数の変化"
+  ],
+  "passage_rule": "一周できる（clear=True）場合だけ「周回できる」と書く。基準案で一周できない場合、非悪化を達成としない。通り道・周回の希望は未対応で、選択には使わず、未評価として残す",
+  "expected": "方向の期待は置かない"
+ },
+ "figure_material": "move/figure_material.json に、P002・P005 の基準案・実際に提示した次案・対象だけを動かす案・各条件の選択案の配置（公開の配置）・編集・注記をまとめる（図はメインが作る）",
+ "reproduce": [
+  "cd python-backend",
+  "PLAZA_API_DISABLED=1 python analysis/spatial_step2_pw_v10_move.py all --procs 6",
+  "PLAZA_API_DISABLED=1 python -m unittest tests.test_spatial_step2_pw_w10_move"
+ ],
+ "cost": {
+  "api_calls": 0,
+  "usd": 0.0
+ }
+}

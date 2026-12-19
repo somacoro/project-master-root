@@ -1,5 +1,9 @@
 # 個人別の空間的希望による共有配置形成研究
 
+2026-12-19 完了（pw-dev-v10）　[結果書](step2_v2/pref_weights/v10/results_v10_2026-12-19.md)、[決定記録](decisions_and_open_questions.md#pw-v10-20261219)、[次の案](research_plan.md#pw-v10-in-progress)。新規 API 0 回。規則は未採用、統合版の比較・選び直した案での対話は未実施。
+
+2026-12-19 中間確認（pw-dev-v10）　[無送信診断の保存先](experiments.md#sc2pw-v10)と[完了までの作業](research_plan.md#pw-v10-in-progress)を登録。計算済み。結果書・修論への反映・終了時の照合は未了。規則の正式採用、次版の開発、統合版の比較は行っていない。
+
 2026-12-19 更新（pw-dev-v9）　人物別の選好表現と空間編集を接続する統合開発に着手し、実装・無送信の動作確認・保存記録による開発診断まで行った（[現在地](#resume-pw-v9)）。修論第2・3・5章を通読した。新規の研究 API は 0 回。規則は未採用で、統合版の比較は未着手。
 
 2026-12-19 更新（再構成と pw-dev-v8）　修論第1〜7章を再構成し、十分性の基準量と数値を含まない言い方についての無送信診断、最終比較に向けた要件と設計案の整理を行った（[現在地](#resume-pw-v8)）。新規の研究 API は 0 回。統合開発と比較は未着手。
@@ -42,7 +46,7 @@
 
 ## 現在地（証拠の強さを分離）
 
-最新の実装・比較・主張の範囲は[v7 後の統合](#resume-after-v7-integration)と[再照合](experiments.md#sc2pw-v7-review)を参照。以下の表は初期方式から pw-dev-v0 までの経過。
+[v10 の現在地](research_plan.md#pw-v10-in-progress)から再開する。これまでの研究課題別の整理は[v7 後の統合](#resume-after-v7-integration)と[再照合](experiments.md#sc2pw-v7-review)を参照。以下の表は初期方式から pw-dev-v0 までの経過。
 
 | 区分 | 現状 |
 |---|---|
@@ -76,7 +80,7 @@
 - 比較・集計（事後・探索的）: v7 の照合材料を対話処理の経路で再現（単位 9 件、見逃し 54 → 16、追加位置 5/18）。r2B の P002〜P005 で G3 の評価方法だけを替えると選択が変わった（既存は 4 時点とも増席、存在は 4 時点とも変更なし、まとまりは ＋6・＋3・＋3 席と変更なし。[結果§4.2](step2_v2/pref_weights/v9/results_v9_2026-12-19.md#v9-r2b)）。G4 の基準量と技術失敗の補いは選択を変えなかった。T2 で対象のベンチが縁から遠ざかった原因の一つは、ID を見ない重複除去だった（[結果§5](step2_v2/pref_weights/v9/results_v9_2026-12-19.md#v9-move)）。
 - 主張できる範囲: 定義した機構が保存記録と人工対照の上で定義どおりに働くことと、結果が変わる段（記録・評価・未達の数・同点規則・重複除去）。方式の優位性、別の案への本人役の反応、実LLM の抽出性能、閾値の妥当性は主張しない。
 - 未着手: 個別の移動と地表別の評価を対話処理に通した一連の実行、芝生の位置・寸法の候補、出入口間の接続、統合版の固定と比較（[設計案の更新](step2_v2/pref_weights/v9/results_v9_2026-12-19.md#v9-comparison-design)）。
-- 次の着手点: 著者の通読と採否の反映（[一次提出までの残作業](../../thesis_draft/README.md#chapter-status)）、指導教員への相談、[判断事項](step2_v2/pref_weights/v9/results_v9_2026-12-19.md#v9-claims)（O-pw52〜55 と既存の相談事項）。開発を続ける場合は、[次の空間編集の候補](step2_v2/pref_weights/v9/results_v9_2026-12-19.md#v9-next)の芝生の位置・寸法の候補と、v9 の規則の組の固定から。
+- 次の着手点: 著者の通読と採否の反映（[一次提出までの残作業](../../thesis_draft/README.md#chapter-status)）、指導教員への相談、[判断事項](step2_v2/pref_weights/v9/results_v9_2026-12-19.md#v9-claims)（O-pw52〜55 と既存の相談事項）。開発の次案は、既存の形状で人物別の記録・個別移動・地表別評価を対話処理に接続する無送信の確認（[研究計画](research_plan.md#pw-final-integration-proposal)、未着手・未採用）。
 
 <a id="resume-pw-v8"></a>
 **12/19 再構成と pw-dev-v8 の後の現在地**: 依頼（[写し](step2_v2/pref_weights/v8/protocol/request_pw_v8_2026-12-19.md)）に基づく。[結果](step2_v2/pref_weights/v8/results_v8_2026-12-19.md)、[決定記録](decisions_and_open_questions.md#pw-v8-20261219)、[研究計画](research_plan.md#pw-final-integration-proposal)、[論文管理](../../thesis_draft/README.md#chapter-status)。新規の研究 API 0 回・0 米ドル。
