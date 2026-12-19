@@ -1,0 +1,84 @@
+{
+ "version": "pw-v9-surface-weights-v1",
+ "kind": "機構確認（人工イベント R3）",
+ "prereg_sha256": {
+  "prereg_v9": "96429fc8d29a3fa881cd27a1aff6dc0dc88eac68d7305cd3fb2184f0cb4c5269",
+  "prereg_v9_surface": "6791b48f3c9e983096df089d9d61054e3b551988039d936e05abaf74622bce9e"
+ },
+ "run_id": "pw-v9-20261219a",
+ "api_calls": 0,
+ "person": "H5",
+ "steps": [
+  {
+   "step": "1. イベントに使える広さ（中央）の希望だけ",
+   "cause_kind": "初期（1 項目）",
+   "store_log_cause": "wishset_reinit",
+   "weights": {
+    "A": {
+     "event_area": 1.0
+    },
+    "B": {
+     "event_area": 1.0
+    },
+    "E": {
+     "event_area": 1.0
+    }
+   },
+   "active_items": [
+    "event_area"
+   ],
+   "comparisons": []
+  },
+  {
+   "step": "2. 硬質舗装のまとまり（中央）の希望を追加",
+   "cause_kind": "項目の集合の変化による再正規化（優先関係の証拠ではない）",
+   "store_log_cause": "wishset_reinit",
+   "weights": {
+    "A": {
+     "event_area": 0.5,
+     "surf_paved": 0.5
+    },
+    "B": {
+     "event_area": 0.5,
+     "surf_paved": 0.5
+    },
+    "E": {
+     "event_area": 0.5,
+     "surf_paved": 0.5
+    }
+   },
+   "active_items": [
+    "event_area",
+    "surf_paved"
+   ],
+   "comparisons": []
+  },
+  {
+   "step": "3. 項目間の比較（舗装のまとまり ≻ イベントに使える広さ）を追加",
+   "cause_kind": "比較の証拠による更新",
+   "store_log_cause": "priority_update",
+   "weights": {
+    "A": {
+     "event_area": 0.5,
+     "surf_paved": 0.5
+    },
+    "B": {
+     "event_area": 0.3666666667,
+     "surf_paved": 0.6333333333
+    },
+    "E": {
+     "event_area": 0.3333333333,
+     "surf_paved": 0.6666666667
+    }
+   },
+   "active_items": [
+    "event_area",
+    "surf_paved"
+   ],
+   "comparisons": [
+    "surf_paved>event_area:active"
+   ]
+  }
+ ],
+ "note": "A は比較を使わないので 2 と 3 で同じ。B は比較の尤度で動く。E は順位で動く。2 の変化は項目が増えたことだけによる"
+}

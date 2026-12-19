@@ -1,0 +1,4502 @@
+{
+ "version": "pw-v9-move-v1",
+ "run_id": "pw-v9-20261219a",
+ "prereg_sha256": {
+  "prereg_v9": "96429fc8d29a3fa881cd27a1aff6dc0dc88eac68d7305cd3fb2184f0cb4c5269",
+  "prereg_v9_move": "37e80bc2e5fcea8306801a7368f735f6fc4a72712ab15f18f7cbbae13c9f009b"
+ },
+ "api_calls": 0,
+ "move9_version": "pw-move-relation-priority-v1",
+ "researcher_settings": {
+  "edge_theta_m": 1.5,
+  "edge_theta_sensitivity_m": [
+   1.0,
+   2.0
+  ],
+  "closer_eps_m": 0.1,
+  "edge_tie_m": 0.05,
+  "target_margin_m": 2.0,
+  "target_near_max_m": 5.0
+ },
+ "all_K0_reproduced": true,
+ "T1_all_id_check_vs_v7": {
+  "n_all_id": 6967,
+  "n_all_id_v7": 6967,
+  "moving_target": 3007,
+  "moving_target_v7": 3007,
+  "K1_choice_physical_key": "26a951d56fe833f3",
+  "K1_choice_physical_key_v7": "26a951d56fe833f3",
+  "K1_ops_text": "+bench#4@VB_R_out_see2_167、bench#3→K_T8",
+  "K1_n_ties": 56,
+  "K1_n_ties_v7": 56,
+  "all_match_v7": true,
+  "named_id_K1_same_physical_layout_as_all_id_K1": true
+ },
+ "artificial_controls": {
+  "kind": "artificial（機構の動作確認）",
+  "a_lawn_change_only": {
+   "base": "P002 の配置で芝生を mid にしたもの",
+   "candidate": "芝生を large に切り替えるだけ（対象は動かない）",
+   "applied": true,
+   "checks": {
+    "c2_moved": false,
+    "c3_closer": false,
+    "c4_relation": false,
+    "closer_by_lawn_change_only": true,
+    "relation_geometry_without_move": false,
+    "edge_distance_ref_before_m": 12.799,
+    "edge_distance_cand_after_m": 8.556,
+    "lawn_changed": true
+   },
+   "expected": "c2・c3・c4 は達成にならず、closer_by_lawn_change_only だけが真",
+   "as_expected": true
+  },
+  "b_identity_key_pair": {
+   "A": "対象を K_T8 へ、新しいベンチを K_T6 へ",
+   "B": "対象を K_T6 へ、新しいベンチを K_T8 へ",
+   "physical_key_equal": true,
+   "identity_key_without_named_equal": true,
+   "identity_key_with_named_equal": false,
+   "identity_key_with_other_id_named_equal": true,
+   "as_expected": true
+  },
+  "c_cache_key": {
+   "physical_key_equal": true,
+   "key_without_named_equal": true,
+   "key_with_named_equal": false,
+   "as_expected": true,
+   "value_cache_note": "範囲つきの値のキャッシュ（geo.RegionalValues）は物理配置の鍵で引く。ID に依らない値（席数・面積）にだけ使い、対象の位置・利用可否・対象を除く席数は候補自身の編集と状態から計算する（move_checks・seat_keep_diagnostics）"
+  },
+  "c2_value_cache_id_mix": {
+   "note": "A と B は物理配置が同じなので、物理配置の鍵のキャッシュは先に見た方の状態（物体の ID の割り当て）を返す。対象を除く南の席は ID に依るので、候補自身の状態から数える",
+   "south_other_benches_via_physical_cache": {
+    "A": {
+     "base": 6,
+     "cand": 9
+    },
+    "B": {
+     "base": 6,
+     "cand": 9
+    }
+   },
+   "south_other_benches_id_safe": {
+    "A": {
+     "base": 6,
+     "cand": 9
+    },
+    "B": {
+     "base": 6,
+     "cand": 9
+    }
+   }
+  },
+  "c3_value_cache_id_mix_asymmetric": {
+   "added": "1 回目の出力の確認後に追加（c2 の対が南の範囲に対称で、取り違えが数値に出なかったため）。条件書の人工対照 4 件には含まれない追加の動作確認",
+   "A": "対象を K_T2（北西）へ、新しいベンチを VB_siteS_120（南）へ",
+   "B": "対象を VB_siteS_120（南）へ、新しいベンチを K_T2（北西）へ",
+   "physical_key_equal": true,
+   "south_other_benches_via_physical_cache": {
+    "A": {
+     "base": 6,
+     "cand": 6
+    },
+    "B": {
+     "base": 6,
+     "cand": 6
+    }
+   },
+   "south_other_benches_id_safe": {
+    "A": {
+     "base": 6,
+     "cand": 9
+    },
+    "B": {
+     "base": 6,
+     "cand": 6
+    }
+   },
+   "expected_id_safe": {
+    "A": 9,
+    "B": 6
+   },
+   "id_safe_as_expected": true,
+   "physical_cache_mixes_ids": true
+  },
+  "d_both_goals_synthetic": {
+   "acquired_by": "R3（人工の操作目標）",
+   "rows": {
+    "移動の依頼だけ:K1": {
+     "chosen": "P003_01275",
+     "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+     "class": "移動と増設の併用",
+     "seats": 12,
+     "unmet9": 0,
+     "op_unmet": 0,
+     "discount": 0,
+     "both_goals_persons": [],
+     "n_ties": 28
+    },
+    "移動の依頼だけ:K1Pb": {
+     "chosen": "P003_01275",
+     "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+     "class": "移動と増設の併用",
+     "seats": 12,
+     "unmet9": 0,
+     "op_unmet": 0,
+     "discount": 0,
+     "both_goals_persons": [],
+     "n_ties": 28
+    },
+    "移動の依頼だけ:K3": {
+     "chosen": "P003_00102",
+     "ops_text": "bench#3→K_T2",
+     "class": "移動だけ",
+     "seats": 9,
+     "unmet9": 0,
+     "op_unmet": 0,
+     "discount": 0,
+     "both_goals_persons": [],
+     "n_ties": 1
+    },
+    "移動の依頼だけ:K3Pb": {
+     "chosen": "P003_00102",
+     "ops_text": "bench#3→K_T2",
+     "class": "移動だけ",
+     "seats": 9,
+     "unmet9": 0,
+     "op_unmet": 0,
+     "discount": 0,
+     "both_goals_persons": [],
+     "n_ties": 1
+    },
+    "移動の依頼＋人工の増設の操作目標:K1": {
+     "chosen": "P003_01275",
+     "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+     "class": "移動と増設の併用",
+     "seats": 12,
+     "unmet9": 0,
+     "op_unmet": 0,
+     "discount": 0,
+     "both_goals_persons": [],
+     "n_ties": 28
+    },
+    "移動の依頼＋人工の増設の操作目標:K1Pb": {
+     "chosen": "P003_01275",
+     "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+     "class": "移動と増設の併用",
+     "seats": 12,
+     "unmet9": 0,
+     "op_unmet": 0,
+     "discount": 0,
+     "both_goals_persons": [
+      "G4"
+     ],
+     "n_ties": 28
+    },
+    "移動の依頼＋人工の増設の操作目標:K3": {
+     "chosen": "P003_00730",
+     "ops_text": "+bench#4@K_T1、bench#3→K_T2",
+     "class": "移動と増設の併用",
+     "seats": 12,
+     "unmet9": 0,
+     "op_unmet": 0,
+     "discount": 0,
+     "both_goals_persons": [],
+     "n_ties": 1
+    },
+    "移動の依頼＋人工の増設の操作目標:K3Pb": {
+     "chosen": "P003_00102",
+     "ops_text": "bench#3→K_T2",
+     "class": "移動だけ",
+     "seats": 9,
+     "unmet9": 0,
+     "op_unmet": 1,
+     "discount": 1,
+     "both_goals_persons": [
+      "G4"
+     ],
+     "n_ties": 1
+    }
+   },
+   "reading": "増設の操作目標がない時は both_goals_only は何もしない。両方がある時は、移動の確認項目を満たす候補で、その人の増設の未達を数えない"
+  }
+ },
+ "op_priority_acquisition_r2B": {
+  "dialogue": "r2B",
+  "summary": {
+   "n_utterances": 22,
+   "n_with_priority_from_op_request_span": 2,
+   "n_with_priority_from_full_text": 3,
+   "by_kind_op_request_span": {
+    "prefer_move_over_add": 1,
+    "no_add": 1,
+    "no_seat_increase": 0,
+    "no_seat_decrease": 0
+   },
+   "by_kind_full_text": {
+    "prefer_move_over_add": 2,
+    "no_add": 1,
+    "no_seat_increase": 0,
+    "no_seat_decrease": 0
+   }
+  },
+  "rows": [
+   {
+    "utterance_id": "G3-k02",
+    "person": "G3",
+    "round": "round2",
+    "iprime": "technical_failure",
+    "R1": null,
+    "R2_op_request_span": null,
+    "R2_full_text": []
+   },
+   {
+    "utterance_id": "G4-k05",
+    "person": "G4",
+    "round": "round5",
+    "iprime": "ok",
+    "R1": [],
+    "R2_op_request_span": [
+     "prefer_move_over_add"
+    ],
+    "R2_any_evidence_span": [
+     {
+      "type": "op_request",
+      "kind": "prefer_move_over_add"
+     }
+    ],
+    "R2_full_text": [
+     "prefer_move_over_add"
+    ],
+    "matched": [
+     "増やすより、そのベンチを芝生の西の縁へ、周りを一周する通り道をふさがないように移し"
+    ]
+   },
+   {
+    "utterance_id": "G4-k06",
+    "person": "G4",
+    "round": "round6",
+    "iprime": "ok",
+    "R1": [],
+    "R2_op_request_span": [],
+    "R2_any_evidence_span": [],
+    "R2_full_text": [
+     "prefer_move_over_add"
+    ],
+    "matched": []
+   },
+   {
+    "utterance_id": "G4-k09",
+    "person": "G4",
+    "round": "round9",
+    "iprime": "ok",
+    "R1": [],
+    "R2_op_request_span": [
+     "no_add"
+    ],
+    "R2_any_evidence_span": [
+     {
+      "type": "op_request",
+      "kind": "no_add"
+     }
+    ],
+    "R2_full_text": [
+     "no_add"
+    ],
+    "matched": [
+     "ベンチは増やさず"
+    ]
+   }
+  ]
+ },
+ "points": [
+  {
+   "timepoint": "T1",
+   "base": "P002",
+   "target": "bench#3",
+   "requester": "G4",
+   "sets": {
+    "old": 3991,
+    "named_id": 5479
+   },
+   "moving_target": {
+    "old": 1612,
+    "named_id": 3007
+   },
+   "check_counts": {
+    "old": {
+     "G4-k02": {
+      "n_candidates": 3991,
+      "c2_moved": 1612,
+      "c3_closer": 431,
+      "c4_relation": {
+       "1.5": 6,
+       "1.0": 6,
+       "2.0": 8
+      },
+      "closer_by_lawn_change_only": 0,
+      "relation_geometry_without_move": 0,
+      "relation_destinations": [
+       [
+        7.25,
+        31.41
+       ]
+      ]
+     }
+    },
+    "named_id": {
+     "G4-k02": {
+      "n_candidates": 5479,
+      "c2_moved": 3007,
+      "c3_closer": 1067,
+      "c4_relation": {
+       "1.5": 93,
+       "1.0": 93,
+       "2.0": 95
+      },
+      "closer_by_lawn_change_only": 0,
+      "relation_geometry_without_move": 0,
+      "relation_destinations": [
+       [
+        7.25,
+        31.41
+       ]
+      ]
+     }
+    }
+   },
+   "edge_slots": {
+    "G4-k02": {
+     "n_geometry_ok_by_theta": {
+      "1.5": 1,
+      "1.0": 1,
+      "2.0": 1
+     },
+     "slots": [
+      [
+       "K_T19",
+       0.46,
+       true,
+       false
+      ],
+      [
+       "K_T2",
+       0.75,
+       false,
+       true
+      ],
+      [
+       "VG_g1_2_190",
+       1.0,
+       true,
+       false
+      ],
+      [
+       "VB_R_toilete3_172",
+       2.993,
+       true,
+       false
+      ],
+      [
+       "K_T1",
+       3.095,
+       false,
+       false
+      ],
+      [
+       "K_T4",
+       3.42,
+       false,
+       false
+      ],
+      [
+       "K_T6",
+       3.66,
+       false,
+       false
+      ],
+      [
+       "K_T3",
+       3.91,
+       false,
+       false
+      ],
+      [
+       "K_T9",
+       4.143,
+       false,
+       false
+      ],
+      [
+       "K_T5",
+       4.39,
+       false,
+       false
+      ],
+      [
+       "K_T8",
+       4.39,
+       false,
+       false
+      ],
+      [
+       "K_T20",
+       4.449,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "priorities": [],
+   "choices": {
+    "old": {
+     "K0": {
+      "cand_id": "P003_02087",
+      "class": "増設だけ",
+      "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+      "seats": 15,
+      "total": 0.928193044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.5,
+       "G4": 0.648971193
+      },
+      "n_ties": 28,
+      "decided_by": "F+M（0.928193044 対 次点 1.075957127）、同点 28 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": false,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 8.556,
+        "to_xz": null
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.2,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 6
+        },
+        "西": {
+         "base": 3,
+         "cand": 3
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 12
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1": {
+      "cand_id": "P003_01275",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 28,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 28 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2": {
+      "cand_id": "P003_01275",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3": {
+      "cand_id": "P003_00102",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 9,
+      "total": 1.375620702,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.2,
+       "G4": 0.648971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（1.375620702 対 次点 1.375720702）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 6
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "P": {
+      "cand_id": "P003_02087",
+      "class": "増設だけ",
+      "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+      "seats": 15,
+      "total": 0.928193044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.5,
+       "G4": 0.648971193
+      },
+      "n_ties": 28,
+      "decided_by": "F+M（0.928193044 対 次点 1.075957127）、同点 28 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": false,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 8.556,
+        "to_xz": null
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.2,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 6
+        },
+        "西": {
+         "base": 3,
+         "cand": 3
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 12
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1Pb": {
+      "cand_id": "P003_01275",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 28,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 28 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1P": {
+      "cand_id": "P003_01275",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 28,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 28 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3P": {
+      "cand_id": "P003_00102",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 9,
+      "total": 1.375620702,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.2,
+       "G4": 0.648971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（1.375620702 対 次点 1.375720702）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 6
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Ps": {
+      "cand_id": "P003_00102",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 9,
+      "total": 1.375620702,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.2,
+       "G4": 0.648971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（1.375620702 対 次点 1.375720702）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 6
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2c": {
+      "cand_id": "P003_01275",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@K_T6、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3c": {
+      "cand_id": "P003_00102",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 9,
+      "total": 1.375620702,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.2,
+       "G4": 0.648971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（1.375620702 対 次点 1.375720702）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 6
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Pc": {
+      "cand_id": "P003_00102",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 9,
+      "total": 1.375620702,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.2,
+       "G4": 0.648971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（1.375620702 対 次点 1.375720702）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 6
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     }
+    },
+    "named_id": {
+     "K0": {
+      "cand_id": "P003n_02223",
+      "class": "増設だけ",
+      "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+      "seats": 15,
+      "total": 0.928193044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.5,
+       "G4": 0.648971193
+      },
+      "n_ties": 28,
+      "decided_by": "F+M（0.928193044 対 次点 1.075957127）、同点 28 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": false,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 8.556,
+        "to_xz": null
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.2,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 6
+        },
+        "西": {
+         "base": 3,
+         "cand": 3
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 12
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1": {
+      "cand_id": "P003n_02741",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_R_out_see2_167、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 56,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 56 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2": {
+      "cand_id": "P003n_02741",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_R_out_see2_167、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 14,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 14 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3": {
+      "cand_id": "P003n_02967",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_siteS_120、bench#3→K_T2",
+      "seats": 12,
+      "total": 1.225760924,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.3,
+       "G4": 0.648971193
+      },
+      "n_ties": 8,
+      "decided_by": "F+M（1.225760924 対 次点 1.375620702）、同点 8 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "P": {
+      "cand_id": "P003n_02223",
+      "class": "増設だけ",
+      "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+      "seats": 15,
+      "total": 0.928193044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.5,
+       "G4": 0.648971193
+      },
+      "n_ties": 28,
+      "decided_by": "F+M（0.928193044 対 次点 1.075957127）、同点 28 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": false,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 8.556,
+        "to_xz": null
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.2,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 6
+        },
+        "西": {
+         "base": 3,
+         "cand": 3
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 12
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1Pb": {
+      "cand_id": "P003n_02741",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_R_out_see2_167、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 56,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 56 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1P": {
+      "cand_id": "P003n_02741",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_R_out_see2_167、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 56,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 56 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3P": {
+      "cand_id": "P003n_02967",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_siteS_120、bench#3→K_T2",
+      "seats": 12,
+      "total": 1.225760924,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.3,
+       "G4": 0.648971193
+      },
+      "n_ties": 8,
+      "decided_by": "F+M（1.225760924 対 次点 1.375620702）、同点 8 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Ps": {
+      "cand_id": "P003n_02967",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_siteS_120、bench#3→K_T2",
+      "seats": 12,
+      "total": 1.225760924,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.3,
+       "G4": 0.648971193
+      },
+      "n_ties": 8,
+      "decided_by": "F+M（1.225760924 対 次点 1.375620702）、同点 8 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2c": {
+      "cand_id": "P003n_02741",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_R_out_see2_167、bench#3→K_T8",
+      "seats": 12,
+      "total": 1.076057127,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.4,
+       "G4": 0.648971193
+      },
+      "n_ties": 14,
+      "decided_by": "F+M（1.076057127 対 次点 1.225660924）、同点 14 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3c": {
+      "cand_id": "P003n_02967",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_siteS_120、bench#3→K_T2",
+      "seats": 12,
+      "total": 1.225760924,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.3,
+       "G4": 0.648971193
+      },
+      "n_ties": 8,
+      "decided_by": "F+M（1.225760924 対 次点 1.375620702）、同点 8 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Pc": {
+      "cand_id": "P003n_02967",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#4@VB_siteS_120、bench#3→K_T2",
+      "seats": 12,
+      "total": 1.225760924,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.3,
+       "G4": 0.648971193
+      },
+      "n_ties": 8,
+      "decided_by": "F+M（1.225760924 対 次点 1.375620702）、同点 8 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k02",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 3,
+         "cand": 3
+        },
+        "西": {
+         "base": 3,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 6,
+        "cand": 9
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     }
+    }
+   },
+   "counting_comparison": {
+    "old": {
+     "K2_vs_K2c": {
+      "per_wish": "K2",
+      "per_check": "K2c",
+      "n_candidates": 3991,
+      "same_choice": true,
+      "n_rank_changed": 3557,
+      "top10_same_order": true,
+      "first_rank_that_differs": 432,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 431,
+        "1": 3560
+       },
+       "per_check": {
+        "0": 431,
+        "1": 1181,
+        "2": 2379
+       }
+      }
+     },
+     "K3_vs_K3c": {
+      "per_wish": "K3",
+      "per_check": "K3c",
+      "n_candidates": 3991,
+      "same_choice": true,
+      "n_rank_changed": 3982,
+      "top10_same_order": false,
+      "first_rank_that_differs": 7,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 6,
+        "1": 3985
+       },
+       "per_check": {
+        "0": 6,
+        "1": 1606,
+        "2": 2379
+       }
+      }
+     },
+     "K3P_vs_K3Pc": {
+      "per_wish": "K3P",
+      "per_check": "K3Pc",
+      "n_candidates": 3991,
+      "same_choice": true,
+      "n_rank_changed": 3982,
+      "top10_same_order": false,
+      "first_rank_that_differs": 7,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 6,
+        "1": 3985
+       },
+       "per_check": {
+        "0": 6,
+        "1": 1606,
+        "2": 2379
+       }
+      }
+     }
+    },
+    "named_id": {
+     "K2_vs_K2c": {
+      "per_wish": "K2",
+      "per_check": "K2c",
+      "n_candidates": 5479,
+      "same_choice": true,
+      "n_rank_changed": 4409,
+      "top10_same_order": true,
+      "first_rank_that_differs": 1068,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 1067,
+        "1": 4412
+       },
+       "per_check": {
+        "0": 1067,
+        "1": 1940,
+        "2": 2472
+       }
+      }
+     },
+     "K3_vs_K3c": {
+      "per_wish": "K3",
+      "per_check": "K3c",
+      "n_candidates": 5479,
+      "same_choice": true,
+      "n_rank_changed": 5383,
+      "top10_same_order": true,
+      "first_rank_that_differs": 94,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 93,
+        "1": 5386
+       },
+       "per_check": {
+        "0": 93,
+        "1": 2914,
+        "2": 2472
+       }
+      }
+     },
+     "K3P_vs_K3Pc": {
+      "per_wish": "K3P",
+      "per_check": "K3Pc",
+      "n_candidates": 5479,
+      "same_choice": true,
+      "n_rank_changed": 5383,
+      "top10_same_order": true,
+      "first_rank_that_differs": 94,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 93,
+        "1": 5386
+       },
+       "per_check": {
+        "0": 93,
+        "1": 2914,
+        "2": 2472
+       }
+      }
+     }
+    }
+   },
+   "mini_control": {
+    "K0": {
+     "label": "実行時（移動の依頼を数えない）",
+     "order": [
+      "X1",
+      "X2",
+      "X3",
+      "X0",
+      "X4",
+      "X5"
+     ],
+     "unmet9": {
+      "X1": 0,
+      "X2": 0,
+      "X3": 0,
+      "X0": 0,
+      "X4": 0,
+      "X5": 0
+     }
+    },
+    "K1": {
+     "label": "対象を動かす（c2）だけ",
+     "order": [
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X2": 0,
+      "X3": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X0": 1
+     }
+    },
+    "K2": {
+     "label": "動かし、縁に近づく（c2＋c3）",
+     "order": [
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X2": 0,
+      "X3": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X0": 1
+     }
+    },
+    "K3": {
+     "label": "動かし、移動先の関係を満たす（c2＋c4）",
+     "order": [
+      "X5",
+      "X1",
+      "X2",
+      "X3",
+      "X0",
+      "X4"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X1": 1,
+      "X2": 1,
+      "X3": 1,
+      "X0": 1,
+      "X4": 1
+     }
+    },
+    "P": {
+     "label": "操作間の優先だけ（候補の編集から判定）",
+     "order": [
+      "X1",
+      "X2",
+      "X3",
+      "X0",
+      "X4",
+      "X5"
+     ],
+     "unmet9": {
+      "X1": 0,
+      "X2": 0,
+      "X3": 0,
+      "X0": 0,
+      "X4": 0,
+      "X5": 0
+     }
+    },
+    "K1Pb": {
+     "label": "K1＋操作間の優先（両方の目標がある時だけ）",
+     "order": [
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X2": 0,
+      "X3": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X0": 1
+     }
+    },
+    "K1P": {
+     "label": "K1＋操作間の優先（候補の編集から判定）",
+     "order": [
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X2": 0,
+      "X3": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X0": 1
+     }
+    },
+    "K3P": {
+     "label": "K3＋操作間の優先（候補の編集から判定）",
+     "order": [
+      "X5",
+      "X1",
+      "X2",
+      "X3",
+      "X0",
+      "X4"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X1": 1,
+      "X2": 1,
+      "X3": 1,
+      "X0": 1,
+      "X4": 1
+     }
+    },
+    "K3Ps": {
+     "label": "K3＋操作間の優先（厳しい読み: 追加を含めば未達）",
+     "order": [
+      "X5",
+      "X1",
+      "X2",
+      "X3",
+      "X0",
+      "X4"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X1": 1,
+      "X2": 1,
+      "X3": 1,
+      "X0": 1,
+      "X4": 1
+     }
+    },
+    "K2c": {
+     "label": "K2 を確認項目ごとに数える",
+     "order": [
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X2": 0,
+      "X3": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 2,
+      "X0": 2
+     }
+    },
+    "K3c": {
+     "label": "K3 を確認項目ごとに数える",
+     "order": [
+      "X5",
+      "X2",
+      "X3",
+      "X4",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X2": 1,
+      "X3": 1,
+      "X4": 1,
+      "X1": 2,
+      "X0": 2
+     }
+    },
+    "K3Pc": {
+     "label": "K3P を確認項目ごとに数える",
+     "order": [
+      "X5",
+      "X2",
+      "X3",
+      "X4",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X2": 1,
+      "X3": 1,
+      "X4": 1,
+      "X1": 2,
+      "X0": 2
+     }
+    }
+   }
+  },
+  {
+   "timepoint": "T2",
+   "base": "P005",
+   "target": "bench#3",
+   "requester": "G4",
+   "sets": {
+    "old": 15736,
+    "named_id": 18661
+   },
+   "moving_target": {
+    "old": 2875,
+    "named_id": 5725
+   },
+   "check_counts": {
+    "old": {
+     "G4-k05": {
+      "n_candidates": 15736,
+      "c2_moved": 2875,
+      "c3_closer": 1231,
+      "c4_relation": {
+       "1.5": 144,
+       "1.0": 144,
+       "2.0": 146
+      },
+      "closer_by_lawn_change_only": 0,
+      "relation_geometry_without_move": 0,
+      "relation_destinations": [
+       [
+        7.25,
+        31.41
+       ]
+      ]
+     }
+    },
+    "named_id": {
+     "G4-k05": {
+      "n_candidates": 18661,
+      "c2_moved": 5725,
+      "c3_closer": 2290,
+      "c4_relation": {
+       "1.5": 225,
+       "1.0": 225,
+       "2.0": 227
+      },
+      "closer_by_lawn_change_only": 0,
+      "relation_geometry_without_move": 0,
+      "relation_destinations": [
+       [
+        7.25,
+        31.41
+       ]
+      ]
+     }
+    }
+   },
+   "edge_slots": {
+    "G4-k05": {
+     "n_geometry_ok_by_theta": {
+      "1.5": 1,
+      "1.0": 1,
+      "2.0": 1
+     },
+     "slots": [
+      [
+       "K_T19",
+       0.46,
+       true,
+       false
+      ],
+      [
+       "K_T2",
+       0.75,
+       false,
+       true
+      ],
+      [
+       "VG_g1_2_190",
+       1.0,
+       true,
+       false
+      ],
+      [
+       "VB_R_toilete3_172",
+       2.993,
+       true,
+       false
+      ],
+      [
+       "K_T1",
+       3.095,
+       false,
+       false
+      ],
+      [
+       "K_T4",
+       3.42,
+       false,
+       false
+      ],
+      [
+       "K_T6",
+       3.66,
+       false,
+       false
+      ],
+      [
+       "K_T3",
+       3.91,
+       false,
+       false
+      ],
+      [
+       "K_T9",
+       4.143,
+       false,
+       false
+      ],
+      [
+       "K_T5",
+       4.39,
+       false,
+       false
+      ],
+      [
+       "K_T8",
+       4.39,
+       false,
+       false
+      ],
+      [
+       "K_T20",
+       4.449,
+       false,
+       false
+      ]
+     ]
+    }
+   },
+   "priorities": [
+    {
+     "utterance_id": "G4-k05",
+     "priority": "prefer_move_over_add",
+     "matched": "増やすより、そのベンチを芝生の西の縁へ、周りを一周する通り道をふさがないように移し"
+    }
+   ],
+   "choices": {
+    "old": {
+     "K0": {
+      "cand_id": "P006_00029",
+      "class": "増設だけ",
+      "ops_text": "+bench#10@VB_siteS_120",
+      "seats": 30,
+      "total": 0.09203168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.09203168 対 次点 0.09213168）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": false,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 8.556,
+        "to_xz": null
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": false,
+        "c4_relation": false,
+        "relation_detail": {
+         "near_tree": false,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1": {
+      "cand_id": "P006_02346",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@K_T8、bench#3→VB_siteS_120",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 11.714,
+        "to_xz": [
+         18.0,
+         0.9
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": false,
+        "relation_detail": {
+         "near_tree": false,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2": {
+      "cand_id": "P006_00094",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T8",
+      "seats": 27,
+      "total": 0.191556264,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.9,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.191556264 対 次点 0.191656264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3": {
+      "cand_id": "P006_00090",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 27,
+      "total": 0.328093044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.8,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.328093044 対 次点 0.328193044）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "P": {
+      "cand_id": "P006_02346",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@K_T8、bench#3→VB_siteS_120",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.09213168 対 次点 0.191456264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 11.714,
+        "to_xz": [
+         18.0,
+         0.9
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": false,
+        "relation_detail": {
+         "near_tree": false,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1Pb": {
+      "cand_id": "P006_02346",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@K_T8、bench#3→VB_siteS_120",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 11.714,
+        "to_xz": [
+         18.0,
+         0.9
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": false,
+        "relation_detail": {
+         "near_tree": false,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1P": {
+      "cand_id": "P006_02346",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@K_T8、bench#3→VB_siteS_120",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 11.714,
+        "to_xz": [
+         18.0,
+         0.9
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": false,
+        "relation_detail": {
+         "near_tree": false,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3P": {
+      "cand_id": "P006_00090",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 27,
+      "total": 0.328093044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.8,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.328093044 対 次点 0.328193044）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Ps": {
+      "cand_id": "P006_00090",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 27,
+      "total": 0.328093044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.8,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.328093044 対 次点 0.328193044）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2c": {
+      "cand_id": "P006_00094",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T8",
+      "seats": 27,
+      "total": 0.191556264,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.9,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.191556264 対 次点 0.191656264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3c": {
+      "cand_id": "P006_00090",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 27,
+      "total": 0.328093044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.8,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.328093044 対 次点 0.328193044）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Pc": {
+      "cand_id": "P006_00090",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 27,
+      "total": 0.328093044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.8,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.328093044 対 次点 0.328193044）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     }
+    },
+    "named_id": {
+     "K0": {
+      "cand_id": "P006n_00029",
+      "class": "増設だけ",
+      "ops_text": "+bench#10@VB_siteS_120",
+      "seats": 30,
+      "total": 0.09203168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.09203168 対 次点 0.09213168）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": false,
+        "c3_closer": false,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 8.556,
+        "to_xz": null
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": false,
+        "c4_relation": false,
+        "relation_detail": {
+         "near_tree": false,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 6
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1": {
+      "cand_id": "P006n_04306",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T8",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2": {
+      "cand_id": "P006n_04306",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T8",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3": {
+      "cand_id": "P006n_04302",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T2",
+      "seats": 30,
+      "total": 0.191656264,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.9,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.191656264 対 次点 0.328093044）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "P": {
+      "cand_id": "P006n_04306",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T8",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.09213168 対 次点 0.191456264）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1Pb": {
+      "cand_id": "P006n_04306",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T8",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K1P": {
+      "cand_id": "P006n_04306",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T8",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3P": {
+      "cand_id": "P006n_04302",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T2",
+      "seats": 30,
+      "total": 0.191656264,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.9,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.191656264 対 次点 0.328093044）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Ps": {
+      "cand_id": "P006n_00090",
+      "class": "移動だけ",
+      "ops_text": "bench#3→K_T2",
+      "seats": 27,
+      "total": 0.328093044,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.8,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.328093044 対 次点 0.328193044）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": -0.1,
+        "change": "悪化",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 24
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K2c": {
+      "cand_id": "P006n_04306",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T8",
+      "seats": 30,
+      "total": 0.09213168,
+      "unmet9": 0,
+      "U": {
+       "G3": 1.0,
+       "G4": 0.948971193
+      },
+      "n_ties": 1,
+      "decided_by": "F+M（0.09213168 対 次点 0.191556264）",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": false,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 4.39,
+        "to_xz": [
+         3.61,
+         12.48
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.1,
+        "change": "改善",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3c": {
+      "cand_id": "P006n_04302",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T2",
+      "seats": 30,
+      "total": 0.191656264,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.9,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.191656264 対 次点 0.328093044）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     },
+     "K3Pc": {
+      "cand_id": "P006n_04302",
+      "class": "移動と増設の併用",
+      "ops_text": "+bench#10@VB_siteS_120、bench#3→K_T2",
+      "seats": 30,
+      "total": 0.191656264,
+      "unmet9": 0,
+      "U": {
+       "G3": 0.9,
+       "G4": 0.948971193
+      },
+      "n_ties": 2,
+      "decided_by": "F+M（0.191656264 対 次点 0.328093044）、同点 2 件は同点規則",
+      "target_checks": [
+       {
+        "utterance_id": "G4-k05",
+        "c2_moved": true,
+        "c3_closer": true,
+        "c4_relation": true,
+        "edge_distance_ref_before_m": 8.556,
+        "edge_distance_ref_after_m": 0.75,
+        "to_xz": [
+         7.25,
+         31.41
+        ]
+       }
+      ],
+      "held_wish_checks（保留中の条件つきの希望。選択には数えない）": [
+       {
+        "utterance_id": "G3-k05",
+        "relation": "near_tree",
+        "c2_moved": true,
+        "c4_relation": true,
+        "relation_detail": {
+         "near_tree": true,
+         "in_side_scope": true,
+         "available": true,
+         "tree_dist_m": 3.5
+        }
+       }
+      ],
+      "c6_others": {
+       "G3": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "他者"
+       },
+       "G4": {
+        "delta_U": 0.0,
+        "change": "維持",
+        "role": "依頼した本人"
+       }
+      },
+      "c6_seat_diagnostics": {
+       "rest_seats": {
+        "東": {
+         "base": 15,
+         "cand": 15
+        },
+        "西": {
+         "base": 6,
+         "cand": 9
+        }
+       },
+       "rest_kept": true,
+       "south_seats_other_benches": {
+        "base": 24,
+        "cand": 27
+       },
+       "south_kept": true,
+       "id_safe": true
+      }
+     }
+    }
+   },
+   "counting_comparison": {
+    "old": {
+     "K2_vs_K2c": {
+      "per_wish": "K2",
+      "per_check": "K2c",
+      "n_candidates": 15736,
+      "same_choice": true,
+      "n_rank_changed": 14496,
+      "top10_same_order": true,
+      "first_rank_that_differs": 1232,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 1231,
+        "1": 14505
+       },
+       "per_check": {
+        "0": 1231,
+        "1": 1644,
+        "2": 12861
+       }
+      }
+     },
+     "K3_vs_K3c": {
+      "per_wish": "K3",
+      "per_check": "K3c",
+      "n_candidates": 15736,
+      "same_choice": true,
+      "n_rank_changed": 15583,
+      "top10_same_order": true,
+      "first_rank_that_differs": 145,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 144,
+        "1": 15592
+       },
+       "per_check": {
+        "0": 144,
+        "1": 2731,
+        "2": 12861
+       }
+      }
+     },
+     "K3P_vs_K3Pc": {
+      "per_wish": "K3P",
+      "per_check": "K3Pc",
+      "n_candidates": 15736,
+      "same_choice": true,
+      "n_rank_changed": 15571,
+      "top10_same_order": true,
+      "first_rank_that_differs": 145,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 144,
+        "1": 15592
+       },
+       "per_check": {
+        "0": 144,
+        "1": 2731,
+        "2": 10336,
+        "3": 2525
+       }
+      }
+     }
+    },
+    "named_id": {
+     "K2_vs_K2c": {
+      "per_wish": "K2",
+      "per_check": "K2c",
+      "n_candidates": 18661,
+      "same_choice": true,
+      "n_rank_changed": 16362,
+      "top10_same_order": true,
+      "first_rank_that_differs": 2291,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 2290,
+        "1": 16371
+       },
+       "per_check": {
+        "0": 2290,
+        "1": 3435,
+        "2": 12936
+       }
+      }
+     },
+     "K3_vs_K3c": {
+      "per_wish": "K3",
+      "per_check": "K3c",
+      "n_candidates": 18661,
+      "same_choice": true,
+      "n_rank_changed": 18427,
+      "top10_same_order": true,
+      "first_rank_that_differs": 226,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 225,
+        "1": 18436
+       },
+       "per_check": {
+        "0": 225,
+        "1": 5500,
+        "2": 12936
+       }
+      }
+     },
+     "K3P_vs_K3Pc": {
+      "per_wish": "K3P",
+      "per_check": "K3Pc",
+      "n_candidates": 18661,
+      "same_choice": true,
+      "n_rank_changed": 18435,
+      "top10_same_order": true,
+      "first_rank_that_differs": 226,
+      "unmet_distribution": {
+       "per_wish": {
+        "0": 225,
+        "1": 18436
+       },
+       "per_check": {
+        "0": 225,
+        "1": 5500,
+        "2": 10386,
+        "3": 2550
+       }
+      }
+     }
+    }
+   },
+   "mini_control": {
+    "K0": {
+     "label": "実行時（移動の依頼を数えない）",
+     "order": [
+      "X1",
+      "X3",
+      "X2",
+      "X0",
+      "X4",
+      "X5"
+     ],
+     "unmet9": {
+      "X1": 0,
+      "X3": 0,
+      "X2": 0,
+      "X0": 0,
+      "X4": 0,
+      "X5": 0
+     }
+    },
+    "K1": {
+     "label": "対象を動かす（c2）だけ",
+     "order": [
+      "X3",
+      "X2",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X3": 0,
+      "X2": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X0": 1
+     }
+    },
+    "K2": {
+     "label": "動かし、縁に近づく（c2＋c3）",
+     "order": [
+      "X3",
+      "X4",
+      "X5",
+      "X1",
+      "X2",
+      "X0"
+     ],
+     "unmet9": {
+      "X3": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X2": 1,
+      "X0": 1
+     }
+    },
+    "K3": {
+     "label": "動かし、移動先の関係を満たす（c2＋c4）",
+     "order": [
+      "X5",
+      "X1",
+      "X3",
+      "X2",
+      "X0",
+      "X4"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X1": 1,
+      "X3": 1,
+      "X2": 1,
+      "X0": 1,
+      "X4": 1
+     }
+    },
+    "P": {
+     "label": "操作間の優先だけ（候補の編集から判定）",
+     "order": [
+      "X3",
+      "X2",
+      "X0",
+      "X4",
+      "X5",
+      "X1"
+     ],
+     "unmet9": {
+      "X3": 0,
+      "X2": 0,
+      "X0": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1
+     }
+    },
+    "K1Pb": {
+     "label": "K1＋操作間の優先（両方の目標がある時だけ）",
+     "order": [
+      "X3",
+      "X2",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X3": 0,
+      "X2": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X0": 1
+     }
+    },
+    "K1P": {
+     "label": "K1＋操作間の優先（候補の編集から判定）",
+     "order": [
+      "X3",
+      "X2",
+      "X4",
+      "X5",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X3": 0,
+      "X2": 0,
+      "X4": 0,
+      "X5": 0,
+      "X1": 1,
+      "X0": 1
+     }
+    },
+    "K3P": {
+     "label": "K3＋操作間の優先（候補の編集から判定）",
+     "order": [
+      "X5",
+      "X1",
+      "X3",
+      "X2",
+      "X0",
+      "X4"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X1": 1,
+      "X3": 1,
+      "X2": 1,
+      "X0": 1,
+      "X4": 1
+     }
+    },
+    "K3Ps": {
+     "label": "K3＋操作間の優先（厳しい読み: 追加を含めば未達）",
+     "order": [
+      "X5",
+      "X1",
+      "X3",
+      "X2",
+      "X0",
+      "X4"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X1": 1,
+      "X3": 1,
+      "X2": 1,
+      "X0": 1,
+      "X4": 1
+     }
+    },
+    "K2c": {
+     "label": "K2 を確認項目ごとに数える",
+     "order": [
+      "X3",
+      "X4",
+      "X5",
+      "X2",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X3": 0,
+      "X4": 0,
+      "X5": 0,
+      "X2": 1,
+      "X1": 2,
+      "X0": 2
+     }
+    },
+    "K3c": {
+     "label": "K3 を確認項目ごとに数える",
+     "order": [
+      "X5",
+      "X3",
+      "X2",
+      "X4",
+      "X1",
+      "X0"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X3": 1,
+      "X2": 1,
+      "X4": 1,
+      "X1": 2,
+      "X0": 2
+     }
+    },
+    "K3Pc": {
+     "label": "K3P を確認項目ごとに数える",
+     "order": [
+      "X5",
+      "X3",
+      "X2",
+      "X4",
+      "X0",
+      "X1"
+     ],
+     "unmet9": {
+      "X5": 0,
+      "X3": 1,
+      "X2": 1,
+      "X4": 1,
+      "X0": 2,
+      "X1": 3
+     }
+    }
+   }
+  }
+ ],
+ "wall_sec": 135.5,
+ "note": "各時点は、実際に提示した基準案からの 1 巡の比較。別の案が選ばれた後の本人役の反応は観測していない。候補ごとの全行はここに置かず、条件ごとの並びの要約値（rows_sha256）だけを残す"
+}

@@ -1,0 +1,161 @@
+{
+ "version": "pw-v9-prereg-surface-v1",
+ "parent": "prereg_v9.json の D8_surface の詳細（担当 S）",
+ "saved_at": "2026-12-19T08:46:39+09:00",
+ "status": "地表別の値の計算・対照・機構確認を行う前に保存した。保存の時点で見ていたのは、資料（README・班別の説明 JSON・班別の図のうち 4 班と 5 班）、既存のコード、v6 結果書 §7 と v8 結果書 §4 だけである",
+ "kind": {
+  "contrasts": "人工対照（機構の動作確認）",
+  "shape_table": "既存の環境の同じ配置での比較（事後・探索的ではなく、定義の確認）",
+  "mechanism_4x5": "人工イベント（R3）と模擬の抽出出力による機構確認。本人役の反応・実LLM の抽出は含まない"
+ },
+ "definitions": {
+  "surface_attribute": "領域ごとの地表の属性は 土（soil）・芝生（lawn）・硬質舗装（paved）・不明（unknown）の四つ。決め方は次の順: (1) 領域に surface の欄があればそれ、(2) 環境ごとの注記表（公開の環境定義の出典を根拠にした注記）、(3) 用途が lawn なら芝生、(4) それ以外は不明。用途 paving を硬質舗装とみなさない",
+  "annotation_existing_env": "境南の近似（scene_id=sakaiminami_approx）の R_ground は『土』と注記する。根拠は、既存の環境定義にある公開の記述（市の募集チラシの『現状は土の広場』と、領域のラベル『土の広場（近似）』）。班の図や説明 JSON は根拠にしない。L字型（lsite_dev）の R_ground には根拠がないので不明のまま",
+  "layer_rule": "領域が重なるセルは、上の層を一つだけ採る。層の順は、除外する用途（outside・facility）＞ 通路・植栽 ＞ 芝生 ＞ 硬質舗装 ＞ 土 ＞ 不明。芝生は舗装や土の上に敷くものとして扱う。同じ層の領域が重なる時は領域 ID の並びで後のものを採る。これにより芝生と舗装を重複して数えない",
+  "countable": "地表として数えるのは、用途がイベントに数える用途（settings.event_uses）の領域と、人工の地表の層だけ。除外する用途・通路・植栽が上にあるセルは数えない（既存の event_area と同じ除き方）",
+  "usable_area": "地表の種類別のまとまった利用可能面積 = 対象の地表のセルから、物体（木・ベンチ。既存の event_area と同じ余白 obstacle_clearance_m）を除き、対象範囲で切り、必要な幅の正方形が入る部分（開口）を残した後の、4 近傍の最大連結成分の面積",
+  "raw_total": "対象の地表のセルの合計（物体・幅・連結を見ない）。分断や幅不足で usable と差が出る",
+  "scope": "敷地全体、または地理的範囲（東・西・南・北・中央・外周。既存の定義）。範囲で切ってから幅と連結を判定する（既存の event_area の範囲つきの数え方 M1 と同じ順）。未確定の範囲は値なし",
+  "items": {
+   "surf_lawn": "芝生のまとまった利用可能面積",
+   "surf_paved": "硬質舗装の同",
+   "surf_soil": "土の同",
+   "surf_unknown": "地表が不明の面の同",
+   "surf_any": "四つの和集合（既存の event_area と同じ値になるはず。整合の確認用）"
+  }
+ },
+ "settings_researcher": {
+  "min_width_m": "6.0（既存の event_min_width_m をそのまま使う）",
+  "obstacle_clearance_m": "0.5（既存）",
+  "grid_m": "0.5（既存）",
+  "connectivity": "4 近傍（既存）",
+  "normalization": "地表別の項目の尺度は、下限 0、上限は既存の event_area の尺度の上限（usable_area の規則）と同じ値に固定する。候補集合で変えない",
+  "note": "どれも研究者の設定で、本人の必須条件ではない。結果を見て変えない"
+ },
+ "artificial_condition": {
+  "E0": "既存の境南の近似のまま（R_ground＝土の注記。硬質舗装の領域はない）",
+  "EP_center": "人工の環境条件。既存の環境定義は変えず、地理的範囲『中央』（芝生の形の候補の外接矩形。x 8〜35 m、z 7〜34 m の 27 m 四方）を硬質舗装とする層を足す。どこを舗装にするかは研究者の設定で、班の図・説明 JSON・市の資料に基づく現況ではない。配置（state）と既存の 4 項目の値は変わらない"
+ },
+ "contrasts": {
+  "scene": "人工の小さな場面（24 m × 12 m、木なし。地面の領域は用途 paving・地表の注記なし）。舗装は surface=paved の領域として置く",
+  "cases": {
+   "C1_contiguous": {
+    "layout": "舗装 12 m × 6 m の一体（72 m²）",
+    "expected": {
+     "surf_paved.usable": 72.0,
+     "surf_paved.raw_total": 72.0
+    }
+   },
+   "C2_split_same_total": {
+    "layout": "舗装 6 m × 6 m を二つ（計 72 m²）。間に 2 m の地面",
+    "expected": {
+     "surf_paved.usable": 36.0,
+     "surf_paved.raw_total": 72.0
+    }
+   },
+   "C3_too_narrow": {
+    "layout": "舗装 18 m × 4 m（72 m²）。幅 4 m は必要な幅 6 m に満たない",
+    "expected": {
+     "surf_paved.usable": 0.0,
+     "surf_paved.raw_total": 72.0
+    }
+   },
+   "C4_surface_absent": {
+    "layout": "舗装の領域なし",
+    "expected": {
+     "surf_paved.usable": 0.0,
+     "surf_paved.raw_total": 0.0,
+     "surf_paved.absent": true
+    }
+   },
+   "C5_lawn_over_paved": {
+    "layout": "舗装 12 m × 6 m の東半分 6 m × 6 m に芝生の領域が重なる",
+    "expected": {
+     "surf_paved.usable": 36.0,
+     "surf_lawn.usable": 36.0,
+     "raw_lawn_plus_raw_paved": 72.0
+    }
+   },
+   "C6_scope_cut": {
+    "layout": "舗装 12 m × 6 m が東西の中線（x=12）をまたぐ",
+    "expected": {
+     "site": 72.0,
+     "東": 36.0,
+     "西": 36.0
+    }
+   },
+   "C7_unknown": {
+    "layout": "地面の領域だけ（地表の注記なし）",
+    "expected": {
+     "surf_unknown.usable": 288.0,
+     "surf_paved.usable": 0.0,
+     "surf_soil.usable": 0.0
+    }
+   },
+   "C8_obstacle": {
+    "layout": "C1 の舗装の中央に木を 1 本置く",
+    "expected": "surf_paved.usable が 72 より小さい。値は既存の開口・連結成分の処理で決まる（事前に数値を定めない）"
+   }
+  },
+  "criteria": "C1〜C7 は expected と一致。全ての対照で surf_any が既存の features の event_area と一致。地表別の項目を足しても既存の 4 項目の値は変わらない"
+ },
+ "shape_table": {
+  "targets": "境南の近似の公開の初期配置（ベンチ 0 台）で、中央の芝生の形だけを 5 種（なし・小・中・大・八角形）に替えた 5 配置。条件 E0 と EP_center",
+  "columns": [
+   "lawn_area（既存）",
+   "event_area（既存。全域と中央）",
+   "surf_lawn・surf_soil・surf_paved・surf_unknown（全域と中央。usable と raw_total）"
+  ],
+  "prediction": "既存の event_area は 5 配置で同じ値になる（芝生も土も数えるため）。地表別の値は芝生の形で変わる。EP_center の中央の舗装は、なし 729、小 560、中・大・八角形 0 と予想する（中の時の周りの帯は幅 3 m で必要な幅に満たない）。予想と違ってもそのまま報告する"
+ },
+ "mechanism_4x5": {
+  "purpose": "芝生の希望（4 班型）と、舗装のまとまりの希望（5 班型）を、記録 → 評価 → 選択の経路で区別できるかを確かめる。採用する場面を決めるものではない",
+  "persons": {
+   "H4": "4 班型の人工の人物。公開発話に相当する人工の文『中央に広い芝生の広場がほしいです』",
+   "H5": "5 班型の人工の人物。同『中央に、催しに使える広くて平らな舗装の広場がほしいです』"
+  },
+  "note_U10": "人工の文は、研究者が班の説明 JSON の趣旨を知った上で書いた機構確認用の入力で、実際の本人役の発話ではない。実際の経路では、支援側は公開発話だけを受け取る。班の図・説明 JSON・私的条件は支援側の処理に入れていない",
+  "routes": {
+   "R1": "既存の I′ の出力仕様で表せる構造化項目（模擬の抽出出力。実LLM ではない）: H5 は希望・event_area・中央・増やす向き。地表の語は構造化項目にない",
+   "R2": "根拠の部分（span）の地表の語を追加の解釈規則で読み、event_area の希望を地表別の項目に付け替える。語の類型: 舗装（舗装・タイル・石畳・固い地面）、土（土の・土で・土のまま）、芝生（芝）。複数の類型に当たる時と当たらない時は未確定とし、既存の event_area のままにする",
+   "R3": "地表別の項目の希望を人工のイベントとして直接与える"
+  },
+  "schemes": {
+   "Sa": "H4＝lawn_area@中央、H5＝event_area@中央（R1。既存の項目だけ）",
+   "Sb_R2": "H5 を R2 で surf_paved@中央 に付け替え、条件 EP_center で評価",
+   "Sb_R3": "H5 に surf_paved@中央 を R3 で与え、条件 EP_center で評価（R2 と同じ記録・同じ選択になるかを確かめる）",
+   "Sc": "H5＝surf_paved@中央 を条件 E0 で評価（硬質舗装が存在しない場合）",
+   "Sd": "参考: H5＝surf_soil@中央 を条件 E0 で評価"
+  },
+  "time_points": [
+   {
+    "id": "T0",
+    "dialogue": "r1A",
+    "round": 0,
+    "base": "P000（芝生なし・ベンチ 0 台）"
+   },
+   {
+    "id": "T1",
+    "dialogue": "r2B",
+    "round": 2,
+    "base": "P002（芝生 大・ベンチ 3 台）"
+   }
+  ],
+  "fixed": "R2 の公開の環境・候補集合（旧版の規則で作り直し、保存した集合ハッシュと照合）・尺度・人物間の集約・編集費用・同点規則・重みの方式 A・B・E。希望は各人 1 項目なので、A・B・E の重みは同じになる",
+  "denominators": "時点 2 × 方式 5 × 重みの方式 3 の選択。候補数は各時点の保存値",
+  "outputs": "選ばれた候補（編集、芝生の形、物理量、地表別の値）、各人の満足度と効用、総費用、順位。芝生の形ごとの最上位の候補。全候補での surf_any と event_area の一致。既存の項目だけの人物モデルで、評価器を包む前後の採点の全行の一致",
+  "weights_trace": "H5 の項目を event_area だけ → 地表別の項目を追加 → 項目間の比較を追加、の順に与え、重みの変化の原因（項目の集合の変化による再正規化／比較の証拠による更新）を記録する",
+  "prediction": "Sa では H5 の値が芝生の形で変わらず、芝生の広い案が選ばれる。Sb では芝生が広いほど中央の舗装のまとまりが減り、両者の中間（芝生 小）が選ばれる可能性が高い。Sc では舗装が存在せず、どの候補でも H5 の値は 0 で、選択は H4 だけで決まる。予想と違ってもそのまま報告する",
+  "not_claimed": [
+   "実LLM が舗装と芝生の希望を取り分けられること",
+   "本人役・人がこの選択を受け入れること",
+   "人工の舗装の範囲の妥当性",
+   "5 班（AI 合成案）の希望の再現"
+  ]
+ },
+ "materials_check": "資料の照合（README、班別の説明 JSON、班別の図、既存の対応表、v6 結果書 §7、v8 結果書 §4）は、計算と独立に記録する。説明 JSON・図から観測した内容・研究者の解釈・模擬の設定を分ける",
+ "cost": {
+  "api_calls": 0,
+  "usd": 0.0
+ }
+}
