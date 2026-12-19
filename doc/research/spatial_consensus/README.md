@@ -1,5 +1,7 @@
 # 個人別の空間的希望による共有配置形成研究
 
+2026-12-19 更新（再構成と pw-dev-v8）　修論第1〜7章を再構成し、十分性の基準量と数値を含まない言い方についての無送信診断、最終比較に向けた要件と設計案の整理を行った（[現在地](#resume-pw-v8)）。新規の研究 API は 0 回。統合開発と比較は未着手。
+
 2026-12-19 更新　[統合稿の再照合と次の着手点](#resume-after-v7-integration)を参照。
 
 2026-12-16 更新（v7 後の統合）　既存の成果を研究課題ごとに整理し、修論第1〜7章に統合稿の節を足した（[現在地](#resume-after-v7-integration)、[論文管理](../../thesis_draft/README.md#chapter-status)、[決定記録](decisions_and_open_questions.md#thesis-integration-20261216)、[一次提出までの作業](research_plan.md#after-v7-integration)）。新規の研究 API・実験・コード変更はない。RQ・章構成・貢献は未採用のまま。
@@ -63,6 +65,16 @@
 ## 次の再開点
 
 12/8の相談用に準備した資料は[新方針の説明スライド](../../presentations/2026-12-08_spatial_consensus/output.pptx)と[発表原稿・出典](../../presentations/2026-12-08_spatial_consensus/manuscript.md)。当時の相談項目が採用されたかは決定記録で確認する。
+
+<a id="resume-pw-v8"></a>
+**12/19 再構成と pw-dev-v8 の後の現在地**: 依頼（[写し](step2_v2/pref_weights/v8/protocol/request_pw_v8_2026-12-19.md)）に基づく。[結果](step2_v2/pref_weights/v8/results_v8_2026-12-19.md)、[決定記録](decisions_and_open_questions.md#pw-v8-20261219)、[研究計画](research_plan.md#pw-final-integration-proposal)、[論文管理](../../thesis_draft/README.md#chapter-status)。新規の研究 API 0 回・0 米ドル。
+
+- 実装: 診断の解析処理と図の処理、単体テスト 8 件（新規ファイル）。人物別記録・採点・候補生成のコードは変えていない。v7 の別版は対話の処理につながっていないまま。
+- 動作確認: S-current が R2 の保存値を 4 時点で再現。単体テスト 8 件成功は実行者報告。旧版のコード 123 件・入力 44 件・台帳が変わっていないことを照合。修論のリンク・アンカー・節参照を確認。
+- 比較・集計: G4 の十分性の基準量が異なる 3 時点では順位が変わり、同じ基準量の対照を含む 4 時点で選択は一致した。R2 の 6 対話で、次巡に当該項目を対象とする確定イベントがない 129 件でも項目は有効だった。原発話の未言及を数えた値ではない（[事後照合](step2_v2/pref_weights/v8/results_v8_2026-12-19.md#v8-nonnumeric)）。
+- 主張できる範囲: G3 の席数の評価は増席に有利で、P004 後の維持目標は増席でも達成できた。G3 の評価を変更した効果と未提示案への反応は未検証。人工の 10 文は模擬出力の診断。
+- 未着手（今後の候補）: 人物別記録と空間編集の統合開発、統制比較、自然対話（[開発順の案](step2_v2/pref_weights/v8/results_v8_2026-12-19.md#v8-dev-order)）。
+- 次の着手点: 著者の通読と採否の反映、指導教員への相談。開発は、v7 の別版の接続と、地表別のまとまりの面積から。
 
 <a id="resume-after-v7-integration"></a>
 **12/19 統合稿の再照合**　[引用と本文の訂正](../../thesis_draft/README.md#chapter-status)、[R2 の反応・十分性の補足](experiments.md#sc2pw-r2-review-20261219)を反映。次は[通読稿の作成](research_plan.md#after-v7-integration)。新しい比較・採用・実装はない。

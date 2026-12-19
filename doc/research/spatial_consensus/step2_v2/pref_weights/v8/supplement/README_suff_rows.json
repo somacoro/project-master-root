@@ -1,0 +1,72 @@
+{
+ "version": "pw-v8-supplement-rows-v1",
+ "recorded_at": "2026-12-19T08:35:30+09:00",
+ "purpose": "pw-dev-v8 の十分性の診断（suff）で作業用の場所に置いていた候補ごとの全行を、追加の保全資料として保存する。v8 の run と manifest は変えていない",
+ "check": "各ファイルを JSON として読み、consensus_w3.boundary.canonical で正規化した文字列の SHA-256 を、runs/pw-v8-20261219a/sufficiency/suff_round<k>.json の all_rows_sha256 と照合した（解析スクリプトの sha_obj と同じ計算）。行数は n_candidates と照合した",
+ "all_match": true,
+ "files": [
+  {
+   "round": "round2",
+   "n_rows": 3991,
+   "n_candidates_saved": 3991,
+   "canonical_sha256": "42cd0fff3e4ffb4e5791494623d925e16fbf3c1812ac1a8d96e8cacb86320fc8",
+   "all_rows_sha256_saved": "42cd0fff3e4ffb4e5791494623d925e16fbf3c1812ac1a8d96e8cacb86320fc8",
+   "match": true,
+   "source_file_sha256": "db5ba75730809d8b285294f16d87adff2ae1fb7108e8d1a1d6b1ba822cd7f7df",
+   "source_bytes": 1227467,
+   "archive": "doc/research/spatial_consensus/step2_v2/pref_weights/v8/supplement/suff_rows/suff_rows_round2.json.gz",
+   "archive_sha256": "79bcb2b17c332a5d7a9bb079a4ea4cbc5cd1654016a40e9bb7f302fd88486d88",
+   "archive_bytes": 44266,
+   "roundtrip_identical": true
+  },
+  {
+   "round": "round3",
+   "n_rows": 7696,
+   "n_candidates_saved": 7696,
+   "canonical_sha256": "bff5b34464ff9f07bd0de14d013a9b94709e004b7a1df8e56f714fe635ce7794",
+   "all_rows_sha256_saved": "bff5b34464ff9f07bd0de14d013a9b94709e004b7a1df8e56f714fe635ce7794",
+   "match": true,
+   "source_file_sha256": "171f3100bce400e0012585c6f38c598a944415089deeed8f2eb3831776e1588e",
+   "source_bytes": 2348919,
+   "archive": "doc/research/spatial_consensus/step2_v2/pref_weights/v8/supplement/suff_rows/suff_rows_round3.json.gz",
+   "archive_sha256": "65cd7f02120c00e0bfc97e9cf3319b4221cfed82109a86e3f4aba34c3f4a5881",
+   "archive_bytes": 89426,
+   "roundtrip_identical": true
+  },
+  {
+   "round": "round4",
+   "n_rows": 11887,
+   "n_candidates_saved": 11887,
+   "canonical_sha256": "0deb3fdfdddb252b85eb651e72f556a83e046853702af30a511a0f31508c1e42",
+   "all_rows_sha256_saved": "0deb3fdfdddb252b85eb651e72f556a83e046853702af30a511a0f31508c1e42",
+   "match": true,
+   "source_file_sha256": "4a155f7a46b999486f9c45edd3a3a6f97ae4f1771ecb9f6a9a313804a621c6b1",
+   "source_bytes": 3608391,
+   "archive": "doc/research/spatial_consensus/step2_v2/pref_weights/v8/supplement/suff_rows/suff_rows_round4.json.gz",
+   "archive_sha256": "3c16e5bc53017c8c5ce1ab63aa87dc7e87559fb54cb24897ef49a5fda7790098",
+   "archive_bytes": 139697,
+   "roundtrip_identical": true
+  },
+  {
+   "round": "round5",
+   "n_rows": 15736,
+   "n_candidates_saved": 15736,
+   "canonical_sha256": "dbb93766dcd89cdfd11668d0970453d590b28a833b18b3a2d0215f488feb2941",
+   "all_rows_sha256_saved": "dbb93766dcd89cdfd11668d0970453d590b28a833b18b3a2d0215f488feb2941",
+   "match": true,
+   "source_file_sha256": "b6e0fa32a7d773be89836f59393697cd4ee6786a698bcbcdf8c847dc5523ad93",
+   "source_bytes": 4758680,
+   "archive": "doc/research/spatial_consensus/step2_v2/pref_weights/v8/supplement/suff_rows/suff_rows_round5.json.gz",
+   "archive_sha256": "82adf389badc77391a1cf7998815a7d029e9faf9d094e8d7401d93ba232b9ef2",
+   "archive_bytes": 182712,
+   "roundtrip_identical": true
+  }
+ ],
+ "restore": [
+  "gunzip -k suff_rows_round<k>.json.gz（または python の gzip.open で読む）",
+  "得られたファイルの SHA-256 が source_file_sha256 と一致することを確かめる",
+  "内容の照合: json.load した結果を consensus_w3.boundary.canonical で正規化し、SHA-256 が all_rows_sha256_saved と一致することを確かめる"
+ ],
+ "row_fields": "cand_id、seats、seats_south、n_edits、classes、S-current と S-first それぞれの rank・total・U_G3・U_G4・op_unmet",
+ "note": "再生成も可能（python analysis/spatial_step2_pw_v8.py suff。約 100 秒）。再生成した値が同じになることは、この all_rows_sha256 で確かめられる"
+}

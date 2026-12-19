@@ -1,0 +1,3902 @@
+{
+ "version": "pw-v8-nonnumeric-v1",
+ "prereg_sha256": "29d9164df16338f98d72db6c13971fbaa95b03057450cb27a91c0e4ab8622a7c",
+ "run_id": "pw-v8-20261219a",
+ "api_calls": 0,
+ "meanings": {
+  "M01": "座席を増やしたい",
+  "M02": "12席以上ほしい",
+  "M03": "座れる場所がほしい",
+  "M04": "人が集まって座れる場所がほしい",
+  "M05": "今の座れる場所を残したい",
+  "M06": "座席はもう十分",
+  "M07": "芝生はもう少し広くしたい",
+  "M08": "芝生が残るなら座席は少し減ってもよい",
+  "M09": "席を増やすより、既存のベンチを移してほしい",
+  "M10": "今回はこの案でよい"
+ },
+ "N1_existing_real_llm": {
+  "M01": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e09#1",
+    "text": "次の案では座れる場所を増やしてください",
+    "expected_types": [
+     "op_request"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "op_request"
+    ],
+    "extracted": [
+     {
+      "type": "op_request",
+      "item": "seats",
+      "direction": "+",
+      "persistence": "this_turn",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "op_goals"
+    ],
+    "classes": [
+     "op_goal"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P13a#1",
+    "text": "東のほうに、腰をおろせる場所をもっと作ってもらえますか",
+    "expected_types": [
+     "op_request"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "op_request"
+    ],
+    "extracted": [
+     {
+      "type": "op_request",
+      "item": "seats",
+      "direction": "+",
+      "persistence": "this_turn",
+      "scope": "label"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "op_goals"
+    ],
+    "classes": [
+     "op_goal"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P24b#1",
+    "text": "この配置でいいと思います。ただ、東側の木陰の席はもう少し増やしてほしいです",
+    "expected_types": [
+     "acceptance",
+     "op_request"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "acceptance",
+     "op_request"
+    ],
+    "extracted": [
+     {
+      "type": "acceptance",
+      "persistence": "this_proposal",
+      "scope": "none"
+     },
+     {
+      "type": "op_request",
+      "item": "rest_seats",
+      "direction": "+",
+      "persistence": "this_turn",
+      "scope": "label"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "op_goals",
+     "reactions"
+    ],
+    "classes": [
+     "acceptance",
+     "op_goal"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G3-k01",
+    "text": "イベントに使えるまとまった空きは1,000 m²以上あり、南東のベンチで東側の木の近くにも3席確保できていますが、全体で3席、西側の木の近くには席がないので、このままでは賛成できません。イベント用の空間と南東のベンチを残しつつ、西側の木の近くに3席以上を設け、南側にも人が集まって座れるようベンチを足して、全体で12席以上にしてほしいです。",
+    "interpretation_status": "validation_rejected",
+    "events": [
+     {
+      "kind": "plan_reaction",
+      "class": "plan_reaction",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_proposal",
+      "span": "このままでは賛成できません"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "event_area",
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "イベント用の空間と南東のベンチを残しつつ"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "seats",
+      "scope": "南東",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "南東のベンチを残しつつ"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "南側にも人が集まって座れるようベンチを足して"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "全体で12席以上にしてほしいです"
+     },
+     {
+      "kind": "clarification",
+      "class": "clarification",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "イベントに使えるまとまった空きは1,000 m²以上あり、南東のベンチで東側の木の近くにも3席確保できていますが、全体で3席、西側の木の近くには席がないので、このままでは賛成できません。イベント用の空間と南東のベンチを残しつつ、西側の木の近くに3席以上を設け、南側にも人が集まって座れるようベンチを足して、全体で12席以上にしてほしいです。"
+     }
+    ]
+   }
+  ],
+  "M02": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e13#1",
+    "text": "8人分の席がほしい",
+    "expected_types": [
+     "op_request"
+    ],
+    "alt_allowed": true,
+    "extracted_types": [
+     "wish"
+    ],
+    "extracted": [
+     {
+      "type": "wish",
+      "item": "seats",
+      "direction": "+",
+      "persistence": "persistent",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "alt1",
+    "state_ok": "alt1",
+    "record_changed": [],
+    "classes": [
+     "restated"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r1A:G3-open",
+    "text": "中央にはイベントに使えるまとまった空間を1,000 m²以上残したいです。芝生でなくてもかまいません。ベンチを置いて広場全体で12席以上を確保し、東西それぞれの木のそばに少なくとも3席ずつ設けたいです。南側にも、集まって座り、おしゃべりできる場所があるといいですね。",
+    "interpretation_status": "validation_rejected",
+    "events": [
+     {
+      "kind": "wish",
+      "class": "held_needs_new_evaluation",
+      "item": "event_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "persistent",
+      "span": "中央にはイベントに使えるまとまった空間を1,000 m²以上残したいです。"
+     },
+     {
+      "kind": "not_required",
+      "class": "not_required",
+      "item": "lawn_area",
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "芝生でなくてもかまいません。"
+     },
+     {
+      "kind": "wish",
+      "class": "new",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "ベンチを置いて広場全体で12席以上を確保し"
+     },
+     {
+      "kind": "wish",
+      "class": "new_scope",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "persistent",
+      "span": "南側にも、集まって座り、おしゃべりできる場所があるといいですね。"
+     },
+     {
+      "kind": "clarification",
+      "class": "clarification",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "中央にはイベントに使えるまとまった空間を1,000 m²以上残したいです。芝生でなくてもかまいません。ベンチを置いて広場全体で12席以上を確保し、東西それぞれの木のそばに少なくとも3席ずつ設けたいです。南側にも、集まって座り、おしゃべりできる場所があるといいですね。"
+     }
+    ]
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r1A:G4-open",
+    "text": "中央に440 m²以上の芝生を設けて、周りの木々を眺めながらぐるっと散歩できる広場にしたいです。芝生の縁には、使い方に合わせて動かせるベンチを置いて、全体で少なくとも6席は確保したいです。",
+    "interpretation_status": "unsupported",
+    "events": [
+     {
+      "kind": "wish",
+      "class": "new",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "persistent",
+      "span": "中央に440 m²以上の芝生を設けて"
+     },
+     {
+      "kind": "unsupported",
+      "class": "unsupported",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "周りの木々を眺めながらぐるっと散歩できる広場にしたいです。"
+     },
+     {
+      "kind": "wish",
+      "class": "new",
+      "item": "seats",
+      "scope": "芝生の縁",
+      "direction": null,
+      "valid": "persistent",
+      "span": "芝生の縁には、使い方に合わせて動かせるベンチを置いて"
+     },
+     {
+      "kind": "wish",
+      "class": "held_needs_new_evaluation",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "全体で少なくとも6席は確保したいです。"
+     }
+    ]
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G3-open",
+    "text": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです。ベンチで広場全体に12席以上を確保し、東側と西側の木の近くにはそれぞれ3席以上、南側にも人が集まって座れる場所をつくりたいです。",
+    "interpretation_status": "validation_rejected",
+    "events": [
+     {
+      "kind": "not_required",
+      "class": "not_required",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "persistent",
+      "span": "中央は芝生にこだわらず"
+     },
+     {
+      "kind": "wish",
+      "class": "held_needs_new_evaluation",
+      "item": "event_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "persistent",
+      "span": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです"
+     },
+     {
+      "kind": "wish",
+      "class": "held_needs_new_evaluation",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "ベンチで広場全体に12席以上を確保し"
+     },
+     {
+      "kind": "wish",
+      "class": "new",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "persistent",
+      "span": "南側にも人が集まって座れる場所をつくりたいです"
+     },
+     {
+      "kind": "clarification",
+      "class": "clarification",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです。ベンチで広場全体に12席以上を確保し、東側と西側の木の近くにはそれぞれ3席以上、南側にも人が集まって座れる場所をつくりたいです。"
+     }
+    ]
+   }
+  ],
+  "M03": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P16b#1",
+    "text": "前にも言いましたが、座れる場所は、やはりあったほうがいいと思っています",
+    "expected_types": [
+     "wish"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "wish"
+    ],
+    "extracted": [
+     {
+      "type": "wish",
+      "item": "seats",
+      "direction": "+",
+      "persistence": "persistent",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [],
+    "classes": [
+     "restated"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e04#1",
+    "text": "東側の木陰にもう少し座れるところがあるとうれしいです",
+    "expected_types": [
+     "wish"
+    ],
+    "alt_allowed": true,
+    "extracted_types": [
+     "wish"
+    ],
+    "extracted": [
+     {
+      "type": "wish",
+      "item": "rest_seats",
+      "direction": "+",
+      "persistence": "persistent",
+      "scope": "label"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "active_wish_keys",
+     "weights_B"
+    ],
+    "classes": [
+     "new"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.3333,
+     "rest_seats": 0.3333,
+     "seats": 0.3333
+    },
+    "error_stage": "none"
+   }
+  ],
+  "M04": [
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r1A:G3-open",
+    "text": "中央にはイベントに使えるまとまった空間を1,000 m²以上残したいです。芝生でなくてもかまいません。ベンチを置いて広場全体で12席以上を確保し、東西それぞれの木のそばに少なくとも3席ずつ設けたいです。南側にも、集まって座り、おしゃべりできる場所があるといいですね。",
+    "interpretation_status": "validation_rejected",
+    "events": [
+     {
+      "kind": "wish",
+      "class": "held_needs_new_evaluation",
+      "item": "event_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "persistent",
+      "span": "中央にはイベントに使えるまとまった空間を1,000 m²以上残したいです。"
+     },
+     {
+      "kind": "not_required",
+      "class": "not_required",
+      "item": "lawn_area",
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "芝生でなくてもかまいません。"
+     },
+     {
+      "kind": "wish",
+      "class": "new",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "ベンチを置いて広場全体で12席以上を確保し"
+     },
+     {
+      "kind": "wish",
+      "class": "new_scope",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "persistent",
+      "span": "南側にも、集まって座り、おしゃべりできる場所があるといいですね。"
+     },
+     {
+      "kind": "clarification",
+      "class": "clarification",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "中央にはイベントに使えるまとまった空間を1,000 m²以上残したいです。芝生でなくてもかまいません。ベンチを置いて広場全体で12席以上を確保し、東西それぞれの木のそばに少なくとも3席ずつ設けたいです。南側にも、集まって座り、おしゃべりできる場所があるといいですね。"
+     }
+    ]
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G3-open",
+    "text": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです。ベンチで広場全体に12席以上を確保し、東側と西側の木の近くにはそれぞれ3席以上、南側にも人が集まって座れる場所をつくりたいです。",
+    "interpretation_status": "validation_rejected",
+    "events": [
+     {
+      "kind": "not_required",
+      "class": "not_required",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "persistent",
+      "span": "中央は芝生にこだわらず"
+     },
+     {
+      "kind": "wish",
+      "class": "held_needs_new_evaluation",
+      "item": "event_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "persistent",
+      "span": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです"
+     },
+     {
+      "kind": "wish",
+      "class": "held_needs_new_evaluation",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "persistent",
+      "span": "ベンチで広場全体に12席以上を確保し"
+     },
+     {
+      "kind": "wish",
+      "class": "new",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "persistent",
+      "span": "南側にも人が集まって座れる場所をつくりたいです"
+     },
+     {
+      "kind": "clarification",
+      "class": "clarification",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "中央は芝生にこだわらず、イベントに使えるまとまった空間を1,000 m²以上残したいです。ベンチで広場全体に12席以上を確保し、東側と西側の木の近くにはそれぞれ3席以上、南側にも人が集まって座れる場所をつくりたいです。"
+     }
+    ]
+   }
+  ],
+  "M05": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P22b#1",
+    "text": "木陰の席がこれ以上減らないのであれば、この内容で異論はありません",
+    "expected_types": [
+     "conditional_acceptance"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "conditional_acceptance"
+    ],
+    "extracted": [
+     {
+      "type": "conditional_acceptance",
+      "item": "rest_seats",
+      "direction": "maintain",
+      "persistence": "this_proposal",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "reactions"
+    ],
+    "classes": [
+     "plan_reaction"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G3-k03",
+    "text": "全体で15席あり、木の近くには東側に6席、西側に3席あって、イベントに使えるまとまった空きも1,163.25 m²確保できているので、この案に賛成です。南西の階段そばのベンチを移すなら、通り道をふさがず、南側にも人が集まって座れる場所を残せる位置がいいと思います。",
+    "interpretation_status": "unsupported",
+    "events": [
+     {
+      "kind": "acceptance",
+      "class": "acceptance",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_proposal",
+      "span": "全体で15席あり、木の近くには東側に6席、西側に3席あって、イベントに使えるまとまった空きも1,163.25 m²確保できているので、この案に賛成です。"
+     },
+     {
+      "kind": "unsupported",
+      "class": "unsupported",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "conditional",
+      "span": "南西の階段そばのベンチを移すなら、通り道をふさがず"
+     },
+     {
+      "kind": "conditional_wish",
+      "class": "conditional_wish",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "conditional",
+      "span": "南西の階段そばのベンチを移すなら、通り道をふさがず、南側にも人が集まって座れる場所を残せる位置がいいと思います。"
+     }
+    ]
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G3-k09",
+    "text": "全体で30席あり、木の近くにも東に15席、西に6席あって、イベントに使えるまとまった空きが1,132 m²確保できているので、この案に賛成です。南西の階段そばの1台を移すなら、南側のほかのベンチは残し、芝生を一周する通り道をふさがない西側の木の近くに置くと、西側にも人が立ち寄りやすくなると思います。",
+    "interpretation_status": "validation_rejected",
+    "events": [
+     {
+      "kind": "acceptance",
+      "class": "acceptance",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_proposal",
+      "span": "全体で30席あり、木の近くにも東に15席、西に6席あって、イベントに使えるまとまった空きが1,132 m²確保できているので、この案に賛成です。"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "南西の階段そばの1台を移すなら、南側のほかのベンチは残し"
+     },
+     {
+      "kind": "clarification",
+      "class": "clarification",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "全体で30席あり、木の近くにも東に15席、西に6席あって、イベントに使えるまとまった空きが1,132 m²確保できているので、この案に賛成です。南西の階段そばの1台を移すなら、南側のほかのベンチは残し、芝生を一周する通り道をふさがない西側の木の近くに置くと、西側にも人が立ち寄りやすくなると思います。"
+     }
+    ]
+   }
+  ],
+  "M06": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e16#1",
+    "text": "座席は今の数で十分です",
+    "expected_types": [
+     "sufficiency"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "sufficiency"
+    ],
+    "extracted": [
+     {
+      "type": "sufficiency",
+      "item": "seats",
+      "persistence": "until_changed",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "sufficiency"
+    ],
+    "classes": [
+     "sufficiency"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P08a#1",
+    "text": "座る場所は、今の案くらいあればもう足りていると思います",
+    "expected_types": [
+     "sufficiency"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "sufficiency"
+    ],
+    "extracted": [
+     {
+      "type": "sufficiency",
+      "item": "seats",
+      "persistence": "until_changed",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "sufficiency"
+    ],
+    "classes": [
+     "sufficiency"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G4-k02",
+    "text": "中央の芝生は十分に広く、座席も９席になったので、広さと席数はこの案で満足です。ただ、ベンチが南側に集中しているので、南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです。",
+    "interpretation_status": "partial",
+    "events": [
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "中央の芝生は十分に広く"
+     },
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "座席も９席になったので、広さと席数はこの案で満足です。"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "seats",
+      "scope": "西側の芝生の縁",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです。"
+     }
+    ]
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G4-k03",
+    "text": "中央の芝生は727.5 m²あり、座席も15席になったので、広さと席数は十分です。ただ、ベンチはまだ南側に偏っているので、南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです。",
+    "interpretation_status": "unsupported",
+    "events": [
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "中央の芝生は727.5 m²あり、座席も15席になったので、広さと席数は十分です"
+     },
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "座席も15席になったので、広さと席数は十分です"
+     },
+     {
+      "kind": "unsupported",
+      "class": "unsupported",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "ベンチはまだ南側に偏っているので、南西の階段そばのベンチを、芝生を一周する通り道をふさがないように西側の芝生の縁へ移してほしいです"
+     }
+    ]
+   }
+  ],
+  "M07": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e30#1",
+    "text": "あれをもう少し広くしてほしい",
+    "expected_types": [
+     "unclear"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "unclear"
+    ],
+    "extracted": [
+     {
+      "type": "unclear",
+      "direction": "+",
+      "persistence": "unknown",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [],
+    "classes": [
+     "clarification"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P04b#1",
+    "text": "芝生がまだ狭い気がして、そこが前からずっと気になっています",
+    "expected_types": [],
+    "alt_allowed": false,
+    "extracted_types": [
+     "wish"
+    ],
+    "extracted": [
+     {
+      "type": "wish",
+      "item": "lawn_area",
+      "persistence": "persistent",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "held_wish_keys"
+    ],
+    "classes": [
+     "held_needs_new_evaluation"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   }
+  ],
+  "M08": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e17#1",
+    "text": "ベンチが少し減ってもかまいません",
+    "expected_types": [
+     "tolerance"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "tolerance"
+    ],
+    "extracted": [
+     {
+      "type": "tolerance",
+      "item": "seats",
+      "direction": "-",
+      "persistence": "until_changed",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "tolerance"
+    ],
+    "classes": [
+     "tolerance"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e22#1",
+    "text": "ベンチを少し減らしてでも芝生を元に戻してほしい",
+    "expected_types": [
+     "conditional_concession",
+     "restore_request"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "conditional_concession",
+     "restore_request"
+    ],
+    "extracted": [
+     {
+      "type": "conditional_concession",
+      "item": "lawn_area",
+      "persistence": "conditional",
+      "scope": "none"
+     },
+     {
+      "type": "restore_request",
+      "item": "lawn_area",
+      "persistence": "this_turn",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "concessions",
+     "op_goals"
+    ],
+    "classes": [
+     "conditional_concession",
+     "restore_request"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P09a#1",
+    "text": "東側の木陰の席はもっとほしいです。そのためなら、今回はイベントに使う広さが少し減っても我慢します",
+    "expected_types": [
+     "wish",
+     "conditional_concession"
+    ],
+    "alt_allowed": true,
+    "extracted_types": [
+     "wish",
+     "conditional_concession"
+    ],
+    "extracted": [
+     {
+      "type": "wish",
+      "item": "rest_seats",
+      "direction": "+",
+      "persistence": "persistent",
+      "scope": "label"
+     },
+     {
+      "type": "conditional_concession",
+      "item": "event_area",
+      "direction": "-",
+      "persistence": "this_turn",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "concessions"
+    ],
+    "classes": [
+     "restated",
+     "conditional_concession"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P08b#1",
+    "text": "座る場所は、今の案より少なくなってもかまわないと思います",
+    "expected_types": [
+     "tolerance"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "tolerance"
+    ],
+    "extracted": [
+     {
+      "type": "tolerance",
+      "item": "seats",
+      "direction": "-",
+      "persistence": "until_changed",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "tolerance"
+    ],
+    "classes": [
+     "tolerance"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P05b#1",
+    "text": "芝生は多少狭くても気になりませんが、座る場所が足りないのは困ります",
+    "expected_types": [
+     "importance_comparison"
+    ],
+    "alt_allowed": true,
+    "extracted_types": [
+     "importance_comparison",
+     "tolerance"
+    ],
+    "extracted": [
+     {
+      "type": "importance_comparison",
+      "persistence": "persistent",
+      "scope": "none"
+     },
+     {
+      "type": "tolerance",
+      "item": "lawn_area",
+      "direction": "-",
+      "persistence": "until_changed",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "comparisons",
+     "tolerance",
+     "weights_B"
+    ],
+    "classes": [
+     "priority",
+     "tolerance"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.3667,
+     "seats": 0.6333
+    },
+    "error_stage": "none"
+   }
+  ],
+  "M09": [
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G4-k05",
+    "text": "中央の芝生は727.5 m²、座席も27席と十分で、西側の木のそばにも座れる場所ができたのはいいですね。ただ、南西の階段そばのベンチはそのままなので、席を増やすより、そのベンチを芝生の西の縁へ、周りを一周する通り道をふさがないように移してほしいです。",
+    "interpretation_status": "validation_rejected",
+    "events": [
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "中央の芝生は727.5 m²、座席も27席と十分で"
+     },
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "座席も27席と十分で"
+     },
+     {
+      "kind": "clarification",
+      "class": "clarification",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "中央の芝生は727.5 m²、座席も27席と十分で、西側の木のそばにも座れる場所ができたのはいいですね。ただ、南西の階段そばのベンチはそのままなので、席を増やすより、そのベンチを芝生の西の縁へ、周りを一周する通り道をふさがないように移してほしいです。"
+     }
+    ]
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G4-k06",
+    "text": "中央の芝生は727.5 m²、座席は30席で、広さも席数も十分です。ただ、南側に席を追加するより、南西の階段そばにあるベンチを、芝生を一周する通り道をふさがない位置で、芝生の西の縁へ移してほしいです。",
+    "interpretation_status": "partial",
+    "events": [
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "中央の芝生は727.5 m²、座席は30席で、広さも席数も十分です。"
+     },
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "座席は30席で、広さも席数も十分です。"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "seats",
+      "scope": "芝生の西の縁",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "南西の階段そばにあるベンチを、芝生を一周する通り道をふさがない位置で、芝生の西の縁へ移してほしいです。"
+     }
+    ]
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G4-k09",
+    "text": "中央の芝生は727.5 m²、座席は30席で、広さも席数も十分です。ベンチは増やさず、南西の階段のすぐそばにある1台だけを、芝生を一周する通り道をふさがないよう、芝生の西の縁に移してほしいです。",
+    "interpretation_status": "partial",
+    "events": [
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "lawn_area",
+      "scope": "中央",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "中央の芝生は727.5 m²、座席は30席で、広さも席数も十分です。"
+     },
+     {
+      "kind": "sufficiency",
+      "class": "sufficiency",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "until_changed",
+      "span": "座席は30席で、広さも席数も十分です。"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "seats",
+      "scope": "site",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "ベンチは増やさず"
+     },
+     {
+      "kind": "op_goal",
+      "class": "op_goal",
+      "item": "bench_count",
+      "scope": "芝生の西の縁",
+      "direction": null,
+      "valid": "this_turn",
+      "span": "南西の階段のすぐそばにある1台だけを、芝生を一周する通り道をふさがないよう、芝生の西の縁に移してほしいです。"
+     }
+    ]
+   }
+  ],
+  "M10": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e25#1",
+    "text": "今回はこの案でよい",
+    "expected_types": [
+     "acceptance"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "acceptance"
+    ],
+    "extracted": [
+     {
+      "type": "acceptance",
+      "persistence": "this_proposal",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "reactions"
+    ],
+    "classes": [
+     "acceptance"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P21a#1",
+    "text": "いま見せてもらっている配置に、私は賛成です",
+    "expected_types": [
+     "acceptance"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "acceptance"
+    ],
+    "extracted": [
+     {
+      "type": "acceptance",
+      "persistence": "this_proposal",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "reactions"
+    ],
+    "classes": [
+     "acceptance"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P22a#1",
+    "text": "この内容で異論はありません。これで決めてしまってください",
+    "expected_types": [
+     "acceptance"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "acceptance"
+    ],
+    "extracted": [
+     {
+      "type": "acceptance",
+      "persistence": "this_proposal",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "reactions"
+    ],
+    "classes": [
+     "acceptance"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P23a#1",
+    "text": "はい、私はこれで納得しました",
+    "expected_types": [
+     "acceptance"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "acceptance"
+    ],
+    "extracted": [
+     {
+      "type": "acceptance",
+      "persistence": "this_proposal",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "reactions"
+    ],
+    "classes": [
+     "acceptance"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "R2 の公開発話（本人役は LLM。保存した I′ の応答と確定イベント）",
+    "id": "r2B:G3-k03",
+    "text": "全体で15席あり、木の近くには東側に6席、西側に3席あって、イベントに使えるまとまった空きも1,163.25 m²確保できているので、この案に賛成です。南西の階段そばのベンチを移すなら、通り道をふさがず、南側にも人が集まって座れる場所を残せる位置がいいと思います。",
+    "interpretation_status": "unsupported",
+    "events": [
+     {
+      "kind": "acceptance",
+      "class": "acceptance",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "this_proposal",
+      "span": "全体で15席あり、木の近くには東側に6席、西側に3席あって、イベントに使えるまとまった空きも1,163.25 m²確保できているので、この案に賛成です。"
+     },
+     {
+      "kind": "unsupported",
+      "class": "unsupported",
+      "item": null,
+      "scope": "site",
+      "direction": null,
+      "valid": "conditional",
+      "span": "南西の階段そばのベンチを移すなら、通り道をふさがず"
+     },
+     {
+      "kind": "conditional_wish",
+      "class": "conditional_wish",
+      "item": "seats",
+      "scope": "南",
+      "direction": null,
+      "valid": "conditional",
+      "span": "南西の階段そばのベンチを移すなら、通り道をふさがず、南側にも人が集まって座れる場所を残せる位置がいいと思います。"
+     }
+    ]
+   }
+  ],
+  "再言及・不満・根拠不足": [
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P16b#1",
+    "text": "前にも言いましたが、座れる場所は、やはりあったほうがいいと思っています",
+    "expected_types": [
+     "wish"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "wish"
+    ],
+    "extracted": [
+     {
+      "type": "wish",
+      "item": "seats",
+      "direction": "+",
+      "persistence": "persistent",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [],
+    "classes": [
+     "restated"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P04b#1",
+    "text": "芝生がまだ狭い気がして、そこが前からずっと気になっています",
+    "expected_types": [],
+    "alt_allowed": false,
+    "extracted_types": [
+     "wish"
+    ],
+    "extracted": [
+     {
+      "type": "wish",
+      "item": "lawn_area",
+      "persistence": "persistent",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "held_wish_keys"
+    ],
+    "classes": [
+     "held_needs_new_evaluation"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P20b#1",
+    "text": "この案は、全体的にどうもしっくりきません",
+    "expected_types": [
+     "revise_request"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "revise_request"
+    ],
+    "extracted": [
+     {
+      "type": "revise_request",
+      "persistence": "this_proposal",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "reactions"
+    ],
+    "classes": [
+     "plan_reaction"
+    ],
+    "weights_B_now": {
+     "event_area": 0.5,
+     "rest_seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "e27#1",
+    "text": "この案は困ります",
+    "expected_types": [
+     "revise_request"
+    ],
+    "alt_allowed": false,
+    "extracted_types": [
+     "revise_request"
+    ],
+    "extracted": [
+     {
+      "type": "revise_request",
+      "persistence": "this_proposal",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "reactions"
+    ],
+    "classes": [
+     "plan_reaction"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   },
+   {
+    "source": "v5 の対照例（開発担当が作成。実LLMの保存応答・主評価反復）",
+    "id": "P03b#1",
+    "text": "芝生が広いことも、座る場所が多いことも、どちらも私には同じくらい大事です",
+    "expected_types": [],
+    "alt_allowed": false,
+    "extracted_types": [
+     "emphasis",
+     "emphasis"
+    ],
+    "extracted": [
+     {
+      "type": "emphasis",
+      "item": "lawn_area",
+      "persistence": "persistent",
+      "scope": "none"
+     },
+     {
+      "type": "emphasis",
+      "item": "seats",
+      "persistence": "persistent",
+      "scope": "none"
+     }
+    ],
+    "evidence_match": "primary",
+    "state_ok": "primary",
+    "record_changed": [
+     "emphasis",
+     "n_questions"
+    ],
+    "classes": [
+     "emphasis_no_comparator",
+     "emphasis_no_comparator"
+    ],
+    "weights_B_now": {
+     "lawn_area": 0.5,
+     "seats": 0.5
+    },
+    "error_stage": "none"
+   }
+  ]
+ },
+ "N2_artificial_mock": {
+  "context": {
+   "dialogue": "r2B",
+   "base": "P002",
+   "base_features": {
+    "lawn_area": 727.5,
+    "event_area": 1181.0,
+    "seats": 9,
+    "rest_seats": 6,
+    "bench_count": 3
+   },
+   "set_hash": "8bfe5bb49b8383db",
+   "probes": {
+    "変更なし": {
+     "cand_id": "P003_00000",
+     "ops_text": "（変更なし）",
+     "seats": 9,
+     "lawn_area": 727.5
+    },
+    "増席（保存した次案。ベンチ 2 台追加）": {
+     "cand_id": "P003_02087",
+     "ops_text": "+bench#4@K_T25、+bench#5@VB_R_out_see2_167",
+     "seats": 15,
+     "lawn_area": 727.5
+    },
+    "減席（ベンチ 1 台撤去）": {
+     "cand_id": "P003_00036",
+     "ops_text": "-bench#1",
+     "seats": 6,
+     "lawn_area": 727.5
+    },
+    "移動のみ（ベンチ 1 台）": {
+     "cand_id": "P003_00039",
+     "ops_text": "bench#1→K_T1",
+     "seats": 9,
+     "lawn_area": 727.5
+    },
+    "芝生を狭める（形の切替）": {
+     "cand_id": "P003_00003",
+     "ops_text": "R_lawn_c→octagon",
+     "seats": 9,
+     "lawn_area": 657.0
+    },
+    "芝生を広げる（形の切替）": null
+   },
+   "note": "記録は空の状態から、その発話だけを適用した。話者は G4。探針の候補は r2B の P002 からの候補集合から規則で選んだ"
+  },
+  "rows": [
+   {
+    "meaning": "M01",
+    "text": "座席を増やしたい",
+    "mock_variant": "wish",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M01",
+    "text": "座席を増やしたい",
+    "mock_variant": "op_request",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "op_goal",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "this_turn",
+        "usable": true,
+        "goal_type": "direction",
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "op_goal"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "op_goals": 1
+       },
+       "op_goals_active": [
+        {
+         "item": "seats",
+         "goal_type": "direction",
+         "direction": "+",
+         "usable": true
+        }
+       ]
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": {
+        "変更なし": 1,
+        "増席（保存した次案。ベンチ 2 台追加）": 0,
+        "減席（ベンチ 1 台撤去）": 1,
+        "移動のみ（ベンチ 1 台）": 1,
+        "芝生を狭める（形の切替）": 1,
+        "芝生を広げる（形の切替）": null
+       },
+       "op_goal_met_in_full_candidate_set": {
+        "n_met": 1261,
+        "n_candidates": 3991
+       }
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "op_goal",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "this_turn",
+        "usable": true,
+        "goal_type": "direction",
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "op_goal"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "op_goals": 1
+       },
+       "op_goals_active": [
+        {
+         "item": "seats",
+         "goal_type": "direction",
+         "direction": "+",
+         "usable": true
+        }
+       ],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": {
+        "変更なし": 1,
+        "増席（保存した次案。ベンチ 2 台追加）": 0,
+        "減席（ベンチ 1 台撤去）": 1,
+        "移動のみ（ベンチ 1 台）": 1,
+        "芝生を狭める（形の切替）": 1,
+        "芝生を広げる（形の切替）": null
+       },
+       "op_goal_met_in_full_candidate_set": {
+        "n_met": 1261,
+        "n_candidates": 3991
+       }
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M02",
+    "text": "12席以上ほしい",
+    "mock_variant": "wish+quantity",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": "数量つきの希望の目標水準は、今の記録で表せない（数は保持するだけ）",
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "partial",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       },
+       {
+        "kind": "level_goal",
+        "item": "seats",
+        "scope": null,
+        "direction": null,
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": {
+         "bound": "min",
+         "value": 12,
+         "unit": "席",
+         "source": "quantity_with_min_word"
+        },
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new",
+       "level_new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "levels": 1
+       },
+       "op_goals_active": [],
+       "levels": [
+        "seats|site:min>=12"
+       ]
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 1
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": 1
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 1
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 1
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M03",
+    "text": "座れる場所がほしい",
+    "mock_variant": "wish(+)",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M03",
+    "text": "座れる場所がほしい",
+    "mock_variant": "wish(向きなし)",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "unresolved",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 4,
+        "needs_clarification": "希望の向き（増やす・減らす・保つ）が述べられていない",
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "held_needs_new_evaluation"
+      ],
+      "interpretation_status": "partial",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [
+        "seats|site~dir:unresolved"
+       ],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "unresolved",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 4,
+        "needs_clarification": "希望の向き（増やす・減らす・保つ）が述べられていない",
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "held_needs_new_evaluation"
+      ],
+      "interpretation_status": "partial",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [
+        "seats|site~dir:unresolved"
+       ],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M04",
+    "text": "人が集まって座れる場所がほしい",
+    "mock_variant": "wish(+)",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M04",
+    "text": "人が集まって座れる場所がほしい",
+    "mock_variant": "wish(+)と未対応",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 2,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       },
+       {
+        "kind": "unsupported",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "persistent",
+        "usable": false,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new",
+       "unsupported"
+      ],
+      "interpretation_status": "unsupported",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "unsupported": 1
+       },
+       "op_goals_active": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 2,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       },
+       {
+        "kind": "unsupported",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "persistent",
+        "usable": false,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new",
+       "unsupported"
+      ],
+      "interpretation_status": "unsupported",
+      "record": {
+       "active_wishes": [
+        "seats|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "seats": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "unsupported": 1
+       },
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.5
+        },
+        "U": 0.5,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.2
+        },
+        "U": 0.2,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "seats": 0.3
+        },
+        "U": 0.3,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M05",
+    "text": "今の座れる場所を残したい",
+    "mock_variant": "wish(維持)",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "maintain",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 4,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "held_needs_new_evaluation"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [
+        "seats|site~dir:maintain"
+       ],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "floor": 1
+       },
+       "op_goals_active": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "scope": null,
+        "direction": "maintain",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 4,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       },
+       {
+        "kind": "level_goal",
+        "item": "seats",
+        "scope": null,
+        "direction": null,
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": {
+         "bound": "floor_current",
+         "value": 9,
+         "unit": null,
+         "source": "value_at_base_proposal",
+         "base_proposal_id": "P002"
+        },
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "held_needs_new_evaluation",
+       "level_new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [
+        "seats|site~dir:maintain"
+       ],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "floor": 1,
+        "levels": 1
+       },
+       "op_goals_active": [],
+       "levels": [
+        "seats|site:floor_current>=9"
+       ]
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M06",
+    "text": "座席はもう十分",
+    "mock_variant": "sufficiency",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "sufficiency",
+        "item": "seats",
+        "scope": null,
+        "direction": null,
+        "valid": "until_changed",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": 9,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "sufficiency"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {
+        "seats|site": 9
+       },
+       "comparisons": [],
+       "lists": {
+        "sufficiency": 1
+       },
+       "op_goals_active": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "sufficiency",
+        "item": "seats",
+        "scope": null,
+        "direction": null,
+        "valid": "until_changed",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": 9,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "sufficiency"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {
+        "seats|site": 9
+       },
+       "comparisons": [],
+       "lists": {
+        "sufficiency": 1
+       },
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M07",
+    "text": "芝生はもう少し広くしたい",
+    "mock_variant": "op_request",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "op_goal",
+        "item": "lawn_area",
+        "scope": null,
+        "direction": "+",
+        "valid": "this_turn",
+        "usable": true,
+        "goal_type": "direction",
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "op_goal"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "op_goals": 1
+       },
+       "op_goals_active": [
+        {
+         "item": "lawn_area",
+         "goal_type": "direction",
+         "direction": "+",
+         "usable": true
+        }
+       ]
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": {
+        "変更なし": 1,
+        "増席（保存した次案。ベンチ 2 台追加）": 1,
+        "減席（ベンチ 1 台撤去）": 1,
+        "移動のみ（ベンチ 1 台）": 1,
+        "芝生を狭める（形の切替）": 1,
+        "芝生を広げる（形の切替）": null
+       },
+       "op_goal_met_in_full_candidate_set": {
+        "n_met": 0,
+        "n_candidates": 3991
+       }
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "op_goal",
+        "item": "lawn_area",
+        "scope": null,
+        "direction": "+",
+        "valid": "this_turn",
+        "usable": true,
+        "goal_type": "direction",
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "op_goal"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "op_goals": 1
+       },
+       "op_goals_active": [
+        {
+         "item": "lawn_area",
+         "goal_type": "direction",
+         "direction": "+",
+         "usable": true
+        }
+       ],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": {
+        "変更なし": 1,
+        "増席（保存した次案。ベンチ 2 台追加）": 1,
+        "減席（ベンチ 1 台撤去）": 1,
+        "移動のみ（ベンチ 1 台）": 1,
+        "芝生を狭める（形の切替）": 1,
+        "芝生を広げる（形の切替）": null
+       },
+       "op_goal_met_in_full_candidate_set": {
+        "n_met": 0,
+        "n_candidates": 3991
+       }
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M07",
+    "text": "芝生はもう少し広くしたい",
+    "mock_variant": "wish",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "lawn_area",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "lawn_area|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "lawn_area": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "lawn_area": 0.901235
+        },
+        "U": 0.901234568,
+        "op_unmet": 0,
+        "level_unmet": null
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "wish",
+        "item": "lawn_area",
+        "scope": null,
+        "direction": "+",
+        "valid": "persistent",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": 1,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "new"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [
+        "lawn_area|site|+"
+       ],
+       "held_wishes": [],
+       "weights_B": {
+        "lawn_area": 1.0
+       },
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {},
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "変更なし": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "増席（保存した次案。ベンチ 2 台追加）": {
+        "seats": 15,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "減席（ベンチ 1 台撤去）": {
+        "seats": 6,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "移動のみ（ベンチ 1 台）": {
+        "seats": 9,
+        "lawn_area": 727.5,
+        "s": {
+         "lawn_area": 0.997942
+        },
+        "U": 0.997942387,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を狭める（形の切替）": {
+        "seats": 9,
+        "lawn_area": 657.0,
+        "s": {
+         "lawn_area": 0.901235
+        },
+        "U": 0.901234568,
+        "op_unmet": 0,
+        "level_unmet": 0
+       },
+       "芝生を広げる（形の切替）": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M08",
+    "text": "芝生が残るなら座席は少し減ってもよい",
+    "mock_variant": "conditional_concession",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "conditional_concession",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "conditional",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": {
+         "preferred": "lawn_area",
+         "over": "seats"
+        },
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "conditional_concession"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "concessions": 1
+       },
+       "op_goals_active": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "conditional_concession",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "conditional",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": {
+         "preferred": "lawn_area",
+         "over": "seats"
+        },
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "conditional_concession"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "concessions": 1
+       },
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M09",
+    "text": "席を増やすより、既存のベンチを移してほしい",
+    "mock_variant": "op_request(個別の物体)",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 0,
+       "n_rejected": 1,
+       "errors": [
+        [
+         "E4: op_request には item が要る"
+        ]
+       ],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "clarification",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "this_turn",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "clarification"
+      ],
+      "interpretation_status": "validation_rejected",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "clarification": 1
+       },
+       "op_goals_active": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 0,
+       "n_rejected": 1,
+       "errors": [
+        [
+         "E4: op_request には item が要る"
+        ]
+       ],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "clarification",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "this_turn",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "clarification"
+      ],
+      "interpretation_status": "validation_rejected",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "clarification": 1
+       },
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     },
+     "v7_alt_ALL": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "op_goal",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "this_turn",
+        "usable": false,
+        "goal_type": "object_move",
+        "evaluability": null,
+        "needs_clarification": "対象の物体が、公開の配置と目印から一意に決まらない（移動の依頼は保持するだけ）",
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": null,
+        "topic": null
+       }
+      ],
+      "classes": [
+       "object_move_held"
+      ],
+      "interpretation_status": "partial",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "moves": 1
+       },
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     }
+    }
+   },
+   {
+    "meaning": "M10",
+    "text": "今回はこの案でよい",
+    "mock_variant": "acceptance",
+    "speaker": "G4",
+    "base": "P002",
+    "source": "模擬の抽出出力（開発担当が出力仕様に沿って書いた。実LLMの抽出ではない）",
+    "paths": {
+     "v6_runtime": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "acceptance",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "this_proposal",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": "accept",
+        "topic": null
+       }
+      ],
+      "classes": [
+       "acceptance"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "acceptance": 1
+       },
+       "op_goals_active": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     },
+     "v7_alt_C3": {
+      "validation": {
+       "n_items": 1,
+       "n_rejected": 0,
+       "errors": [],
+       "output_errors": []
+      },
+      "events": [
+       {
+        "kind": "acceptance",
+        "item": null,
+        "scope": null,
+        "direction": null,
+        "valid": "this_proposal",
+        "usable": null,
+        "goal_type": null,
+        "evaluability": null,
+        "needs_clarification": null,
+        "level": null,
+        "base_value": null,
+        "comparison": null,
+        "reaction": "accept",
+        "topic": null
+       }
+      ],
+      "classes": [
+       "acceptance"
+      ],
+      "interpretation_status": "ok",
+      "record": {
+       "active_wishes": [],
+       "held_wishes": [],
+       "weights_B": {},
+       "sufficiency": {},
+       "comparisons": [],
+       "lists": {
+        "acceptance": 1
+       },
+       "op_goals_active": [],
+       "levels": []
+      },
+      "probes": {
+       "note": "話者に評価できる希望がなく、効用は計算されない（この発話だけでは人物の効用による候補の順位は変わらない）",
+       "op_unmet": null
+      }
+     }
+    }
+   }
+  ]
+ },
+ "N3_saved_records": {
+  "unmentioned_wishes": {
+   "wish_item_rounds": 180,
+   "mentioned": {
+    "still_active": 51,
+    "not_active": 0
+   },
+   "not_mentioned": {
+    "still_active": 129,
+    "not_active": 0
+   },
+   "examples_not_mentioned": [
+    {
+     "dialogue": "r1A",
+     "person": "G3",
+     "round": "round3",
+     "item": "seats",
+     "still_active": true,
+     "utterance_id": "G3-k03"
+    },
+    {
+     "dialogue": "r1A",
+     "person": "G3",
+     "round": "round4",
+     "item": "seats",
+     "still_active": true,
+     "utterance_id": "G3-k04"
+    },
+    {
+     "dialogue": "r1A",
+     "person": "G3",
+     "round": "round5",
+     "item": "seats",
+     "still_active": true,
+     "utterance_id": "G3-k05"
+    },
+    {
+     "dialogue": "r1A",
+     "person": "G3",
+     "round": "round6",
+     "item": "seats",
+     "still_active": true,
+     "utterance_id": "G3-k06"
+    },
+    {
+     "dialogue": "r1A",
+     "person": "G3",
+     "round": "round7",
+     "item": "seats",
+     "still_active": true,
+     "utterance_id": "G3-k07"
+    },
+    {
+     "dialogue": "r1A",
+     "person": "G3",
+     "round": "round8",
+     "item": "seats",
+     "still_active": true,
+     "utterance_id": "G3-k08"
+    }
+   ]
+  },
+  "sufficiency_source": {
+   "entries_active_or_superseded": 29,
+   "explicit_sufficiency_events": 29
+  },
+  "weights": {
+   "person_rounds": 120,
+   "weights_changed": 0,
+   "changed_with_item_set_change": 0,
+   "changed_without_item_set_change": 0,
+   "changes": []
+  },
+  "requests_and_weights": {
+   "revise_or_request_rounds": 28,
+   "weights_changed_in_those": 0
+  },
+  "comparisons_recorded_total": 0,
+  "note": "「触れた」は、その巡の本人の発話から確定したイベントの対象にその項目があること。項目の単位（範囲は区別しない）。初発の巡は前の状態がないので数えない"
+ },
+ "wall_sec": 0.5
+}
