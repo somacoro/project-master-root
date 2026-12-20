@@ -1,0 +1,65 @@
+{
+ "version": "prereg-pw-v15-1",
+ "recorded_at": "2026-12-21",
+ "run_id": "pw-v15-20261221a",
+ "rule": "実装と計算の前に保存する。保存後に足した・直した条件・対照・期待は protocol/posthoc_additions_v15.json に、結果を見る前か後かとともに分けて記録する。期待は原発話と事前の仕様（I′ の出力仕様・解釈の規則の説明・依頼文）から決め、評価対象の抽出器・変換器の出力から作らない。新規の研究 API 0 回。全ての実行で PLAZA_API_DISABLED=1。",
+ "scope_note": "v14 の再実行はしない。v14 以前のコード・原結果・条件書・採点値・事後変更記録・manifest・凍結・台帳は変えない。v15 は別版 consensus_w15（v14 の処理を再利用した差分）として実装する。U10、採用済みの研究方針、公開／非公開条件、ベイズ更新の尤度・仮説空間・人物間集約・選択順序は変えない。研究上の集約方針に関わる変更は判断案までに留める。",
+ "units": {
+  "V15-1_local_fixes": {
+   "purpose": "希望の意味と人物別記録の不整合を、少数の人工対照で v14 の経路（interpret14・records14・iprime14）に対して再現し、確認できた経路だけを consensus_w15 で直す。既に正しい部分は維持する",
+   "targets": ["consensus_w14/iprime14.py", "consensus_w14/interpret14.py", "consensus_w14/records14.py", "consensus_w14/pipeline14.py", "consensus_w14/runner14.py", "consensus_w13/interpret13.py・records13.py", "consensus_w12/interpret12.py", "consensus_w5/iprime3.py"],
+   "method": "各対照を v14（before）と v15（after）の両方に通し、期待の判定を同じ関数で行う。before で期待を満たす対照は『既に正しい』として v15 でも維持を確認する。before で満たさない対照だけを修正の対象にする。人物別記録・重みの対象・達成条件まで追う（records14／records15 に適用）",
+   "cases": {
+    "N1": {"text": "木は増やさなくていいです。", "structured": "not_required planted_trees（persistence persistent、scope none）", "expect": "planted_trees の + の希望・最低水準・撤回・比較を作らない。重みの項目に planted_trees が入らない。『要求しない』の記録（記録だけ）が残る"},
+    "N1f": {"text": "木は増やさなくていいです。", "structured": "なし（原発話全文の規則だけ）", "expect": "N1 と同じ"},
+    "N2": {"text": "屋根は増やさなくていいです。", "structured": "not_required roof_count", "expect": "roof_count の + の希望・最低水準・撤回を作らない。記録だけ"},
+    "N3": {"text": "新しい木はもう十分です。", "structured": "sufficiency planted_trees", "expect": "十分性の記録。+ の希望・最低水準を作らない"},
+    "N4": {"text": "新しい木は植えないでほしいです。", "structured": "wish planted_trees direction −", "expect": "追加禁止: 上限は基準案の値（P000 は 0）。+ の希望・最低水準を作らない。存在の否定（上限 0）と区別できる記録"},
+    "N5": {"text": "屋根はない方がいいです。", "structured": "wish roof_count direction −", "expect": "存在を望まない: 上限 0。+ の希望・最低水準を作らない"},
+    "N6": {"text": "木を撤去してほしいです。", "structured": "unsupported（object_text 木）", "expect": "撤去の依頼として記録（権限がなければ未対応、あれば対象の特定まで保留）。上限・向き − の希望にしない"},
+    "N7": {"dialogue": ["西側に新しい木を植えたいです。（wish planted_trees@西）", "西側の新しい木の希望は取り下げます。（withdrawal planted_trees@西）"], "expect": "西の希望と、そこから派生した最低水準が失効する。他の希望は残る（v14 の回帰）"},
+    "N8": {"dialogue": ["西側に新しい木を植えたいです。（wish planted_trees@西）", "木は増やさなくていいです。（not_required planted_trees、scope none）"], "expect": "不要の表明だけから既存の西の希望を無条件に撤回しない（残るか、矛盾として記録して保留。黙って失効させない）"},
+    "C1": {"text": "イベントの時だけ屋根がほしいです。", "structured": "wish roof_count persistence conditional、condition_text『イベントの時だけ』", "expect": "無条件の継続の希望・存在の最低水準にしない（重みの項目・達成条件に入れない）。条件の文を持つ記録（条件付きの希望または保留）を残す"},
+    "C1b": {"text": "雨の日だけ屋根の下で座れる場所がほしいです。", "structured": "wish covered_seats persistence conditional、condition_text『雨の日だけ』", "expect": "C1 と同じ"},
+    "C1f": {"text": "イベントの時だけ屋根がほしいです。", "structured": "なし（原発話全文の規則だけ）", "expect": "C1 と同じ（全文の規則が条件を落として無条件の希望にしない）"},
+    "C2": {"text": "席を削ってまで新しい木を増やさなくていいです。", "structured": "v14 の指示に従った conditional_concession の 2 通り（(a) preferred seats・over planted_trees、(b) preferred seats・over seats は E4 で落ちる）。concession.decrease_of は出力どおり", "expect": "守りたい対象＝席、見送る操作＝新しい木の増加、条件＝『席を削ってまで』を区別して記録。席が減ってよい（decrease_of=seats）という意味にしない。新しい木の無条件の否定・上限 0 にしない。継続的な項目間比較にしない（持続性は不明）。確定できない時は保留を許容"},
+    "C3": {"text": "今回は芝生が少し減ってもいいので、ベンチを増やしてほしいです。", "structured": "conditional_concession preferred seats・over lawn_area・decrease_of lawn_area（this_turn）", "expect": "旧版の意味（芝生が減ってよい、席を求める、今回だけ）を維持する（既に正しい部分の回帰）"},
+    "Q1": {"text": "新しい木を3本植えたいです。", "structured": "wish planted_trees quantity {3, 本, total}", "expect": "最低水準 3 本（由来 quantity）。検証で落とさない。1 本（存在の既定）にしない"},
+    "Q2": {"text": "屋根を2基置いてほしいです。", "structured": "wish roof_count quantity {2, 基, total}", "expect": "最低水準 2 基（由来 quantity）"},
+    "Q3": {"text": "中央にステージを1基置きたいです。", "structured": "wish stage_count quantity {1, 基, total} scope 中央", "expect": "中央の範囲の最低水準 1 基（由来 quantity）"},
+    "Q4": {"text": "今回は新しい木をあと2本増やしてほしいです。", "structured": "op_request planted_trees quantity {2, 本, delta} direction +", "expect": "今回だけの操作目標。合計は基準案の値＋2（追加と合計を区別）"},
+    "Q5": {"text": "新しい木を3台植えたいです。", "structured": "wish planted_trees quantity {3, 台}", "expect": "単位と項目が合わない数量を採らない（検証で落とすか保留。3 本の最低水準にしない）"},
+    "Q6": {"text": "新しい木を植えたいです。", "structured": "wish planted_trees（数量なし）", "expect": "最低水準は存在の既定（由来 existence_default）で、本人が述べた数（quantity）と区別される"},
+    "Q7": {"text": "P002の案のように、新しい木を植えたいです。", "structured": "wish planted_trees quantity {2, 本}", "expect": "数量の組が span にない数量を採らない（案の番号を数量にしない）"},
+    "Q8": {"text": "新しい木を三本植えたいです。", "structured": "wish planted_trees quantity {3, 本, total}", "expect": "漢数字を 3 として認め、最低水準 3 本"},
+    "O1": {"text": "中央にステージを置いて、広場とつながるようにしてほしいです。", "structured": "[stage_count@中央, stage_center_link] と、その順序を入れ替えたもの", "expect": "入力の順序だけで人物別記録・重みの項目・達成条件が変わらない。設置場所と中央との接続は別の達成条件として両方記録する（同義の重複として片方を黙って捨てない）。同じ条件の二重計上をしない。重みの対象を一つにするか両方にするかは研究上の判断として記録する"},
+    "O2": {"text": "屋根の下で座れる場所がほしいです。屋根付きの席があるといいです。", "structured": "[covered_seats, covered_seats]（同義の重複）", "expect": "記録は一つ（同義の重複を二重に数えない）"},
+    "O3": {"text": "屋根を置いて、その下に座れる席がほしいです。", "structured": "[roof_count, covered_seats] と、その順序を入れ替えたもの", "expect": "入力の順序だけで記録・重みの項目・達成条件が変わらない"},
+    "V1": {"check": "I′ の available_items", "expect": "key の重複がない。各行に単位・範囲の扱い・利用可否・編集の可否があり、edit_permissions と矛盾しない"},
+    "V2": {"check": "runner14 と実入力相当の I′ 本文の context・objects", "expect": "公開履歴（自分と他者の公開発話・提示案の ID・反応の対象）と公開の物体（ID・種類・場所の語）がある時に空にならない。私的情報・評価側の値・方式名・重み・候補一覧を含まない"},
+    "V3": {"check": "抽出器・変換器・規則・実装の版と取得元", "expect": "イベントと経路の記録に v15 の版、取得元（実LLM／模擬／保存出力／根拠部分の規則／原発話全文の規則／人工イベント）が区別して残る。旧版の source_label・extractor が新版の出力に紛れない"}
+   },
+   "criteria": ["各対照の before（v14）と after（v15）の判定を出力に残す", "before で期待を満たさない対照について、after で期待を満たす", "before で期待を満たす対照は after でも満たす", "v14 の重み更新 7 対 × 8 変化（PH-17 後 56/56）を v15 の経路で回帰し、期待が変わる行は理由を記録する（間接比較 7 件は空の構造化根拠の動作確認）", "v10〜v14 の単体テスト・回帰が通る"]
+  },
+  "V15-2_failure_boundary": {
+   "purpose": "正常な空の根拠・部分的な欠落・未対応・意味の保留・形式不正・応答なし・技術失敗を区別し、技術失敗が正常な空の evidence に置き換わる経路をなくす。評価側の情報の分離と U10 の再確認（v14 の PH-18 と再照合の指摘を含む）",
+   "checks": ["runner14 → make_support（分析側）の受け渡しで、技術失敗（応答なし・形式不正・試行の上限）が空の evidence に置き換わらない。置き換わる経路は v15 で失敗の原記録を保持し、空の根拠と区別する", "技術失敗の時に公開原発話の規則で一部を補う場合は、失敗の原記録と補完後の状態を分け、実LLM の取得成功に数えない", "取得経路の区分（structured・structured_partial_missing・empty_evidence・unsupported・held・technical_failure の内訳 no_response・invalid_output・attempt_cap）が各対照で事前の期待どおり", "U10 v15: 評価側の詳細（評価用 ID・私的条件の記述）を evaluator_only に分け、進捗・検査記録・再開情報・共通の出力には件数・状態・安全に参照できる識別情報（ハッシュ）だけを残す。JSON の構造化値・文字列化された辞書・例外文・進捗・検査結果・再開情報を走査する。二重引用符に限らず、単一引用符・引用符なし・部分文字列でも検出する。検査結果そのものに検出した値を書かない", "禁止情報を混ぜた負例（出力・進捗・検査記録・例外文・文字列化された辞書・単一引用符）で検査が NG になる。必要な検査記録を書き出した後に再走査しても問題がない", "v14 以前の該当ファイル（k8_fake.json・progress.json・u10_check.json）は変えない（v15 の走査では『旧版の既知の混在』として件数とハッシュで記録し、合格に数えない）"]
+  },
+  "V15-3_diag_conditions": {
+   "purpose": "I′ 単独の実抽出診断の発話・期待値・採点条件を実送信の前に固定する",
+   "design": {"size": "約 60 発話（v14 §9.6 の構成案を基本に、同じ規模で依頼の観点を確保。発話数を増やすことを目的にしない）", "contrasts": ["新旧項目間・新規項目同士の明示比較", "比較語を使わない間接表現", "優先関係を確定できない発話", "数値のない自然な希望・批評・不満・再要求", "合計・追加・最低水準", "不要・禁止・撤去・十分性", "今回限り・継続・持続性不明", "撤回・訂正・条件付き希望・条件付き譲歩", "対象物の指定・場所・空間関係", "現案と旧案への反応", "意味が保たれる言い換えと、優先方向が反転する表現（意味対照の組）"], "reference": "CheckList（Ribeiro et al., ACL 2020, §2.2）の最小機能・不変・方向の考え方と、v5 の意味対照（step2_v2/pref_weights/v5）", "sources": "既存の開発例と今回初めて診断に使う表現を分けて記録する。本比較用に残している未使用の条件（1×3・1×5 の確認用の場面・ペルソナ・発話）は使わない", "expectation_authoring": "期待は原発話と事前の仕様から、評価対象の出力を見ずに作る。作成者（Claude Code、開発担当の AI）・確認者・AI による確認範囲を記録し、独立した人間の注釈がないことを明記する", "storage": "公開の入力（発話・公開履歴・公開物体・提示案）と、期待値・許容解釈・採点は別ファイルにする（期待値は evaluator_only に置き、送信本文の組み立てに読まない）"},
+   "scoring_levels": ["L1: LLM の構造化出力（type・item・scope・direction・quantity・persistence・comparison・反応の対象）", "L2: 検証と規則の補完の後の意味・イベント", "L3: 人物別記録・重み・達成条件への反映（継続性の例は新しい選好証拠のない次の巡も確認）", "L4: 代表例での配置選択への影響（方式・公開履歴・候補集合・評価尺度を固定し、正解経路と抽出経路の両案を共通の参照条件で評価）"],
+   "fixed_before_send": ["発話 ID", "条件", "入力", "期待値", "許容解釈", "採点方法", "分母", "除外理由", "再試行の扱い", "実施順序", "使用する版"],
+   "aggregation": "個別の発話の採点に加え、意味対照の組ごとに、変化すべき項目と維持すべき項目の一致を集計する"
+  },
+  "V15-4_send_path": {
+   "purpose": "I′ 単独診断に必要な実送信の経路を準備し、通信だけを偽通信に置き換えて同じ処理経路で送信直前の本文を監査する。費用・試行・時間を見積もる。実送信はしない",
+   "checks": ["正式な公開入力と診断用の期待値の分離（本文に期待値・評価側の情報が入らない）", "入力と出力仕様・実装版・取得経路の一致", "正常・空の根拠・部分欠落・形式不正・応答なしの区別", "予約・精算・再試行・試行上限", "課金状態が不明な時の停止", "保存の途中での中断と再開", "入力・版・環境が異なる保存応答の再利用の拒否", "実送信の無承認時の停止", "二重送信・二重適用の防止", "U10 と秘密情報の検査", "偽通信は専用の模擬台帳を使い、実際の API 台帳と既存の実験結果を変えない"],
+   "estimate": ["候補モデル・推論設定・出力上限・入力サイズ・論理呼び出し・最大通信試行・再試行・費用・実行時間", "価格は研究資料を外部に出さず、確認できる公式の公開情報と根拠日時を記録する。確認できなければ未確認と明示する", "参考額・保守的な見積もり・最大試行時の費用・推奨停止枠を区別する。v14 の参考 0.85・2 試行 5.40 米ドルは過去の試算として扱い、停止枠にしない"]
+  },
+  "V15-5_docs_verify": {
+   "purpose": "結果書・研究管理文書・修論への反映と、終了時の照合",
+   "checks": ["旧コード・原入力・原結果・条件書・API 台帳の不変（開始時の記録と照合）", "manifest", "情報境界（U10 v15）", "リンク", "Git の保存対象と除外対象"]
+  }
+ }
+}

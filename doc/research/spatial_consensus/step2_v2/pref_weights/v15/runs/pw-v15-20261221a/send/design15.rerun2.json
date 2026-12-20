@@ -1,0 +1,519 @@
+{
+ "version": "pw-send-v15",
+ "phase": "step2_pw_v15_iprime",
+ "role": "I_prime15",
+ "stage": "pw_v15_diag",
+ "real_run_prefix": "pw-i15-",
+ "model_cfg": {
+  "model": "gpt-6.2-sol",
+  "max_completion_tokens": 1200,
+  "reasoning_effort": "low"
+ },
+ "prices_used_per_1m": {
+  "gpt-6.2-sol": {
+   "input": 2.5,
+   "output": 10.0
+  }
+ },
+ "pricing": {
+  "version": "i15-conservative-cachewrite-v1",
+  "rule": "予約・精算・停止判定とも、入力トークンは全て 30 分のキャッシュ書き込みの単価 $2.50/1M、出力（推論を含む completion_tokens 全て）は $10/1M で数える。キャッシュ読み取りの割引は使わない",
+  "official": {
+   "checked_at": "2026-12-21（JST）",
+   "how": "公式の公開ページを読んだ（研究資料は送っていない。照会はモデル名だけ）",
+   "sources": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://developers.openai.com/api/docs/guides/prompt-caching"
+   ],
+   "standard_short_context_per_1m": {
+    "input": 2.0,
+    "cached_input": 0.1,
+    "cache_write_30m": 2.5,
+    "cache_write_12h": 5.0,
+    "output": 10.0
+   },
+   "long_context": "入力 272,000 トークン超の送信は、その送信の全入力・出力に長文脈の単価（入力 $4.00・出力 $15.00）。今回の入力長は対象外",
+   "page_last_updated": "3 ページとも更新日の表示なし",
+   "unconfirmed": [
+    "推論トークンの課金の扱いは公式ページに明記がない（completion_tokens を全て出力単価で数える。保守側）",
+    "reasoning_effort=low・max_completion_tokens・response_format=json_object は gpt-6.2-sol のモデルのページに記載がない（Chat Completions の対応は記載あり）。同じモデル・同じ送信形が過去の実送信（pw-r1-20261214a・pw-i3-20261215a）で受理された記録はあるが、今回の公式の確認ではない",
+    "地域処理（データ所在地）の 10% 加算は 2026-03-05 以降に公開のモデルが対象と書かれているが、gpt-6.2-sol の公開日の記載はない。既定の送信先（api.openai.com）では地域処理を選ばない"
+   ]
+  },
+  "past_estimates_not_used": "v14 の 0.85・5.40 USD は過去の見積り（v14 の入力・発話数）で、この見積りには使わない"
+ },
+ "retry": {
+  "max_attempts_per_call": 2,
+  "retry_on": [
+   "transport_transient（timeout・接続断・5xx・429・408）",
+   "format_invalid（JSON でない・必須の欄がない・打ち切り）",
+   "no_response（空の応答）"
+  ],
+  "no_retry_on": [
+   "内容の不正解・空の根拠・保留（意味の結果）",
+   "認証・設定の不備（その場で止める）"
+  ],
+  "stop_on": [
+   "transport_auth_config",
+   "課金不明の試行が run 全体で 2 回",
+   "予約の上界を実 usage が超えた（bound_exceeded）",
+   "上限（金額・試行数・出力トークン）",
+   "承認・許可の欠け"
+  ],
+  "after_attempts": "最大試行の後も失敗した呼び出しは技術失敗（failure_class 付き）として記録し、次の呼び出しへ進む。内容の採点から除き、別に数える",
+  "resume": "送信の途中で終わった試行（予約あり・精算なし）は送り直さない。台帳の行があれば実績で精算し、なければ予約額で留保して未確定として残す（出力は失われた技術失敗）"
+ },
+ "max_billing_unknown": 2,
+ "iprime_version": "pw-iprime-v15",
+ "system_prompt15_sha256": "2bf00d817a08e52338003c67eb9327cb152e0fe9f2b282110c6744b212cd8a6c",
+ "inputs": {
+  "inputs_sha256": "3df199e5cee673b8dc9578767bef8401cde2d1876b5c305da06c377bb15f276e",
+  "plan_sha256": "510c2bdd512f062b80708fa6cb7c8ed5eab6b8a57f2d2fdf9a4870d64c55267c"
+ },
+ "n_calls": 60,
+ "order": [
+  "D15-39",
+  "D15-41",
+  "D15-20",
+  "D15-23",
+  "D15-45",
+  "D15-51",
+  "D15-53",
+  "D15-50",
+  "D15-35",
+  "D15-49",
+  "D15-52",
+  "D15-56",
+  "D15-32",
+  "D15-11",
+  "D15-21",
+  "D15-55",
+  "D15-01",
+  "D15-24",
+  "D15-08",
+  "D15-25",
+  "D15-54",
+  "D15-47",
+  "D15-27",
+  "D15-19",
+  "D15-31",
+  "D15-30",
+  "D15-46",
+  "D15-06",
+  "D15-03",
+  "D15-37",
+  "D15-22",
+  "D15-12",
+  "D15-18",
+  "D15-38",
+  "D15-26",
+  "D15-02",
+  "D15-28",
+  "D15-57",
+  "D15-10",
+  "D15-07",
+  "D15-40",
+  "D15-14",
+  "D15-34",
+  "D15-33",
+  "D15-43",
+  "D15-42",
+  "D15-17",
+  "D15-13",
+  "D15-60",
+  "D15-48",
+  "D15-09",
+  "D15-16",
+  "D15-15",
+  "D15-58",
+  "D15-36",
+  "D15-29",
+  "D15-59",
+  "D15-05",
+  "D15-44",
+  "D15-04"
+ ],
+ "requests": [
+  {
+   "call_key": "D15-39",
+   "order": 0,
+   "request_sha256": "e6fce5d4b34773fffb6184d96bff4802fe6296e298369e1dec32b18072d59e55",
+   "input_bound": 17143
+  },
+  {
+   "call_key": "D15-41",
+   "order": 1,
+   "request_sha256": "3c03d65e2a8a53095c1885572205e46cf9036d3150bd8b92e1c6c959252e378f",
+   "input_bound": 17131
+  },
+  {
+   "call_key": "D15-20",
+   "order": 2,
+   "request_sha256": "c22cef5b26ab9e1ae8e9c52f6d59625e9ef9a4cf940e1fce155b2a4c743f6ee5",
+   "input_bound": 17126
+  },
+  {
+   "call_key": "D15-23",
+   "order": 3,
+   "request_sha256": "39cb290ddbfe7130cd301777b993b3d8f58b4206295c2afcae548c6ad3972eef",
+   "input_bound": 17116
+  },
+  {
+   "call_key": "D15-45",
+   "order": 4,
+   "request_sha256": "de1b344fca60d941f2721fcff36a2e5417fa4db2efc19d3bc9482059518b1137",
+   "input_bound": 17131
+  },
+  {
+   "call_key": "D15-51",
+   "order": 5,
+   "request_sha256": "197110572f5de46279bbb5c0c6a1d1c0837616711a15702e79561fae4a98097f",
+   "input_bound": 17143
+  },
+  {
+   "call_key": "D15-53",
+   "order": 6,
+   "request_sha256": "d73711c4ff1d679a22e8477ce3abe5ffe5827924e5f33930d4f782b062c13f61",
+   "input_bound": 17137
+  },
+  {
+   "call_key": "D15-50",
+   "order": 7,
+   "request_sha256": "0179d18c37eaa30789890895ee90b3d7dd4b8ca8f93f2aec77aa72f538c9af67",
+   "input_bound": 17125
+  },
+  {
+   "call_key": "D15-35",
+   "order": 8,
+   "request_sha256": "e9ec818303354ee9ec422ec60041afe26be8013c6c76a6da0ee3901ffc28b55d",
+   "input_bound": 17265
+  },
+  {
+   "call_key": "D15-49",
+   "order": 9,
+   "request_sha256": "99e64dfc68ad0a38e237562e79ce5318df3d5e4ddf024bd08fa0bd99e971cf98",
+   "input_bound": 17158
+  },
+  {
+   "call_key": "D15-52",
+   "order": 10,
+   "request_sha256": "2bbb83e2582d95d0421f8efa75acb07250f46dba1e08e94dd497a31bc0752f7c",
+   "input_bound": 17116
+  },
+  {
+   "call_key": "D15-56",
+   "order": 11,
+   "request_sha256": "12830a1229daedae222f07be37ad8c3b5cfe81085559d0c45a6f9d0fbf467a5a",
+   "input_bound": 17128
+  },
+  {
+   "call_key": "D15-32",
+   "order": 12,
+   "request_sha256": "5fc86c23344a9b419a3a2fa29f8ea80705647021e67865b47ec5b845a0042db0",
+   "input_bound": 17113
+  },
+  {
+   "call_key": "D15-11",
+   "order": 13,
+   "request_sha256": "047a29ff5bfa2914b80c390c4234643e042aa7c98959d20166943ff3048847f6",
+   "input_bound": 17128
+  },
+  {
+   "call_key": "D15-21",
+   "order": 14,
+   "request_sha256": "8428eebacf1dc40eba6c38444cf4ac368775c9a39f38696b6af21fa17cc1d872",
+   "input_bound": 17123
+  },
+  {
+   "call_key": "D15-55",
+   "order": 15,
+   "request_sha256": "485043a72d47a5e1b9dc459da98e7110670f9f904b67d006879556994ff94077",
+   "input_bound": 17143
+  },
+  {
+   "call_key": "D15-01",
+   "order": 16,
+   "request_sha256": "c809d35b0331ca63137640fa99d992e447d2ee65f2ad32cecd8f4234f1c6b704",
+   "input_bound": 17137
+  },
+  {
+   "call_key": "D15-24",
+   "order": 17,
+   "request_sha256": "720ef33077985d6fa35b9f984158849d1ba3533388d0003fbee75fa9c1f0c304",
+   "input_bound": 17125
+  },
+  {
+   "call_key": "D15-08",
+   "order": 18,
+   "request_sha256": "c94ac195789d060e136f6e158c27354a75f78f11ed85b51e2b2785b9803296b1",
+   "input_bound": 17158
+  },
+  {
+   "call_key": "D15-25",
+   "order": 19,
+   "request_sha256": "3469b0207cf95827aa5fdd516e4de5f18e934b3577c9996326a97bdf28305be9",
+   "input_bound": 17113
+  },
+  {
+   "call_key": "D15-54",
+   "order": 20,
+   "request_sha256": "7a246aeb17e1ad4081fc8d8e8f096f013613d6ad24970754fb077ac91037adcf",
+   "input_bound": 17146
+  },
+  {
+   "call_key": "D15-47",
+   "order": 21,
+   "request_sha256": "328db4d7075d75e978e359017cff081a884f31257c6c42d781f6ae355619ce00",
+   "input_bound": 17116
+  },
+  {
+   "call_key": "D15-27",
+   "order": 22,
+   "request_sha256": "03cb28df0952d04d6981702f4e11de4dad95ab5a35207a0f9e14745827d387ef",
+   "input_bound": 17119
+  },
+  {
+   "call_key": "D15-19",
+   "order": 23,
+   "request_sha256": "9377468a5704983588a26b5535ff6f1015ccee5748bddd15a1dbf986b4f6dc52",
+   "input_bound": 17132
+  },
+  {
+   "call_key": "D15-31",
+   "order": 24,
+   "request_sha256": "b8d1a054a2835fc4bcc53977025fd97c36216e7da2c0a6b812c7830d59993d59",
+   "input_bound": 17140
+  },
+  {
+   "call_key": "D15-30",
+   "order": 25,
+   "request_sha256": "4894151c8b00f7123bd049b1c80274b757bf523dcd3a17d6ebd712d1d45cdf75",
+   "input_bound": 17122
+  },
+  {
+   "call_key": "D15-46",
+   "order": 26,
+   "request_sha256": "f57e086535d42e0d03a5cabe5bad4447f3baa10be1cb815e8e2335406ba4afd9",
+   "input_bound": 17113
+  },
+  {
+   "call_key": "D15-06",
+   "order": 27,
+   "request_sha256": "28a48470119043ac61a26878ad217e7396257b029dd5a7058341edfcf0076542",
+   "input_bound": 17128
+  },
+  {
+   "call_key": "D15-03",
+   "order": 28,
+   "request_sha256": "5d809b1f1e12021193d53eb1204b64a524257a5215905bd6bc0f99dc5230643b",
+   "input_bound": 17155
+  },
+  {
+   "call_key": "D15-37",
+   "order": 29,
+   "request_sha256": "a4171413515fbebacfdcc6f4baf0df1187c564bfd1605c6465da4f90dc1ade94",
+   "input_bound": 17104
+  },
+  {
+   "call_key": "D15-22",
+   "order": 30,
+   "request_sha256": "37e8b60cf1db60592044cb1750845d8a40e959e3a4a3537af9326dcefc2af108",
+   "input_bound": 17117
+  },
+  {
+   "call_key": "D15-12",
+   "order": 31,
+   "request_sha256": "4944bc4090f51fe4dde6381f20a927df2a072161d11a7039b2016162823ed517",
+   "input_bound": 17161
+  },
+  {
+   "call_key": "D15-18",
+   "order": 32,
+   "request_sha256": "bc18f7b0da9cb3c34c4122608acc43977a92d913e51666b27e7fc7ff59150393",
+   "input_bound": 17141
+  },
+  {
+   "call_key": "D15-38",
+   "order": 33,
+   "request_sha256": "109ba0546e7c80b30469ce8e1bb55c7aadb4013ea95597501373a10f142dc2fe",
+   "input_bound": 17170
+  },
+  {
+   "call_key": "D15-26",
+   "order": 34,
+   "request_sha256": "fe7d582933b3abee36a6c7d7cf1a7d6d6404bc94584bbb9c7295e4f528ea126c",
+   "input_bound": 17125
+  },
+  {
+   "call_key": "D15-02",
+   "order": 35,
+   "request_sha256": "2587eb9ef6653b80b98b741b505a2d14c924084810a8ae45a335824afdf581c3",
+   "input_bound": 17137
+  },
+  {
+   "call_key": "D15-28",
+   "order": 36,
+   "request_sha256": "a3fd11b2014de2c90e216c61708ae1ecdc755fe8d431011c17b691eebdb5f128",
+   "input_bound": 17120
+  },
+  {
+   "call_key": "D15-57",
+   "order": 37,
+   "request_sha256": "51937f46e6cae16ce55c9367791299efab0e762483e3a8d6302fdf65ac1bc255",
+   "input_bound": 17122
+  },
+  {
+   "call_key": "D15-10",
+   "order": 38,
+   "request_sha256": "4c32cff297042830b602d103d4175bebec0a42ae2514853938d8c71bcfbcc916",
+   "input_bound": 17152
+  },
+  {
+   "call_key": "D15-07",
+   "order": 39,
+   "request_sha256": "48a9e99cd8d557ab0d71913f180b094406b40339f542d3a58dcee3c3da81d9d4",
+   "input_bound": 17152
+  },
+  {
+   "call_key": "D15-40",
+   "order": 40,
+   "request_sha256": "37256840d471382ccd828bb62d966f89f5244ad68118101131c05be0468d7413",
+   "input_bound": 17128
+  },
+  {
+   "call_key": "D15-14",
+   "order": 41,
+   "request_sha256": "273c27497cc706849d4cd0ebaea590b757f91f58b2a6278258a396a323579612",
+   "input_bound": 17140
+  },
+  {
+   "call_key": "D15-34",
+   "order": 42,
+   "request_sha256": "ee5493e21690dc3e12dbedc92a94818e1788c15a8e8979b3685706a153fdcee8",
+   "input_bound": 17253
+  },
+  {
+   "call_key": "D15-33",
+   "order": 43,
+   "request_sha256": "1111cf4da9dd1d2f19de0c4d55eec35863da345ac00b5f7add6a1a5c3e04927e",
+   "input_bound": 17164
+  },
+  {
+   "call_key": "D15-43",
+   "order": 44,
+   "request_sha256": "febb2d9cc28d35876786bc70e2ee147354c0815a2e0fa24eec95e1e26ebd4378",
+   "input_bound": 17150
+  },
+  {
+   "call_key": "D15-42",
+   "order": 45,
+   "request_sha256": "e5eb7d41e5b4967838dff16a710c2d1add21d7fe7943cb472782de42d61a1252",
+   "input_bound": 17122
+  },
+  {
+   "call_key": "D15-17",
+   "order": 46,
+   "request_sha256": "2e44ca5325c5a9d7ba40a104319301cc2cf69abcd827ca9c074bb1bd96c8b738",
+   "input_bound": 16642
+  },
+  {
+   "call_key": "D15-13",
+   "order": 47,
+   "request_sha256": "728ab9e113f9d23875b899460ed27037dc7cf18ef3db20b780ae7fc19a39ad79",
+   "input_bound": 17131
+  },
+  {
+   "call_key": "D15-60",
+   "order": 48,
+   "request_sha256": "49fb2b52d5db13972f52c99cdb368e41abbcba12f1c61365ac094d93baf737fc",
+   "input_bound": 16695
+  },
+  {
+   "call_key": "D15-48",
+   "order": 49,
+   "request_sha256": "79b8ba2564f9d1bb5689a22f29870563a2a1a78c817a9664c8f66d3770db1184",
+   "input_bound": 17129
+  },
+  {
+   "call_key": "D15-09",
+   "order": 50,
+   "request_sha256": "049bf5717b11e1fabe0a580ec9dd00b51a29a0b4c16cca075950b2bc02ce0e9a",
+   "input_bound": 17146
+  },
+  {
+   "call_key": "D15-16",
+   "order": 51,
+   "request_sha256": "d4140b4c183d8b03469e4353799fa78d19b915d8aa587c6ced337e788ca13615",
+   "input_bound": 17268
+  },
+  {
+   "call_key": "D15-15",
+   "order": 52,
+   "request_sha256": "6fea765076bccc7c706d739651cad9e418a4c7443303b4abf64c2cb36cc0f2aa",
+   "input_bound": 17134
+  },
+  {
+   "call_key": "D15-58",
+   "order": 53,
+   "request_sha256": "ac60203c69ac0dfbd20b9de7bb73653057cd24d8f2573f1cdb9eafe0a3963331",
+   "input_bound": 17128
+  },
+  {
+   "call_key": "D15-36",
+   "order": 54,
+   "request_sha256": "01a5d91b5cc875f52a84549e9f9cfb7516ea7629ffe1f2ccef4308020375deff",
+   "input_bound": 17128
+  },
+  {
+   "call_key": "D15-29",
+   "order": 55,
+   "request_sha256": "af543cf99715be84b39174eb2f64883aa09f91024d932183eb114f8ee9e898c4",
+   "input_bound": 17128
+  },
+  {
+   "call_key": "D15-59",
+   "order": 56,
+   "request_sha256": "b49ff22ac083aabbcc991b24043f9c432ffb5382a636ae9b256e8444531079b9",
+   "input_bound": 17122
+  },
+  {
+   "call_key": "D15-05",
+   "order": 57,
+   "request_sha256": "deea2bb83904008f05fadc3630403c1793869b789bc4687aecaadc53ff5cb4e0",
+   "input_bound": 17146
+  },
+  {
+   "call_key": "D15-44",
+   "order": 58,
+   "request_sha256": "03e958b13ba9f9891921b78ddc38a33c78678fa51a4ac812721511e12930eb9d",
+   "input_bound": 17143
+  },
+  {
+   "call_key": "D15-04",
+   "order": 59,
+   "request_sha256": "73bebd39f353c6491a94fb12d2e97d0b870ff1983c72e7b776cea46e2edc2087",
+   "input_bound": 17146
+  }
+ ],
+ "code_sha256": {
+  "python-backend/analysis/spatial_step2_pw_v15_send.py": "943df6f9206310a0392f0aa348c3fb3352c74446753e8f3be4011466a1bcf713",
+  "python-backend/plaza_backend/consensus_w15/iprime15.py": "e3bd44e9936d944522abb31f784d6acd24f86d5252f0ca3a572d06ecf7a8f53f",
+  "python-backend/plaza_backend/consensus_pub/llm_io.py": "42f94d69cd54e3da208ede6748de68de965f95e0eaa1c5c415c474a00b54de99",
+  "python-backend/plaza_backend/consensus_w15/support15.py": "0978b97fbcb5f55059e63641df887e287899f195965460dfe49be626918005bb"
+ },
+ "caps": {
+  "approved_usd": 8.0,
+  "max_attempts": 120,
+  "max_output_tokens": 144000,
+  "per_call_output_cap": 1200,
+  "prices": {
+   "gpt-6.2-sol": {
+    "input": 2.5,
+    "output": 10.0
+   }
+  },
+  "stop_on_bound_exceeded": true
+ },
+ "design_sha256": "3b99efb94e96abf0cbba636f08fe2cac5339dca597ad14a8e33160313fd25a96"
+}

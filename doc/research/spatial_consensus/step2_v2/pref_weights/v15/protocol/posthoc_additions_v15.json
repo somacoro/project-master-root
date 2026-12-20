@@ -1,0 +1,142 @@
+{
+ "version": "posthoc-pw-v15",
+ "prereg": "prereg_v15.json",
+ "rule": "条件書の保存後に足した・直した条件・対照・期待。各項目に、結果を見る前か後か（seen_results_before）を記録する。測定の修正・失敗分類の修正・支援側の選択方法の変更を改善の効果として一括しない",
+ "items": [
+  {
+   "id": "PH15-1",
+   "at": "2026-12-21T06:00:27+09:00",
+   "unit": "V15-1",
+   "kind": "control_added",
+   "seen_results_before": true,
+   "what": "対照 N4b（新しい木 2 本の基準案で『植えないで』→ 上限 2）と Q4b（同じ基準案で『あと 2 本』→ 合計 4）を足した",
+   "why": "P000 は新しい木が 0 本で、追加禁止（上限＝基準案の値）と存在の否定（上限 0）、追加（delta）と合計（total）の値が一致して区別できないため。v14 の before の試走（作業用の再現）を見た後に足した"
+  },
+  {
+   "id": "PH15-2",
+   "at": "2026-12-21T06:00:27+09:00",
+   "unit": "V15-1",
+   "kind": "control_added",
+   "seen_results_before": true,
+   "what": "対照 C2c（decrease_of＝planted_trees）と C2v15（v15 の指示どおり decrease_of＝null）を足した",
+   "why": "条書の C2 は v14 の指示に従った 2 通り（(a)・(b)）だけで、v15 の指示に従う出力と、旧版の意味の向きで出た出力を確かめていなかったため"
+  },
+  {
+   "id": "PH15-3",
+   "at": "2026-12-21T06:00:27+09:00",
+   "unit": "V15-1",
+   "kind": "judge_made_explicit",
+   "seen_results_before": true,
+   "what": "N2 の期待『記録だけ』を、『要求しない』の記録（not_requested）であり十分性の記録ではないこととして判定した（N1 と同じ基準）",
+   "why": "依頼の①が不要と十分の区別を求めている。v14 は not_required を十分性にしていた（コードの読みで開始前に確認済み）。判定の関数を書く時点で決め、after の結果を見る前に固定した"
+  },
+  {
+   "id": "PH15-4",
+   "at": "2026-12-21T06:00:27+09:00",
+   "unit": "V15-1",
+   "kind": "judge_corrected",
+   "seen_results_before": true,
+   "what": "C3 の判定を、concession.decrease_of＝lawn_area を必須とする形から、旧版の形式（over に減ってよい側を持ち decrease_of を持たない）も認める形に直した",
+   "why": "最初の判定では before・after とも NG。旧版の経路のイベントは decrease_of の欄を持たず、over（＝減ってよい側）で意味を表す。期待の文（旧版の意味の維持）に合わせた。最初の判定の出力は v1/v1_cases.json に残した（v1_cases.rerun1.json が直した後）"
+  },
+  {
+   "id": "PH15-5",
+   "at": "2026-12-21T06:00:27+09:00",
+   "unit": "V15-1",
+   "kind": "implementation_fix_after_check",
+   "seen_results_before": true,
+   "what": "interpret15 の取得元の記録（provenance15.route）を、acquired_by を持たない旧版の経路のイベントにも interpret10.route_of と同じ読みで付けるように直した",
+   "why": "V3 の確認で、旧 4 項目のイベントの取得元が None になっていた（実装の不備）。判定は変えていない"
+  },
+  {
+   "id": "PH15-6",
+   "at": "2026-12-21T06:00:27+09:00",
+   "unit": "V15-1",
+   "kind": "implementation_choice",
+   "seen_results_before": true,
+   "what": "同じ発話の同じ目的群の項目の代表を、公開の語彙の定義順（interpret13.ITEMS13_INTERP の順）で決める（records15 alias_order15）。達成条件は両方残す",
+   "why": "条件書 O1・O3 は順序に依らないことを求め、代表の決め方は定めていなかった。v14 の before で順序依存を確認した後、after を見る前に決めた。重みの対象を両方にする案（alias_mode=both）と、含意の強い方を代表にする案は判断事項として残す"
+  },
+  {
+   "id": "PH15-7",
+   "at": "2026-12-21T06:00:27+09:00",
+   "unit": "V15-1",
+   "kind": "implementation_choice",
+   "seen_results_before": true,
+   "what": "希望の撤回時に、その希望から派生した存在の既定の最低水準（source=existence_default）だけを失効させる（records15 withdraw_derived15）。本人が述べた数量の最低水準は基本方針（withdraw_cascade=切）どおり残す",
+   "why": "条件書 N7 は派生した最低水準の失効を求めた。v14 の基本方針では撤回後も存在の既定が残っていた。基本方針（数量つきの最低水準の扱い）を変える判断は未承認のため、存在の既定に限った"
+  },
+  {
+   "id": "PH15-8",
+   "at": "2026-12-21T06:34:26+09:00",
+   "unit": "V15-3",
+   "kind": "scorer_fix",
+   "seen_results_before": true,
+   "what": "L3 の記録の要約（spatial_step2_pw_v15_c.l3_view）の最低水準の行に kind=level_goal を足す。期待（diag15_expected.json）は変えない",
+   "why": "最初の実行（v3/v3_diag_conditions.json）で正解の経路の L3 が 28/30。外れた D15-17・D15-20 は、期待の最低水準の制約が kind を含むのに要約の行が kind を持たないための採点器の不一致で、変換器の出力の違いではなかった。最初の結果は残す"
+  },
+  {
+   "id": "PH15-9",
+   "at": "2026-12-21T06:34:26+09:00",
+   "unit": "V15-3",
+   "kind": "added_control",
+   "seen_results_before": true,
+   "what": "L4 の代表例に、正解の構造化出力を一か所だけ変えた変異の経路（比較の反転、比較がなければ向きの反転）を足し、正解の経路と選択・重みを比べる。L2 の採点が空のイベントで不合格になること（require を持つ発話）も確かめる",
+   "why": "最初の実行で、代表 5 例の正解の経路と空の根拠の経路の選択・重みが全て同じだった（空でも原発話全文の規則の補いが比較を拾う例、意味が B の重み・選択を変えない例）。L4 が抽出の差を選択の差として示せるかを、差のある対照で確かめる。採否・主指標には使わない"
+  },
+  {
+   "id": "PH15-10",
+   "at": "2026-12-21T06:34:26+09:00",
+   "unit": "V15-1b",
+   "kind": "added_control",
+   "seen_results_before": true,
+   "what": "7 対×8 変化の回帰で v14 の保存値と B の重みが違った 2 件（lawn_area|surf_paved・stage_center_link|surf_paved の撤回）を、records15 の withdraw_derived15 を切って再計算し、v14 の値に戻るかを確かめる。事前の判定（v14 と同じ重み）は不合格のまま残す",
+   "why": "違いは撤回の次の巡で surf_paved が重みから外れること（v15 は 1.0、v14 は 0.63/0.37）。PH15-7 の修正（撤回時に存在の既定の最低水準を失効）による意図した変化かを、その規則だけを切った対照で確かめる"
+  },
+  {
+   "id": "PH15-11",
+   "at": "2026-12-21T06:44:26+09:00",
+   "unit": "V15-1b",
+   "kind": "reference_correction",
+   "seen_results_before": true,
+   "what": "7 対×8 変化の回帰の照合先を、v14 結果書が正とする最終の保存値 iprime/k4_iprime14.rerun1.json（v14 の PH-17 の後）に直す。修正前の保存値 k4_iprime14.json との一致数も併記する。判定の基準（向き・重み・選択が同じ）は変えない",
+   "why": "最初の回帰（v1/v1reg_weights.json）は修正前の保存値と照合していて、違った 2 件（舗装の広場の撤回）は v14 の PH-17 で直った行だった。PH15-10 の仮説（withdraw_derived15 が原因）は外れ（v1/v1reg_ablation_ph15_10.json。v15 の規則を全て切っても同じ値。現在の v14 の経路も同じ値）。最終の保存値とは 56/56 で重みが同じ（最初の回帰の出力で確認）。最初の回帰と PH15-10 の不合格は記録として残す"
+  },
+  {
+   "id": "PH15-12",
+   "at": "2026-12-21T06:46:19+09:00",
+   "unit": "V15-4",
+   "kind": "added_measurement",
+   "seen_results_before": true,
+   "what": "(1) support15.field_gaps: 応答の根拠の各件で出力の形の欄が欠けているかを、分類（classify_entry の種類）とは別に記録する（送信の記録 final.field_gaps、評価側の集計）。(2) 評価側の採点で、L2 を構造化出力の由来（R1）のイベントだけでも採点し（L2_R1_only）、規則の補いを含む L2 と並べる。計画（diag15_plan.json）の主な集計・分母は変えない",
+   "why": "偽の送信の出力の採点（v4/v4_fake_scoring.json）で、欄の欠けた根拠が I3.parse で既定値として受けられ、経路の分類（structured_partial_missing）は規則の補いがあれば全件に付くため、一部欠落の応答を区別できていなかった。また送信本文だけから作った保留・空の応答でも L2 が 40/59 合格し、規則の補い（原発話全文）の寄与と、禁止だけの期待が含まれることが分かった"
+  },
+  {
+   "id": "PH15-13",
+   "at": "2026-12-21T06:59:52+09:00",
+   "unit": "V15-5",
+   "kind": "widened_check",
+   "seen_results_before": true,
+   "what": "U10 の終了時の走査（spatial_step2_pw_v15.py u10）に、v15 の条件書・公開の入力・結果書（protocol/evaluator_only と runs を除く v15 の直下）と、今回編集した正本 4 件・修論の README と第4〜6章を加え、基準を 1 つ足した（scan_docs）。既存の基準と走査の対象は狭めていない",
+   "why": "事前の条件の走査の範囲は run の出力に限られ、結果書と正本・修論への反映が含まれていなかった。足す前に同じ範囲を手元で 1 回走査し（19 ファイル、検出 0）、その後に記録の対象にした"
+  },
+  {
+   "id": "PH15-14",
+   "at": "2026-12-21T07:10:11+09:00",
+   "unit": "V15-5",
+   "kind": "fix_and_added_breakdown",
+   "seen_results_before": true,
+   "what": "(1) V15-3 の判定名の一つ（公開の入力に目印がないことの判定）が U10 の目印の語を含んでいたので、語を替えて V15-3 を作り直した（v3_diag_conditions.rerun2.json）。目印を含む古い 2 ファイル（v3_diag_conditions.json・.rerun1.json）は移動・変更せず残した。(2) u10 に内訳の基準を 2 つ足した: 各作業単位の最新の出力に目印がないこと、送信の準備のスクリプトの外のコードに鍵・理想図・私的仕様を指す文字列がなく、v15 のコードが .env・鍵の環境変数を読まないこと。元の基準（全出力に目印なし・コードに文字列なし・書いた後の再走査）は変えず、不合格のまま記録する。(3) 内訳の基準の最初の実装（u10_v15.rerun1.json）は、自分の検出語・正規表現の文字列にコードの走査が一致して不合格だった（コードの一致 5、読み取りの検出 1。いずれも検査のコード自身）。code_scan と同じく語を分けて組み立て、判定名の語を替えて u10_v15.rerun2.json を作った。読み取りの検出は負例（鍵の環境変数・dotenv・.env のファイル）で検出し、PLAZA_ の環境変数は検出しないことを手元で確かめた",
+   "why": "最初の u10（verification/u10_v15.json）で、v15 の出力 109 ファイル中 2 ファイルに目印の語が 4 か所（判定名の説明の語で、評価側の値ではない）、コードに 2 か所（送信の準備のスクリプトの失敗区分の名 no_api_key と、秘密情報の検出語の一覧）が見つかった。走査の対象を狭めず、ファイルも動かさずに、原因と残りを区別して示すため"
+  },
+  {
+   "id": "PH15-15",
+   "at": "2026-12-21T07:16:18+09:00",
+   "unit": "V15-5",
+   "kind": "checker_fix",
+   "seen_results_before": true,
+   "what": "終了時の照合（endcheck）の検査のコードを 3 点直した。(1) pathlib.Path の読み込み漏れで最初の実行が例外で止まった（出力なし、進捗は failed）。(2) 開始時の文書の記録（sha256 などの辞書）と現在のハッシュ値を比べていたため、全ての文書が変更ありと出ていた。辞書の sha256 と比べる形にした。(3) リンクの検査が一重引用符の id（<a id='t6'>）を認めず、experiments.md の既存のリンク（HEAD にもある）を壊れていると判定していた。両方の引用符を認める形にした。基準は変えていない",
+   "why": "最初の endcheck の出力（verification/endcheck_v15.json）が、リンクの基準で不合格、開始後の文書の変更で 22 件（実際の変更は今回編集した 8 件）を示した。前者のうち 3 件は endcheck_v15.json 自身へのリンク（照合の時点で未作成）、1 件は検査の誤りだった。作り直した出力は endcheck_v15.rerun1.json"
+  }
+ ]
+}

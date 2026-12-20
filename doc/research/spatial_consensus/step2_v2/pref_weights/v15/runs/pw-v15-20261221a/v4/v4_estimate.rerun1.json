@@ -1,0 +1,96 @@
+{
+ "run_id": "pw-v15-20261221a",
+ "unit": "V15-4b_estimate",
+ "kind": "estimate（送信 0 回）",
+ "api_calls": 0,
+ "saved_at": "2026-12-21T07:00:23+09:00",
+ "results": {
+  "n_logical_calls": 60,
+  "max_attempts": 120,
+  "input_bound_tokens": {
+   "sum": 1027474,
+   "mean": 17125,
+   "max": 17268
+  },
+  "output_cap_per_call": 1200,
+  "model_cfg": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1200,
+   "reasoning_effort": "low"
+  },
+  "past_run": {
+   "run_id": "pw-i3-20261215a",
+   "n_ok_rows": 130,
+   "ratio_prompt_to_bound": {
+    "mean": 0.254,
+    "max": 0.2545
+   },
+   "completion_tokens": {
+    "mean": 189.6,
+    "p95": 360,
+    "max": 376
+   },
+   "latency_ms": {
+    "mean": 3718,
+    "p95": 5290.0,
+    "max": 12899.5
+   },
+   "finish_length": 0
+  },
+  "cost_usd": {
+   "reference": 0.636,
+   "conservative": 1.044,
+   "max_attempts_worst": 6.577,
+   "definitions": {
+    "reference": "過去の実送信の実入力/上界の比の平均×各本文の上界を標準の入力単価 $2.00、出力は過去の平均を $10.00。1 試行ずつ",
+    "conservative": "比の最大×上界を保守的な入力単価 $2.50、出力は過去の p95 を $10.00、さらに再試行の余裕 20%",
+    "max_attempts_worst": "全呼び出しが最大 2 試行、入力は本文の上界（UTF-8 バイト数＋余裕）全て、出力は上限 1,200 全てを保守的な単価で（予約の合計の最大）"
+   }
+  },
+  "stop_cap_proposal_usd": {
+   "value": 2.5,
+   "rule": "保守の見積りの 2 倍を 0.5 ドル単位に切り上げ（最低 1 ドル）。予約は 1 試行ずつ（逐次）なので、上限が最大の総額より小さくても、実際の確定額が上限に近づくまで止まらない",
+   "max_attempts_cap": 120,
+   "max_output_tokens_total": 144000,
+   "per_call_output_cap": 1200,
+   "billing_unknown_stop": 2,
+   "status": "提案（未承認）。採否・額は利用者が決める"
+  },
+  "time": {
+   "reference_sec": 223,
+   "conservative_sec": 381,
+   "max_attempts_sec": 7200,
+   "note": "逐次の送信。最大は全試行が 60 秒（送信口の既定のタイムアウト）か p95 の大きい方まで掛かった場合"
+  },
+  "pricing": {
+   "version": "i15-conservative-cachewrite-v1",
+   "rule": "予約・精算・停止判定とも、入力トークンは全て 30 分のキャッシュ書き込みの単価 $2.50/1M、出力（推論を含む completion_tokens 全て）は $10/1M で数える。キャッシュ読み取りの割引は使わない",
+   "official": {
+    "checked_at": "2026-12-21（JST）",
+    "how": "公式の公開ページを読んだ（研究資料は送っていない。照会はモデル名だけ）",
+    "sources": [
+     "https://developers.openai.com/api/docs/pricing",
+     "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+     "https://developers.openai.com/api/docs/guides/prompt-caching"
+    ],
+    "standard_short_context_per_1m": {
+     "input": 2.0,
+     "cached_input": 0.1,
+     "cache_write_30m": 2.5,
+     "cache_write_12h": 5.0,
+     "output": 10.0
+    },
+    "long_context": "入力 272,000 トークン超の送信は、その送信の全入力・出力に長文脈の単価（入力 $4.00・出力 $15.00）。今回の入力長は対象外",
+    "page_last_updated": "3 ページとも更新日の表示なし",
+    "unconfirmed": [
+     "推論トークンの課金の扱いは公式ページに明記がない（completion_tokens を全て出力単価で数える。保守側）",
+     "reasoning_effort=low・max_completion_tokens・response_format=json_object は gpt-6.2-sol のモデルのページに記載がない（Chat Completions の対応は記載あり）。同じモデル・同じ送信形が過去の実送信（pw-r1-20261214a・pw-i3-20261215a）で受理された記録はあるが、今回の公式の確認ではない",
+     "地域処理（データ所在地）の 10% 加算は 2026-03-05 以降に公開のモデルが対象と書かれているが、gpt-6.2-sol の公開日の記載はない。既定の送信先（api.openai.com）では地域処理を選ばない"
+    ]
+   },
+   "past_estimates_not_used": "v14 の 0.85・5.40 USD は過去の見積り（v14 の入力・発話数）で、この見積りには使わない"
+  }
+ },
+ "sec": 0.1,
+ "note": "実送信の結果ではない。過去の実送信（v5 の I′、同じモデル・同じ送信形）の台帳を読むだけで使い、台帳は変えない"
+}
