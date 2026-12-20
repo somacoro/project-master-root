@@ -1,0 +1,4052 @@
+{
+ "run_id": "pw-v12-20261220a",
+ "unit": "W5",
+ "kind": "artificial",
+ "api_calls": 0,
+ "prereg_sha256": "1b23766364a406952be688bde2efa86d49b3e6db7f001c8f3c04119e689dc164",
+ "version_key": {
+  "impl12": "b6bf3ce2cae746a0",
+  "dep11": "616969952ec97f00",
+  "dep10": "02a079a1c5903b6c",
+  "analysis": {
+   "spatial_step2_pw_v12.py": "cdc6e64b7165f5ea",
+   "spatial_step2_pw_v12_checks.py": "c92503a38eada3e8"
+  },
+  "prereg": "1b23766364a40695"
+ },
+ "objects_settings": {
+  "planting": {
+   "slot_grid_m": 2.0,
+   "margin_m": 1.0,
+   "min_dist_existing_tree_m": 4.0,
+   "min_dist_entry_m": 3.0,
+   "min_dist_bench_slot_m": 1.5,
+   "dedupe_m": 2.0,
+   "max_new_trees": 3,
+   "near_planted_dist_m": 3.5,
+   "canopy_radius_m": 3.0
+  },
+  "table": {
+   "dims_m": [
+    1.2,
+    0.8
+   ],
+   "offset_m": 1.6,
+   "facing_angle_deg": 35.0,
+   "facing_dist_m": [
+    1.2,
+    2.2
+   ],
+   "spot_min_benches": 2,
+   "spot_min_seats": 6,
+   "max_tables": 3
+  },
+  "paving": {
+   "strip_w_m": 3.0,
+   "plaza_side_m": 14.0,
+   "toilet_margin_m": 2.0
+  },
+  "route": {
+   "width_m": 1.5,
+   "center_core_r_m": 3.0
+  }
+ },
+ "e12": {
+  "version": "pw-objects-v1",
+  "planting": {
+   "n": 25,
+   "rejected": {
+    "near_existing_tree": 159,
+    "near_bench_slot": 2,
+    "excluded_use": 37,
+    "inside_fixed_center": 196,
+    "near_entry": 1
+   },
+   "settings": {
+    "slot_grid_m": 2.0,
+    "margin_m": 1.0,
+    "min_dist_existing_tree_m": 4.0,
+    "min_dist_entry_m": 3.0,
+    "min_dist_bench_slot_m": 1.5,
+    "dedupe_m": 2.0,
+    "max_new_trees": 3,
+    "near_planted_dist_m": 3.5,
+    "canopy_radius_m": 3.0
+   }
+  },
+  "table": {
+   "n_tables": 11,
+   "n_facing": 11,
+   "rejected": {
+    "on_lawn_variant": 23,
+    "overlap_tree": 1
+   },
+   "settings": {
+    "dims_m": [
+     1.2,
+     0.8
+    ],
+    "offset_m": 1.6,
+    "facing_angle_deg": 35.0,
+    "facing_dist_m": [
+     1.2,
+     2.2
+    ],
+    "spot_min_benches": 2,
+    "spot_min_seats": 6,
+    "max_tables": 3
+   }
+  },
+  "paving_variants": [
+   "center_ew",
+   "center_ns",
+   "center_plaza",
+   "none",
+   "south_path",
+   "toilet_surround"
+  ],
+  "n_slots": {
+   "bench_existing": 35,
+   "tree": 25,
+   "table": 11,
+   "bench_facing": 11
+  }
+ },
+ "dialogues": {
+  "D-tree": {
+   "persons": [
+    "H1",
+    "H3"
+   ],
+   "purpose": "木の新植と、新植の木の近くの席（既存の木の近くの席と区別）。新しい範囲の追加と、新植の希望の撤回",
+   "script": [
+    [
+     "round0",
+     "H1",
+     "西側に新しく木を植えたいです。植えた木の近くにベンチを置いて休みたいです。"
+    ],
+    [
+     "round0",
+     "H3",
+     "全体で6席以上ほしいです。"
+    ],
+    [
+     "round1",
+     "H1",
+     "北側にも座れる場所がほしいです。"
+    ],
+    [
+     "round1",
+     "H3",
+     "この案でよいです。"
+    ],
+    [
+     "round2",
+     "H1",
+     "西の木を植える希望は取り下げます。"
+    ],
+    [
+     "round2",
+     "H3",
+     "この案でよいです。"
+    ],
+    [
+     "round3",
+     "H1",
+     "この案でよいです。"
+    ],
+    [
+     "round3",
+     "H3",
+     "この案でよいです。"
+    ]
+   ]
+  },
+  "D-table": {
+   "persons": [
+    "H3",
+    "H4"
+   ],
+   "purpose": "机とベンチの交流の場（机の数・席数と区別）。先に置いたベンチの前に机と向かい合うベンチを足せるか",
+   "script": [
+    [
+     "round0",
+     "H3",
+     "南側に座れる場所がほしいです。"
+    ],
+    [
+     "round0",
+     "H4",
+     "中央に440 m²以上の芝生がほしいです。"
+    ],
+    [
+     "round1",
+     "H3",
+     "南側にベンチとテーブルで集まれる場所がほしいです。"
+    ],
+    [
+     "round1",
+     "H4",
+     "この案でよいです。"
+    ],
+    [
+     "round2",
+     "H3",
+     "この案でよいです。"
+    ],
+    [
+     "round2",
+     "H4",
+     "この案でよいです。"
+    ]
+   ]
+  },
+  "D-pave": {
+   "persons": [
+    "H5",
+    "H1"
+   ],
+   "purpose": "舗装の形の切替と芝生の重なり。出入口の接続・中央を通る動線・舗装の面での中央を通る動線・周回の区別",
+   "script": [
+    [
+     "round0",
+     "H5",
+     "中央を舗装した広場にしたいです。真ん中を通り抜けられる道がほしいです。"
+    ],
+    [
+     "round0",
+     "H1",
+     "中央に広い芝生がほしいです。"
+    ],
+    [
+     "round1",
+     "H5",
+     "舗装された道で中央を通れるようにしてほしいです。"
+    ],
+    [
+     "round1",
+     "H1",
+     "芝生は440 m²以上は残してほしいです。"
+    ],
+    [
+     "round2",
+     "H5",
+     "この案でよいです。"
+    ],
+    [
+     "round2",
+     "H1",
+     "この案でよいです。"
+    ]
+   ]
+  }
+ },
+ "runs": {
+  "D-tree/base": {
+   "rounds": [
+    {
+     "round": "round0",
+     "base": "P000",
+     "next": "P001",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-0",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new",
+        "level_new",
+        "new"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-1",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new",
+        "level_new"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:active"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "planted_trees": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "B": {
+        "planted_trees": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "E": {
+        "planted_trees": 0.5,
+        "seats_near_planted": 0.5
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P001_01262",
+      "ops_text": "+bench#1@K_T6、+ntree#1@PT_008",
+      "ops": [
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T6",
+        "x": 4.34,
+        "z": 17.57,
+        "yaw_deg": 90.0,
+        "id": "bench#1"
+       },
+       {
+        "op": "add_object",
+        "type": "tree",
+        "slot": "PT_008",
+        "x": 7.0,
+        "z": 19.0,
+        "yaw_deg": 0.0,
+        "id": "ntree#1"
+       }
+      ],
+      "unmet": 1,
+      "unmet_breakdown": [
+       {
+        "source": "level",
+        "record_kind": "min",
+        "person": "H3",
+        "item": "seats",
+        "scope_key": "site",
+        "met": false,
+        "value": 3
+       }
+      ],
+      "levels": [
+       {
+        "person": "H1",
+        "item": "planted_trees",
+        "scope": "西",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       },
+       {
+        "person": "H3",
+        "item": "seats",
+        "scope": "site",
+        "level": 6,
+        "value": 3,
+        "met": false
+       }
+      ],
+      "U": {
+       "H1": 0.216666667,
+       "H3": 0.1
+      },
+      "s": {
+       "H1": {
+        "planted_trees": 0.333333,
+        "seats_near_planted": 0.1
+       },
+       "H3": {
+        "seats": 0.1
+       }
+      },
+      "measures_site": {
+       "planted_trees": 1,
+       "seats_near_planted": 3,
+       "shade_proxy_seats": 3,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 4051,
+      "n_same_key": 18
+     },
+     "physical_key_after": "00eae5f12f2953e0"
+    },
+    {
+     "round": "round1",
+     "base": "P001",
+     "next": "P002",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-2",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-3",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "active",
+       "seats|geo:北": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:active"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "planted_trees": 0.3333333333333333,
+        "seats": 0.3333333333333333,
+        "seats_near_planted": 0.3333333333333333
+       },
+       "B": {
+        "planted_trees": 0.3333333333,
+        "seats": 0.3333333333,
+        "seats_near_planted": 0.3333333333
+       },
+       "E": {
+        "planted_trees": 0.3333333333,
+        "seats": 0.3333333333,
+        "seats_near_planted": 0.3333333333
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P002_02646",
+      "ops_text": "+bench#2@K_T19、+bench#3@FB_K_T5",
+      "ops": [
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T19",
+        "x": 8.46,
+        "z": 7.86,
+        "yaw_deg": 90.0,
+        "id": "bench#2"
+       },
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "FB_K_T5",
+        "x": 6.81,
+        "z": 22.43,
+        "yaw_deg": 270.0,
+        "id": "bench#3"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H1",
+        "item": "planted_trees",
+        "scope": "西",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       },
+       {
+        "person": "H3",
+        "item": "seats",
+        "scope": "site",
+        "level": 6,
+        "value": 9,
+        "met": true
+       }
+      ],
+      "U": {
+       "H1": 0.511111111,
+       "H3": 0.3
+      },
+      "s": {
+       "H1": {
+        "planted_trees": 0.333333,
+        "seats": 1.0,
+        "seats_near_planted": 0.2
+       },
+       "H3": {
+        "seats": 0.3
+       }
+      },
+      "measures_site": {
+       "planted_trees": 1,
+       "seats_near_planted": 6,
+       "shade_proxy_seats": 6,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 1,
+        "seats_near_planted": 6,
+        "shade_proxy_seats": 6,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 6,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 6657,
+      "n_same_key": 42
+     },
+     "physical_key_after": "080a548448f1e8e8"
+    },
+    {
+     "round": "round2",
+     "base": "P002",
+     "next": "P003",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-4",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "withdrawn"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-5",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "withdrawn",
+       "seats|geo:北": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:active"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "B": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "E": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P003_04768",
+      "ops_text": "+bench#4@K_T27、+bench#5@FB_K_T20",
+      "ops": [
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T27",
+        "x": 29.51,
+        "z": 5.75,
+        "yaw_deg": 0.0,
+        "id": "bench#4"
+       },
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "FB_K_T20",
+        "x": 7.54,
+        "z": 4.47,
+        "yaw_deg": 270.0,
+        "id": "bench#5"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H1",
+        "item": "planted_trees",
+        "scope": "西",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       },
+       {
+        "person": "H3",
+        "item": "seats",
+        "scope": "site",
+        "level": 6,
+        "value": 15,
+        "met": true
+       }
+      ],
+      "U": {
+       "H1": 0.6,
+       "H3": 0.5
+      },
+      "s": {
+       "H1": {
+        "seats": 1.0,
+        "seats_near_planted": 0.2
+       },
+       "H3": {
+        "seats": 0.5
+       }
+      },
+      "measures_site": {
+       "planted_trees": 1,
+       "seats_near_planted": 6,
+       "shade_proxy_seats": 12,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 1,
+        "seats_near_planted": 6,
+        "shade_proxy_seats": 9,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 12,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 13958,
+      "n_same_key": 818
+     },
+     "physical_key_after": "000bd640dcb59c6d"
+    },
+    {
+     "round": "round3",
+     "base": "P003",
+     "next": null,
+     "terminated": "all_explicit_accept",
+     "adopted_given_proposal": null,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-6",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-7",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "withdrawn",
+       "seats|geo:北": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:active"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "B": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "E": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": null,
+     "physical_key_after": null
+    }
+   ],
+   "chosen_becomes_next_base": [
+    true,
+    true,
+    true
+   ],
+   "terminated": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P003",
+    "round": "round3",
+    "n_proposals": 3
+   },
+   "n_proposals": 3,
+   "gen_log": {
+    "P000": {
+     "n_single_ops": 91,
+     "n_enumerated": 4187,
+     "excluded": {
+      "slot_or_object_conflict": 0,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 16,
+      "geometry": 120
+     },
+     "truncated": null,
+     "n_valid": 4051,
+     "n_physical_layouts": 4051,
+     "elapsed_sec": 8.01,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "45bef845fe5bc4a6",
+     "sec": 8.4
+    },
+    "P001": {
+     "n_single_ops": 135,
+     "n_enumerated": 8101,
+     "excluded": {
+      "slot_or_object_conflict": 1080,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 1051,
+      "geometry": 393
+     },
+     "truncated": null,
+     "n_valid": 6657,
+     "n_physical_layouts": 6657,
+     "elapsed_sec": 13.46,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "87962d4632d83b95",
+     "sec": 14.0
+    },
+    "P002": {
+     "n_single_ops": 219,
+     "n_enumerated": 20995,
+     "excluded": {
+      "slot_or_object_conflict": 3096,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 5692,
+      "geometry": 1345
+     },
+     "truncated": null,
+     "n_valid": 13958,
+     "n_physical_layouts": 13958,
+     "elapsed_sec": 30.99,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "a288818b6931e2ea",
+     "sec": 32.4
+    }
+   },
+   "sched_log": {
+    "P000": {
+     "round_index": 0,
+     "setting": "E12",
+     "n": 4051,
+     "set_hash": "45bef845fe5bc4a6",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    },
+    "P001": {
+     "round_index": 1,
+     "setting": "E12",
+     "n": 6657,
+     "set_hash": "87962d4632d83b95",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    },
+    "P002": {
+     "round_index": 2,
+     "setting": "E12",
+     "n": 13958,
+     "set_hash": "a288818b6931e2ea",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    }
+   },
+   "interpretation_added": [
+    {
+     "utterance_id": "H1-D-tree-0",
+     "added": {
+      "object_items": {
+       "structured": [
+        "planted_trees",
+        "seats_near_planted"
+       ],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-1",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-tree-2",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-3",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-tree-4",
+     "added": {
+      "object_items": {
+       "structured": [
+        "planted_trees"
+       ],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-5",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-tree-6",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-7",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    }
+   ],
+   "records_export": {
+    "H1": [
+     {
+      "type": "wish",
+      "person": "H1",
+      "item": "planted_trees",
+      "scope_key": "geo:西",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "敷地の東西の中線 x=21.25"
+      },
+      "direction": "+",
+      "status": "withdrawn",
+      "utterance_ids": [
+       "H1-D-tree-0"
+      ],
+      "spans": [
+       "西側に新しく木を植えたい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": null,
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H1:e001",
+        "utterance_id": "H1-D-tree-0"
+       },
+       {
+        "action": "withdrawn",
+        "ev_id": "H1:e005",
+        "utterance_id": "H1-D-tree-4"
+       }
+      ]
+     },
+     {
+      "type": "wish",
+      "person": "H1",
+      "item": "seats",
+      "scope_key": "geo:北",
+      "scope": {
+       "kind": "geographic",
+       "label": "北",
+       "basis": "敷地の南北の中線 z=20.75"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-tree-2"
+      ],
+      "spans": [
+       "北側にも座れる場所がほしい"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "persistent",
+      "meaning": {
+       "mode": "existence",
+       "acquired_by": "R2F_full_text"
+      },
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H1:e004",
+        "utterance_id": "H1-D-tree-2"
+       }
+      ]
+     },
+     {
+      "type": "wish",
+      "person": "H1",
+      "item": "seats_near_planted",
+      "scope_key": "geo:西",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "敷地の東西の中線 x=21.25"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-tree-0"
+      ],
+      "spans": [
+       "植えた木の近くにベンチを置いて休みたい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": null,
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H1:e003",
+        "utterance_id": "H1-D-tree-0"
+       }
+      ]
+     },
+     {
+      "type": "meaning",
+      "person": "H1",
+      "item": "seats",
+      "scope_key": "geo:北",
+      "mode": "existence",
+      "acquired_by": "R2F_full_text",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-tree-2"
+      ],
+      "base_proposal_id": "P001",
+      "previous_mode": null,
+      "superseded_by": null
+     },
+     {
+      "type": "level",
+      "person": "H1",
+      "item": "planted_trees",
+      "scope_key": "geo:西",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "敷地の東西の中線 x=21.25"
+      },
+      "bound": "min",
+      "value": 1,
+      "unit": "本",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-tree-0"
+      ],
+      "spans": [
+       "西側に新しく木を植えたい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "superseded_by": null,
+      "acquired_by": "R1_structured"
+     },
+     {
+      "type": "reaction",
+      "person": "H1",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H1-D-tree-6"
+      ],
+      "base_proposal_id": "P003",
+      "valid": "this_proposal"
+     }
+    ],
+    "H3": [
+     {
+      "type": "wish",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "site",
+      "scope": null,
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-tree-1"
+      ],
+      "spans": [
+       "全体で6席以上ほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": {
+       "mode": "min_condition",
+       "acquired_by": "R2F_full_text"
+      },
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H3:e001",
+        "utterance_id": "H3-D-tree-1"
+       }
+      ]
+     },
+     {
+      "type": "meaning",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "site",
+      "mode": "min_condition",
+      "acquired_by": "R2F_full_text",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-tree-1"
+      ],
+      "base_proposal_id": "P000",
+      "previous_mode": null,
+      "superseded_by": null
+     },
+     {
+      "type": "level",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "site",
+      "scope": null,
+      "bound": "min",
+      "value": 6,
+      "unit": "席",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-tree-1"
+      ],
+      "spans": [
+       "全体で6席以上ほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "superseded_by": null,
+      "acquired_by": null
+     },
+     {
+      "type": "reaction",
+      "person": "H3",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H3-D-tree-3"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "this_proposal"
+     },
+     {
+      "type": "reaction",
+      "person": "H3",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H3-D-tree-5"
+      ],
+      "base_proposal_id": "P002",
+      "valid": "this_proposal"
+     },
+     {
+      "type": "reaction",
+      "person": "H3",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H3-D-tree-7"
+      ],
+      "base_proposal_id": "P003",
+      "valid": "this_proposal"
+     }
+    ]
+   },
+   "sec": 83.3,
+   "variant": "base"
+  },
+  "D-tree/cascade": {
+   "rounds": [
+    {
+     "round": "round0",
+     "base": "P000",
+     "next": "P001",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-0",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new",
+        "level_new",
+        "new"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-1",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new",
+        "level_new"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:active"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "planted_trees": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "B": {
+        "planted_trees": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "E": {
+        "planted_trees": 0.5,
+        "seats_near_planted": 0.5
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P001_01262",
+      "ops_text": "+bench#1@K_T6、+ntree#1@PT_008",
+      "ops": [
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T6",
+        "x": 4.34,
+        "z": 17.57,
+        "yaw_deg": 90.0,
+        "id": "bench#1"
+       },
+       {
+        "op": "add_object",
+        "type": "tree",
+        "slot": "PT_008",
+        "x": 7.0,
+        "z": 19.0,
+        "yaw_deg": 0.0,
+        "id": "ntree#1"
+       }
+      ],
+      "unmet": 1,
+      "unmet_breakdown": [
+       {
+        "source": "level",
+        "record_kind": "min",
+        "person": "H3",
+        "item": "seats",
+        "scope_key": "site",
+        "met": false,
+        "value": 3
+       }
+      ],
+      "levels": [
+       {
+        "person": "H1",
+        "item": "planted_trees",
+        "scope": "西",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       },
+       {
+        "person": "H3",
+        "item": "seats",
+        "scope": "site",
+        "level": 6,
+        "value": 3,
+        "met": false
+       }
+      ],
+      "U": {
+       "H1": 0.216666667,
+       "H3": 0.1
+      },
+      "s": {
+       "H1": {
+        "planted_trees": 0.333333,
+        "seats_near_planted": 0.1
+       },
+       "H3": {
+        "seats": 0.1
+       }
+      },
+      "measures_site": {
+       "planted_trees": 1,
+       "seats_near_planted": 3,
+       "shade_proxy_seats": 3,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 4051,
+      "n_same_key": 18
+     },
+     "physical_key_after": "00eae5f12f2953e0"
+    },
+    {
+     "round": "round1",
+     "base": "P001",
+     "next": "P002",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-2",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-3",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "active",
+       "seats|geo:北": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:active"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "planted_trees": 0.3333333333333333,
+        "seats": 0.3333333333333333,
+        "seats_near_planted": 0.3333333333333333
+       },
+       "B": {
+        "planted_trees": 0.3333333333,
+        "seats": 0.3333333333,
+        "seats_near_planted": 0.3333333333
+       },
+       "E": {
+        "planted_trees": 0.3333333333,
+        "seats": 0.3333333333,
+        "seats_near_planted": 0.3333333333
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P002_02646",
+      "ops_text": "+bench#2@K_T19、+bench#3@FB_K_T5",
+      "ops": [
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T19",
+        "x": 8.46,
+        "z": 7.86,
+        "yaw_deg": 90.0,
+        "id": "bench#2"
+       },
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "FB_K_T5",
+        "x": 6.81,
+        "z": 22.43,
+        "yaw_deg": 270.0,
+        "id": "bench#3"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H1",
+        "item": "planted_trees",
+        "scope": "西",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       },
+       {
+        "person": "H3",
+        "item": "seats",
+        "scope": "site",
+        "level": 6,
+        "value": 9,
+        "met": true
+       }
+      ],
+      "U": {
+       "H1": 0.511111111,
+       "H3": 0.3
+      },
+      "s": {
+       "H1": {
+        "planted_trees": 0.333333,
+        "seats": 1.0,
+        "seats_near_planted": 0.2
+       },
+       "H3": {
+        "seats": 0.3
+       }
+      },
+      "measures_site": {
+       "planted_trees": 1,
+       "seats_near_planted": 6,
+       "shade_proxy_seats": 6,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 1,
+        "seats_near_planted": 6,
+        "shade_proxy_seats": 6,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 6,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 6657,
+      "n_same_key": 42
+     },
+     "physical_key_after": "080a548448f1e8e8"
+    },
+    {
+     "round": "round2",
+     "base": "P002",
+     "next": "P003",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-4",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "withdrawn"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-5",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "withdrawn",
+       "seats|geo:北": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:withdrawn_with_wish"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "B": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "E": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P003_04768",
+      "ops_text": "+bench#4@K_T27、+bench#5@FB_K_T20",
+      "ops": [
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T27",
+        "x": 29.51,
+        "z": 5.75,
+        "yaw_deg": 0.0,
+        "id": "bench#4"
+       },
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "FB_K_T20",
+        "x": 7.54,
+        "z": 4.47,
+        "yaw_deg": 270.0,
+        "id": "bench#5"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H3",
+        "item": "seats",
+        "scope": "site",
+        "level": 6,
+        "value": 15,
+        "met": true
+       }
+      ],
+      "U": {
+       "H1": 0.6,
+       "H3": 0.5
+      },
+      "s": {
+       "H1": {
+        "seats": 1.0,
+        "seats_near_planted": 0.2
+       },
+       "H3": {
+        "seats": 0.5
+       }
+      },
+      "measures_site": {
+       "planted_trees": 1,
+       "seats_near_planted": 6,
+       "shade_proxy_seats": 12,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 1,
+        "seats_near_planted": 6,
+        "shade_proxy_seats": 9,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 1,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 12,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 3,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 13958,
+      "n_same_key": 818
+     },
+     "physical_key_after": "000bd640dcb59c6d"
+    },
+    {
+     "round": "round3",
+     "base": "P003",
+     "next": null,
+     "terminated": "all_explicit_accept",
+     "adopted_given_proposal": null,
+     "utterances": [
+      {
+       "utterance_id": "H1-D-tree-6",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      },
+      {
+       "utterance_id": "H3-D-tree-7",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H1": {
+       "planted_trees|geo:西": "withdrawn",
+       "seats|geo:北": "active",
+       "seats_near_planted|geo:西": "active"
+      },
+      "H3": {
+       "seats|site": "active"
+      }
+     },
+     "levels": {
+      "H1": [
+       "planted_trees|geo:西:min>=1:withdrawn_with_wish"
+      ],
+      "H3": [
+       "seats|site:min>=6:active"
+      ]
+     },
+     "weights": {
+      "H1": {
+       "A": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "B": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       },
+       "E": {
+        "seats": 0.5,
+        "seats_near_planted": 0.5
+       }
+      },
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      }
+     },
+     "chosen": null,
+     "physical_key_after": null
+    }
+   ],
+   "chosen_becomes_next_base": [
+    true,
+    true,
+    true
+   ],
+   "terminated": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P003",
+    "round": "round3",
+    "n_proposals": 3
+   },
+   "n_proposals": 3,
+   "gen_log": {
+    "P000": {
+     "n_single_ops": 91,
+     "n_enumerated": 4187,
+     "excluded": {
+      "slot_or_object_conflict": 0,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 16,
+      "geometry": 120
+     },
+     "truncated": null,
+     "n_valid": 4051,
+     "n_physical_layouts": 4051,
+     "elapsed_sec": 8.16,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "45bef845fe5bc4a6",
+     "sec": 8.5
+    },
+    "P001": {
+     "n_single_ops": 135,
+     "n_enumerated": 8101,
+     "excluded": {
+      "slot_or_object_conflict": 1080,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 1051,
+      "geometry": 393
+     },
+     "truncated": null,
+     "n_valid": 6657,
+     "n_physical_layouts": 6657,
+     "elapsed_sec": 13.4,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "87962d4632d83b95",
+     "sec": 14.0
+    },
+    "P002": {
+     "n_single_ops": 219,
+     "n_enumerated": 20995,
+     "excluded": {
+      "slot_or_object_conflict": 3096,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 5692,
+      "geometry": 1345
+     },
+     "truncated": null,
+     "n_valid": 13958,
+     "n_physical_layouts": 13958,
+     "elapsed_sec": 31.3,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "a288818b6931e2ea",
+     "sec": 32.7
+    }
+   },
+   "sched_log": {
+    "P000": {
+     "round_index": 0,
+     "setting": "E12",
+     "n": 4051,
+     "set_hash": "45bef845fe5bc4a6",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    },
+    "P001": {
+     "round_index": 1,
+     "setting": "E12",
+     "n": 6657,
+     "set_hash": "87962d4632d83b95",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    },
+    "P002": {
+     "round_index": 2,
+     "setting": "E12",
+     "n": 13958,
+     "set_hash": "a288818b6931e2ea",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    }
+   },
+   "interpretation_added": [
+    {
+     "utterance_id": "H1-D-tree-0",
+     "added": {
+      "object_items": {
+       "structured": [
+        "planted_trees",
+        "seats_near_planted"
+       ],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-1",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-tree-2",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-3",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-tree-4",
+     "added": {
+      "object_items": {
+       "structured": [
+        "planted_trees"
+       ],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-5",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-tree-6",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-tree-7",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    }
+   ],
+   "records_export": {
+    "H1": [
+     {
+      "type": "wish",
+      "person": "H1",
+      "item": "planted_trees",
+      "scope_key": "geo:西",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "敷地の東西の中線 x=21.25"
+      },
+      "direction": "+",
+      "status": "withdrawn",
+      "utterance_ids": [
+       "H1-D-tree-0"
+      ],
+      "spans": [
+       "西側に新しく木を植えたい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": null,
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H1:e001",
+        "utterance_id": "H1-D-tree-0"
+       },
+       {
+        "action": "withdrawn",
+        "ev_id": "H1:e005",
+        "utterance_id": "H1-D-tree-4"
+       }
+      ]
+     },
+     {
+      "type": "wish",
+      "person": "H1",
+      "item": "seats",
+      "scope_key": "geo:北",
+      "scope": {
+       "kind": "geographic",
+       "label": "北",
+       "basis": "敷地の南北の中線 z=20.75"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-tree-2"
+      ],
+      "spans": [
+       "北側にも座れる場所がほしい"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "persistent",
+      "meaning": {
+       "mode": "existence",
+       "acquired_by": "R2F_full_text"
+      },
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H1:e004",
+        "utterance_id": "H1-D-tree-2"
+       }
+      ]
+     },
+     {
+      "type": "wish",
+      "person": "H1",
+      "item": "seats_near_planted",
+      "scope_key": "geo:西",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "敷地の東西の中線 x=21.25"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-tree-0"
+      ],
+      "spans": [
+       "植えた木の近くにベンチを置いて休みたい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": null,
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H1:e003",
+        "utterance_id": "H1-D-tree-0"
+       }
+      ]
+     },
+     {
+      "type": "meaning",
+      "person": "H1",
+      "item": "seats",
+      "scope_key": "geo:北",
+      "mode": "existence",
+      "acquired_by": "R2F_full_text",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-tree-2"
+      ],
+      "base_proposal_id": "P001",
+      "previous_mode": null,
+      "superseded_by": null
+     },
+     {
+      "type": "level",
+      "person": "H1",
+      "item": "planted_trees",
+      "scope_key": "geo:西",
+      "scope": {
+       "kind": "geographic",
+       "label": "西",
+       "basis": "敷地の東西の中線 x=21.25"
+      },
+      "bound": "min",
+      "value": 1,
+      "unit": "本",
+      "status": "withdrawn_with_wish",
+      "utterance_ids": [
+       "H1-D-tree-0"
+      ],
+      "spans": [
+       "西側に新しく木を植えたい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "superseded_by": "H1-D-tree-4",
+      "acquired_by": "R1_structured"
+     },
+     {
+      "type": "reaction",
+      "person": "H1",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H1-D-tree-6"
+      ],
+      "base_proposal_id": "P003",
+      "valid": "this_proposal"
+     }
+    ],
+    "H3": [
+     {
+      "type": "wish",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "site",
+      "scope": null,
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-tree-1"
+      ],
+      "spans": [
+       "全体で6席以上ほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": {
+       "mode": "min_condition",
+       "acquired_by": "R2F_full_text"
+      },
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H3:e001",
+        "utterance_id": "H3-D-tree-1"
+       }
+      ]
+     },
+     {
+      "type": "meaning",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "site",
+      "mode": "min_condition",
+      "acquired_by": "R2F_full_text",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-tree-1"
+      ],
+      "base_proposal_id": "P000",
+      "previous_mode": null,
+      "superseded_by": null
+     },
+     {
+      "type": "level",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "site",
+      "scope": null,
+      "bound": "min",
+      "value": 6,
+      "unit": "席",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-tree-1"
+      ],
+      "spans": [
+       "全体で6席以上ほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "superseded_by": null,
+      "acquired_by": null
+     },
+     {
+      "type": "reaction",
+      "person": "H3",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H3-D-tree-3"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "this_proposal"
+     },
+     {
+      "type": "reaction",
+      "person": "H3",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H3-D-tree-5"
+      ],
+      "base_proposal_id": "P002",
+      "valid": "this_proposal"
+     },
+     {
+      "type": "reaction",
+      "person": "H3",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H3-D-tree-7"
+      ],
+      "base_proposal_id": "P003",
+      "valid": "this_proposal"
+     }
+    ]
+   },
+   "sec": 82.3,
+   "variant": "cascade"
+  },
+  "D-table/base": {
+   "rounds": [
+    {
+     "round": "round0",
+     "base": "P000",
+     "next": "P001",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H3-D-table-0",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new"
+       ]
+      },
+      {
+       "utterance_id": "H4-D-table-1",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new",
+        "level_new"
+       ]
+      }
+     ],
+     "wishes": {
+      "H3": {
+       "seats|geo:南": "active"
+      },
+      "H4": {
+       "lawn_area|use:R_lawn_c": "active"
+      }
+     },
+     "levels": {
+      "H3": [],
+      "H4": [
+       "lawn_area|use:R_lawn_c:min>=440.0:active"
+      ]
+     },
+     "weights": {
+      "H3": {
+       "A": {
+        "seats": 1.0
+       },
+       "B": {
+        "seats": 1.0
+       },
+       "E": {
+        "seats": 1.0
+       }
+      },
+      "H4": {
+       "A": {
+        "lawn_area": 1.0
+       },
+       "B": {
+        "lawn_area": 1.0
+       },
+       "E": {
+        "lawn_area": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P001_00097",
+      "ops_text": "R_lawn_c→large、+bench#1@K_T6",
+      "ops": [
+       {
+        "op": "set_region_variant",
+        "id": "R_lawn_c",
+        "variant": "large"
+       },
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T6",
+        "x": 4.34,
+        "z": 17.57,
+        "yaw_deg": 90.0,
+        "id": "bench#1"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H4",
+        "item": "lawn_area",
+        "scope": "中央",
+        "level": 440.0,
+        "value": 727.5,
+        "met": true
+       }
+      ],
+      "U": {
+       "H3": 1.0,
+       "H4": 0.997942387
+      },
+      "s": {
+       "H3": {
+        "seats": 1.0
+       },
+       "H4": {
+        "lawn_area": 0.997942
+       }
+      },
+      "measures_site": {
+       "planted_trees": 0,
+       "seats_near_planted": 0,
+       "shade_proxy_seats": 3,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": false,
+       "entries_reaching_center": [],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": false
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 4051,
+      "n_same_key": 14
+     },
+     "physical_key_after": "0053303be5942219"
+    },
+    {
+     "round": "round1",
+     "base": "P001",
+     "next": "P002",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H3-D-table-2",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new",
+        "level_new"
+       ]
+      },
+      {
+       "utterance_id": "H4-D-table-3",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H3": {
+       "seats|geo:南": "active",
+       "social_spots|geo:南": "active"
+      },
+      "H4": {
+       "lawn_area|use:R_lawn_c": "active"
+      }
+     },
+     "levels": {
+      "H3": [
+       "social_spots|geo:南:min>=1:active"
+      ],
+      "H4": [
+       "lawn_area|use:R_lawn_c:min>=440.0:active"
+      ]
+     },
+     "weights": {
+      "H3": {
+       "A": {
+        "seats": 0.5,
+        "social_spots": 0.5
+       },
+       "B": {
+        "seats": 0.5,
+        "social_spots": 0.5
+       },
+       "E": {
+        "seats": 0.5,
+        "social_spots": 0.5
+       }
+      },
+      "H4": {
+       "A": {
+        "lawn_area": 1.0
+       },
+       "B": {
+        "lawn_area": 1.0
+       },
+       "E": {
+        "lawn_area": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P002_03923",
+      "ops_text": "+bench#2@FB_K_T6、+table#1@TB_K_T6",
+      "ops": [
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "FB_K_T6",
+        "x": 7.54,
+        "z": 17.57,
+        "yaw_deg": 270.0,
+        "id": "bench#2"
+       },
+       {
+        "op": "add_object",
+        "type": "table",
+        "slot": "TB_K_T6",
+        "x": 5.94,
+        "z": 17.57,
+        "yaw_deg": 90.0,
+        "id": "table#1"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H3",
+        "item": "social_spots",
+        "scope": "南",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       },
+       {
+        "person": "H4",
+        "item": "lawn_area",
+        "scope": "中央",
+        "level": 440.0,
+        "value": 726.0,
+        "met": true
+       }
+      ],
+      "U": {
+       "H3": 0.666666667,
+       "H4": 0.995884774
+      },
+      "s": {
+       "H3": {
+        "seats": 1.0,
+        "social_spots": 0.333333
+       },
+       "H4": {
+        "lawn_area": 0.995885
+       }
+      },
+      "measures_site": {
+       "planted_trees": 0,
+       "seats_near_planted": 0,
+       "shade_proxy_seats": 3,
+       "table_count": 1,
+       "social_spots": 1,
+       "social_seats": 6
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 1,
+        "social_spots": 1,
+        "social_seats": 6
+       },
+       "南": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 3,
+        "table_count": 1,
+        "social_spots": 1,
+        "social_seats": 6
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": false,
+       "entries_reaching_center": [],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 0.0,
+       "loop_clear": false
+      },
+      "spots": [
+       {
+        "table": "table#1",
+        "benches": [
+         "bench#1",
+         "bench#2"
+        ],
+        "seats": 6
+       }
+      ],
+      "violations": null,
+      "n_candidates": 6463,
+      "n_same_key": 1
+     },
+     "physical_key_after": "89b504f7e9aed238"
+    },
+    {
+     "round": "round2",
+     "base": "P002",
+     "next": null,
+     "terminated": "all_explicit_accept",
+     "adopted_given_proposal": null,
+     "utterances": [
+      {
+       "utterance_id": "H3-D-table-4",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      },
+      {
+       "utterance_id": "H4-D-table-5",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H3": {
+       "seats|geo:南": "active",
+       "social_spots|geo:南": "active"
+      },
+      "H4": {
+       "lawn_area|use:R_lawn_c": "active"
+      }
+     },
+     "levels": {
+      "H3": [
+       "social_spots|geo:南:min>=1:active"
+      ],
+      "H4": [
+       "lawn_area|use:R_lawn_c:min>=440.0:active"
+      ]
+     },
+     "weights": {
+      "H3": {
+       "A": {
+        "seats": 0.5,
+        "social_spots": 0.5
+       },
+       "B": {
+        "seats": 0.5,
+        "social_spots": 0.5
+       },
+       "E": {
+        "seats": 0.5,
+        "social_spots": 0.5
+       }
+      },
+      "H4": {
+       "A": {
+        "lawn_area": 1.0
+       },
+       "B": {
+        "lawn_area": 1.0
+       },
+       "E": {
+        "lawn_area": 1.0
+       }
+      }
+     },
+     "chosen": null,
+     "physical_key_after": null
+    }
+   ],
+   "chosen_becomes_next_base": [
+    true,
+    true
+   ],
+   "terminated": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P002",
+    "round": "round2",
+    "n_proposals": 2
+   },
+   "n_proposals": 2,
+   "gen_log": {
+    "P000": {
+     "n_single_ops": 91,
+     "n_enumerated": 4187,
+     "excluded": {
+      "slot_or_object_conflict": 0,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 16,
+      "geometry": 120
+     },
+     "truncated": null,
+     "n_valid": 4051,
+     "n_physical_layouts": 4051,
+     "elapsed_sec": 8.1,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "45bef845fe5bc4a6",
+     "sec": 8.4
+    },
+    "P001": {
+     "n_single_ops": 136,
+     "n_enumerated": 8237,
+     "excluded": {
+      "slot_or_object_conflict": 1080,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 1051,
+      "geometry": 723
+     },
+     "truncated": null,
+     "n_valid": 6463,
+     "n_physical_layouts": 6463,
+     "elapsed_sec": 21.35,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "2fc95c511bb90668",
+     "sec": 21.8
+    }
+   },
+   "sched_log": {
+    "P000": {
+     "round_index": 0,
+     "setting": "E12",
+     "n": 4051,
+     "set_hash": "45bef845fe5bc4a6",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    },
+    "P001": {
+     "round_index": 1,
+     "setting": "E12",
+     "n": 6463,
+     "set_hash": "2fc95c511bb90668",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    }
+   },
+   "interpretation_added": [
+    {
+     "utterance_id": "H3-D-table-0",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H4-D-table-1",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-table-2",
+     "added": {
+      "object_items": {
+       "structured": [
+        "social_spots"
+       ],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H4-D-table-3",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H3-D-table-4",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H4-D-table-5",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    }
+   ],
+   "records_export": {
+    "H3": [
+     {
+      "type": "wish",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "scope": {
+       "kind": "geographic",
+       "label": "南",
+       "basis": "敷地の南北の中線 z=20.75"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-table-0"
+      ],
+      "spans": [
+       "南側に座れる場所がほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": {
+       "mode": "existence",
+       "acquired_by": "R2F_full_text"
+      },
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H3:e001",
+        "utterance_id": "H3-D-table-0"
+       }
+      ]
+     },
+     {
+      "type": "wish",
+      "person": "H3",
+      "item": "social_spots",
+      "scope_key": "geo:南",
+      "scope": {
+       "kind": "geographic",
+       "label": "南",
+       "basis": "敷地の南北の中線 z=20.75"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-table-2"
+      ],
+      "spans": [
+       "南側にベンチとテーブルで集まれる場所がほしい"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "persistent",
+      "meaning": null,
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H3:e002",
+        "utterance_id": "H3-D-table-2"
+       }
+      ]
+     },
+     {
+      "type": "meaning",
+      "person": "H3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "mode": "existence",
+      "acquired_by": "R2F_full_text",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-table-0"
+      ],
+      "base_proposal_id": "P000",
+      "previous_mode": null,
+      "superseded_by": null
+     },
+     {
+      "type": "level",
+      "person": "H3",
+      "item": "social_spots",
+      "scope_key": "geo:南",
+      "scope": {
+       "kind": "geographic",
+       "label": "南",
+       "basis": "敷地の南北の中線 z=20.75"
+      },
+      "bound": "min",
+      "value": 1,
+      "unit": "か所",
+      "status": "active",
+      "utterance_ids": [
+       "H3-D-table-2"
+      ],
+      "spans": [
+       "南側にベンチとテーブルで集まれる場所がほしい"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "persistent",
+      "superseded_by": null,
+      "acquired_by": "R1_structured"
+     },
+     {
+      "type": "reaction",
+      "person": "H3",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H3-D-table-4"
+      ],
+      "base_proposal_id": "P002",
+      "valid": "this_proposal"
+     }
+    ],
+    "H4": [
+     {
+      "type": "wish",
+      "person": "H4",
+      "item": "lawn_area",
+      "scope_key": "use:R_lawn_c",
+      "scope": {
+       "kind": "use_region",
+       "region_ids": [
+        "R_lawn_c"
+       ],
+       "label": "中央",
+       "use": "lawn",
+       "basis": "ラベル『中央』の付いた芝生領域 ['R_lawn_c'] そのものを指す（可変の用途領域。編集後の形で数える）"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H4-D-table-1"
+      ],
+      "spans": [
+       "中央に440 m²以上の芝生がほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": {
+       "mode": "existence",
+       "acquired_by": "R2F_full_text"
+      },
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H4:e001",
+        "utterance_id": "H4-D-table-1"
+       }
+      ]
+     },
+     {
+      "type": "meaning",
+      "person": "H4",
+      "item": "lawn_area",
+      "scope_key": "use:R_lawn_c",
+      "mode": "existence",
+      "acquired_by": "R2F_full_text",
+      "status": "active",
+      "utterance_ids": [
+       "H4-D-table-1"
+      ],
+      "base_proposal_id": "P000",
+      "previous_mode": null,
+      "superseded_by": null
+     },
+     {
+      "type": "level",
+      "person": "H4",
+      "item": "lawn_area",
+      "scope_key": "use:R_lawn_c",
+      "scope": {
+       "kind": "use_region",
+       "region_ids": [
+        "R_lawn_c"
+       ],
+       "label": "中央",
+       "use": "lawn",
+       "basis": "ラベル『中央』の付いた芝生領域 ['R_lawn_c'] そのものを指す（可変の用途領域。編集後の形で数える）"
+      },
+      "bound": "min",
+      "value": 440.0,
+      "unit": "m2",
+      "status": "active",
+      "utterance_ids": [
+       "H4-D-table-1"
+      ],
+      "spans": [
+       "中央に440 m²以上の芝生がほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "superseded_by": null,
+      "acquired_by": null
+     },
+     {
+      "type": "reaction",
+      "person": "H4",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H4-D-table-3"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "this_proposal"
+     },
+     {
+      "type": "reaction",
+      "person": "H4",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H4-D-table-5"
+      ],
+      "base_proposal_id": "P002",
+      "valid": "this_proposal"
+     }
+    ]
+   },
+   "sec": 44.4,
+   "variant": "base",
+   "resume": {
+    "same_records": true,
+    "same_proposals": true,
+    "same_termination": true,
+    "replayed_before_cut": true
+   }
+  },
+  "D-pave/base": {
+   "rounds": [
+    {
+     "round": "round0",
+     "base": "P000",
+     "next": "P001",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H5-D-pave-0",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new",
+        "new",
+        "level_new"
+       ]
+      },
+      {
+       "utterance_id": "H1-D-pave-1",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "new"
+       ]
+      }
+     ],
+     "wishes": {
+      "H5": {
+       "route_center|site": "active",
+       "surf_paved|geo:中央": "active"
+      },
+      "H1": {
+       "lawn_area|use:R_lawn_c": "active"
+      }
+     },
+     "levels": {
+      "H5": [
+       "route_center|site:min>=1:active"
+      ],
+      "H1": []
+     },
+     "weights": {
+      "H5": {
+       "A": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       },
+       "B": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       },
+       "E": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       }
+      },
+      "H1": {
+       "A": {
+        "lawn_area": 1.0
+       },
+       "B": {
+        "lawn_area": 1.0
+       },
+       "E": {
+        "lawn_area": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P001_00007",
+      "ops_text": "R_pave→center_plaza",
+      "ops": [
+       {
+        "op": "set_region_variant",
+        "id": "R_pave",
+        "variant": "center_plaza"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H5",
+        "item": "route_center",
+        "scope": "site",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       }
+      ],
+      "U": {
+       "H1": 0.0,
+       "H5": 0.560428549
+      },
+      "s": {
+       "H1": {
+        "lawn_area": 0.0
+       },
+       "H5": {
+        "route_center": 1.0,
+        "surf_paved": 0.120857
+       }
+      },
+      "measures_site": {
+       "planted_trees": 0,
+       "seats_near_planted": 0,
+       "shade_proxy_seats": 0,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": false,
+       "entries_reaching_center_paved": [],
+       "paved_walk_m2": 196.0,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 4051,
+      "n_same_key": 1
+     },
+     "physical_key_after": "1c6e84c4d62c6c98"
+    },
+    {
+     "round": "round1",
+     "base": "P001",
+     "next": "P002",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "utterances": [
+      {
+       "utterance_id": "H5-D-pave-2",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "op_goal",
+        "restated",
+        "level_restated"
+       ]
+      },
+      {
+       "utterance_id": "H1-D-pave-3",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "clarification"
+       ]
+      }
+     ],
+     "wishes": {
+      "H5": {
+       "route_center|site": "active",
+       "surf_paved|geo:中央": "active"
+      },
+      "H1": {
+       "lawn_area|use:R_lawn_c": "active"
+      }
+     },
+     "levels": {
+      "H5": [
+       "route_center|site:min>=1:active",
+       "route_center|site:min>=1:superseded"
+      ],
+      "H1": []
+     },
+     "weights": {
+      "H5": {
+       "A": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       },
+       "B": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       },
+       "E": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       }
+      },
+      "H1": {
+       "A": {
+        "lawn_area": 1.0
+       },
+       "B": {
+        "lawn_area": 1.0
+       },
+       "E": {
+        "lawn_area": 1.0
+       }
+      }
+     },
+     "chosen": {
+      "chosen": "P002_00001",
+      "ops_text": "R_pave→center_ew",
+      "ops": [
+       {
+        "op": "set_region_variant",
+        "id": "R_pave",
+        "variant": "center_ew"
+       }
+      ],
+      "unmet": 0,
+      "unmet_breakdown": [],
+      "levels": [
+       {
+        "person": "H5",
+        "item": "route_center",
+        "scope": "site",
+        "level": 1,
+        "value": 1.0,
+        "met": true
+       }
+      ],
+      "U": {
+       "H1": 0.0,
+       "H5": 0.5
+      },
+      "s": {
+       "H1": {
+        "lawn_area": 0.0
+       },
+       "H5": {
+        "route_center": 1.0,
+        "surf_paved": 0.0
+       }
+      },
+      "measures_site": {
+       "planted_trees": 0,
+       "seats_near_planted": 0,
+       "shade_proxy_seats": 0,
+       "table_count": 0,
+       "social_spots": 0,
+       "social_seats": 0
+      },
+      "measures_scoped": {
+       "西": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "南": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "北": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       },
+       "中央": {
+        "planted_trees": 0,
+        "seats_near_planted": 0,
+        "shade_proxy_seats": 0,
+        "table_count": 0,
+        "social_spots": 0,
+        "social_seats": 0
+       }
+      },
+      "route": {
+       "width_m": 1.5,
+       "connect": {
+        "n_connected": 10,
+        "n_pairs": 10,
+        "all_connected": true,
+        "n_components": 1,
+        "entries_unreachable": []
+       },
+       "route_center": true,
+       "entries_reaching_center": [
+        "北（アーケード側）",
+        "南西の階段",
+        "南（武蔵野プレイス側）",
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "route_center_paved": true,
+       "entries_reaching_center_paved": [
+        "東（ロータリー側）",
+        "西（道路側）"
+       ],
+       "paved_walk_m2": 127.5,
+       "loop_clear": null
+      },
+      "spots": [],
+      "violations": null,
+      "n_candidates": 3727,
+      "n_same_key": 2
+     },
+     "physical_key_after": "246262ea7d8f4f1d"
+    },
+    {
+     "round": "round2",
+     "base": "P002",
+     "next": null,
+     "terminated": "all_explicit_accept",
+     "adopted_given_proposal": null,
+     "utterances": [
+      {
+       "utterance_id": "H5-D-pave-4",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      },
+      {
+       "utterance_id": "H1-D-pave-5",
+       "how": "reinterpreted_from_saved_output",
+       "classes": [
+        "acceptance"
+       ]
+      }
+     ],
+     "wishes": {
+      "H5": {
+       "route_center|site": "active",
+       "surf_paved|geo:中央": "active"
+      },
+      "H1": {
+       "lawn_area|use:R_lawn_c": "active"
+      }
+     },
+     "levels": {
+      "H5": [
+       "route_center|site:min>=1:active",
+       "route_center|site:min>=1:superseded"
+      ],
+      "H1": []
+     },
+     "weights": {
+      "H5": {
+       "A": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       },
+       "B": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       },
+       "E": {
+        "route_center": 0.5,
+        "surf_paved": 0.5
+       }
+      },
+      "H1": {
+       "A": {
+        "lawn_area": 1.0
+       },
+       "B": {
+        "lawn_area": 1.0
+       },
+       "E": {
+        "lawn_area": 1.0
+       }
+      }
+     },
+     "chosen": null,
+     "physical_key_after": null
+    }
+   ],
+   "chosen_becomes_next_base": [
+    true,
+    true
+   ],
+   "terminated": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P002",
+    "round": "round2",
+    "n_proposals": 2
+   },
+   "n_proposals": 2,
+   "gen_log": {
+    "P000": {
+     "n_single_ops": 91,
+     "n_enumerated": 4187,
+     "excluded": {
+      "slot_or_object_conflict": 0,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 16,
+      "geometry": 120
+     },
+     "truncated": null,
+     "n_valid": 4051,
+     "n_physical_layouts": 4051,
+     "elapsed_sec": 8.14,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "45bef845fe5bc4a6",
+     "sec": 8.5
+    },
+    "P001": {
+     "n_single_ops": 91,
+     "n_enumerated": 4187,
+     "excluded": {
+      "slot_or_object_conflict": 0,
+      "not_permitted": 0,
+      "rejected": 0,
+      "duplicate_identity": 16,
+      "geometry": 444
+     },
+     "truncated": null,
+     "n_valid": 3727,
+     "n_physical_layouts": 3727,
+     "elapsed_sec": 7.09,
+     "profile": "E12",
+     "named": [],
+     "version": "pw-permission-v12",
+     "set_hash": "28c9c2e9ac5de095",
+     "sec": 7.3
+    }
+   },
+   "sched_log": {
+    "P000": {
+     "round_index": 0,
+     "setting": "E12",
+     "n": 4051,
+     "set_hash": "45bef845fe5bc4a6",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    },
+    "P001": {
+     "round_index": 1,
+     "setting": "E12",
+     "n": 3727,
+     "set_hash": "28c9c2e9ac5de095",
+     "scene_id": "sakaiminami_approx+e12",
+     "n_slots": 82
+    }
+   },
+   "interpretation_added": [
+    {
+     "utterance_id": "H5-D-pave-0",
+     "added": {
+      "object_items": {
+       "structured": [
+        "route_center",
+        "surf_paved"
+       ],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-pave-1",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H5-D-pave-2",
+     "added": {
+      "object_items": {
+       "structured": [
+        "route_center_paved"
+       ],
+       "full_text": [
+        "route_center"
+       ]
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-pave-3",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H5-D-pave-4",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    },
+    {
+     "utterance_id": "H1-D-pave-5",
+     "added": {
+      "object_items": {
+       "structured": [],
+       "full_text": []
+      },
+      "held_interpretations": []
+     }
+    }
+   ],
+   "records_export": {
+    "H5": [
+     {
+      "type": "wish",
+      "person": "H5",
+      "item": "route_center",
+      "scope_key": "site",
+      "scope": null,
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H5-D-pave-0",
+       "H5-D-pave-2"
+      ],
+      "spans": [
+       "真ん中を通り抜けられる道がほしい",
+       "中央を通れ"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": null,
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H5:e002",
+        "utterance_id": "H5-D-pave-0"
+       },
+       {
+        "action": "restated",
+        "ev_id": "H5:e005",
+        "utterance_id": "H5-D-pave-2"
+       }
+      ]
+     },
+     {
+      "type": "wish",
+      "person": "H5",
+      "item": "surf_paved",
+      "scope_key": "geo:中央",
+      "scope": {
+       "kind": "geographic",
+       "label": "中央",
+       "basis": "『中央』ラベルの領域 ['R_lawn_c'] の初期の形と形の候補の外接矩形（公開の場面定義）"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H5-D-pave-0"
+      ],
+      "spans": [
+       "中央を舗装した広場にしたい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": null,
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H5:e001",
+        "utterance_id": "H5-D-pave-0"
+       }
+      ]
+     },
+     {
+      "type": "level",
+      "person": "H5",
+      "item": "route_center",
+      "scope_key": "site",
+      "scope": null,
+      "bound": "min",
+      "value": 1,
+      "unit": null,
+      "status": "superseded",
+      "utterance_ids": [
+       "H5-D-pave-0"
+      ],
+      "spans": [
+       "真ん中を通り抜けられる道がほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "superseded_by": "H5-D-pave-2",
+      "acquired_by": "R1_structured"
+     },
+     {
+      "type": "level",
+      "person": "H5",
+      "item": "route_center",
+      "scope_key": "site",
+      "scope": null,
+      "bound": "min",
+      "value": 1,
+      "unit": null,
+      "status": "active",
+      "utterance_ids": [
+       "H5-D-pave-2"
+      ],
+      "spans": [
+       "中央を通れ"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "persistent",
+      "superseded_by": null,
+      "acquired_by": "R2F_full_text"
+     },
+     {
+      "type": "op_goal",
+      "person": "H5",
+      "goal_type": "quantity",
+      "item": "route_center_paved",
+      "scope_key": "site",
+      "object_id": null,
+      "direction": "+",
+      "quantity": {
+       "value": 1,
+       "unit": null,
+       "mode": "total",
+       "scope": null
+      },
+      "usable": true,
+      "conditional": false,
+      "utterance_ids": [
+       "H5-D-pave-2"
+      ],
+      "spans": [
+       "舗装された道で中央を通れるようにしてほしい"
+      ],
+      "base_proposal_id": "P001",
+      "valid": "this_turn",
+      "acquired_by": "R1_structured"
+     },
+     {
+      "type": "reaction",
+      "person": "H5",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H5-D-pave-4"
+      ],
+      "base_proposal_id": "P002",
+      "valid": "this_proposal"
+     }
+    ],
+    "H1": [
+     {
+      "type": "wish",
+      "person": "H1",
+      "item": "lawn_area",
+      "scope_key": "use:R_lawn_c",
+      "scope": {
+       "kind": "use_region",
+       "region_ids": [
+        "R_lawn_c"
+       ],
+       "label": "中央",
+       "use": "lawn",
+       "basis": "ラベル『中央』の付いた芝生領域 ['R_lawn_c'] そのものを指す（可変の用途領域。編集後の形で数える）"
+      },
+      "direction": "+",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-pave-1"
+      ],
+      "spans": [
+       "中央に広い芝生がほしい"
+      ],
+      "base_proposal_id": "P000",
+      "valid": "persistent",
+      "meaning": {
+       "mode": "existence",
+       "acquired_by": "R2F_full_text"
+      },
+      "history": [
+       {
+        "action": "created",
+        "ev_id": "H1:e001",
+        "utterance_id": "H1-D-pave-1"
+       }
+      ]
+     },
+     {
+      "type": "meaning",
+      "person": "H1",
+      "item": "lawn_area",
+      "scope_key": "use:R_lawn_c",
+      "mode": "existence",
+      "acquired_by": "R2F_full_text",
+      "status": "active",
+      "utterance_ids": [
+       "H1-D-pave-1"
+      ],
+      "base_proposal_id": "P000",
+      "previous_mode": null,
+      "superseded_by": null
+     },
+     {
+      "type": "reaction",
+      "person": "H1",
+      "reaction": "accept",
+      "utterance_ids": [
+       "H1-D-pave-5"
+      ],
+      "base_proposal_id": "P002",
+      "valid": "this_proposal"
+     }
+    ]
+   },
+   "sec": 179.6,
+   "variant": "base"
+  }
+ },
+ "direct_tree": {
+  "bench_slot_near_existing_tree": "K_T1",
+  "planting_slot": "PT_016",
+  "dist_bench_to_planting_m": 3.73,
+  "before_planting": {
+   "rest_seats": 3,
+   "seats_near_planted": 0,
+   "planted_trees": 0
+  },
+  "after_planting": {
+   "rest_seats": 3,
+   "seats_near_planted": 0,
+   "planted_trees": 1
+  },
+  "criteria": {
+   "既存の木の近くの席は rest_seats に数え、新植がなければ seats_near_planted は 0": true,
+   "新植の木を足すと planted_trees が 1 になる（既存の木は数えない）": true
+  }
+ },
+ "criteria": {
+  "木: v12 の項目の希望と最低水準が記録される（構造化結果）": true,
+  "木: 最初の案で西側に新植の木が植わり、その近くに席がある": true,
+  "木: 既存の木の近くの席（rest_seats）と新植の木の近くの席を別に数える（直接の照合）": true,
+  "木: 新しい範囲（北の席）の希望が次の巡で追加される": true,
+  "木: 撤回で新植の希望が撤回される": true,
+  "木: 連動なしでは最低水準が残り、連動ありでは失効する（独立した北の希望は両方で残る）": true,
+  "机: 交流の場の希望が記録され、案で机と向かい合うベンチの組（6 席以上）ができる": true,
+  "机: 机の数・席数と交流の場の成立を別に数える": true,
+  "机: 保存と再開で記録・案列・終了が一致する": true,
+  "舗装: 接続・中央を通る動線・舗装の面での動線・周回を別々に判定する": true,
+  "全対話: 選んだ案が次の巡の基準案になる": true
+ },
+ "all_criteria_met": true,
+ "sec": 180.5,
+ "note": "人工の発話と模擬の抽出出力（実LLM の抽出ではない）。人工の発話は短い一般的な文で、班の資料の文を写していない。選択の良し悪しではなく経路を確かめる"
+}

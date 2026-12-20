@@ -1,0 +1,821 @@
+{
+ "run_id": "pw-v12-20261220a",
+ "unit": "W8",
+ "kind": "artificial",
+ "api_calls": 0,
+ "prereg_sha256": "1b23766364a406952be688bde2efa86d49b3e6db7f001c8f3c04119e689dc164",
+ "version_key": {
+  "impl12": "b6bf3ce2cae746a0",
+  "dep11": "616969952ec97f00",
+  "dep10": "02a079a1c5903b6c",
+  "analysis": {
+   "spatial_step2_pw_v12.py": "15bfb3f32fa1de96",
+   "spatial_step2_pw_v12_fh.py": "3fbbcc875afde461"
+  },
+  "prereg": "1b23766364a40695"
+ },
+ "version": "pw-fh-v12",
+ "contract": "公開の履歴（全員の発話・提示した案・反応）と今の配置から、次に提示する配置の編集を提案する。編集は permission の操作だけを、置き場 ID・形の名前・物体 ID で組み合わせる。1 案の編集は normal_max_edits 以下。自由座標は使わない。出力は JSON {status, ops, reason}。",
+ "input_keys": [
+  "role",
+  "contract",
+  "round",
+  "site",
+  "regions",
+  "objects",
+  "slots",
+  "permission",
+  "history",
+  "proposals",
+  "current_proposal_id"
+ ],
+ "input_example_keys": {
+  "role": "str",
+  "contract": "str",
+  "round": "int",
+  "site": [
+   "width_m",
+   "depth_m",
+   "entries",
+   "landmarks"
+  ],
+  "regions": "list",
+  "objects": "list",
+  "slots": "list",
+  "permission": [
+   "operations",
+   "normal_max_edits",
+   "max_count",
+   "note"
+  ],
+  "history": "list",
+  "proposals": "list",
+  "current_proposal_id": "str"
+ },
+ "stage_b_fh": {
+  "output": "全配置（固定した 3 台）を自由座標で返す（consensus_pub.roles.validate_g_llm_output）",
+  "add_remove": "できない（ID の集合が初期と同じ）",
+  "retry": "1 巡 2 回（形式の誤り）、配置の無効は再試行しない"
+ },
+ "v12_fh": {
+  "output": "共通の編集操作（置き場 ID・形の名前・物体 ID）",
+  "add_remove": "permission の範囲でできる",
+  "retry": "同じ"
+ },
+ "results": {
+  "S1 有効な提案の 2 巡と受容": {
+   "version": "pw-fh-v12",
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": true,
+     "ops": [
+      {
+       "op": "set_region_variant",
+       "id": "R_lawn_c",
+       "variant": "large"
+      },
+      {
+       "op": "add_object",
+       "type": "bench",
+       "slot": "K_T25",
+       "x": 25.87,
+       "z": 6.23,
+       "yaw_deg": 0.0,
+       "id": "bench#1"
+      }
+     ],
+     "status": "proposed",
+     "physical_key": "58a83a1a97719106"
+    },
+    {
+     "proposal_id": "P002",
+     "base_proposal_id": "P001",
+     "has_layout": true,
+     "ops": [
+      {
+       "op": "move_object",
+       "id": "bench#1",
+       "slot": "K_T2",
+       "x": 7.25,
+       "z": 31.41,
+       "yaw_deg": 90.0
+      },
+      {
+       "op": "add_object",
+       "type": "bench",
+       "slot": "K_T24",
+       "x": 21.26,
+       "z": 4.77,
+       "yaw_deg": 0.0,
+       "id": "bench#2"
+      }
+     ],
+     "status": "proposed",
+     "physical_key": "3ac4719b72468e20"
+    }
+   ],
+   "log": [
+    {
+     "round": "round0",
+     "input_sha": "b93f785821b7c9e7",
+     "boundary": {
+      "ok": true,
+      "extra_keys": [],
+      "denied_keys": [],
+      "private_marker_hits": []
+     },
+     "attempts": [
+      {
+       "raw": "{\"status\": \"proposed\", \"ops\": [{\"op\": \"set_region_variant\", \"id\": \"R_lawn_c\", \"variant\": \"large\"}, {\"op\": \"add_object\", \"type\": \"bench\", \"slot\": \"K_T25\"}], \"reason\": \"\\u829d\\u751f\\u3068\\u5357\\u5074\\u306e\\u5e2d\"}",
+       "error": null
+      }
+     ],
+     "replayed": false,
+     "output": {
+      "status": "proposed",
+      "ops": [
+       {
+        "op": "set_region_variant",
+        "id": "R_lawn_c",
+        "variant": "large"
+       },
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T25"
+       }
+      ],
+      "reason": "芝生と南側の席"
+     },
+     "applied": true,
+     "failure": null,
+     "detail": null,
+     "proposal_id": "P001",
+     "physical_key_after": "58a83a1a97719106"
+    },
+    {
+     "round": "round1",
+     "input_sha": "5f60c4b64380dde6",
+     "boundary": {
+      "ok": true,
+      "extra_keys": [],
+      "denied_keys": [],
+      "private_marker_hits": []
+     },
+     "attempts": [
+      {
+       "raw": "{\"status\": \"proposed\", \"ops\": [{\"op\": \"move_object\", \"id\": \"bench#1\", \"slot\": \"K_T2\"}, {\"op\": \"add_object\", \"type\": \"bench\", \"slot\": \"K_T24\"}], \"reason\": \"\\u30d9\\u30f3\\u30c11\\u3092\\u897f\\u306e\\u7e01\\u3078\\u3001\\u5357\\u306b 1 \\u53f0\"}",
+       "error": null
+      }
+     ],
+     "replayed": false,
+     "output": {
+      "status": "proposed",
+      "ops": [
+       {
+        "op": "move_object",
+        "id": "bench#1",
+        "slot": "K_T2"
+       },
+       {
+        "op": "add_object",
+        "type": "bench",
+        "slot": "K_T24"
+       }
+      ],
+      "reason": "ベンチ1を西の縁へ、南に 1 台"
+     },
+     "applied": true,
+     "failure": null,
+     "detail": null,
+     "proposal_id": "P002",
+     "physical_key_after": "3ac4719b72468e20"
+    },
+    {
+     "round": "round2",
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P002",
+      "round": "round2"
+     }
+    }
+   ],
+   "terminated": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P002",
+    "round": "round2"
+   },
+   "final_state": {
+    "objects": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 3.06,
+      "z": 35.53,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T10",
+      "type": "tree",
+      "x": 20.53,
+      "z": 39.17,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T11",
+      "type": "tree",
+      "x": 25.63,
+      "z": 40.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T12",
+      "type": "tree",
+      "x": 27.09,
+      "z": 37.23,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T13",
+      "type": "tree",
+      "x": 30.97,
+      "z": 39.9,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T14",
+      "type": "tree",
+      "x": 30.0,
+      "z": 36.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T15",
+      "type": "tree",
+      "x": 38.5,
+      "z": 40.87,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T16",
+      "type": "tree",
+      "x": 38.64,
+      "z": 31.26,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T17",
+      "type": "tree",
+      "x": 38.5,
+      "z": 22.67,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T18",
+      "type": "tree",
+      "x": 37.28,
+      "z": 13.35,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T19",
+      "type": "tree",
+      "x": 6.21,
+      "z": 7.86,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 5.0,
+      "z": 31.41,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T20",
+      "type": "tree",
+      "x": 2.09,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T21",
+      "type": "tree",
+      "x": 6.46,
+      "z": 2.04,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T22",
+      "type": "tree",
+      "x": 10.83,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T23",
+      "type": "tree",
+      "x": 11.8,
+      "z": 1.55,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T24",
+      "type": "tree",
+      "x": 21.26,
+      "z": 2.52,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T25",
+      "type": "tree",
+      "x": 25.87,
+      "z": 3.98,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T26",
+      "type": "tree",
+      "x": 24.17,
+      "z": 1.31,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T27",
+      "type": "tree",
+      "x": 29.51,
+      "z": 3.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T28",
+      "type": "tree",
+      "x": 32.91,
+      "z": 6.89,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T29",
+      "type": "tree",
+      "x": 34.37,
+      "z": 1.8,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T3",
+      "type": "tree",
+      "x": 1.84,
+      "z": 29.22,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T4",
+      "type": "tree",
+      "x": 2.33,
+      "z": 25.83,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T5",
+      "type": "tree",
+      "x": 1.36,
+      "z": 22.43,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T6",
+      "type": "tree",
+      "x": 2.09,
+      "z": 17.57,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T7",
+      "type": "tree",
+      "x": 3.3,
+      "z": 15.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T8",
+      "type": "tree",
+      "x": 1.36,
+      "z": 12.48,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T9",
+      "type": "tree",
+      "x": 8.16,
+      "z": 40.39,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 7.25,
+      "z": 31.41,
+      "yaw_deg": 90.0,
+      "slot": "K_T2"
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 21.26,
+      "z": 4.77,
+      "yaw_deg": 0.0,
+      "slot": "K_T24"
+     }
+    ],
+    "regions": [
+     {
+      "id": "R_ground",
+      "use": "paving",
+      "labels": [
+       "土の広場（近似）"
+      ],
+      "shape": {
+       "type": "rect",
+       "x0": 0,
+       "z0": 0,
+       "x1": 42.5,
+       "z1": 41.5
+      }
+     },
+     {
+      "id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": {
+        "type": "rect",
+        "x0": 21.5,
+        "z0": 20.5,
+        "x1": 21.5,
+        "z1": 20.5
+       },
+       "small": {
+        "type": "rect",
+        "x0": 15.0,
+        "z0": 14.0,
+        "x1": 28.0,
+        "z1": 27.0
+       },
+       "mid": {
+        "type": "rect",
+        "x0": 11.0,
+        "z0": 10.0,
+        "x1": 32.0,
+        "z1": 31.0
+       },
+       "large": {
+        "type": "rect",
+        "x0": 8.0,
+        "z0": 7.0,
+        "x1": 35.0,
+        "z1": 34.0
+       },
+       "octagon": {
+        "type": "polygon",
+        "pts": [
+         [
+          14.0,
+          7.0
+         ],
+         [
+          29.0,
+          7.0
+         ],
+         [
+          35.0,
+          13.0
+         ],
+         [
+          35.0,
+          28.0
+         ],
+         [
+          29.0,
+          34.0
+         ],
+         [
+          14.0,
+          34.0
+         ],
+         [
+          8.0,
+          28.0
+         ],
+         [
+          8.0,
+          13.0
+         ]
+        ]
+       }
+      },
+      "variant": "large",
+      "shape": {
+       "type": "rect",
+       "x0": 8.0,
+       "z0": 7.0,
+       "x1": 35.0,
+       "z1": 34.0
+      }
+     },
+     {
+      "id": "R_out_nw",
+      "use": "outside",
+      "labels": [
+       "北西の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         0.0,
+         34.08
+        ],
+        [
+         0.0,
+         41.5
+        ],
+        [
+         7.18,
+         41.5
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_out_se",
+      "use": "outside",
+      "labels": [
+       "南東の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         36.31,
+         0.0
+        ],
+        [
+         42.5,
+         0.0
+        ],
+        [
+         42.5,
+         18.06
+        ],
+        [
+         36.31,
+         6.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_toilet",
+      "use": "facility",
+      "labels": [
+       "トイレ"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         9.13,
+         40.39
+        ],
+        [
+         16.17,
+         40.39
+        ],
+        [
+         16.89,
+         36.02
+        ],
+        [
+         12.28,
+         34.32
+        ],
+        [
+         10.1,
+         34.81
+        ],
+        [
+         8.88,
+         39.17
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "responder_calls": 2
+  },
+  "S2 無効な出力": {
+   "三つの編集（型の例外なし）": {
+    "applied": false,
+    "failure": "edit_invalid",
+    "detail": [
+     "too_many_edits_or_not_a_permitted_type:3"
+    ],
+    "proposal": {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": false,
+     "notice": "提案の編集が無効（edit_invalid）",
+     "physical_key": "c6b993e403598fda"
+    },
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "proposal_id": "P001",
+     "round": "round1"
+    }
+   },
+   "既存の木の撤去": {
+    "applied": false,
+    "failure": "edit_invalid",
+    "detail": [
+     "op_not_permitted:remove_object:tree"
+    ],
+    "proposal": {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": false,
+     "notice": "提案の編集が無効（edit_invalid）",
+     "physical_key": "c6b993e403598fda"
+    },
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "proposal_id": "P001",
+     "round": "round1"
+    }
+   },
+   "置き場と違う座標": {
+    "applied": false,
+    "failure": "edit_invalid",
+    "detail": [
+     "coordinates_differ_from_slot:K_T25"
+    ],
+    "proposal": {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": false,
+     "notice": "提案の編集が無効（edit_invalid）",
+     "physical_key": "c6b993e403598fda"
+    },
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "proposal_id": "P001",
+     "round": "round1"
+    }
+   },
+   "存在しない ID": {
+    "applied": false,
+    "failure": "edit_invalid",
+    "detail": [
+     "slot_type_mismatch:K_T2",
+     "no_such_object:bench#9",
+     "op_not_permitted:move_object:?"
+    ],
+    "proposal": {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": false,
+     "notice": "提案の編集が無効（edit_invalid）",
+     "physical_key": "c6b993e403598fda"
+    },
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "proposal_id": "P001",
+     "round": "round1"
+    }
+   },
+   "同じ置き場を二度": {
+    "applied": false,
+    "failure": "edit_invalid",
+    "detail": [
+     "slot_used_twice:K_T25"
+    ],
+    "proposal": {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": false,
+     "notice": "提案の編集が無効（edit_invalid）",
+     "physical_key": "c6b993e403598fda"
+    },
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "proposal_id": "P001",
+     "round": "round1"
+    }
+   },
+   "存在しない置き場": {
+    "applied": false,
+    "failure": "edit_invalid",
+    "detail": [
+     "no_public_slot:Z_99"
+    ],
+    "proposal": {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": false,
+     "notice": "提案の編集が無効（edit_invalid）",
+     "physical_key": "c6b993e403598fda"
+    },
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "proposal_id": "P001",
+     "round": "round1"
+    }
+   },
+   "編集なしの提案（no_change）": {
+    "applied": true,
+    "failure": null,
+    "detail": "no_change",
+    "proposal": {
+     "proposal_id": "P001",
+     "base_proposal_id": "P000",
+     "has_layout": true,
+     "ops": [],
+     "status": "no_change",
+     "physical_key": "c6b993e403598fda"
+    },
+    "terminated": {
+     "reason": "all_explicit_accept",
+     "proposal_id": "P001",
+     "round": "round1"
+    }
+   }
+  },
+  "S2 形式の誤り → 再試行で成功": {
+   "attempts": [
+    "invalid_json",
+    null
+   ],
+   "applied": true
+  },
+  "S2 形式の誤りが 2 回 → 技術失敗": {
+   "terminated": {
+    "reason": "technical_failure",
+    "round": "round0",
+    "failure": "schema_status"
+   },
+   "attempts": [
+    "invalid_json",
+    "schema_status"
+   ]
+  },
+  "S2 出力なし 2 回 → 技術失敗": {
+   "terminated": {
+    "reason": "technical_failure",
+    "round": "round0",
+    "failure": "no_output"
+   }
+  },
+  "S3 保存と再開": {
+   "calls_after_resume": [
+    [
+     1,
+     0
+    ]
+   ],
+   "same_proposals": true,
+   "same_final_state": true,
+   "terminated": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P002",
+    "round": "round2"
+   }
+  }
+ },
+ "permission_same_as_generator": {
+  "P000": true,
+  "n_generator": 736,
+  "n_permissions12": 736
+ },
+ "criteria": {
+  "S1: 有効な提案が適用され、次の巡の基準になり、全員の受容で終わる": true,
+  "S2: 権限外・置き場外の座標・存在しない ID・同じ置き場の二重・存在しない置き場は無効（配置なしの提示）": true,
+  "S2: no_change は編集なしで適用される": true,
+  "S2: 形式の誤りは同じ巡の中で再試行し、2 回とも誤りなら技術失敗で終える": true,
+  "S3: 保存した出力を再生する巡では応答関数を呼ばず、案列・最終配置が一致する": true,
+  "U10: FH の入力に決められた鍵以外・禁止の鍵・私的条件の文字列がない": true,
+  "同じ編集権限: 初期配置で、permissions12 の 2 編集の集合が旧版の候補生成の集合と一致する": true
+ },
+ "all_criteria_met": true,
+ "comparability_limits": [
+  "FH は置き場の一覧と編集の上限を入力で受け取るが、候補を全て列挙して比べることはしない（提案方式の探索した集合と、FH が考える集合は同じではない）",
+  "型を限った 3 編集は提案方式の記録（名指しの対象）に依るので、FH には許していない（比べる時は両方とも P2 に揃えるか、型を公開の規則として両方に渡す）",
+  "FH は発話の解釈を記録しないので、本人役の明示の反応の欄（reaction）だけを受容に使う（段階B と同じ）",
+  "模擬応答の提案は開発担当が書いたもので、FH の性能ではない"
+ ],
+ "sec": 1.9,
+ "responder": "模擬（実 API・実LLM なし）"
+}

@@ -1,0 +1,24 @@
+--- /private/tmp/claude-501/s/285078672794/scratchpad/v12_work/checks_at_final_rerun.py	2026-12-20 08:48:03
++++ /Users/coro/project-master-root/python-backend/analysis/spatial_step2_pw_v12_checks.py	2026-12-20 08:48:03
+@@ -880,8 +880,19 @@
+             calls = sorted({getattr(n.func, "id", getattr(n.func, "attr", "")) for n in ast.walk(tree) if isinstance(n, ast.Call)} & {"open", "read_text", "read_bytes", "imread", "urlopen", "request", "post", "get_client"})
+             static[f.name] = {"imports": mods, "banned_imports": [m for m in mods if any(b_ in m.lower() for b_ in banned_mod)], "file_or_network_calls": calls}
+         code_files = list(pkg.glob("*.py")) + sorted(HERE.glob("spatial_step2_pw_v12*.py"))
+-        ideal_refs = [f.name for f in code_files if "ideal_image" in f.read_text(encoding="utf-8")]
+-        img = [f.name for f in code_files if "image.png" in f.read_text(encoding="utf-8")]
++        # 理想図の資料への参照: 文字列定数を AST で調べる。検査そのもの（cmd_u10）と終了時の記録（cmd_manifest）の検索語・説明文は除く（PA-10）
++        tok_dir, tok_png = "ideal" + "_image", "image" + ".png"
++        own = {"cmd_u10", "cmd_manifest"}
++
++        def _refs(f, tok):
++            tree = ast.parse(f.read_text(encoding="utf-8"))
++            skip = set()
++            for n in ast.walk(tree):
++                if isinstance(n, ast.FunctionDef) and n.name in own:
++                    skip |= {id(x) for x in ast.walk(n)}
++            return [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str) and tok in n.value and id(n) not in skip]
++        ideal_refs = [f"{f.name}:{ln}" for f in code_files for ln in _refs(f, tok_dir)]
++        img = [f"{f.name}:{ln}" for f in code_files for ln in _refs(f, tok_png)]
+         hits, n_files = [], 0
+         for f in sorted(list(RUN12.rglob("*.json")) + list((OUT12 / "protocol").glob("*.json")) + list((OUT12 / "report").rglob("*.json"))):
+             if "evaluator_only" in f.parts:

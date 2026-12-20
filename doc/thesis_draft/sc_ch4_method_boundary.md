@@ -1,6 +1,6 @@
 # 第4章 人物別選好・効用による共有配置形成支援（共有配置形成研究、本文下書き・案）
 
-> **原稿状態**: 本文下書き。著者確認前。2026-12-19 に再構成し、旧§4.10（方式の定義の統合稿）を中心に、開発の順に足した記録（旧§4.9〜旧§4.9.7）の定義を §4.1〜§4.13 にまとめた。初期方式の説明（旧§4.1〜旧§4.8）は第3章§3.5・§3.6 へ移した。旧節の原文は[付録A](sc_appx_a_method_records.md)にある。同日、統合に向けた開発版 v9 と v10 の別条件（§4.11 の後半）を加えた。 12/20 に開発版 v11 の別条件（§4.11 の末尾）を加えた。
+> **原稿状態**: 本文下書き。著者確認前。 2026-12-20 に開発版 v12 の別条件（§4.11 の末尾）を足した。2026-12-19 に再構成し、旧§4.10（方式の定義の統合稿）を中心に、開発の順に足した記録（旧§4.9〜旧§4.9.7）の定義を §4.1〜§4.13 にまとめた。初期方式の説明（旧§4.1〜旧§4.8）は第3章§3.5・§3.6 へ移した。旧節の原文は[付録A](sc_appx_a_method_records.md)にある。同日、統合に向けた開発版 v9 と v10 の別条件（§4.11 の後半）を加えた。 12/20 に開発版 v11 の別条件（§4.11 の末尾）を加えた。
 >
 > - 方法の正本は各開発版の方法書である（[v0](../research/spatial_consensus/step2_v2/pref_weights/method_pw.md)、[追加確認](../research/spatial_consensus/step2_v2/pref_weights/method_pw_followup.md)、[v2](../research/spatial_consensus/step2_v2/pref_weights/v2/method_pw_v2.md)、[v3](../research/spatial_consensus/step2_v2/pref_weights/v3/method_pw_v3.md)、[v4](../research/spatial_consensus/step2_v2/pref_weights/v4/method_pw_v4.md)、[v5](../research/spatial_consensus/step2_v2/pref_weights/v5/method_pw_v5.md)、[v6](../research/spatial_consensus/step2_v2/pref_weights/v6/method_pw_v6.md)、[v7](../research/spatial_consensus/step2_v2/pref_weights/v7/method_pw_v7.md)）。
 > - 規則と設定値は開発上の判断で、比較で選んだ値ではない。方式として正式に採用したものはない。評価は第5章に書く。
@@ -339,6 +339,18 @@ B の PB の効用は、たとえば y で 0.367×0.797＋0.633×0.375≈0.530 �
 - **保存と再開**　確定済みの発話は保存したログから再生し、未確定の発話だけを解釈する入力の扱いを足した。
 
 実装（開発版 v11）: [`consensus_w11`](../../python-backend/plaza_backend/consensus_w11/)（[`rules11`](../../python-backend/plaza_backend/consensus_w11/rules11.py)、[`env11`](../../python-backend/plaza_backend/consensus_w11/env11.py)、[`paths11`](../../python-backend/plaza_backend/consensus_w11/paths11.py)、[`interpret11`](../../python-backend/plaza_backend/consensus_w11/interpret11.py)、[`records11`](../../python-backend/plaza_backend/consensus_w11/records11.py)、[`conditions11`](../../python-backend/plaza_backend/consensus_w11/conditions11.py)、[`pipeline11`](../../python-backend/plaza_backend/consensus_w11/pipeline11.py)）。
+
+<a id="pw-v12-method"></a>
+開発版 v12 で足した別条件は次のとおりである（[開発版 v12 の結果書§1](../research/spatial_consensus/step2_v2/pref_weights/v12/results_v12_2026-12-20.md#v12-method)）。どれも採用していない。新しい種類の置き場と形は公開環境（出入口・トイレの領域・固定の範囲・既存の木・ベンチの置き場）から作り、班の図の座標、理想図、私的条件は使っていない。
+
+- **規則の切替の統合**　v10・v11 の規則の組合せを名前で呼び出す設定（プロファイル）と、暫定の基本方針を一つにまとめた。基本方針は、v11 の統合条件に、「移すなら」の対象を特定できない追加の依頼の保留、条件の有効期間（今回だけを基本とし、明示の継続の語がある時だけ継続）、地表別の項目への対応、撤去・置き換えによる失効、新しい項目を足したものである。巡ごとに候補集合の設定を切り替え、保存と再開では各巡の設定を記録から復元する。
+- **条件の有効期間（履歴を見る失効）**　「対象が動くまで」の条件は、述べた時と今の位置を比べるだけでなく、途中の全ての案で対象の位置を確かめ、一度でも動いたか撤去されたら失効する（元の位置へ戻しても再び有効にしない）。
+- **編集権限**　操作の類（ベンチの追加・移動・撤去、芝生の形の切替、木の新植、机の追加・撤去、舗装の形の切替）、上限、型を限った組合せ（例: 名指しの対象の移動 1・増設 2）を明示し、候補の生成と、提案（提案方式の候補・FH の出力）の検証の両方に権限の検査を行う。許可する操作や置き場の範囲は診断ごとに異なる。追加と移動は公開の置き場の ID で指定し、自由座標は使わない。名指しの対象は公開の記録から決める。
+- **新しい物体と地表**　R2 の公開環境に、木の新植（置き場 25 か所、上限 3 本。既存の木は撤去・移動しない）、机（ベンチの置き場の正面 11 か所と、向かい合うベンチの置き場 11 か所）、舗装の領域の形（なし・南側の通路・トイレの周り・中央の広場・南北と東西の帯）を足した別の公開環境を作った。固定の地理的範囲と尺度は R2 と同じである。測定量として、新植の木の本数、新植の木の近く（3.5 m）の席数（全樹木の近傍席にも含まれ得る）、木の近く（3.0 m）の席数による日陰の代理（記録のみ）、机の数、交流の場（机に向かう利用可能なベンチ 2 台以上・6 席以上）の数と席数、硬質舗装のまとまった面積、出入口の接続・中央を通る動線・舗装の面だけで中央を通る動線を足した。 中央動線の判定では、中央円に届く出入口を成分ごとに分けずに数えている。円に接する経路が分断されていても通過可能と判定し得る。
+- **新しい項目の抽出出力と記録**　新植、新植木の近傍席、交流の場、硬質舗装、中央動線とその舗装限定の希望を追加した。新植・交流の場・動線は数量がなければ最低水準 1 も記録する。原発話全文の規則からも記録する。複数の解釈を保留した記録自体は採点に使わないが、同じ発話から別経路で操作優先や比較を記録し得る。項目間の比較証拠の検証は従来の 4 項目に限られる。
+- **FH の入出力の接続**　FH には、公開の発話・提示した案・反応、今の配置、公開環境（置き場・形の候補・編集できる操作と上限）だけを渡し、人物別の効用・推定重み・事後分布・提案方式の内部記録・候補の順位は渡さない。FH の出力は共通の編集操作の組合せとし、指定した権限で検証して適用する。固定履歴の診断では FH は旧環境の通常 2 編集に限られ、拡張した候補集合の操作範囲とは異なる。段階B の FH（固定した 3 台の全配置を自由座標で返す）とは出力の形式が異なる。
+
+実装（開発版 v12）: [`consensus_w12`](../../python-backend/plaza_backend/consensus_w12/)（[`config12`](../../python-backend/plaza_backend/consensus_w12/config12.py)、[`permissions12`](../../python-backend/plaza_backend/consensus_w12/permissions12.py)、[`objects12`](../../python-backend/plaza_backend/consensus_w12/objects12.py)、[`conditions12`](../../python-backend/plaza_backend/consensus_w12/conditions12.py)、[`fh12`](../../python-backend/plaza_backend/consensus_w12/fh12.py) ほか）。
 
 ## 4.12 実装との対応と入力の境界
 

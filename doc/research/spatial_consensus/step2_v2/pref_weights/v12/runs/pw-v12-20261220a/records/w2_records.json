@@ -1,0 +1,680 @@
+{
+ "run_id": "pw-v12-20261220a",
+ "unit": "W2",
+ "kind": "artificial と reproduction",
+ "api_calls": 0,
+ "prereg_sha256": "1b23766364a406952be688bde2efa86d49b3e6db7f001c8f3c04119e689dc164",
+ "version_key": {
+  "impl12": "b6bf3ce2cae746a0",
+  "dep11": "616969952ec97f00",
+  "dep10": "02a079a1c5903b6c",
+  "analysis": {
+   "spatial_step2_pw_v12.py": "15bfb3f32fa1de96",
+   "spatial_step2_pw_v12_checks.py": "986e7eabc16f2f12"
+  },
+  "prereg": "1b23766364a40695"
+ },
+ "profiles": {
+  "v10_INT-C": {
+   "rules_changed_from_v6": [
+    "cond_wish",
+    "dedup",
+    "level",
+    "maintain",
+    "meaning_eval",
+    "meaning_rule",
+    "move",
+    "op_priority",
+    "suff_map",
+    "unit",
+    "unmet_count"
+   ],
+   "note": "v10 の統合条件（回帰）"
+  },
+  "v11_X1": {
+   "rules_changed_from_v6": [
+    "cond_wish",
+    "dedup",
+    "fulltext_fill",
+    "level",
+    "maintain",
+    "meaning_eval",
+    "meaning_rule",
+    "meaning_source",
+    "move",
+    "op_priority",
+    "priority_source",
+    "suff_map",
+    "unit",
+    "unmet_count"
+   ],
+   "note": "v11 の X1（原発話全文の補い）"
+  },
+  "v11_S-act": {
+   "rules_changed_from_v6": [
+    "add_place",
+    "cond_wish",
+    "dedup",
+    "fulltext_fill",
+    "level",
+    "maintain",
+    "meaning_eval",
+    "meaning_rule",
+    "meaning_source",
+    "move",
+    "op_priority",
+    "priority_source",
+    "suff_map",
+    "unit",
+    "unmet_count"
+   ],
+   "note": "v11 の S-act"
+  },
+  "v11_S-cond": {
+   "rules_changed_from_v6": [
+    "add_place",
+    "cond_wish",
+    "dedup",
+    "fulltext_fill",
+    "level",
+    "maintain",
+    "meaning_eval",
+    "meaning_rule",
+    "meaning_source",
+    "move",
+    "op_priority",
+    "priority_source",
+    "suff_map",
+    "unit",
+    "unmet_count"
+   ],
+   "note": "v11 の S-cond（「移すなら」の対象が未確定でも無条件に数える）"
+  },
+  "v11_S-net": {
+   "rules_changed_from_v6": [
+    "add_place",
+    "cond_wish",
+    "dedup",
+    "fulltext_fill",
+    "level",
+    "maintain",
+    "meaning_eval",
+    "meaning_rule",
+    "meaning_source",
+    "move",
+    "op_priority",
+    "priority_source",
+    "suff_map",
+    "unit",
+    "unmet_count"
+   ],
+   "note": "v11 の S-net"
+  },
+  "int12_base": {
+   "rules_changed_from_v6": [
+    "add_place",
+    "cond_record",
+    "cond_valid",
+    "cond_wish",
+    "dedup",
+    "expire_removed",
+    "fulltext_fill",
+    "level",
+    "maintain",
+    "meaning_eval",
+    "meaning_rule",
+    "meaning_source",
+    "move",
+    "nat_hold",
+    "object_items",
+    "op_priority",
+    "path",
+    "priority_source",
+    "suff_map",
+    "surface_bind",
+    "unit",
+    "unmet_count"
+   ],
+   "note": "暫定の基本方針（未採用）"
+  }
+ },
+ "base_policy": [
+  "同一人物の同等な達成条件の重複は 1 件（unmet_count=dedup。鍵に測定量・単位の類・適用条件・参照案を含む）",
+  "範囲への追加・席数の純増・全体の最低水準・座席のまとまりは別の条件（add_place、level、meaning_eval）",
+  "存在・増加・維持・最低条件・十分性・重要度・今回の依頼・条件付き譲歩・受容を区別（v9〜v11 の記録の種類）",
+  "名指しの対象 ID・操作内容・参照案・根拠発話・範囲・有効期間・変更履歴を保持（dedup=named_id、記録の history）",
+  "撤去・再作成で前の対象への希望を別の物体に当てない（expire_removed、until_moved_chain）",
+  "十分性は人物・項目・範囲・測定量の対応を確認（suff_map=matched、surface_bind）",
+  "撤回に依存する記録だけ失効し、独立に成立した希望は残す（withdraw_cascade は切のまま。連動は v10・v11 の人工対照で確認済みの別条件）",
+  "「移すなら」の対象を特定できない追加の依頼は保留（add_place=cond_or_hold）",
+  "条件の有効期間は今回限りを基本とし、明示の継続の語がある時だけ継続（cond_valid=this_turn_explicit）"
+ ],
+ "criteria": {
+  "プロファイル v10・v11 が保存値を再現する": true,
+  "unresolved_target: 未確定の対象: v11 の action_cond は、対象を動かさない候補でも追加を無条件に数える": true,
+  "unresolved_target: 未確定の対象: int12（cond_or_hold）は保留にして数えない": true,
+  "unresolved_target: 特定できた対象: int12 は対象を動かす候補だけに適用する": true,
+  "validity: v11 の until_moved は、元の位置へ戻った P004 で再び有効になる（誤った再有効化）": true,
+  "validity: v12 の until_moved_chain は、戻っても再び有効にならない": true,
+  "validity: 削除・ID の再利用: until_moved_chain は途中でなくなった対象の条件を有効にしない": true,
+  "validity: this_turn_explicit: 継続の語がなければ次の巡で失効、あれば対象が動くまで有効": true,
+  "resume_schedule: 巡ごとの設定: 通しの実行で round0・1 は CS0、round2 から CS1": true,
+  "resume_schedule: 再開の実行で、再開前の巡の再計算は CS0 の候補（v11 は CS1 で再計算していた）": true,
+  "resume_schedule: 再開の実行と通しの実行で、記録・案列・終了が一致": true,
+  "resume_schedule: 確定済みの発話は解釈し直さない": true
+ },
+ "all_criteria_met": true,
+ "sec": 324.3,
+ "reproduce": {
+  "v10_INT-C": {
+   "round2": true,
+   "round3": true,
+   "round4": true,
+   "round5": true
+  },
+  "v11_X1": true,
+  "v11_S-act": true,
+  "v11_S-cond": true,
+  "v11_S-net": true
+ },
+ "unresolved_target": {
+  "cases": {
+   "unresolved/v11_S-cond": {
+    "place_goals": [
+     {
+      "person": "G3",
+      "scope": "南",
+      "action": "add",
+      "acquired_by": "R2_added_rule",
+      "cond": {
+       "in_conditional_sentence": true,
+       "object_id": null,
+       "note": "条件の語と同じ文にある。条件がこの句まで掛かるかは文面から決まらない"
+      },
+      "utterance_id": "G3-u-unresolved"
+     }
+    ],
+    "held": [],
+    "by_candidate": {
+     "南側に追加（対象は動かさない）": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:action_cond",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": true,
+       "value": 1
+      }
+     ],
+     "南側に追加＋対象を移動": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:action_cond",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": true,
+       "value": 1
+      }
+     ],
+     "変更なし": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:action_cond",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": false,
+       "value": 0
+      }
+     ]
+    }
+   },
+   "unresolved/int12_base": {
+    "place_goals": [
+     {
+      "person": "G3",
+      "scope": "南",
+      "action": "add",
+      "acquired_by": "R2_added_rule",
+      "cond": {
+       "in_conditional_sentence": true,
+       "object_id": null,
+       "note": "「移すなら」の対象が特定できない（保留。無条件の追加の依頼にしない）",
+       "unresolved": true
+      },
+      "utterance_id": "G3-u-unresolved"
+     }
+    ],
+    "held": [
+     {
+      "person": "G3",
+      "scope": "南",
+      "utterance_id": "G3-u-unresolved",
+      "reason": "「移すなら」の対象が特定できない（保留。無条件の追加の依頼として数えない）"
+     }
+    ],
+    "by_candidate": {
+     "南側に追加（対象は動かさない）": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:cond_or_hold",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "skipped": "「移すなら」の対象が特定できない（保留）",
+       "value": 1
+      }
+     ],
+     "南側に追加＋対象を移動": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:cond_or_hold",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "skipped": "「移すなら」の対象が特定できない（保留）",
+       "value": 1
+      }
+     ],
+     "変更なし": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:cond_or_hold",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "skipped": "「移すなら」の対象が特定できない（保留）",
+       "value": 0
+      }
+     ]
+    }
+   },
+   "resolved/v11_S-cond": {
+    "place_goals": [
+     {
+      "person": "G3",
+      "scope": "南",
+      "action": "add",
+      "acquired_by": "R2_added_rule",
+      "cond": {
+       "in_conditional_sentence": true,
+       "object_id": "bench#3",
+       "note": "条件の語と同じ文にある。条件がこの句まで掛かるかは文面から決まらない"
+      },
+      "utterance_id": "G3-u-resolved"
+     }
+    ],
+    "held": [],
+    "by_candidate": {
+     "南側に追加（対象は動かさない）": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:action_cond",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "applies": false,
+       "value": 1
+      }
+     ],
+     "南側に追加＋対象を移動": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:action_cond",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": true,
+       "applies": true,
+       "value": 1
+      }
+     ],
+     "変更なし": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:action_cond",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "applies": false,
+       "value": 0
+      }
+     ]
+    }
+   },
+   "resolved/int12_base": {
+    "place_goals": [
+     {
+      "person": "G3",
+      "scope": "南",
+      "action": "add",
+      "acquired_by": "R2_added_rule",
+      "cond": {
+       "in_conditional_sentence": true,
+       "object_id": "bench#3",
+       "note": "条件の語と同じ文にある。条件がこの句まで掛かるかは文面から決まらない"
+      },
+      "utterance_id": "G3-u-resolved"
+     }
+    ],
+    "held": [],
+    "by_candidate": {
+     "南側に追加（対象は動かさない）": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:cond_or_hold",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "applies": false,
+       "value": 1
+      }
+     ],
+     "南側に追加＋対象を移動": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:cond_or_hold",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "met": true,
+       "applies": true,
+       "value": 1
+      }
+     ],
+     "変更なし": [
+      {
+       "source": "place12",
+       "record_kind": "add_in_scope:cond_or_hold",
+       "person": "G3",
+       "item": "seats",
+       "scope_key": "geo:南",
+       "applies": false,
+       "value": 0
+      }
+     ]
+    }
+   }
+  },
+  "criteria": {
+   "未確定の対象: v11 の action_cond は、対象を動かさない候補でも追加を無条件に数える": true,
+   "未確定の対象: int12（cond_or_hold）は保留にして数えない": true,
+   "特定できた対象: int12 は対象を動かす候補だけに適用する": true
+  }
+ },
+ "validity": {
+  "chains": {
+   "moved_then_returned": "P002 で述べる → P003 で対象を K_T2 へ移す → P004 で元の位置へ戻す",
+   "removed_then_id_reused": "P003 で対象を撤去 → P004 で別の場所に同じ ID のベンチを追加"
+  },
+  "table（適用するか, 理由）": {
+   "moved_then_returned/v11_until_moved": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_already_moved"
+    ],
+    "P004": [
+     true,
+     null
+    ]
+   },
+   "moved_then_returned/v12_until_moved_chain": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_moved_once（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_moved_once（P003）"
+    ]
+   },
+   "moved_then_returned/v12_this_turn_explicit（継続の語なし）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_this_turn_only"
+    ],
+    "P004": [
+     false,
+     "expired_this_turn_only"
+    ]
+   },
+   "moved_then_returned/v12_this_turn_explicit（継続の語あり）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_moved_once（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_moved_once（P003）"
+    ]
+   },
+   "removed_then_id_reused/v11_until_moved": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     true,
+     null
+    ],
+    "P004": [
+     false,
+     "expired_target_already_moved"
+    ]
+   },
+   "removed_then_id_reused/v12_until_moved_chain": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_missing（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_missing（P003）"
+    ]
+   },
+   "removed_then_id_reused/v12_this_turn_explicit（継続の語なし）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_this_turn_only"
+    ],
+    "P004": [
+     false,
+     "expired_this_turn_only"
+    ]
+   },
+   "removed_then_id_reused/v12_this_turn_explicit（継続の語あり）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_missing（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_missing（P003）"
+    ]
+   }
+  },
+  "through_records（P003 は対象が動いていない人工の案）": {
+   "継続の語なし": {
+    "applied_at_P003": false,
+    "not_applied": [
+     {
+      "record": "conditional_condition",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "object_id": "bench#3",
+      "stated_at": "P002",
+      "reason": "expired_this_turn_only"
+     }
+    ]
+   },
+   "継続の語あり": {
+    "applied_at_P003": true,
+    "not_applied": []
+   }
+  },
+  "criteria": {
+   "v11 の until_moved は、元の位置へ戻った P004 で再び有効になる（誤った再有効化）": true,
+   "v12 の until_moved_chain は、戻っても再び有効にならない": true,
+   "削除・ID の再利用: until_moved_chain は途中でなくなった対象の条件を有効にしない": true,
+   "this_turn_explicit: 継続の語がなければ次の巡で失効、あれば対象が動くまで有効": true
+  },
+  "note": "chain の P003 で対象を動かした案では、継続の語があっても、対象が動いたので失効する（this_turn_explicit の定義どおり）。継続の語の効果は、対象が動いていない案（through_records）で確かめた"
+ },
+ "resume_schedule": {
+  "schedule": [
+   {
+    "from_round": 0,
+    "setting": "CS0"
+   },
+   {
+    "from_round": 2,
+    "setting": "CS1"
+   }
+  ],
+  "log_straight": {
+   "P000": {
+    "round_index": 0,
+    "setting": "CS0",
+    "n": 736,
+    "set_hash": "16907d046bd4308e",
+    "scene_id": "sakaiminami_approx",
+    "n_slots": 35
+   },
+   "P001": {
+    "round_index": 1,
+    "setting": "CS0",
+    "n": 3568,
+    "set_hash": "cf145a8927f4ad6f",
+    "scene_id": "sakaiminami_approx",
+    "n_slots": 35
+   },
+   "P002": {
+    "round_index": 2,
+    "setting": "CS1",
+    "n": 16974,
+    "set_hash": "50e8795d43b68d3a",
+    "scene_id": "sakaiminami_approx",
+    "n_slots": 50
+   }
+  },
+  "log_resumed": {
+   "P000": {
+    "round_index": 0,
+    "setting": "CS0",
+    "n": 736,
+    "set_hash": "16907d046bd4308e",
+    "scene_id": "sakaiminami_approx",
+    "n_slots": 35
+   },
+   "P001": {
+    "round_index": 1,
+    "setting": "CS0",
+    "n": 3568,
+    "set_hash": "cf145a8927f4ad6f",
+    "scene_id": "sakaiminami_approx",
+    "n_slots": 35
+   },
+   "P002": {
+    "round_index": 2,
+    "setting": "CS1",
+    "n": 16974,
+    "set_hash": "50e8795d43b68d3a",
+    "scene_id": "sakaiminami_approx",
+    "n_slots": 50
+   }
+  },
+  "v11_recomputed_counts（CS1@2/v11）": [
+   3726,
+   7348,
+   16974,
+   null
+  ],
+  "cs1_slots_generated_from": "P002（round2 の基準案）",
+  "cs1_slots": {
+   "version": "pw-env-candidates-v1",
+   "settings": {
+    "slot_edge_offset_m": 0.75,
+    "slot_edge_spacing_m": 3.0,
+    "slot_edge_start_m": 1.5,
+    "slot_neighbor_dist_m": 3.0,
+    "slot_dedupe_m": 2.0,
+    "slot_cap_per_family": 60
+   },
+   "families": [
+    "E",
+    "N"
+   ],
+   "n_raw": 48,
+   "n_added": 15,
+   "n_rejected": 33,
+   "rejected_reasons": {
+    "near_existing_or_chosen_slot": 24,
+    "front_blocked_by": 5,
+    "geometry_violation": 3,
+    "on_current_lawn": 1
+   },
+   "by_family": {
+    "E": 14,
+    "N": 1
+   },
+   "n_existing": 35,
+   "elapsed_sec": 0.035,
+   "not_used": [
+    "人物の理想図・私的条件",
+    "評価側の採点",
+    "過去の診断で条件を満たした候補の座標"
+   ]
+  },
+  "terminated": {
+   "straight": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P003",
+    "round": "round3",
+    "n_proposals": 3
+   },
+   "resumed": {
+    "reason": "all_explicit_accept",
+    "proposal_id": "P003",
+    "round": "round3",
+    "n_proposals": 3
+   }
+  },
+  "criteria": {
+   "巡ごとの設定: 通しの実行で round0・1 は CS0、round2 から CS1": true,
+   "再開の実行で、再開前の巡の再計算は CS0 の候補（v11 は CS1 で再計算していた）": true,
+   "再開の実行と通しの実行で、記録・案列・終了が一致": true,
+   "確定済みの発話は解釈し直さない": true
+  }
+ }
+}

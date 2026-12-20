@@ -1,0 +1,146 @@
+PA-10 の後、spatial_step2_pw_v12_checks.py を使う単位を計算し直す（W1・W3・W4・W8 は版の鍵が変わらないので final_rerun.log の実行のまま）
+=== analysis/spatial_step2_pw_v12_checks.py w2_records  2026-12-20T08:48:45+0900
+OK  プロファイル v10・v11 が保存値を再現する
+OK  unresolved_target: 未確定の対象: v11 の action_cond は、対象を動かさない候補でも追加を無条件に数える
+OK  unresolved_target: 未確定の対象: int12（cond_or_hold）は保留にして数えない
+OK  unresolved_target: 特定できた対象: int12 は対象を動かす候補だけに適用する
+OK  validity: v11 の until_moved は、元の位置へ戻った P004 で再び有効になる（誤った再有効化）
+OK  validity: v12 の until_moved_chain は、戻っても再び有効にならない
+OK  validity: 削除・ID の再利用: until_moved_chain は途中でなくなった対象の条件を有効にしない
+OK  validity: this_turn_explicit: 継続の語がなければ次の巡で失効、あれば対象が動くまで有効
+OK  resume_schedule: 巡ごとの設定: 通しの実行で round0・1 は CS0、round2 から CS1
+OK  resume_schedule: 再開の実行で、再開前の巡の再計算は CS0 の候補（v11 は CS1 で再計算していた）
+OK  resume_schedule: 再開の実行と通しの実行で、記録・案列・終了が一致
+OK  resume_schedule: 確定済みの発話は解釈し直さない
+{"v10_INT-C": {"round2": true, "round3": true, "round4": true, "round5": true}, "v11_X1": true, "v11_S-act": true, "v11_S-cond": true, "v11_S-net": true} 324.3
+{"P000": {"round_index": 0, "setting": "CS0", "n": 736, "set_hash": "16907d046bd4308e", "scene_id": "sakaiminami_approx", "n_slots": 35}, "P001": {"round_index": 1, "setting": "CS0", "n": 3568, "set_hash": "cf145a8927f4ad6f", "scene_id": "sakaiminami_approx", "n_slots": 35}, "P002": {"round_index": 2, "setting": "CS1", "n": 16974, "set_hash": "50e8795d43b68d3a", "scene_id": "sakaiminami_approx", "n_slots": 50}} [3726, 7348, 16974, None]
+exit=0
+=== analysis/spatial_step2_pw_v12_checks.py w5_objects --procs 4  2026-12-20T08:54:12+0900
+OK  木: v12 の項目の希望と最低水準が記録される（構造化結果）
+OK  木: 最初の案で西側に新植の木が植わり、その近くに席がある
+OK  木: 既存の木の近くの席（rest_seats）と新植の木の近くの席を別に数える（直接の照合）
+OK  木: 新しい範囲（北の席）の希望が次の巡で追加される
+OK  木: 撤回で新植の希望が撤回される
+OK  木: 連動なしでは最低水準が残り、連動ありでは失効する（独立した北の希望は両方で残る）
+OK  机: 交流の場の希望が記録され、案で机と向かい合うベンチの組（6 席以上）ができる
+OK  机: 机の数・席数と交流の場の成立を別に数える
+OK  机: 保存と再開で記録・案列・終了が一致する
+OK  舗装: 接続・中央を通る動線・舗装の面での動線・周回を別々に判定する
+OK  舗装: 芝生 440 m² 以上の最低水準が根拠部分から記録される
+OK  舗装: 舗装の面積は地表の計算で数える（舗装の広場を選んだ時に 0 より大きい）
+OK  全対話: 選んだ案が次の巡の基準案になる
+D-tree/base {'reason': 'all_explicit_accept', 'proposal_id': 'P003', 'round': 'round3', 'n_proposals': 3} 57.4 s | round0 P000→+bench#1@K_T6、+ntree#1@PT_008 未達1 候補4051 ; round1 P001→+bench#2@K_T19、+bench#3@FB_K_T5 未達0 候補6657 ; round2 P002→+bench#4@K_T27、+bench#5@FB_K_T20 未達0 候補13958 ; round3 P003→None 未達None 候補None
+     round0 {"西": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 3}, "南": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 3}, "北": {}, "中央": {}} {"route_center": true, "route_center_paved": false, "loop_clear": null} [{"source": "level", "record_kind": "min", "person": "H3", "item": "seats", "scope_key": "site", "met": false, "value": 3}]
+     round1 {"西": {"planted_trees": 1, "seats_near_planted": 6, "shade_proxy_seats": 6}, "南": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 6}, "北": {"seats_near_planted": 3}, "中央": {"shade_proxy_seats": 3}} {"route_center": true, "route_center_paved": false, "loop_clear": null} []
+     round2 {"西": {"planted_trees": 1, "seats_near_planted": 6, "shade_proxy_seats": 9}, "南": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 12}, "北": {"seats_near_planted": 3}, "中央": {"shade_proxy_seats": 3}} {"route_center": true, "route_center_paved": false, "loop_clear": null} []
+D-tree/cascade {'reason': 'all_explicit_accept', 'proposal_id': 'P003', 'round': 'round3', 'n_proposals': 3} 56.7 s | round0 P000→+bench#1@K_T6、+ntree#1@PT_008 未達1 候補4051 ; round1 P001→+bench#2@K_T19、+bench#3@FB_K_T5 未達0 候補6657 ; round2 P002→+bench#4@K_T27、+bench#5@FB_K_T20 未達0 候補13958 ; round3 P003→None 未達None 候補None
+     round0 {"西": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 3}, "南": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 3}, "北": {}, "中央": {}} {"route_center": true, "route_center_paved": false, "loop_clear": null} [{"source": "level", "record_kind": "min", "person": "H3", "item": "seats", "scope_key": "site", "met": false, "value": 3}]
+     round1 {"西": {"planted_trees": 1, "seats_near_planted": 6, "shade_proxy_seats": 6}, "南": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 6}, "北": {"seats_near_planted": 3}, "中央": {"shade_proxy_seats": 3}} {"route_center": true, "route_center_paved": false, "loop_clear": null} []
+     round2 {"西": {"planted_trees": 1, "seats_near_planted": 6, "shade_proxy_seats": 9}, "南": {"planted_trees": 1, "seats_near_planted": 3, "shade_proxy_seats": 12}, "北": {"seats_near_planted": 3}, "中央": {"shade_proxy_seats": 3}} {"route_center": true, "route_center_paved": false, "loop_clear": null} []
+D-table/base {'reason': 'all_explicit_accept', 'proposal_id': 'P002', 'round': 'round2', 'n_proposals': 2} 30.7 s | round0 P000→R_lawn_c→large、+bench#1@K_T6 未達0 候補4051 ; round1 P001→+bench#2@FB_K_T6、+table#1@TB_K_T6 未達0 候補6463 ; round2 P002→None 未達None 候補None
+     round0 {"西": {"shade_proxy_seats": 3}, "南": {"shade_proxy_seats": 3}, "北": {}, "中央": {}} {"route_center": false, "route_center_paved": false, "loop_clear": false} []
+     round1 {"西": {"shade_proxy_seats": 3, "table_count": 1, "social_spots": 1, "social_seats": 6}, "南": {"shade_proxy_seats": 3, "table_count": 1, "social_spots": 1, "social_seats": 6}, "北": {}, "中央": {}} {"route_center": false, "route_center_paved": false, "loop_clear": false} []
+D-pave/base {'reason': 'all_explicit_accept', 'proposal_id': 'P002', 'round': 'round2', 'n_proposals': 2} 140.3 s | round0 P000→R_pave→center_plaza 未達0 候補4051 ; round1 P001→R_pave→center_ew 未達1 候補3727 ; round2 P002→None 未達None 候補None
+     round0 {"西": {}, "南": {}, "北": {}, "中央": {}} {"route_center": true, "route_center_paved": false, "loop_clear": null} []
+     round1 {"西": {}, "南": {}, "北": {}, "中央": {}} {"route_center": true, "route_center_paved": true, "loop_clear": null} [{"source": "level", "record_kind": "min", "person": "H1", "item": "lawn_area", "scope_key": "use:R_lawn_c", "met": false, "value": 0.0}]
+exit=0
+=== analysis/spatial_step2_pw_v12_checks.py w6_weights  2026-12-20T08:56:33+0900
+OK  contrasts: C1: 間接的な比較（持続性不明）は継続の重み（次の巡）を変えず、複数解釈を保留にする
+OK  contrasts: C1b: 構造化結果がなくても原発話全文から保留を記録する（v11 では記録なし）
+OK  contrasts: C2: 十分性は重みを変えない
+OK  contrasts: C3・C4・C7: 再要求・未確定の譲歩・不満の反復で重みを変えない
+OK  contrasts: C5: 明示の継続の比較で、次の巡の B・E の重みが変わり、A は等重みのまま
+OK  contrasts: C5r: 同じ比較の反復で重みを重ねない
+OK  contrasts: C6: 今回だけの比較は次の巡の重みを変えない
+OK  contrasts: C8〜C10: 新しい項目を構造化結果・原発話全文から記録する（v11 では記録しない）
+OK  reweight: 項目の追加で重みを計算し直し、比較証拠を引き続き適用する
+OK  reweight: 比較の一方の項目を撤回すると、その比較は保留（適用しない）
+OK  reweight: 再追加で比較証拠を再び適用する
+OK  reweight: 同じ希望の重複で重みが変わらない
+OK  reweight: 未言及の希望（座席）は保持される
+OK  reweight: 新しい項目の追加で 4 項目の重みになる
+[[1, 1, 0.0], [2, 9, 0.0], [3, 36, 0.0], [4, 84, 0.0001], [5, 126, 0.0005], [6, 126, 0.0036], [7, 84, 0.033], [8, 36, 0.3265], [9, null, 2.9], [10, null, 26.4], [11, null, 238.0], [12, null, 2142.2]] [[1, 0.0], [2, 0.0], [3, 0.0], [4, 0.0], [5, 0.0001], [6, 0.0004], [7, 0.003], [8, 0.0258], [9, 0.2523], [10, 2.5], [11, 27.8], [12, 333.0]]
+C1 間接的な比較（持続性が不明） ['priority_direction_this_turn_only', 'op_priority', 'held_interpretation'] this {'lawn_area': 0.6333333333, 'seats': 0.3666666667} next {'lawn_area': 0.5, 'seats': 0.5} {'structured': [], 'full_text': []} True
+C1b 同じ発話で構造化結果なし ['op_priority', 'held_interpretation'] this {'lawn_area': 0.5, 'seats': 0.5} next {'lawn_area': 0.5, 'seats': 0.5} {'structured': [], 'full_text': []} True
+C2 十分性 ['sufficiency'] this {'lawn_area': 0.5, 'seats': 0.5} next {'lawn_area': 0.5, 'seats': 0.5} {'structured': [], 'full_text': []} False
+C3 未達の再要求（対象が未確定） ['object_move_held'] this {'lawn_area': 0.5, 'seats': 0.5} next {'lawn_area': 0.5, 'seats': 0.5} {'structured': [], 'full_text': []} False
+C4 条件付き譲歩（範囲が未確定） ['clarification'] this {'lawn_area': 0.5, 'seats': 0.5} next {'lawn_area': 0.5, 'seats': 0.5} {'structured': [], 'full_text': []} False
+C5 明示の比較（継続） ['priority'] this {'lawn_area': 0.6333333333, 'seats': 0.3666666667} next {'lawn_area': 0.6333333333, 'seats': 0.3666666667} {'structured': [], 'full_text': []} False
+C5r 同じ比較の反復 ['repeat'] this {'lawn_area': 0.6333333333, 'seats': 0.3666666667} next {'lawn_area': 0.6333333333, 'seats': 0.3666666667} {'structured': [], 'full_text': []} False
+C6 今回だけの比較 ['situational_priority'] this {'lawn_area': 0.6333333333, 'seats': 0.3666666667} next {'lawn_area': 0.5, 'seats': 0.5} {'structured': [], 'full_text': []} False
+C7 不満の反復 ['plan_reaction'] this {'lawn_area': 0.5, 'seats': 0.5} next {'lawn_area': 0.5, 'seats': 0.5} {'structured': [], 'full_text': []} False
+C8 新しい項目（構造化結果） ['new', 'level_new'] this {'lawn_area': 0.3333333333, 'planted_trees': 0.3333333333, 'seats': 0.3333333333} next {'lawn_area': 0.3333333333, 'planted_trees': 0.3333333333, 'seats': 0.3333333333} {'structured': ['planted_trees'], 'full_text': []} False
+C9 新しい項目（原発話全文だけ） ['new', 'level_new'] this {'lawn_area': 0.3333333333, 'seats': 0.3333333333, 'social_spots': 0.3333333333} next {'lawn_area': 0.3333333333, 'seats': 0.3333333333, 'social_spots': 0.3333333333} {'structured': [], 'full_text': ['social_spots']} False
+C10 新しい項目（舗装・中央を通る） ['new', 'level_new', 'new'] this {'lawn_area': 0.25, 'route_center': 0.25, 'seats': 0.25, 'surf_paved': 0.25} next {'lawn_area': 0.25, 'route_center': 0.25, 'seats': 0.25, 'surf_paved': 0.25} {'structured': [], 'full_text': ['route_center', 'surf_paved']} False
+exit=0
+=== analysis/spatial_step2_pw_v12_checks.py w7_unmet  2026-12-20T08:56:35+0900
+v10_INT-C {"G3": {"無効・保留（held_needs_new_evaluation）": 4, "無効・保留（not_required）": 1, "効用": 1, "効用（評価の形）": 5, "未達数": 4, "未達数（今回）": 4, "保留（使えない依頼）": 4, "未達数（対象を動かす候補だけ）": 2, "対象外（反応・終了の判定）": 5}, "G4": {"両方（効用と未達数）": 4, "効用": 1, "効用（評価の形）": 3, "無効・保留（superseded）": 9, "効用（満足度の上限）": 2, "保留（使えない依頼）": 1, "未達数（今回）": 2, "未達数（移動の依頼）": 4, "未達数（操作の間の優先）": 1}}
+    round2 {'n': 5479, 'min_unmet': 1, 'n_tier': 21, 'chosen': 'P003_00731'} {"cand_id": "P003_02141", "unmet": 2, "total": 0.526788145, "U": {"G3": 1.0, "G4": 0.648971}} ['level:min:G3']
+    round5 {'n': 18661, 'min_unmet': 1, 'n_tier': 150, 'chosen': 'P006_00090'} {"cand_id": "P006_00000", "unmet": 2, "total": 0.091931919, "U": {"G3": 1.0, "G4": 0.948971}} ['level:min:G3']
+int12_base {"G3": {"無効・保留（held_needs_new_evaluation）": 4, "無効・保留（not_required）": 1, "効用": 1, "効用（評価の形）": 5, "未達数": 4, "無効・保留（superseded）": 2, "未達数（今回）": 5, "保留（使えない依頼）": 5, "未達数（対象を動かす候補だけ）": 2, "対象外（反応・終了の判定）": 5, "保留（記録だけ）": 1}, "G4": {"両方（効用と未達数）": 4, "効用": 1, "効用（評価の形）": 3, "無効・保留（superseded）": 9, "効用（満足度の上限）": 2, "保留（使えない依頼）": 1, "未達数（今回）": 2, "未達数（移動の依頼）": 4, "未達数（操作の間の優先）": 2}}
+    round2 {'n': 5479, 'min_unmet': 1, 'n_tier': 8, 'chosen': 'P003_02967'} {"cand_id": "P003_02141", "unmet": 2, "total": 0.526788145, "U": {"G3": 1.0, "G4": 0.648971}} ['level:min:G3']
+    round5 {'n': 18661, 'min_unmet': 1, 'n_tier': 150, 'chosen': 'P006_00090'} {"cand_id": "P006_00000", "unmet": 2, "total": 0.091931919, "U": {"G3": 1.0, "G4": 0.948971}} ['level:min:G3']
+exit=0
+=== analysis/spatial_step2_pw_v12_checks.py w9_integ  2026-12-20T09:02:44+0900
+OK  同じ固定履歴で CS0 × A・B・E が 4 時点とも計算できる
+OK  CS1 × A・B・E が round2 で計算できる
+OK  FH（模擬）の提案が同じ編集権限で検証・適用され、同じ独立評価に通る
+OK  FH の入力の境界
+CS0×A round2 P003_02967 +bench#4@VB_siteS_120、bench#3→K_T2 | {'G3': (3, 4, False), 'G4': (2, 2, False)} True
+CS1×A round2 P003_16224 +bench#4@GN_bench#2E_040、bench#3→GE_R_lawn_ce3_034 | {'G3': (3, 4, False), 'G4': (2, 2, False)} True
+CS0×B round2 P003_02967 +bench#4@VB_siteS_120、bench#3→K_T2 | {'G3': (3, 4, False), 'G4': (2, 2, False)} True
+CS1×B round2 P003_16224 +bench#4@GN_bench#2E_040、bench#3→GE_R_lawn_ce3_034 | {'G3': (3, 4, False), 'G4': (2, 2, False)} True
+CS0×E round2 P003_02967 +bench#4@VB_siteS_120、bench#3→K_T2 | {'G3': (3, 4, False), 'G4': (2, 2, False)} True
+CS1×E round2 P003_16224 +bench#4@GN_bench#2E_040、bench#3→GE_R_lawn_ce3_034 | {'G3': (3, 4, False), 'G4': (2, 2, False)} True
+CS0×A round3 P004_00021 +bench#6@K_T26 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×B round3 P004_00021 +bench#6@K_T26 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×E round3 P004_00021 +bench#6@K_T26 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×A round4 P005_03555 +bench#8@K_T26、bench#3→K_T2 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×B round4 P005_03555 +bench#8@K_T26、bench#3→K_T2 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×E round4 P005_03555 +bench#8@K_T26、bench#3→K_T2 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×A round5 P006_00090 bench#3→K_T2 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×B round5 P006_00090 bench#3→K_T2 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+CS0×E round5 P006_00090 bench#3→K_T2 | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+FH（模擬） round2 FH_P003 bench#3→K_T2、+bench#4@K_T24 | {'G3': (3, 4, False), 'G4': (2, 2, False)} True
+FH（模擬） round3 FH_P004 （変更なし） | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+FH（模擬） round4 FH_P005 （変更なし） | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+FH（模擬） round5 FH_P006 （変更なし） | {'G3': (4, 4, False), 'G4': (2, 2, False)} False
+exit=0
+=== analysis/spatial_step2_pw_v12_checks.py w10_compute  2026-12-20T09:18:36+0900
+{"0.1": {"same_as_full": 0, "chosen_meets_target": 4, "n_target_full": 57}, "0.25": {"same_as_full": 1, "chosen_meets_target": 5, "n_target_full": 57}, "0.5": {"same_as_full": 4, "chosen_meets_target": 5, "n_target_full": 57}} 303.2 33.0
+{"composite_bench#3_94cdf83ad11e0363.pkl": {"mb": 238.7, "load_sec": 1.66, "n": 42780}, "composite_bench#3_b6bf3ce2cae746a0.pkl": {"mb": 238.7, "load_sec": 3.47, "n": 42780}}
+exit=0
+=== analysis/spatial_step2_pw_v12_report.py  2026-12-20T09:23:53+0900
+saved ['v12_fig1_composite.png', 'v12_fig2_objects.png']
+exit=0
+=== analysis/spatial_step2_pw_v12_checks.py u10  2026-12-20T09:24:09+0900
+{"all_clear": true, "any_forbidden": false, "any_private": false, "any_banned_import": false, "any_file_or_network_call": false} 55 [] {'n': 2, 'hits': []} {'ideal_image': [], 'image_png': []} True
+exit=0
+=== unittest 2026-12-20T09:24:10+0900
+# 単体テスト（v12 と回帰の v11・v10・v9）2026-12-20T09:24:10+0900
+## tests.test_spatial_step2_pw_w12
+----------------------------------------------------------------------
+Ran 23 tests in 8.191s
+
+OK
+## tests.test_spatial_step2_pw_w11
+----------------------------------------------------------------------
+Ran 32 tests in 0.989s
+
+OK
+## tests.test_spatial_step2_pw_w10
+----------------------------------------------------------------------
+Ran 37 tests in 12.799s
+
+OK
+## tests.test_spatial_step2_pw_w10_move
+----------------------------------------------------------------------
+Ran 40 tests in 15.204s
+
+OK
+## tests.test_spatial_step2_pw_w10_surface
+----------------------------------------------------------------------
+Ran 28 tests in 1.047s
+
+OK
+=== end 2026-12-20T09:24:49+0900

@@ -1,5 +1,7 @@
 # 個人別の空間的希望による共有配置形成研究
 
+2026-12-20 完了（pw-dev-v12）　[結果書](step2_v2/pref_weights/v12/results_v12_2026-12-20.md)、[決定記録](decisions_and_open_questions.md#pw-v12-20261220)、[実験索引](experiments.md#sc2pw-v12)、[残作業](step2_v2/pref_weights/v12/results_v12_2026-12-20.md#v12-claims)。統合設定・人物別記録・編集権限・複合編集・新しい物体と地表・FH の無送信接続を別版 `consensus_w12` で実装し、無送信で診断した。新規 API 0 回。規則と設定は未採用、O-pw52〜62 は未決、統合版の比較・選び直した案での対話は未実施。
+
 2026-12-20 完了（pw-dev-v11）　[結果書](step2_v2/pref_weights/v11/results_v11_2026-12-20.md)、[決定記録](decisions_and_open_questions.md#pw-v11-20261220)、[実験索引](experiments.md#sc2pw-v11)、[本比較までの残作業](step2_v2/pref_weights/v11/results_v11_2026-12-20.md#v11-claims)。公開環境と探索の候補の分離、操作の依頼と条件、候補生成の拡張を別版 `consensus_w11` で実装し、無送信で診断した。[次の開発案（未着手）](research_plan.md#pw-v12-proposal)。新規 API 0 回。規則と生成の設定は未採用、O-pw52〜62 は未決、統合版の比較・選び直した案での対話は未実施。
 
 2026-12-19 完了（pw-dev-v10）　[結果書](step2_v2/pref_weights/v10/results_v10_2026-12-19.md)、[決定記録](decisions_and_open_questions.md#pw-v10-20261219)、[v11 の開発案（未着手）](research_plan.md#pw-v11-proposal)。新規 API 0 回。規則は未採用、統合版の比較・選び直した案での対話は未実施。
@@ -48,7 +50,7 @@
 
 ## 現在地（証拠の強さを分離）
 
-[v11 の現在地](#resume-pw-v11)と[完了記録](research_plan.md#pw-v11-done)を確認する（v10 の完了記録は[こちら](research_plan.md#pw-v10-in-progress)、v11 の開発案は[こちら](research_plan.md#pw-v11-proposal)）。これまでの研究課題別の整理は[v7 後の統合](#resume-after-v7-integration)と[再照合](experiments.md#sc2pw-v7-review)を参照。以下の表は初期方式から pw-dev-v0 までの経過。
+[v12 の現在地](#resume-pw-v12)と[完了記録](research_plan.md#pw-v12-done)を確認する（v11 の現在地は[こちら](#resume-pw-v11)、v12 の開発案は[こちら](research_plan.md#pw-v12-proposal)）。これまでの研究課題別の整理は[v7 後の統合](#resume-after-v7-integration)と[再照合](experiments.md#sc2pw-v7-review)を参照。以下の表は初期方式から pw-dev-v0 までの経過。
 
 | 区分 | 現状 |
 |---|---|
@@ -73,6 +75,16 @@
 ## 次の再開点
 
 12/8の相談用に準備した資料は[新方針の説明スライド](../../presentations/2026-12-08_spatial_consensus/output.pptx)と[発表原稿・出典](../../presentations/2026-12-08_spatial_consensus/manuscript.md)。当時の相談項目が採用されたかは決定記録で確認する。
+
+<a id="resume-pw-v12"></a>
+**12/20 pw-dev-v12 の後の現在地**: 依頼（[写し](step2_v2/pref_weights/v12/protocol/request_pw_v12_2026-12-20.md)）に基づく。[結果](step2_v2/pref_weights/v12/results_v12_2026-12-20.md)、[決定記録](decisions_and_open_questions.md#pw-v12-20261220)、[研究計画](research_plan.md#pw-v12-done)、[論文管理](../../thesis_draft/README.md#v12-thesis-note)。新規の研究 API 0 回・0 米ドル。コミットはしていない。
+
+- 実装: `consensus_w12`（プロファイルと巡ごとの設定、規則、編集権限、公開環境 E12、新しい項目の評価、抽出出力と記録、条件、対話処理、FH の入出力）、分析スクリプト 4 本、単体テスト 23 件。全て新規ファイルで、v11 以前のコード・保存結果は変えていない。規則と設定はどれも未採用。
+- 動作確認（無送信）: 単体テスト 23 件成功（回帰の v11 の 32 件・v10 の 105 件も成功）。回帰用の設定で v10・v11 の保存値を再現。人工対照（記録と有効期間・保存と再開、編集権限、新しい物体・地表の 3 対話、発話と重みの 12 例）、FH の模擬応答、固定履歴の統合確認、U10 の無送信検査（検査した範囲のみ）。旧版のコード・保存物・台帳が変わっていないことを照合（[manifest](step2_v2/pref_weights/v12/runs/pw-v12-20261220a/manifest.json)）。
+- 比較・集計（事後・探索的。r2B の保存した履歴の上の選び直し）: v11 の限定再照合は訂正不要（P005 の逆方向の候補対 205 組・同時最大 79 件）。P002 の複合編集の候補 42,780 件に、芝生 440 m²・西縁・周回・接続を同時に満たす案が 57 件あったが、合わせた集合の S-act・まとまり・B で周回を数えると、その一つが 13 位から 1 位に替わった（[結果§5](step2_v2/pref_weights/v12/results_v12_2026-12-20.md#v12-composite)）。
+- 主張できる範囲: P002 での候補の存在と選択の違い、保存記録・人工対照で確認した範囲。保留と操作優先の併存、FH の無効案での受容終了、W9 の計画差が残る（[終了後の再照合](step2_v2/pref_weights/v12/results_v12_2026-12-20.md#v12-review)）。方式の優劣、ベイズ更新の有効性、選び直した案への反応、新しい種類の設定の妥当性、新規の実LLM の抽出性能、他の場面への一般化は主張しない。
+- 未着手: 統合仕様の判断（O-pw52〜62 ほか）、確認用の場面の固定、比較の事前保存と実施承認、新しい種類の実LLM 抽出の確認。
+- 次の着手点: [本比較前の無送信確認案（未着手）](research_plan.md#pw-v13-proposal)。再開の方法は[再開の手引き](step2_v2/pref_weights/v12/runs/pw-v12-20261220a/RESUME.md)。修論の一次提出は v10 までの範囲のまま（[論文管理](../../thesis_draft/README.md#v12-thesis-note)）。
 
 <a id="resume-pw-v11"></a>
 **12/20 pw-dev-v11 の後の現在地**: 依頼（[写し](step2_v2/pref_weights/v11/protocol/request_pw_v11_2026-12-19.md)）に基づく。[結果](step2_v2/pref_weights/v11/results_v11_2026-12-20.md)、[決定記録](decisions_and_open_questions.md#pw-v11-20261220)、[研究計画](research_plan.md#pw-v11-done)、[論文管理](../../thesis_draft/README.md#v11-thesis-note)。新規の研究 API 0 回・0 米ドル。コミットはしていない。

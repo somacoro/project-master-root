@@ -1,0 +1,175 @@
+{
+ "run_id": "pw-v12-20261220a",
+ "unit": "W2",
+ "kind": "artificial",
+ "api_calls": 0,
+ "prereg_sha256": "1b23766364a406952be688bde2efa86d49b3e6db7f001c8f3c04119e689dc164",
+ "version_key": {
+  "impl12": "94cdf83ad11e0363",
+  "dep11": "616969952ec97f00",
+  "dep10": "02a079a1c5903b6c",
+  "analysis": {
+   "spatial_step2_pw_v12.py": "cdc6e64b7165f5ea",
+   "spatial_step2_pw_v12_checks.py": "d4f4b2e24c36f995"
+  },
+  "prereg": "1b23766364a40695"
+ },
+ "note": "初回の実行の有効期間の結果（確認の作り方に誤りがあった版。保持する）",
+ "validity": {
+  "chains": {
+   "moved_then_returned": "P002 で述べる → P003 で対象を K_T2 へ移す → P004 で元の位置へ戻す",
+   "removed_then_id_reused": "P003 で対象を撤去 → P004 で別の場所に同じ ID のベンチを追加"
+  },
+  "table（適用するか, 理由）": {
+   "moved_then_returned/v11_until_moved": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_already_moved"
+    ],
+    "P004": [
+     true,
+     null
+    ]
+   },
+   "moved_then_returned/v12_until_moved_chain": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_moved_once（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_moved_once（P003）"
+    ]
+   },
+   "moved_then_returned/v12_this_turn_explicit（継続の語なし）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_this_turn_only"
+    ],
+    "P004": [
+     false,
+     "expired_this_turn_only"
+    ]
+   },
+   "moved_then_returned/v12_this_turn_explicit（継続の語あり）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_moved_once（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_moved_once（P003）"
+    ]
+   },
+   "removed_then_id_reused/v11_until_moved": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     true,
+     null
+    ],
+    "P004": [
+     false,
+     "expired_target_already_moved"
+    ]
+   },
+   "removed_then_id_reused/v12_until_moved_chain": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_missing（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_missing（P003）"
+    ]
+   },
+   "removed_then_id_reused/v12_this_turn_explicit（継続の語なし）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_this_turn_only"
+    ],
+    "P004": [
+     false,
+     "expired_this_turn_only"
+    ]
+   },
+   "removed_then_id_reused/v12_this_turn_explicit（継続の語あり）": {
+    "P002": [
+     true,
+     null
+    ],
+    "P003": [
+     false,
+     "expired_target_missing（P003）"
+    ],
+    "P004": [
+     false,
+     "expired_target_missing（P003）"
+    ]
+   }
+  },
+  "through_records（P003 は対象が動いていない人工の案）": {
+   "継続の語なし": {
+    "applied_at_P003": false,
+    "not_applied": [
+     {
+      "record": "conditional_condition",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "object_id": "bench#3",
+      "stated_at": "P002",
+      "reason": "expired_this_turn_only"
+     }
+    ]
+   },
+   "継続の語あり": {
+    "applied_at_P003": false,
+    "not_applied": [
+     {
+      "record": "conditional_condition",
+      "person": "G3",
+      "item": "seats",
+      "scope_key": "geo:南",
+      "object_id": "bench#3",
+      "stated_at": "P002",
+      "reason": "expired_target_moved_once（P003）"
+     }
+    ]
+   }
+  },
+  "criteria": {
+   "v11 の until_moved は、元の位置へ戻った P004 で再び有効になる（誤った再有効化）": true,
+   "v12 の until_moved_chain は、戻っても再び有効にならない": true,
+   "削除・ID の再利用: until_moved_chain は途中でなくなった対象の条件を有効にしない": true,
+   "this_turn_explicit: 継続の語がなければ次の巡で失効、あれば対象が動くまで有効": false
+  },
+  "note": "chain の P003 で対象を動かした案では、継続の語があっても、対象が動いたので失効する（this_turn_explicit の定義どおり）。継続の語の効果は、対象が動いていない案（through_records）で確かめた"
+ }
+}
