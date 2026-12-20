@@ -1,0 +1,177 @@
+{
+ "run_id": "pw-v13-20261220a",
+ "unit": "H2-10",
+ "kind": "artificial",
+ "api_calls": 0,
+ "prereg_sha256": "f196c905b41877a738456e0da8955d6b08cd09fc3d7a7c8f2bc02d4b51a72dc4",
+ "version_key": {
+  "impl13": "d495159edbe13bb6",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w11": "616969952ec97f00",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w9": "42d6f4758f079435",
+   "consensus_w7": "ea95b91cfb7c66cf",
+   "consensus_w3": "ce7922c5e4254cdf",
+   "consensus_w2": "586e2f7132651d0d",
+   "consensus_w": "2ff836ad8e96ef54"
+  },
+  "analysis": {
+   "spatial_step2_pw_v13.py": "b399bb5397bf48bc",
+   "spatial_step2_pw_v13_h2.py": "da5a414265960cf3",
+   "spatial_step2_pw_v13_h2b.py": "8387057352917d3f"
+  },
+  "prereg": "f196c905b41877a7"
+ },
+ "saved_at": "2026-12-20T21:28:01+09:00",
+ "prereg2_sha256": "5e6e9c20506a8dfe6e78dca349ba39ffb4258e473719d767a21d0ba9e7063390",
+ "results": {
+  "price_regression": {
+   "usd_per_1k_prompt": 0.0025,
+   "usd_per_1k_completion": 0.01,
+   "usd_per_image_term": -0.0,
+   "n_rows": 257,
+   "pricing_rule": "r2-conservative-cachewrite-v1",
+   "model": "gpt-6.2-sol",
+   "max_abs_residual_usd": 0.0,
+   "note": "台帳の実績（R2・保守的な価格規則）からの回帰。価格表は外部に照会していない（未確認）"
+  },
+  "roles_from_ledger": {
+   "persona_R2": {
+    "n": 126,
+    "mean_prompt": 7584,
+    "max_prompt": 11509,
+    "mean_completion": 101,
+    "mean_cost": 0.019971,
+    "max_cost": 0.0300125,
+    "mean_latency_s": 3.0,
+    "worst_case_mean": 0.07865
+   },
+   "iprime_R2": {
+    "n": 131,
+    "mean_prompt": 2869,
+    "max_prompt": 3227,
+    "mean_completion": 569,
+    "mean_cost": 0.012867,
+    "max_cost": 0.0189125,
+    "mean_latency_s": 7.8,
+    "worst_case_mean": 0.03967
+   },
+   "FH_stageB": {
+    "n": 22,
+    "mean_prompt": 1062,
+    "mean_completion": 111,
+    "mean_cost": 0.003236,
+    "mean_latency_s": 3.6
+   }
+  },
+  "sizes": {
+   "chars_per_token_estimate": 1.48,
+   "iprime_chars": 4235,
+   "FH_v13_chars_round0": 23193,
+   "FH_v13_chars_round10": 52122,
+   "FH_v13_tokens_round0_est": 15712,
+   "FH_v13_tokens_round10_est": 35310,
+   "FH_stageB_tokens_mean": 1062,
+   "persona_R2_tokens_mean": 7584,
+   "persona_note": "本人役は画像 2 枚つき（R2 と同じ形式を仮定）。v13 の物体の説明の追加分は未測定（+10〜20% を仮定）"
+  },
+  "per_call_usd": {
+   "本人役": 0.02297,
+   "I′": 0.01415,
+   "FH_v13": 0.06678
+  },
+  "plans": {
+   "1 実LLM 抽出・更新診断（人工の発話 60）": {
+    "logical": {
+     "I′": 60
+    },
+    "max_attempts": {
+     "I′": 120
+    },
+    "normal_usd": 0.85,
+    "worst_usd": 2.95,
+    "time_h": 0.13
+   },
+   "2・3 固定履歴の FH（2 場面 × 2 反復 × 10 巡）": {
+    "logical": {
+     "FH": 40
+    },
+    "max_attempts": {
+     "FH": 80
+    },
+    "normal_usd": 2.67,
+    "worst_usd": 8.26,
+    "time_h": 0.17,
+    "note": "CS0・CS1 × A・B・E の選び直しは API なし（計算だけ）"
+   },
+   "4 自然対話（1×3・1×5 × 2 反復 × FH・A・B＝12 対話、最大 10 案）": {
+    "logical": {
+     "本人役": 264,
+     "I′": 172,
+     "FH": 40
+    },
+    "max_attempts": {
+     "本人役": 528,
+     "I′": 344,
+     "FH": 80
+    },
+    "normal_usd": 11.17,
+    "worst_usd": 37.32,
+    "time_h_calls": 0.76,
+    "note": "I′ は A・B の対話だけ（同じ場面・反復の初回の解釈は A・B で共有するので −4）。E は保存履歴上の比較で API なし"
+   }
+  },
+  "totals": {
+   "normal_usd": 14.69,
+   "worst_usd": 48.53
+  },
+  "stop_caps_proposal": {
+   "1": 5.0,
+   "2・3": 5.0,
+   "4": 58.0
+  },
+  "compute": {
+   "history_run_sec": 55.8,
+   "history_cand_log": {
+    "P000": {
+     "n_valid": 8295,
+     "elapsed_sec": 15.26,
+     "set_hash": "4b9110f7dcc9e21c",
+     "n_single_ops": 132
+    },
+    "P001": {
+     "n_valid": 4649,
+     "elapsed_sec": 11.61,
+     "set_hash": "9feb12256caf3833",
+     "n_single_ops": 132
+    },
+    "P002": {
+     "n_valid": 2424,
+     "elapsed_sec": 6.93,
+     "set_hash": "473b1fcdb6244168",
+     "n_single_ops": 132
+    }
+   },
+   "CS0_reselect_sec": 66.5,
+   "CS1_reselect_sec_rounds0_1": 147.0,
+   "natural_dialogue_selection_hours_est": 0.41
+  },
+  "reference_only": "v12 の推奨案（約 10〜12 米ドル・約 9 時間・停止枠 40 米ドル）は参考値で、承認済みの予算ではない",
+  "unconfirmed": [
+   "価格表（外部に照会していない）",
+   "画像の形式と枚数（R2 と同じを仮定）",
+   "v13 の本人役の説明の増分",
+   "FH の推論の長さ（完了トークン）",
+   "実LLM の再試行の頻度"
+  ]
+ },
+ "criteria": {
+  "台帳の実績から価格を回帰し、残差を記録": true,
+  "3 種の実行を分けて論理呼び出し・最大試行・通常・最悪・時間を出した": true,
+  "停止枠案を出した（承認ではない）": true
+ },
+ "all_criteria_met": true,
+ "sec": 0.8,
+ "note": "見積もりだけ。実送信はしない。費用の承認はない"
+}

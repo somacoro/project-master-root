@@ -1,0 +1,834 @@
+{
+ "run_id": "pw-v13-20261220a",
+ "unit": "H2-3",
+ "kind": "artificial と integration",
+ "api_calls": 0,
+ "prereg_sha256": "f196c905b41877a738456e0da8955d6b08cd09fc3d7a7c8f2bc02d4b51a72dc4",
+ "version_key": {
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w11": "616969952ec97f00",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w9": "42d6f4758f079435",
+   "consensus_w7": "ea95b91cfb7c66cf",
+   "consensus_w3": "ce7922c5e4254cdf",
+   "consensus_w2": "586e2f7132651d0d",
+   "consensus_w": "2ff836ad8e96ef54"
+  },
+  "analysis": {
+   "spatial_step2_pw_v13.py": "b399bb5397bf48bc",
+   "spatial_step2_pw_v13_h2.py": "a88caff6ad588922"
+  },
+  "prereg": "f196c905b41877a7"
+ },
+ "saved_at": "2026-12-20T21:52:22+09:00",
+ "prereg2_sha256": "5e6e9c20506a8dfe6e78dca349ba39ffb4258e473719d767a21d0ba9e7063390",
+ "cases": [
+  {
+   "case": "T1",
+   "text": "西側に新しく木を植えたいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "planted_trees",
+    "direction": "+"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": {
+      "bound": "min",
+      "value": 1,
+      "unit": "本",
+      "source": "existence_default"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "T2",
+   "text": "木は植えたくないです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "planted_trees",
+    "direction": "-",
+    "max_level": true
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "-",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "max_level13",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": {
+      "bound": "max",
+      "value": 0,
+      "unit": "本",
+      "source": "negation_absence（開発規則・未採用）"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "T2b",
+   "text": "木を植えたくないです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "planted_trees",
+    "direction": "-",
+    "max_level": true,
+    "v12_positive_dropped": true
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "-",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "max_level13",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": {
+      "bound": "max",
+      "value": 0,
+      "unit": "本",
+      "source": "negation_absence（開発規則・未採用）"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "T3",
+   "text": "今の木の本数で十分です。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "sufficiency",
+    "item": "planted_trees"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "sufficiency",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": 0.0,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": null,
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "T4",
+   "text": "今ある木はそのまま残してほしいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "trees_preserved",
+    "maintain": true
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": true,
+     "item": "trees_preserved",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "trees_preserved",
+     "level": {
+      "bound": "min",
+      "value": 29.0,
+      "unit": "本",
+      "source": "maintain_base_value"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "T5",
+   "text": "あの木を移してほしいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "unsupported13",
+    "reason": "move_tree_request"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "unsupported13",
+     "direction": null,
+     "reason": "move_tree_request",
+     "feature": "move_tree",
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": null,
+     "level": null,
+     "valid": "unknown"
+    }
+   ]
+  },
+  {
+   "case": "R1",
+   "text": "屋根がほしいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "roof_count"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "roof_count",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "roof_count",
+     "level": {
+      "bound": "min",
+      "value": 1,
+      "unit": "基",
+      "source": "existence_default"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "R2",
+   "text": "屋根の下で座りたいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "covered_seats"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "covered_seats",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "covered_seats",
+     "level": {
+      "bound": "min",
+      "value": 1,
+      "unit": "席",
+      "source": "existence_default"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "S1",
+   "text": "北側にステージがほしいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "stage_count"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "stage_count",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "stage_count",
+     "level": {
+      "bound": "min",
+      "value": 1,
+      "unit": "基",
+      "source": "existence_default"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "S2",
+   "text": "ステージは中央の広場と一体で使いたいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "stage_center_link"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "stage_center_link",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "stage_center_link",
+     "level": {
+      "bound": "min",
+      "value": 1,
+      "unit": "基",
+      "source": "existence_default"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "M1",
+   "text": "テントを置きたいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "unsupported13",
+    "reason": "type_not_registered"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "unsupported13",
+     "direction": null,
+     "reason": "type_not_registered",
+     "feature": "stall_object",
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": null,
+     "level": null,
+     "valid": "unknown"
+    }
+   ]
+  },
+  {
+   "case": "M2",
+   "text": "東側にテントを置けるスペースを確保したいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "setup_units"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "setup_units",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": "setup_units",
+     "level": {
+      "bound": "min",
+      "value": 1,
+      "unit": "区画",
+      "source": "existence_default"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "P1",
+   "text": "今回は屋根をつけてほしいです。",
+   "route": "①構造化（模擬）",
+   "expected_from_spec": {
+    "kind": "op_goal",
+    "item": "roof_count"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "op_goal",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R1_structured",
+     "base_value": 0.0,
+     "maintain": null,
+     "item": "roof_count",
+     "level": null,
+     "valid": "this_turn"
+    }
+   ]
+  },
+  {
+   "case": "P2",
+   "text": "これからも屋根の下の席を大事にしてほしいです。",
+   "route": "①構造化（模擬）",
+   "expected_from_spec": {
+    "kind": "wish",
+    "item": "covered_seats"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R1_structured",
+     "base_value": null,
+     "maintain": null,
+     "item": "covered_seats",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R1_structured",
+     "base_value": null,
+     "maintain": null,
+     "item": "covered_seats",
+     "level": {
+      "bound": "min",
+      "value": 1,
+      "unit": "席",
+      "source": "existence_default"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "Q1",
+   "text": "木を3本植えたいです。",
+   "route": "①構造化（模擬）",
+   "expected_from_spec": {
+    "kind": "level_goal",
+    "item": "planted_trees",
+    "value": 3
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "wish",
+     "direction": "+",
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R1_structured",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": null,
+     "valid": "persistent"
+    },
+    {
+     "kind": "level_goal",
+     "direction": null,
+     "reason": null,
+     "feature": null,
+     "acquired_by": "R1_structured",
+     "base_value": null,
+     "maintain": null,
+     "item": "planted_trees",
+     "level": {
+      "bound": "min",
+      "value": 3,
+      "unit": "本",
+      "source": "quantity"
+     },
+     "valid": "persistent"
+    }
+   ]
+  },
+  {
+   "case": "Q2",
+   "text": "東と西にステージがほしいです。",
+   "route": "①構造化（模擬）",
+   "expected_from_spec": {
+    "kind": "held13",
+    "reason": "meaning_unresolved"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "held13",
+     "direction": null,
+     "reason": "meaning_unresolved",
+     "feature": null,
+     "acquired_by": "R1_structured",
+     "base_value": null,
+     "maintain": null,
+     "item": "stage_count",
+     "level": null,
+     "valid": null
+    }
+   ]
+  },
+  {
+   "case": "U1",
+   "text": "ミストがほしいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "unsupported13",
+    "reason": "type_not_registered"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "unsupported13",
+     "direction": null,
+     "reason": "type_not_registered",
+     "feature": "mist",
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": null,
+     "level": null,
+     "valid": "unknown"
+    }
+   ]
+  },
+  {
+   "case": "U2",
+   "text": "裸足で歩ける広場にしたいです。",
+   "route": "③原発話全文",
+   "expected_from_spec": {
+    "kind": "unsupported13",
+    "reason": "measure_undefined"
+   },
+   "ok": true,
+   "positive_from_negation": false,
+   "events": [
+    {
+     "kind": "unsupported13",
+     "direction": null,
+     "reason": "measure_undefined",
+     "feature": "barefoot_surface",
+     "acquired_by": "R2F_full_text",
+     "base_value": null,
+     "maintain": null,
+     "item": null,
+     "level": null,
+     "valid": "unknown"
+    }
+   ]
+  }
+ ],
+ "sufficiency": {
+  "event": {
+   "base_value": 1.0,
+   "measure": "measures13（採点と同じ）"
+  }
+ },
+ "withdrawal": {
+  "wishes_r3": {
+   "covered_seats|site": "withdrawn",
+   "lawn_area|use:R_lawn_c": "active",
+   "planted_trees|site~dir:-": "held_needs_new_evaluation"
+  },
+  "levels_r3_covered": [
+   "covered_seats|site:min>=1:withdrawn_with_wish"
+  ],
+  "weights_B": [
+   {
+    "Z": {
+     "covered_seats": 0.5,
+     "lawn_area": 0.5
+    }
+   },
+   {
+    "Z": {
+     "covered_seats": 0.6333333333,
+     "lawn_area": 0.3666666667
+    }
+   },
+   {
+    "Z": {
+     "lawn_area": 1.0
+    }
+   },
+   {
+    "Z": {
+     "lawn_area": 1.0
+    }
+   }
+  ],
+  "max_level_conditions_r1": [
+   {
+    "source": "max_level13",
+    "record_kind": "max",
+    "person": "Z",
+    "item": "planted_trees",
+    "scope_key": "site",
+    "key": [
+     "le",
+     "Z",
+     "planted_trees",
+     "site",
+     0,
+     null
+    ],
+    "met": true,
+    "skipped": false,
+    "value": 0.0,
+    "valid": "persistent",
+    "utterance_id": "Z-0"
+   }
+  ],
+  "max_level_conditions_r3": []
+ },
+ "c1b": {
+  "int12_base（v12 と同じ。保留と操作優先が併存）": {
+   "held": 1,
+   "op_priorities": 1,
+   "v13_blocked": [
+    [],
+    [],
+    []
+   ],
+   "B": {
+    "ops": "",
+    "weights": {
+     "Z": {
+      "lawn_area": 0.5,
+      "seats": 0.5
+     }
+    },
+    "unmet": {
+     "each": 0,
+     "dedup": 0,
+     "dedup_v9_key": 0,
+     "used": 0,
+     "not_applicable": 0
+    },
+    "decided_by": "F+M（0.902057614 対 次点 0.902157614）"
+   },
+   "op_priority_conditions": [
+    {
+     "source": "move10",
+     "record_kind": "move_request_unit",
+     "person": "Z",
+     "key": [
+      "move_unit",
+      "Z",
+      "Z-1"
+     ],
+     "met": true,
+     "valid": "this_turn",
+     "utterance_id": "Z-1",
+     "parts": [
+      {
+       "check": "op_priority:no_seat_increase",
+       "met": true,
+       "tier": null,
+       "skipped": null
+      }
+     ]
+    }
+   ]
+  },
+  "int13（保留を優先し、操作優先を使わない）": {
+   "held": 1,
+   "op_priorities": null,
+   "v13_blocked": [
+    [],
+    [
+     "席を増やさなく"
+    ],
+    []
+   ],
+   "B": {
+    "ops": "+bench#2@K_T1、+bench#3@K_T4",
+    "weights": {
+     "Z": {
+      "lawn_area": 0.5,
+      "seats": 0.5
+     }
+    },
+    "unmet": {
+     "each": 0,
+     "dedup": 0,
+     "dedup_v9_key": 0,
+     "used": 0,
+     "not_applicable": 0
+    },
+    "decided_by": "F+M（0.702257614 対 次点 0.70397229）、同点 494 件は同点規則"
+   },
+   "op_priority_conditions": []
+  },
+  "selection_effect": {
+   "int12_base_B": "",
+   "int13_B": "+bench#2@K_T1、+bench#3@K_T4",
+   "note": "int12_base では全文の操作優先（席を増やさない）が条件になり、席を増やす候補を除いた。int13 では保留だけで、席の希望に従って増設した"
+  }
+ },
+ "criteria": {
+  "意味の対照 18 例が事前の仕様どおり（否定を正にしない・十分性・維持・未登録・測定の定義なし・保留・数量・今回だけ）": true,
+  "十分性の基準量（新植 1 本の案）が採点と同じ測定の値（1）": true,
+  "撤回: 屋根の下の席の希望が撤回され、独立に成立した芝生の希望は残る（統合経路）": true,
+  "撤回: 依存する比較は適用されなくなる（撤回の後の B の重みに屋根の下の席がない）": true,
+  "撤回: 否定の上限条件は撤回の前は条件に現れ、撤回の後は現れない": true,
+  "C1b: int13 では保留だけが残り、原発話全文の操作優先は適用されない（int12_base では併存）": true,
+  "C1b: 保留は重みを変えない（int13 の B は芝生・席が等重み）": true
+ },
+ "all_criteria_met": true,
+ "sec": 181.8,
+ "note": "期待値は原発話と条件書の仕様から決めた。模擬の抽出出力と原発話全文の規則による（実LLM の抽出ではない）"
+}

@@ -1,0 +1,152 @@
+{
+ "run_id": "pw-v13-20261220a",
+ "unit": "H2-6",
+ "kind": "artificial",
+ "api_calls": 0,
+ "prereg_sha256": "f196c905b41877a738456e0da8955d6b08cd09fc3d7a7c8f2bc02d4b51a72dc4",
+ "version_key": {
+  "impl13": "a49952af862f0ed3",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w11": "616969952ec97f00",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w9": "42d6f4758f079435",
+   "consensus_w7": "ea95b91cfb7c66cf",
+   "consensus_w3": "ce7922c5e4254cdf",
+   "consensus_w2": "586e2f7132651d0d",
+   "consensus_w": "2ff836ad8e96ef54"
+  },
+  "analysis": {
+   "spatial_step2_pw_v13.py": "b399bb5397bf48bc",
+   "spatial_step2_pw_v13_h2.py": "31ba60cdd2836c05",
+   "spatial_step2_pw_v13_h2b.py": "5bc4d041eaa45e68"
+  },
+  "prereg": "f196c905b41877a7"
+ },
+ "saved_at": "2026-12-20T20:55:30+09:00",
+ "prereg2_sha256": "5e6e9c20506a8dfe6e78dca349ba39ffb4258e473719d767a21d0ba9e7063390",
+ "results": {
+  "controls": {
+   "P 正常（本人の私的資料＋公開情報）": {
+    "status": "ok",
+    "responder_called": true
+   },
+   "P 他者の私的資料を混ぜる": {
+    "status": "stopped_before_call",
+    "responder_called": false,
+    "why": "P: 境界の検査に不合格（{'ok': False, 'role': 'P', 'extra_keys': [], 'denied_keys': [], 'private_marker_hits': ['Y:d46b25e790'], 'method_markers': [], 'input_sha': '7828e26ae5ec50fa'}）"
+   },
+   "P 方式名・重み方式を混ぜる": {
+    "status": "stopped_before_call",
+    "responder_called": false,
+    "why": "P: 境界の検査に不合格（{'ok': False, 'role': 'P', 'extra_keys': [], 'denied_keys': [], 'private_marker_hits': [], 'method_markers': ['method', 'ベイズ', '推定重み'], 'input_sha': 'a1b5f158c712b677'}）"
+   },
+   "I′ 正常": {
+    "status": "ok",
+    "responder_called": true
+   },
+   "I′ 私的条件の識別値を混ぜる": {
+    "status": "stopped_before_call",
+    "responder_called": false,
+    "why": "I: 境界の検査に不合格（{'ok': False, 'role': 'I', 'extra_keys': [], 'denied_keys': [], 'private_marker_hits': ['Y:d46b25e790'], 'method_markers': [], 'input_sha': '13d1c33d530f55d4'}）"
+   },
+   "FH 正常": {
+    "status": "ok",
+    "responder_called": true
+   },
+   "FH 推定重みを混ぜる": {
+    "status": "stopped_before_call",
+    "responder_called": false,
+    "why": "FH: 境界の検査に不合格（{'ok': False, 'role': 'FH', 'extra_keys': ['expected_weights'], 'denied_keys': ['expected_weights'], 'private_marker_hits': [], 'method_markers': ['expected_weights'], 'input_sha': '800e90f7d3280235'}）"
+   },
+   "FH 候補の順位を混ぜる": {
+    "status": "stopped_before_call",
+    "responder_called": false,
+    "why": "FH: 境界の検査に不合格（{'ok': False, 'role': 'FH', 'extra_keys': [], 'denied_keys': [], 'private_marker_hits': [], 'method_markers': ['top_candidates'], 'input_sha': 'df2eca2d05ff0e6d'}）"
+   },
+   "G 正常": {
+    "status": "ok",
+    "responder_called": true
+   },
+   "G 私的条件を混ぜる": {
+    "status": "stopped_before_call",
+    "responder_called": false,
+    "why": "G: 境界の検査に不合格（{'ok': False, 'role': 'G', 'extra_keys': ['private_conditions'], 'denied_keys': ['private_conditions'], 'private_marker_hits': ['X:81ec8a80f0'], 'method_markers': [], 'input_sha': '4d427d35682bfe9d'}）"
+   }
+  },
+  "resume": {
+   "first_run": {
+    "statuses": [
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "state": "interrupted",
+    "responder_calls": 5
+   },
+   "resumed": {
+    "statuses": [
+     "replayed",
+     "replayed",
+     "replayed",
+     "replayed",
+     "replayed",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "responder_calls": 10
+   },
+   "changed_base_layout": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "rows_reuse_rejected": 5,
+   "retry_after_missing": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "missing_rows": 1
+  },
+  "apply_once": [
+   true,
+   false,
+   true
+  ],
+  "support_modules_importing_evaluate13": [],
+  "real_ledger_unchanged": true
+ },
+ "criteria": {
+  "公開情報だけの正常な対照 4 役割は通る": true,
+  "禁止情報・識別値を混ぜた対照 6 件は応答関数の前で停止し、一時台帳に stopped_before_call を残す": true,
+  "中断の後の再開: 完了した 5 呼び出しは再生され、残りの 10 呼び出しだけ応答関数を呼ぶ": true,
+  "基準配置が違う再開では保存応答を再利用しない（reuse_rejected を記録して呼び直す）": true,
+  "欠測（応答なし）の後は同じ呼び出しの 2 回目で取得し、台帳に no_output を残す": true,
+  "同じ応答の重複の適用を防ぐ": true,
+  "支援側のモジュールは評価側の evaluate13 を読み込まない（評価結果を選択へ戻す経路がない）": true,
+  "既存の実 API 台帳は変わらない": true
+ },
+ "all_criteria_met": true,
+ "sec": 0.8,
+ "temp_ledgers": [
+  "h2/fakecomm/temp_ledger.jsonl",
+  "h2/fakecomm/temp_ledger_resume.jsonl",
+  "h2/fakecomm/temp_ledger_retry.jsonl"
+ ],
+ "note": "偽の応答関数だけ。本人役の画像は参照トークンで模した（実際の画像は添付していない）。v12 の w9_fh_ok（固定の真）は使わず、fh13.check_input・roles13.check の実際の結果を使う"
+}

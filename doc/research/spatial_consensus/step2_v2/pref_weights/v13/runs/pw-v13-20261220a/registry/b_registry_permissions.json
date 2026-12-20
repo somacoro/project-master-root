@@ -1,0 +1,2350 @@
+{
+ "run_id": "pw-v13-20261220a",
+ "unit": "H1-B",
+ "kind": "artificial と reproduction",
+ "api_calls": 0,
+ "prereg_sha256": "f196c905b41877a738456e0da8955d6b08cd09fc3d7a7c8f2bc02d4b51a72dc4",
+ "version_key": {
+  "impl13": "eeb698874644ddd1",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w11": "616969952ec97f00",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w9": "42d6f4758f079435",
+   "consensus_w7": "ea95b91cfb7c66cf",
+   "consensus_w3": "ce7922c5e4254cdf",
+   "consensus_w2": "586e2f7132651d0d",
+   "consensus_w": "2ff836ad8e96ef54"
+  },
+  "analysis": {
+   "spatial_step2_pw_v13.py": "23a29ec41d1d0140"
+  },
+  "prereg": "f196c905b41877a7"
+ },
+ "saved_at": "2026-12-20T19:28:58+09:00",
+ "criteria": {
+  "種類ごとの区別（登録・初期配置・追加・移動・撤去・個体別・寸法と形・上限・置き場・希望・測定・候補生成）を一つの表から引ける": true,
+  "屋根の利用可否・既存木の保存／一部移植可を、環境の設定で切り替えられる": true,
+  "未登録・利用不可・候補あり・候補不足を別の状態で返す": true,
+  "未登録の種類は希望として記録できない。利用不可の種類は記録・測定はできる": true,
+  "初期配置にある屋根を数え、被覆を測定できる（編集はできない）": true,
+  "屋根の追加は権限外（op_not_permitted）、撤去も権限外": true,
+  "候補生成は屋根に触る候補を作らない": true,
+  "種類の状態は『権限外』（未登録・利用不可とは別）": true,
+  "無効な編集 15 例を、候補生成と同じ関数と FH 形式の検証が同じ理由で拒否する": true,
+  "候補生成の全候補が、FH 形式の編集に直しても同じ検証を通り同じ配置になる": true,
+  "公開操作仕様だけから作った 2 編集以下の有効な配置の集合が、候補集合と一致する": true,
+  "撤去した ID を再発行しない（v13 は bench#2、v12 は bench#1 を再び使う）": true,
+  "保存・再開で台帳が一致する（提示済みの案から作り直す・JSON の往復）": true,
+  "使用済みの ID を明示して追加すると拒否する（id_retired）": true,
+  "新植の取り消しの後の新植は別の ID（ntree#2）": true,
+  "同じ物理配置でも、移植と『撤去＋新植』を別の配置として残す": true,
+  "移植は transplanted、撤去＋新植は removed と planted に数える": true,
+  "由来（初期配置との照合）と ID の接頭辞が食い違わない": true,
+  "環境・権限・置き場・形・評価規則を変えると env_key が変わる": true,
+  "鍵の違う古い候補を評価器が拒否する": true,
+  "同じ環境の候補は評価できる": true,
+  "基準の環境で、置き場が v12 の E12 と同じ（木 25・机 11・向かい合うベンチ 11）": true,
+  "E12 互換の列挙が v12 の enumerate12('E12') と同じ候補（ID・編集・配置・鍵・特徴量）": true,
+  "P2 互換の列挙が v12 の enumerate12('P2') と同じ候補（初期配置・人工の途中状態）": true,
+  "期待される差: 上限の時の追加＋撤去を、v12 は拒否し v13 は許す": false
+ },
+ "all_criteria_met": false,
+ "type_tables": {
+  "P2_compat": {
+   "env_key": "c1f97fcd08df58f0",
+   "n_slots": {
+    "bench_base": 35
+   },
+   "types": {
+    "bench": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 10,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 2.0,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "bench",
+     "n_slots": 35,
+     "id_prefix": "bench#",
+     "wishable": true,
+     "wish_items": [
+      "seats",
+      "rest_seats",
+      "bench_count"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "seats",
+      "rest_seats",
+      "bench_count",
+      "covered_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法。可動式（利用時の再配置）は表さない"
+    },
+    "tree": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 29,
+     "add": false,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "none",
+      "added": false
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": null,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.0,
+      "z": 1.0
+     },
+     "shape": "circle",
+     "cover": false,
+     "oriented": false,
+     "slot_type": "tree",
+     "n_slots": 0,
+     "id_prefix": "ntree#",
+     "wishable": true,
+     "wish_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "rest_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_transplanted",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "trees_transplanted",
+      "trees_removed",
+      "shade_proxy_seats",
+      "rest_seats"
+     ],
+     "generates_candidates": false,
+     "limits": "本数と近さだけ。高木の種類・樹冠・木陰の実現は測らない"
+    },
+    "table": {
+     "registered": true,
+     "available": false,
+     "status": "type_unavailable_in_env",
+     "initial_count": 0,
+     "wishable": true,
+     "measurable": true,
+     "generates_candidates": false,
+     "dims_m": {
+      "x": 1.2,
+      "z": 0.8
+     },
+     "shape": "rect"
+    },
+    "roof": {
+     "registered": true,
+     "available": false,
+     "status": "type_unavailable_in_env",
+     "initial_count": 0,
+     "wishable": true,
+     "measurable": true,
+     "generates_candidates": false,
+     "dims_m": {
+      "x": 5.0,
+      "z": 5.0
+     },
+     "shape": "roof"
+    },
+    "stage": {
+     "registered": true,
+     "available": false,
+     "status": "type_unavailable_in_env",
+     "initial_count": 0,
+     "wishable": true,
+     "measurable": true,
+     "generates_candidates": false,
+     "dims_m": {
+      "x": 6.0,
+      "z": 4.0
+     },
+     "shape": "rect"
+    },
+    "barefoot_surface": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "裸足で歩ける地表（地表の種類だけから安全性・適性を推定しない。必要な属性は未定義）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "bicycle_sign": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "自転車の規制（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "mist": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "ミスト（温熱環境。保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "tent": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "テント・屋台・車両そのものの配置（保留。設置可能空間の測定だけ）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "terrain": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "芝の起伏（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "vehicle_route": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "イベント用の車両動線（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    }
+   },
+   "note": "v12 の P2（ベンチの追加・移動・撤去、芝生の形の切替）の回帰用"
+  },
+  "E12_compat": {
+   "env_key": "59d2c1535ae98858",
+   "n_slots": {
+    "bench_base": 35,
+    "tree": 25,
+    "table": 11,
+    "bench_facing": 11
+   },
+   "types": {
+    "bench": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 10,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 2.0,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "bench",
+     "n_slots": 46,
+     "id_prefix": "bench#",
+     "wishable": true,
+     "wish_items": [
+      "seats",
+      "rest_seats",
+      "bench_count"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "seats",
+      "rest_seats",
+      "bench_count",
+      "covered_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法。可動式（利用時の再配置）は表さない"
+    },
+    "tree": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 29,
+     "add": true,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "none",
+      "added": false
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": null,
+     "max_added": 3,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.0,
+      "z": 1.0
+     },
+     "shape": "circle",
+     "cover": false,
+     "oriented": false,
+     "slot_type": "tree",
+     "n_slots": 25,
+     "id_prefix": "ntree#",
+     "wishable": true,
+     "wish_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "rest_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_transplanted",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "trees_transplanted",
+      "trees_removed",
+      "shade_proxy_seats",
+      "rest_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "本数と近さだけ。高木の種類・樹冠・木陰の実現は測らない"
+    },
+    "table": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 3,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.2,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "table",
+     "n_slots": 11,
+     "id_prefix": "table#",
+     "wishable": true,
+     "wish_items": [
+      "table_count",
+      "social_spots",
+      "social_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "table_count",
+      "social_spots",
+      "social_seats",
+      "covered_tables",
+      "covered_social_spots",
+      "covered_social_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法"
+    },
+    "roof": {
+     "registered": true,
+     "available": false,
+     "status": "type_unavailable_in_env",
+     "initial_count": 0,
+     "wishable": true,
+     "measurable": true,
+     "generates_candidates": false,
+     "dims_m": {
+      "x": 5.0,
+      "z": 5.0
+     },
+     "shape": "roof"
+    },
+    "stage": {
+     "registered": true,
+     "available": false,
+     "status": "type_unavailable_in_env",
+     "initial_count": 0,
+     "wishable": true,
+     "measurable": true,
+     "generates_candidates": false,
+     "dims_m": {
+      "x": 6.0,
+      "z": 4.0
+     },
+     "shape": "rect"
+    },
+    "barefoot_surface": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "裸足で歩ける地表（地表の種類だけから安全性・適性を推定しない。必要な属性は未定義）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "bicycle_sign": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "自転車の規制（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "mist": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "ミスト（温熱環境。保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "tent": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "テント・屋台・車両そのものの配置（保留。設置可能空間の測定だけ）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "terrain": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "芝の起伏（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "vehicle_route": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "イベント用の車両動線（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    }
+   },
+   "note": "v12 の E12（P2 ＋ 木の新植・机の追加と撤去・舗装の形の切替）の回帰用"
+  },
+  "E13_base": {
+   "env_key": "d27093456b060527",
+   "n_slots": {
+    "bench_base": 35,
+    "tree": 25,
+    "table": 11,
+    "bench_facing": 11,
+    "roof": 27,
+    "stage": 14
+   },
+   "types": {
+    "bench": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 10,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 2.0,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "bench",
+     "n_slots": 46,
+     "id_prefix": "bench#",
+     "wishable": true,
+     "wish_items": [
+      "seats",
+      "rest_seats",
+      "bench_count"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "seats",
+      "rest_seats",
+      "bench_count",
+      "covered_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法。可動式（利用時の再配置）は表さない"
+    },
+    "tree": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 29,
+     "add": true,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "none",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 29,
+     "max_total": null,
+     "max_added": 3,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.0,
+      "z": 1.0
+     },
+     "shape": "circle",
+     "cover": false,
+     "oriented": false,
+     "slot_type": "tree",
+     "n_slots": 25,
+     "id_prefix": "ntree#",
+     "wishable": true,
+     "wish_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "rest_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_transplanted",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "trees_transplanted",
+      "trees_removed",
+      "shade_proxy_seats",
+      "rest_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "本数と近さだけ。高木の種類・樹冠・木陰の実現は測らない"
+    },
+    "table": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 3,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.2,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "table",
+     "n_slots": 11,
+     "id_prefix": "table#",
+     "wishable": true,
+     "wish_items": [
+      "table_count",
+      "social_spots",
+      "social_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "table_count",
+      "social_spots",
+      "social_seats",
+      "covered_tables",
+      "covered_social_spots",
+      "covered_social_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法"
+    },
+    "roof": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 2,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 5.0,
+      "z": 5.0
+     },
+     "shape": "roof",
+     "cover": true,
+     "oriented": false,
+     "slot_type": "roof",
+     "n_slots": 27,
+     "id_prefix": "roof#",
+     "wishable": true,
+     "wish_items": [
+      "roof_count",
+      "covered_seats",
+      "covered_tables",
+      "covered_social_spots"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "roof_count",
+      "roof_cover_m2",
+      "covered_seats",
+      "covered_tables",
+      "covered_social_spots",
+      "covered_social_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法の被覆と四隅の支柱。日射・木陰・温熱・構造安全は見ない"
+    },
+    "stage": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 1,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 6.0,
+      "z": 4.0
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "stage",
+     "n_slots": 14,
+     "id_prefix": "stage#",
+     "wishable": true,
+     "wish_items": [
+      "stage_count",
+      "stage_center_link"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "stage_count",
+      "stage_center_link",
+      "stage_front_ratio",
+      "central_use_m2"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法・向きつきの矩形。運営・収容・音響は見ない"
+    },
+    "barefoot_surface": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "裸足で歩ける地表（地表の種類だけから安全性・適性を推定しない。必要な属性は未定義）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "bicycle_sign": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "自転車の規制（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "mist": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "ミスト（温熱環境。保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "tent": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "テント・屋台・車両そのものの配置（保留。設置可能空間の測定だけ）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "terrain": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "芝の起伏（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "vehicle_route": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "イベント用の車両動線（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    }
+   },
+   "note": "境南の基本設定。既存の木は保存（移動・撤去できない）。新植・机・屋根・ステージ・舗装の形を扱う"
+  },
+  "E13_no_roof": {
+   "env_key": "ab8f1af48c4d4713",
+   "n_slots": {
+    "bench_base": 35,
+    "tree": 25,
+    "table": 11,
+    "bench_facing": 11,
+    "stage": 14
+   },
+   "types": {
+    "bench": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 10,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 2.0,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "bench",
+     "n_slots": 46,
+     "id_prefix": "bench#",
+     "wishable": true,
+     "wish_items": [
+      "seats",
+      "rest_seats",
+      "bench_count"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "seats",
+      "rest_seats",
+      "bench_count",
+      "covered_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法。可動式（利用時の再配置）は表さない"
+    },
+    "tree": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 29,
+     "add": true,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "none",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 29,
+     "max_total": null,
+     "max_added": 3,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.0,
+      "z": 1.0
+     },
+     "shape": "circle",
+     "cover": false,
+     "oriented": false,
+     "slot_type": "tree",
+     "n_slots": 25,
+     "id_prefix": "ntree#",
+     "wishable": true,
+     "wish_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "rest_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_transplanted",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "trees_transplanted",
+      "trees_removed",
+      "shade_proxy_seats",
+      "rest_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "本数と近さだけ。高木の種類・樹冠・木陰の実現は測らない"
+    },
+    "table": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 3,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.2,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "table",
+     "n_slots": 11,
+     "id_prefix": "table#",
+     "wishable": true,
+     "wish_items": [
+      "table_count",
+      "social_spots",
+      "social_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "table_count",
+      "social_spots",
+      "social_seats",
+      "covered_tables",
+      "covered_social_spots",
+      "covered_social_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法"
+    },
+    "roof": {
+     "registered": true,
+     "available": false,
+     "status": "type_unavailable_in_env",
+     "initial_count": 0,
+     "add": false,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "none",
+      "added": false
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 0,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 5.0,
+      "z": 5.0
+     },
+     "shape": "roof",
+     "cover": true,
+     "oriented": false,
+     "slot_type": "roof",
+     "n_slots": 0,
+     "id_prefix": "roof#",
+     "wishable": true,
+     "wish_items": [
+      "roof_count",
+      "covered_seats",
+      "covered_tables",
+      "covered_social_spots"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "roof_count",
+      "roof_cover_m2",
+      "covered_seats",
+      "covered_tables",
+      "covered_social_spots",
+      "covered_social_seats"
+     ],
+     "generates_candidates": false,
+     "limits": "固定寸法の被覆と四隅の支柱。日射・木陰・温熱・構造安全は見ない"
+    },
+    "stage": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 1,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 6.0,
+      "z": 4.0
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "stage",
+     "n_slots": 14,
+     "id_prefix": "stage#",
+     "wishable": true,
+     "wish_items": [
+      "stage_count",
+      "stage_center_link"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "stage_count",
+      "stage_center_link",
+      "stage_front_ratio",
+      "central_use_m2"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法・向きつきの矩形。運営・収容・音響は見ない"
+    },
+    "barefoot_surface": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "裸足で歩ける地表（地表の種類だけから安全性・適性を推定しない。必要な属性は未定義）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "bicycle_sign": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "自転車の規制（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "mist": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "ミスト（温熱環境。保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "tent": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "テント・屋台・車両そのものの配置（保留。設置可能空間の測定だけ）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "terrain": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "芝の起伏（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "vehicle_route": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "イベント用の車両動線（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    }
+   },
+   "note": "E13_base から屋根を利用不可にした対照（登録はあるが、この環境では使えない）"
+  },
+  "E13_transplant": {
+   "env_key": "960d4b882a31a01d",
+   "n_slots": {
+    "bench_base": 35,
+    "tree": 25,
+    "table": 11,
+    "bench_facing": 11,
+    "roof": 27,
+    "stage": 14
+   },
+   "types": {
+    "bench": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 10,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 2.0,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "bench",
+     "n_slots": 46,
+     "id_prefix": "bench#",
+     "wishable": true,
+     "wish_items": [
+      "seats",
+      "rest_seats",
+      "bench_count"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "seats",
+      "rest_seats",
+      "bench_count",
+      "covered_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法。可動式（利用時の再配置）は表さない"
+    },
+    "tree": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 29,
+     "add": true,
+     "move": {
+      "initial": "listed",
+      "added": false
+     },
+     "remove": {
+      "initial": "listed",
+      "added": true
+     },
+     "listed_move_ids": [
+      "T17",
+      "T25"
+     ],
+     "listed_remove_ids": [
+      "T17",
+      "T25"
+     ],
+     "n_protected": 0,
+     "max_total": null,
+     "max_added": 3,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.0,
+      "z": 1.0
+     },
+     "shape": "circle",
+     "cover": false,
+     "oriented": false,
+     "slot_type": "tree",
+     "n_slots": 25,
+     "id_prefix": "ntree#",
+     "wishable": true,
+     "wish_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "rest_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "planted_trees",
+      "seats_near_planted",
+      "seats_near_existing",
+      "seats_near_transplanted",
+      "seats_near_any_tree",
+      "trees_preserved",
+      "trees_transplanted",
+      "trees_removed",
+      "shade_proxy_seats",
+      "rest_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "本数と近さだけ。高木の種類・樹冠・木陰の実現は測らない"
+    },
+    "table": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "none",
+      "added": false
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 3,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 1.2,
+      "z": 0.8
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "table",
+     "n_slots": 11,
+     "id_prefix": "table#",
+     "wishable": true,
+     "wish_items": [
+      "table_count",
+      "social_spots",
+      "social_seats"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "table_count",
+      "social_spots",
+      "social_seats",
+      "covered_tables",
+      "covered_social_spots",
+      "covered_social_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法"
+    },
+    "roof": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 2,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 5.0,
+      "z": 5.0
+     },
+     "shape": "roof",
+     "cover": true,
+     "oriented": false,
+     "slot_type": "roof",
+     "n_slots": 27,
+     "id_prefix": "roof#",
+     "wishable": true,
+     "wish_items": [
+      "roof_count",
+      "covered_seats",
+      "covered_tables",
+      "covered_social_spots"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "roof_count",
+      "roof_cover_m2",
+      "covered_seats",
+      "covered_tables",
+      "covered_social_spots",
+      "covered_social_seats"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法の被覆と四隅の支柱。日射・木陰・温熱・構造安全は見ない"
+    },
+    "stage": {
+     "registered": true,
+     "available": true,
+     "status": "ok",
+     "initial_count": 0,
+     "add": true,
+     "move": {
+      "initial": "all",
+      "added": true
+     },
+     "remove": {
+      "initial": "all",
+      "added": true
+     },
+     "listed_move_ids": [],
+     "listed_remove_ids": [],
+     "n_protected": 0,
+     "max_total": 1,
+     "max_added": null,
+     "min_total": 0,
+     "dims_m": {
+      "x": 6.0,
+      "z": 4.0
+     },
+     "shape": "rect",
+     "cover": false,
+     "oriented": true,
+     "slot_type": "stage",
+     "n_slots": 14,
+     "id_prefix": "stage#",
+     "wishable": true,
+     "wish_items": [
+      "stage_count",
+      "stage_center_link"
+     ],
+     "measurable": true,
+     "measure_items": [
+      "stage_count",
+      "stage_center_link",
+      "stage_front_ratio",
+      "central_use_m2"
+     ],
+     "generates_candidates": true,
+     "limits": "固定寸法・向きつきの矩形。運営・収容・音響は見ない"
+    },
+    "barefoot_surface": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "裸足で歩ける地表（地表の種類だけから安全性・適性を推定しない。必要な属性は未定義）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "bicycle_sign": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "自転車の規制（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "mist": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "ミスト（温熱環境。保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "tent": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "テント・屋台・車両そのものの配置（保留。設置可能空間の測定だけ）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "terrain": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "芝の起伏（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    },
+    "vehicle_route": {
+     "registered": false,
+     "status": "type_not_registered",
+     "note": "イベント用の車両動線（保留）",
+     "wishable": false,
+     "measurable": false,
+     "generates_candidates": false
+    }
+   },
+   "note": "人工の別設定。列挙した既存木だけ移植・撤去できる（実際の移植可能性・費用とは無関係の研究上の仮定）"
+  }
+ },
+ "taxonomy": {
+  "ミスト（未登録）": {
+   "type": "mist",
+   "status": "type_not_registered",
+   "wishable": false,
+   "measurable": false,
+   "n_single_ops": 0,
+   "n_valid_single": 0
+  },
+  "屋根（E13_no_roof。利用不可）": {
+   "type": "roof",
+   "status": "type_unavailable_in_env",
+   "wishable": true,
+   "measurable": true,
+   "n_single_ops": 0,
+   "n_valid_single": 0
+  },
+  "屋根（E13_base。候補あり）": {
+   "type": "roof",
+   "status": "ok",
+   "wishable": true,
+   "measurable": true,
+   "n_single_ops": 27,
+   "n_valid_single": 27,
+   "rejected_by": {}
+  },
+  "屋根（E13_base・芝生が最大の形。候補不足）": {
+   "type": "roof",
+   "status": "candidate_shortage",
+   "wishable": true,
+   "measurable": true,
+   "n_single_ops": 27,
+   "n_valid_single": 0,
+   "rejected_by": {
+    "roof_on_lawn": 27
+   }
+  },
+  "ステージ（E13_base）": {
+   "type": "stage",
+   "status": "ok",
+   "wishable": true,
+   "measurable": true,
+   "n_single_ops": 14,
+   "n_valid_single": 14,
+   "rejected_by": {}
+  },
+  "木（E13_base）": {
+   "type": "tree",
+   "status": "ok",
+   "wishable": true,
+   "measurable": true,
+   "n_single_ops": 25,
+   "n_valid_single": 25,
+   "rejected_by": {}
+  }
+ },
+ "fixed_initial_object": {
+  "type_table_roof": {
+   "registered": true,
+   "available": true,
+   "status": "ok",
+   "initial_count": 1,
+   "add": false,
+   "move": {
+    "initial": "none",
+    "added": false
+   },
+   "remove": {
+    "initial": "none",
+    "added": false
+   },
+   "listed_move_ids": [],
+   "listed_remove_ids": [],
+   "n_protected": 0,
+   "max_total": 1,
+   "max_added": null,
+   "min_total": 0,
+   "dims_m": {
+    "x": 5.0,
+    "z": 5.0
+   },
+   "shape": "roof",
+   "cover": true,
+   "oriented": false,
+   "slot_type": "roof",
+   "n_slots": 0,
+   "id_prefix": "roof#",
+   "wishable": true,
+   "wish_items": [
+    "roof_count",
+    "covered_seats",
+    "covered_tables",
+    "covered_social_spots"
+   ],
+   "measurable": true,
+   "measure_items": [
+    "roof_count",
+    "roof_cover_m2",
+    "covered_seats",
+    "covered_tables",
+    "covered_social_spots",
+    "covered_social_seats"
+   ],
+   "generates_candidates": false,
+   "limits": "固定寸法の被覆と四隅の支柱。日射・木陰・温熱・構造安全は見ない"
+  },
+  "explain": {
+   "type": "roof",
+   "status": "op_not_permitted",
+   "wishable": true,
+   "measurable": true,
+   "n_single_ops": 0,
+   "n_valid_single": 0
+  },
+  "add": {
+   "ok": false,
+   "detail": [
+    "op_not_permitted:add_object:roof",
+    "no_public_slot:RF_G028",
+    "count_limit:roof:max_total"
+   ]
+  },
+  "remove": {
+   "ok": false,
+   "detail": [
+    "op_not_permitted:remove_object:roof"
+   ]
+  },
+  "measures_initial": {
+   "roof_count": 1,
+   "roof_cover_m2": 25.0,
+   "covered_seats": 0
+  },
+  "measures_with_bench": {
+   "roof_count": 1,
+   "roof_cover_m2": 25.0,
+   "covered_seats": 0
+  },
+  "n_candidates": 4857,
+  "n_candidates_touching_roof": 0
+ },
+ "invalid_cases": [
+  {
+   "case": "3 編集（型にない）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "bench",
+     "slot": "K_T1"
+    },
+    {
+     "op": "add_object",
+     "type": "bench",
+     "slot": "K_T2"
+    },
+    {
+     "op": "add_object",
+     "type": "bench",
+     "slot": "K_T3"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "too_many_edits_or_not_a_permitted_type",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "too_many_edits_or_not_a_permitted_type:3"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "公開の置き場にない ID",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "bench",
+     "slot": "NO_SUCH"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "no_public_slot",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "no_public_slot:NO_SUCH"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "置き場の種類が違う（木の置き場にベンチ）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "bench",
+     "slot": "PT_001"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "slot_type_mismatch",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "slot_type_mismatch:PT_001"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "置き場と違う座標",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "bench",
+     "slot": "K_T1",
+     "x": 1.0,
+     "z": 1.0
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "coordinates_differ_from_slot",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "coordinates_differ_from_slot:K_T1"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "置き場と違う向き（ステージ）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "stage",
+     "slot": "ST_N04_in",
+     "yaw_deg": 90.0
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "yaw_differs_from_slot",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "yaw_differs_from_slot:ST_N04_in"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "保存する既存木の移動",
+   "ops": [
+    {
+     "op": "move_object",
+     "id": "T17",
+     "slot": "PT_001"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "instance_protected",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "instance_protected:T17"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "保存する既存木の撤去",
+   "ops": [
+    {
+     "op": "remove_object",
+     "id": "T17"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "instance_protected",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "instance_protected:T17"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "未登録の種類（ミスト）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "mist",
+     "slot": "K_T1"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "type_not_registered",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "type_not_registered:mist"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "この環境で利用不可の種類（屋根）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "roof",
+     "slot": "RF_G028"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "type_unavailable_in_env",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "type_unavailable_in_env:roof"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "ない物体の撤去",
+   "ops": [
+    {
+     "op": "remove_object",
+     "id": "bench#9"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "no_such_object",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "no_such_object:bench#9"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "同じ領域の形を二度切り替える",
+   "ops": [
+    {
+     "op": "set_region_variant",
+     "id": "R_lawn_c",
+     "variant": "small"
+    },
+    {
+     "op": "set_region_variant",
+     "id": "R_lawn_c",
+     "variant": "mid"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "same_region_twice",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "same_region_twice"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "ステージの上限（2 基目）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "stage",
+     "slot": "ST_S03_in"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "count_limit",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "count_limit:stage:max_total"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "新植の上限（4 本目）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "tree",
+     "slot": "PT_009"
+    }
+   ],
+   "expected_stage": "permission",
+   "expected_reason": "count_limit",
+   "fh_stage": "permission",
+   "fh_detail": [
+    "count_limit:tree:max_added"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "芝生の上の屋根（幾何）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "roof",
+     "slot": "RF_G028"
+    }
+   ],
+   "expected_stage": "geometry",
+   "expected_reason": "roof_on_lawn",
+   "fh_stage": "geometry",
+   "fh_detail": [
+    "roof_on_lawn"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  },
+  {
+   "case": "追加に ID を付けた FH の編集（形式）",
+   "ops": [
+    {
+     "op": "add_object",
+     "type": "bench",
+     "slot": "K_T1",
+     "id": "bench#77"
+    }
+   ],
+   "expected_stage": "schema",
+   "expected_reason": "schema_id_on_add",
+   "fh_stage": "schema",
+   "fh_detail": [
+    "schema_id_on_add"
+   ],
+   "same_as_apply13": true,
+   "ok": true
+  }
+ ],
+ "fh_consistency": {
+  "E13_base・初期配置": {
+   "n_candidates": 8295,
+   "n_generator_candidates_failing_fh_validation": 0,
+   "n_single_ops_from_public_spec": 132,
+   "n_single_ops_generator": 132,
+   "n_valid_op_sets_from_public_spec": 8295,
+   "n_distinct_layouts_from_public_spec": 8295,
+   "layouts_equal_to_generator": true,
+   "rejected_by_stage": {
+    "geometry": 377,
+    "permission": 107
+   }
+  },
+  "E13_base・途中状態（芝生 small・ベンチ・屋根・ステージ）": {
+   "n_candidates": 10348,
+   "n_generator_candidates_failing_fh_validation": 0,
+   "n_single_ops_from_public_spec": 216,
+   "n_single_ops_generator": 216,
+   "n_valid_op_sets_from_public_spec": 11368,
+   "n_distinct_layouts_from_public_spec": 10348,
+   "layouts_equal_to_generator": true,
+   "rejected_by_stage": {
+    "geometry": 7463,
+    "permission": 4606
+   }
+  },
+  "E13_transplant・初期配置": {
+   "n_candidates": 15624,
+   "n_generator_candidates_failing_fh_validation": 0,
+   "n_single_ops_from_public_spec": 184,
+   "n_single_ops_generator": 184,
+   "n_valid_op_sets_from_public_spec": 15624,
+   "n_distinct_layouts_from_public_spec": 15624,
+   "layouts_equal_to_generator": true,
+   "rejected_by_stage": {
+    "geometry": 565,
+    "permission": 832
+   }
+  }
+ },
+ "ids_provenance": {
+  "after_remove_then_add": {
+   "v13_id": "bench#2",
+   "v12_id": "bench#1"
+  },
+  "ledger_resume_equal": true,
+  "ledger_json_roundtrip_equal": true,
+  "explicit_reuse_of_retired_id": {
+   "ok": false,
+   "detail": [
+    "id_retired:bench#1"
+   ]
+  },
+  "tree_replant_id": "ntree#2",
+  "provenance": {
+   "tree": "T17",
+   "same_physical_key": true,
+   "identity_differs": true,
+   "transplant": {
+    "planted_trees": 0,
+    "trees_transplanted": 1,
+    "trees_removed": 0,
+    "trees_preserved": 28
+   },
+   "remove_and_plant": {
+    "planted_trees": 1,
+    "trees_transplanted": 0,
+    "trees_removed": 1,
+    "trees_preserved": 28
+   },
+   "status_transplant": "transplanted",
+   "status_remove": "removed",
+   "prefix_consistent": true
+  }
+ },
+ "stale": {
+  "env_key_base": "d27093456b060527",
+  "value_same_env": 1.0,
+  "changes": {
+   "評価規則（屋根と木の離れ 2.0 → 1.0 m）": {
+    "env_key": "6ae72019960d6a01",
+    "key_changed": true,
+    "old_candidate_rejected": true
+   },
+   "権限（屋根の上限 2 → 1）": {
+    "env_key": "af577a067f12aecf",
+    "key_changed": true,
+    "old_candidate_rejected": true
+   },
+   "置き場（1 つ減らす）": {
+    "env_key": "4ecd7ab829856942",
+    "key_changed": true,
+    "old_candidate_rejected": true
+   },
+   "形の候補（1 つ足す）": {
+    "env_key": "65b19ac432d6ce23",
+    "key_changed": true,
+    "old_candidate_rejected": true
+   },
+   "環境の設定（E13_no_roof）": {
+    "env_key": "ab8f1af48c4d4713",
+    "key_changed": true,
+    "old_candidate_rejected": true
+   }
+  }
+ },
+ "regression": {
+  "E12": {
+   "v12": {
+    "n": 4051,
+    "excluded": {
+     "slot_or_object_conflict": 0,
+     "not_permitted": 0,
+     "rejected": 0,
+     "duplicate_identity": 16,
+     "geometry": 120
+    },
+    "set_hash": "45bef845fe5bc4a6"
+   },
+   "v13": {
+    "n": 4051,
+    "excluded": {
+     "slot_or_object_conflict": 0,
+     "not_permitted": 16,
+     "duplicate_identity": 0,
+     "geometry": 120
+    },
+    "not_permitted_by_reason": {
+     "same_region_twice": 16
+    },
+    "set_hash": "45bef845fe5bc4a6"
+   },
+   "identical": true,
+   "slots_identical": true,
+   "n_slots": {
+    "bench_base": 35,
+    "tree": 25,
+    "table": 11,
+    "bench_facing": 11
+   }
+  },
+  "P2_initial": {
+   "v12_n": 736,
+   "v13_n": 736,
+   "identical": true,
+   "set_hash_v12": "16907d046bd4308e",
+   "set_hash_v13": "16907d046bd4308e"
+  },
+  "P2_mid_state": {
+   "state": "芝生 mid＋ベンチ 4 台（基準の置き場の 1・9・14・18 番目）",
+   "v12_n": 5746,
+   "v13_n": 5746,
+   "identical": true
+  },
+  "expected_difference_at_max_count": {
+   "state": "ベンチ 10 台（上限）",
+   "ops": "空いた置き場への追加＋bench#1 の撤去",
+   "v12": [
+    "rejected:max_count",
+    "applied:None"
+   ],
+   "v13_ok": false,
+   "v13_detail": [
+    {
+     "kind": "on_excluded",
+     "id": "bench#11",
+     "region": "R_toilet"
+    }
+   ]
+  }
+ },
+ "public_op_spec_example": {
+  "version": "pw-permission-v13",
+  "profile": "E13_base",
+  "env_key": "d27093456b060527",
+  "operations": [
+   "add_object",
+   "move_object",
+   "remove_object",
+   "set_region_variant"
+  ],
+  "op_format": {
+   "add_object": {
+    "type": "種類",
+    "slot": "置き場 ID"
+   },
+   "move_object": {
+    "id": "物体 ID",
+    "slot": "置き場 ID"
+   },
+   "remove_object": {
+    "id": "物体 ID"
+   },
+   "set_region_variant": {
+    "id": "領域 ID",
+    "variant": "形の名前"
+   }
+  },
+  "normal_max_edits": 2,
+  "typed": [],
+  "types": {
+   "bench": {
+    "status": "ok",
+    "label": "ベンチ",
+    "shape": "rect",
+    "dims_m": {
+     "x": 2.0,
+     "z": 0.8
+    },
+    "add": true,
+    "move": {
+     "initial": "all",
+     "added": true
+    },
+    "remove": {
+     "initial": "all",
+     "added": true
+    },
+    "movable_ids": [],
+    "removable_ids": [],
+    "count_now": 0,
+    "count_added_now": 0,
+    "max_total": 10,
+    "max_added": null,
+    "min_total": 0,
+    "slot_type": "bench",
+    "free_slots": [
+     "K_T1",
+     "K_T2",
+     "K_T3",
+     "K_T4",
+     "K_T5",
+     "K_T6",
+     "K_T8",
+     "K_T9",
+     "K_T10",
+     "K_T12",
+     "K_T14",
+     "K_T15",
+     "K_T16",
+     "K_T17",
+     "K_T18",
+     "K_T19",
+     "K_T20",
+     "K_T24",
+     "K_T25",
+     "K_T26",
+     "K_T27",
+     "K_T28",
+     "K_T29",
+     "VG_g4_2_193",
+     "VG_g5_5_215",
+     "VG_g5_3_201",
+     "VB_siteE_152",
+     "VB_R_out_see2_167",
+     "VB_siteE_155",
+     "VB_R_toilete3_172",
+     "VG_g3_1_185",
+     "VG_g1_2_190",
+     "VB_siteS_116",
+     "VB_R_toilete2_171",
+     "VB_siteS_120",
+     "FB_K_T1",
+     "FB_K_T3",
+     "FB_K_T5",
+     "FB_K_T6",
+     "FB_K_T8",
+     "FB_K_T9",
+     "FB_K_T15",
+     "FB_K_T20",
+     "FB_VB_siteE_152",
+     "FB_VB_siteE_155",
+     "FB_VB_siteS_120"
+    ]
+   },
+   "tree": {
+    "status": "ok",
+    "label": "木",
+    "shape": "circle",
+    "dims_m": {
+     "x": 1.0,
+     "z": 1.0
+    },
+    "add": true,
+    "move": {
+     "initial": "none",
+     "added": false
+    },
+    "remove": {
+     "initial": "none",
+     "added": true
+    },
+    "movable_ids": [],
+    "removable_ids": [],
+    "count_now": 29,
+    "count_added_now": 0,
+    "max_total": null,
+    "max_added": 3,
+    "min_total": 0,
+    "slot_type": "tree",
+    "free_slots": [
+     "PT_001",
+     "PT_002",
+     "PT_003",
+     "PT_004",
+     "PT_005",
+     "PT_006",
+     "PT_007",
+     "PT_008",
+     "PT_009",
+     "PT_010",
+     "PT_011",
+     "PT_012",
+     "PT_013",
+     "PT_014",
+     "PT_015",
+     "PT_016",
+     "PT_017",
+     "PT_018",
+     "PT_019",
+     "PT_020",
+     "PT_021",
+     "PT_022",
+     "PT_023",
+     "PT_024",
+     "PT_025"
+    ]
+   },
+   "table": {
+    "status": "ok",
+    "label": "机",
+    "shape": "rect",
+    "dims_m": {
+     "x": 1.2,
+     "z": 0.8
+    },
+    "add": true,
+    "move": {
+     "initial": "none",
+     "added": false
+    },
+    "remove": {
+     "initial": "all",
+     "added": true
+    },
+    "movable_ids": [],
+    "removable_ids": [],
+    "count_now": 0,
+    "count_added_now": 0,
+    "max_total": 3,
+    "max_added": null,
+    "min_total": 0,
+    "slot_type": "table",
+    "free_slots": [
+     "TB_K_T1",
+     "TB_K_T3",
+     "TB_K_T5",
+     "TB_K_T6",
+     "TB_K_T8",
+     "TB_K_T9",
+     "TB_K_T15",
+     "TB_K_T20",
+     "TB_VB_siteE_152",
+     "TB_VB_siteE_155",
+     "TB_VB_siteS_120"
+    ]
+   },
+   "roof": {
+    "status": "ok",
+    "label": "仮設屋根",
+    "shape": "roof",
+    "dims_m": {
+     "x": 5.0,
+     "z": 5.0
+    },
+    "add": true,
+    "move": {
+     "initial": "all",
+     "added": true
+    },
+    "remove": {
+     "initial": "all",
+     "added": true
+    },
+    "movable_ids": [],
+    "removable_ids": [],
+    "count_now": 0,
+    "count_added_now": 0,
+    "max_total": 2,
+    "max_added": null,
+    "min_total": 0,
+    "slot_type": "roof",
+    "free_slots": [
+     "RF_VG_g4_2_193",
+     "RF_VG_g5_3_201",
+     "RF_VG_g3_1_185",
+     "RF_VG_g1_2_190",
+     "RF_G012",
+     "RF_G019",
+     "RF_G020",
+     "RF_G021",
+     "RF_G022",
+     "RF_G023",
+     "RF_G027",
+     "RF_G028",
+     "RF_G029",
+     "RF_G030",
+     "RF_G031",
+     "RF_G034",
+     "RF_G035",
+     "RF_G036",
+     "RF_G037",
+     "RF_G038",
+     "RF_G043",
+     "RF_G044",
+     "RF_G045",
+     "RF_G046",
+     "RF_G047",
+     "RF_G052",
+     "RF_G053"
+    ]
+   },
+   "stage": {
+    "status": "ok",
+    "label": "ステージ",
+    "shape": "rect",
+    "dims_m": {
+     "x": 6.0,
+     "z": 4.0
+    },
+    "add": true,
+    "move": {
+     "initial": "all",
+     "added": true
+    },
+    "remove": {
+     "initial": "all",
+     "added": true
+    },
+    "movable_ids": [],
+    "removable_ids": [],
+    "count_now": 0,
+    "count_added_now": 0,
+    "max_total": 1,
+    "max_added": null,
+    "min_total": 0,
+    "slot_type": "stage",
+    "free_slots": [
+     "ST_N04_in",
+     "ST_N04_out",
+     "ST_N05_in",
+     "ST_N05_out",
+     "ST_S03_in",
+     "ST_S03_out",
+     "ST_E04_in",
+     "ST_E04_out",
+     "ST_W04_in",
+     "ST_W04_out",
+     "ST_W05_in",
+     "ST_W05_out",
+     "ST_W06_in",
+     "ST_W06_out"
+    ]
+   }
+  },
+  "regions": {
+   "R_lawn_c": {
+    "edit_variant": true,
+    "current_variant": "none",
+    "variants": [
+     "large",
+     "mid",
+     "none",
+     "octagon",
+     "small"
+    ]
+   },
+   "R_pave": {
+    "edit_variant": true,
+    "current_variant": "none",
+    "variants": [
+     "center_ew",
+     "center_ns",
+     "center_plaza",
+     "none",
+     "south_path",
+     "toilet_surround"
+    ]
+   }
+  },
+  "geometry_rules": [
+   "物体は敷地の中に置く。物体どうし（屋根は支柱）は重ねない。除外する用途（敷地の外・施設）の上には置かない",
+   "屋根の下に置けるのはベンチと机だけ。屋根どうしは重ねない。屋根は木の中心から 2 m 以内にかけない。屋根・ステージは芝生の上に置かない",
+   "舗装の領域と芝生の領域は重ねない",
+   "位置と向きは置き場の値を使う（自由座標・自由な向きは使わない）。置き場は基準案で空いているものだけ",
+   "数の上限・下限は、編集を全て当てた後の配置で数える"
+  ],
+  "not_registered": {
+   "mist": "ミスト（温熱環境。保留）",
+   "terrain": "芝の起伏（保留）",
+   "vehicle_route": "イベント用の車両動線（保留）",
+   "bicycle_sign": "自転車の規制（保留）",
+   "tent": "テント・屋台・車両そのものの配置（保留。設置可能空間の測定だけ）",
+   "barefoot_surface": "裸足で歩ける地表（地表の種類だけから安全性・適性を推定しない。必要な属性は未定義）"
+  },
+  "fhops_version": "pw-fhops-v13"
+ }
+}

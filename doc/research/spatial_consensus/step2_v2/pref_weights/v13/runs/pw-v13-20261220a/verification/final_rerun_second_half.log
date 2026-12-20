@@ -1,0 +1,286 @@
+# pw-dev-v13 後半: 最終のコードでの前半・後半の全単位の通し（2026-12-20 21:41:13）
+### v13 b_registry 21:41:13
+OK  種類ごとの区別（登録・初期配置・追加・移動・撤去・個体別・寸法と形・上限・置き場・希望・測定・候補生成）を一つの表から引ける
+OK  屋根の利用可否・既存木の保存／一部移植可を、環境の設定で切り替えられる
+OK  未登録・利用不可・候補あり・候補不足を別の状態で返す
+OK  未登録の種類は希望として記録できない。利用不可の種類は記録・測定はできる
+OK  初期配置にある屋根を数え、被覆を測定できる（編集はできない）
+OK  屋根の追加は権限外（op_not_permitted）、撤去も権限外
+OK  候補生成は屋根に触る候補を作らない
+OK  種類の状態は『権限外』（未登録・利用不可とは別）
+OK  無効な編集 15 例を、候補生成と同じ関数と FH 形式の検証が同じ理由で拒否する
+OK  候補生成の全候補が、FH 形式の編集に直しても同じ検証を通り同じ配置になる
+OK  公開操作仕様だけから作った 2 編集以下の有効な配置の集合が、候補集合と一致する
+OK  撤去した ID を再発行しない（v13 は bench#2、v12 は bench#1 を再び使う）
+OK  保存・再開で台帳が一致する（提示済みの案から作り直す・JSON の往復）
+OK  使用済みの ID を明示して追加すると拒否する（id_retired）
+OK  新植の取り消しの後の新植は別の ID（ntree#2）
+OK  同じ物理配置でも、移植と『撤去＋新植』を別の配置として残す
+OK  移植は transplanted、撤去＋新植は removed と planted に数える
+OK  由来（初期配置との照合）と ID の接頭辞が食い違わない
+OK  環境・権限・置き場・形・評価規則を変えると env_key が変わる
+OK  鍵の違う古い候補を評価器が拒否する
+OK  同じ環境の候補は評価できる
+OK  基準の環境で、置き場が v12 の E12 と同じ（木 25・机 11・向かい合うベンチ 11）
+OK  E12 互換の列挙が v12 の enumerate12('E12') と同じ候補（ID・編集・配置・鍵・特徴量）
+OK  P2 互換の列挙が v12 の enumerate12('P2') と同じ候補（初期配置・人工の途中状態）
+OK  期待される差: 上限の時の追加＋撤去を、v12 は拒否し v13 は許す
+exit b_registry 0
+### v13 c_routes 21:42:22
+OK  人工の格子 8 例が期待どおり（分断・接続・行き止まり・円の先の行き止まり・開けた面・環状＋横断・出入口一つ・袋状）
+OK  連結成分の分け方が旧版（paths11.components）と同じ
+OK  v13 の中で数え直した v12 の判定が、v12 の関数の値と一致する（E12 の 30 通り）
+OK  v12 の保存値（D-pave の 2 案）を、v12 の関数で再現できる
+OK  通過は到達を含む（通過が真なら到達も真）
+  saved round0 R_pave→center_plaza {'route_center': True, 'route_center_paved': False} {'reach': True, 'through': True, 'kind': 'across', 'reach_paved': False, 'through_paved': False, 'kind_paved': None, 'paved_entries': []}
+  saved round1 R_pave→center_ew {'route_center': True, 'route_center_paved': True} {'reach': True, 'through': True, 'kind': 'across', 'reach_paved': True, 'through_paved': True, 'kind_paved': 'cut', 'paved_entries': ['東（ロータリー側）', '西（道路側）']}
+exit c_routes 0
+### v13 d_trees 21:42:25
+OK  既存木のそば 3 席・新植のそば 0 席（新植の前）
+OK  新植の後: 既存木のそば 3・新植のそば 3・いずれかのそば 6（同じベンチを二度数えない）
+OK  既存の項目 rest_seats は全ての木で数えるので、新植の後に 3 → 6 になる（seats_near_planted と同じベンチが両方に入る＝項目の間の重なり 3 席）
+OK  新植の本数と近傍席は v12 の測定（object_measures）と同じ値
+OK  既存木と新植の両方に近いベンチは、いずれかのそばでは一度（3 席）、重なりは 3 席と報告
+OK  保存: 既存木の移動・撤去は個体の保護で拒否
+OK  保存: 新植は 3 本まで。4 本目は上限で拒否。新植の取り消し＋別の新植は可
+OK  一部移植可: 列挙した木は移植・撤去できる。列挙外は instance_not_listed で拒否
+OK  一部移植可: 移植は新植の上限を使わない（移植 2 本の後も新植 3 本まで、4 本目は拒否）。撤去しても上限は増えない
+OK  保存の希望の判定: その場にある・移植された・撤去された を区別
+OK  移植の前後: 元の位置のベンチは木のそばでなくなる（3 → 0 席）
+OK  移植の前後: 移植先のベンチは、移植した木のそばの席として数える（0 → 3 席）
+OK  範囲つき: 東西の和が全域の値と一致（本数・近傍席）
+{"planted_trees": 0, "trees_preserved": 29, "trees_transplanted": 0, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 0, "seats_near_any_tree": 3, "rest_seats_in_scope": 3} {"planted_trees": 1, "trees_preserved": 29, "trees_transplanted": 0, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 3, "seats_near_any_tree": 6, "rest_seats_in_scope": 6}
+{"planted_trees": 0, "trees_preserved": 29, "trees_transplanted": 0, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 0, "seats_near_any_tree": 3, "rest_seats_in_scope": 3, "near_transplanted": 0} {"planted_trees": 0, "trees_preserved": 28, "trees_transplanted": 1, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 0, "seats_near_any_tree": 3, "rest_seats_in_scope": 3, "near_transplanted": 3}
+exit d_trees 0
+### v13 e_lawn_paving 21:42:25
+OK  基準 30 通りを全列挙した（芝生 5 × 舗装 6）
+OK  CS1 の芝生の形（v11 の規則）を足しても、基準の形どうしの行は同じ値
+OK  拡張後も、基準の形どうしの行は同じ値（共通の形・範囲・尺度は変わらない）
+{"n_combinations": 30, "n_valid": 16, "n_invalid_overlap": 14, "lawn_and_paved_through": {"n": 0, "max_lawn": null}, "lawn_and_paved_plaza_in_center": {"n": 0, "max_lawn": null, "max_paved_plaza": null}, "lawn_and_paved_reach": {"n": 0, "max_lawn": null}, "lawn_and_normal_through": {"n": 0, "max_lawn": null}, "all_three（芝生・舗装の面での通過・中央の舗装のまとまり）": {"n": 0, "max_lawn": null}}
+{"n_combinations": 306, "n_valid": 148, "n_invalid_overlap": 158, "lawn_and_paved_through": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_paved_plaza_in_center": {"n": 0, "max_lawn": null, "max_paved_plaza": null}, "lawn_and_paved_reach": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_normal_through": {"n": 75, "max_lawn": {"lawn": "g27x13_WE", "paving": "south_path", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": false, "reach_paved": false, "through": true}}, "all_three（芝生・舗装の面での通過・中央の舗装のまとまり）": {"n": 0, "max_lawn": null}}
+{"n_combinations": 2805, "n_valid": 389, "n_invalid_overlap": 2416, "lawn_and_paved_through": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_paved_plaza_in_center": {"n": 192, "max_lawn": {"lawn": "g27x13_WE", "paving": "p27x13_WW", "lawn_area": 351.0, "paved_usable_m2": 348.25, "paved_usable_center_m2": 348.25, "through_paved": false, "reach_paved": false, "through": true}, "max_paved_plaza": {"lawn": "g27x13_WW", "paving": "p27x13_WE", "lawn_area": 349.5, "paved_usable_m2": 351.0, "paved_usable_center_m2": 351.0, "through_paved": false, "reach_paved": false, "through": true}}, "lawn_and_paved_reach": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_normal_through": {"n": 267, "max_lawn": {"lawn": "g27x13_WE", "paving": "south_path", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": false, "reach_paved": false, "through": true}}, "all_three（芝生・舗装の面での通過・中央の舗装のまとまり）": {"n": 0, "max_lawn": null}}
+exit e_lawn_paving 0
+### v13_objects f_roof 21:43:17
+OK  屋根の下に利用可能席がある（被覆 3 席）／屋根と席が別の場所（屋根 1・席 3・被覆 0 席）を区別
+OK  屋根を撤去した後は被覆 0（席はそのまま）
+OK  支柱がベンチの正面を塞ぐと利用不可になり、被覆の席に数えない（被覆はされている）
+OK  支柱とベンチの外形が重なると違反（overlap）
+OK  外形の一部だけが被覆の中のベンチは数えない
+OK  屋根どうしの重なり・芝生の上・新植の木・既存木・ステージの上を、それぞれの違反として返す。縁で接するだけの屋根は可
+OK  複数の屋根が同じ席にかかっても席は一度だけ数え、面積は和集合
+OK  屋根（支柱と余白）でイベントに使える面積が減る。出入口の接続は記録する
+OK  範囲つき: 南の屋根・被覆の席は南で数え、北では 0
+OK  対照の 7 配置で、参照実装と高速版の判定が一致
+OK  通常の幾何処理（参照実装）と高速処理の判定（違反・利用可能性・被覆・障害物の面）が、列挙の全ての組合せで一致
+OK  FH 形式の編集の検証（高速版）の可否と違反が、参照実装の違反と全件一致
+OK  候補評価（評価器）の屋根・ステージの値が、参照実装の測定と全件一致
+{"初期配置": {"combos": 8779, "permission_ok": 8672, "geometry_ok": 8295, "mismatch_ref_fast": 0, "mismatch_fh": 0, "mismatch_evaluator": 0, "with_roof": 3048, "covered_seats_positive": 5}, "途中状態（芝生 small・ベンチ・屋根・机）": {"combos": 20707, "permission_ok": 18818, "geometry_ok": 12452, "mismatch_ref_fast": 0, "mismatch_fh": 0, "mismatch_evaluator": 0, "with_roof": 12308, "covered_seats_positive": 5632}}
+exit f_roof 0
+### v13_objects g_stage 21:44:22
+OK  北側にあるだけ（外向き）と、正面から中央の利用空間につながる（中央向き）を区別
+OK  同じ位置・外形でも、向きで判定が変わる（北の 2 か所）
+OK  占有でイベントに使える面積が減る（全ての置き場）
+OK  正面と中央の間を障害物で分断すると、つながらない（ステージの数は 1 のまま）
+OK  中央のセルが使えない時は、中央の利用空間は空で理由を返す（つながらない）
+OK  芝生は中央の利用空間に含まれる（芝生が最大の形でも、中央向きのステージはつながる）
+OK  中央の利用空間の面積が、v11 の center_space と同じ値（3 配置）
+OK  ステージの置き場は固定の『中央』の外なので、基準の芝生の形とは重ならない
+OK  芝生の上のステージは違反（stage_on_lawn）
+   ST_N04_in 1 1.0 -35.0 10
+   ST_N04_out 0 0.0 -35.0 10
+   ST_N05_in 1 1.0 -38.0 10
+   ST_N05_out 0 0.0 -38.0 10
+   ST_S03_in 1 1.0 -62.0 10
+   ST_S03_out 0 0.0 -62.0 10
+   ST_E04_in 1 1.0 -43.25 10
+   ST_E04_out 0 0.0 -43.25 10
+   ST_W04_in 1 1.0 -39.25 10
+   ST_W04_out 0 0.0 -39.25 10
+   ST_W05_in 1 1.0 -54.75 10
+   ST_W05_out 0 0.0 -54.75 10
+   ST_W06_in 1 1.0 -47.25 10
+   ST_W06_out 0 0.0 -47.25 10
+exit g_stage 0
+### v13_objects h_setup 21:44:22
+OK  同じ空き面積 27 m² でも、3 × 3 m が収まる配置（3 区画）と収まらない配置（0）を区別
+OK  縦横の入替え: 2 × 6 m は、9 × 3 m の空きに横向きで 1 区画だけ収まる
+OK  範囲で切った判定ができる（東・西・北・南・中央・外周）
+OK  芝生を数えない設定では、芝生を広げると区画が減る。数える設定では変わらない
+OK  物体の設置（屋根・ステージの数）とは別の項目: 屋根とステージを置くと、その数は増え、設置可能な区画は減る
+OK  外周の単純な空き面積は大きいが、区画の数は面積÷9 より少ない（面積だけで判断しない）
+{"初期配置（芝生なし）": {"全域": 132, "東": 71, "西": 64, "北": 66, "南": 61, "中央": 80, "外周": 22, "roof_count": 0, "stage_count": 0}, "芝生 mid": {"全域": 80, "東": 38, "西": 40, "北": 40, "南": 37, "中央": 31, "外周": 22, "roof_count": 0, "stage_count": 0}, "芝生 large": {"全域": 50, "東": 25, "西": 24, "北": 24, "南": 24, "中央": 0, "外周": 22, "roof_count": 0, "stage_count": 0}, "芝生 mid＋屋根＋ステージ": {"全域": 75, "東": 35, "西": 38, "北": 40, "南": 31, "中央": 29, "外周": 20, "roof_count": 1, "stage_count": 1}}
+exit h_setup 0
+### v13_objects j_roof_social 21:44:23
+OK  E13_base: 初期配置からの一巡（2 編集）で、屋根の下の席は作れるが、交流の場（3 編集が要る）は作れない
+OK  E13_base: 交流の場は 2 巡で作れる
+OK  E13_base: 屋根の下の交流の場は、何巡かけても作れない（机の置き場を被覆できる屋根の置き場がない＝候補不足）
+OK  E13_ct（拡張）: 屋根の下の交流の場は、初期配置からの一巡では作れず、2 巡（4 編集）で作れる
+OK  E13_ct: 向かい合うベンチ 2 台がある案からは、机＋屋根の一巡で屋根の下の交流の場ができる
+OK  屋根と交流の場が別の場所で個別に成立する案（屋根 1・交流の場 1・屋根の下の交流の場 0）と、同じ机・席が被覆されている案（1）を、対象 ID と幾何から区別
+OK  屋根の下の席（別のベンチ）と交流の場が別々に成立しても、屋根の下の交流の場には数えない
+OK  屋根の下の交流の場は独立した測定量で、他の項目の値に加点しない（同じ場所の案と別の場所の案で、屋根の数・交流の場の数は同じ）
+{"base": {"profile": "E13_base", "n_slots": {"bench_base": 35, "tree": 25, "table": 11, "bench_facing": 11, "roof": 27, "stage": 14}, "roof_by_family": {"roof_bench": 4, "roof_grid": 23}, "one_round_from_initial": {"n_candidates": 8295, "roof_count>0": 3048, "covered_seats>0": 5, "table_count>0": 1372, "social_spots>0": 0, "covered_social_spots>0": 0}, "n_spots_possible": 10, "n_spots_with_covering_roof_slot": 0, "n_covered_spots_reachable": 0, "min_rounds_covered_spot": null, "min_rounds_social_spot": 2}, "ct": {"profile": "E13_ct", "n_slots": {"bench_base": 35, "tree": 25, "table": 33, "bench_facing": 33, "roof": 28, "stage": 14}, "roof_by_family": {"roof_table": 5, "roof_grid": 23}, "one_round_from_initial": {"n_candidates": 15192, "roof_count>0": 4400, "covered_seats>0": 16, "table_count>0": 5250, "social_spots>0": 0, "covered_social_spots>0": 0}, "n_spots_possible": 32, "n_spots_with_covering_roof_slot": 5, "n_covered_spots_reachable": 5, "min_rounds_covered_spot": 2, "min_rounds_social_spot": 2}}
+exit j_roof_social 0
+### v13_objects i_compute 21:44:52
+OK  CS0 の候補は全て CS1 にもある（CS1 は CS0 を含む）
+OK  共通候補の物理配置の鍵と特徴量が全件一致
+OK  共通候補の測定値（v13 の全項目と範囲つきの 4 項目）が抽出した 400 件で一致
+OK  共通の置き場（木・机・向かい合うベンチ・屋根・ステージ）・権限・幾何の設定が CS0 と CS1 で同じ
+OK  範囲（東西南北・中央・外周）が CS0・CS1 のどちらの spec から作っても固定の範囲と同じ
+OK  env_key は CS0 と CS1 で違う（候補・測定の取り違えを防ぐ）
+OK  全ての列挙が打ち切りなし（全列挙）
+OK  組合せ数＝1＋単独の操作数＋その 2 件の組（型を限った編集なし）
+OK  候補数＝組合せ − 置き場・対象の衝突 − 権限外 − 重複 − 幾何違反
+   E13_base・初期配置 {"n_slots_total": 123, "n_single_ops": 132, "n_combinations": 8779, "excluded": {"slot_or_object_conflict": 0, "not_permitted": 107, "duplicate_identity": 0, "geometry": 377}, "n_valid": 8295, "n_physical": 8295, "sec_with_features": 13.15, "sec_without_features": 4.3, "est_all_measures_sec": 121.9, "peak_rss_mb": 606.0}
+   E13_base・途中状態 {"n_slots_total": 123, "n_single_ops": 337, "n_combinations": 56954, "excluded": {"slot_or_object_conflict": 4920, "not_permitted": 107, "duplicate_identity": 12915, "geometry": 11802}, "n_valid": 27210, "n_physical": 27210, "sec_with_features": 51.06, "sec_without_features": 18.69, "est_all_measures_sec": 537.4, "peak_rss_mb": 1914.2}
+   E13_base＋CS1・途中状態 {"n_slots_total": 123, "n_single_ops": 569, "n_combinations": 162166, "excluded": {"slot_or_object_conflict": 14220, "not_permitted": 1326, "duplicate_identity": 39420, "geometry": 20009}, "n_valid": 87191, "n_physical": 87191, "sec_with_features": 153.36, "sec_without_features": 67.02, "est_all_measures_sec": 1681.0, "peak_rss_mb": 5157.2}
+   E13_transplant・初期配置 {"n_slots_total": 123, "n_single_ops": 184, "n_combinations": 17021, "excluded": {"slot_or_object_conflict": 725, "not_permitted": 107, "duplicate_identity": 0, "geometry": 565}, "n_valid": 15624, "n_physical": 14649, "sec_with_features": 23.72, "sec_without_features": 7.64, "est_all_measures_sec": 211.4, "peak_rss_mb": 1068.4}
+   E12_compat・初期配置（v12 相当） {"n_slots_total": 82, "n_single_ops": 91, "n_combinations": 4187, "excluded": {"slot_or_object_conflict": 0, "not_permitted": 16, "duplicate_identity": 0, "geometry": 120}, "n_valid": 4051, "n_physical": 4051, "sec_with_features": 6.16, "sec_without_features": 2.15, "est_all_measures_sec": 66.8, "peak_rss_mb": 354.3}
+   E13_ct・初期配置（拡張） {"n_slots_total": 168, "n_single_ops": 177, "n_combinations": 15754, "excluded": {"slot_or_object_conflict": 0, "not_permitted": 107, "duplicate_identity": 0, "geometry": 455}, "n_valid": 15192, "n_physical": 15192, "sec_with_features": 23.3, "sec_without_features": 7.06, "est_all_measures_sec": 203.3, "peak_rss_mb": 1055.1}
+{"n_cs0": 27210, "n_cs1": 87191, "n_common": 27210, "n_only_cs0": 0, "n_only_cs1": 59981, "common_same_physical_key": 27210, "common_same_features": 27210, "measure_sample_n": 400, "measure_sample_same": 400, "common_slots_equal（木・机・向かい合うベンチ・屋根・ステージ）": true, "scopes_recomputed_from_cs_specs_equal_fixed": true, "env_key": {"cs0": "d27093456b060527", "cs1": "03b3f5e9359e2a3d"}, "rules_equal": true, "settings_equal": true, "v12_build_e12_on_cs1_spec": {"tree": {"cs0": 25, "cs1": 22, "only_cs1": 0, "only_cs0": 3}, "table": {"cs0": 11, "cs1": 11, "only_cs1": 0, "only_cs0": 0}}}
+exit i_compute 0
+### h2 h1_regress 21:49:20
+OK  W4 の 57・23・0 件が保存値と一致
+OK  W8 の無効 6 件は保存値で 6 件とも受容で終了（v12 の誤終了。v13 で回帰の対象）
+OK  U10 の w9_fh_ok は保存値で常に真の仮の値
+OK  P005・W6 の数値が保存出力に現れる
+exit h1_regress 0
+### h2 h3_meaning 21:49:20
+OK  意味の対照 18 例が事前の仕様どおり（否定を正にしない・十分性・維持・未登録・測定の定義なし・保留・数量・今回だけ）
+OK  十分性の基準量（新植 1 本の案）が採点と同じ測定の値（1）
+OK  撤回: 屋根の下の席の希望が撤回され、独立に成立した芝生の希望は残る（統合経路）
+OK  撤回: 依存する比較は適用されなくなる（撤回の後の B の重みに屋根の下の席がない）
+OK  撤回: 否定の上限条件は撤回の前は条件に現れ、撤回の後は現れない
+OK  C1b: int13 では保留だけが残り、原発話全文の操作優先は適用されない（int12_base では併存）
+OK  C1b: 保留は重みを変えない（int13 の B は芝生・席が等重み）
+exit h3_meaning 0
+### h2 h4_unsupp 21:52:22
+OK  屋根: E13_base では希望（測定でき、候補あり）、E13_no_roof では利用不可（type_unavailable_in_env）として原発話・根拠・人物を保持
+OK  ミストは未登録、裸足は測定の定義なし、屋台の配置は未登録として記録（他の項目に読み替えない）
+OK  測定できる 0（屋根なしの屋根の下の席）と測定不能（None）を区別
+OK  未登録の希望（ミスト）は記録され、候補生成・採点に入らない
+exit h4_unsupp 0
+### h2 h2_weights 21:53:06
+OK  格子の列挙（K≤8）・事後分布（K 2〜7）・順位重み E（210 例）が旧版の関数と一致
+OK  K=10 は等重み 1 仮説（比較は効かない）、K≥11 は 0 仮説
+OK  11 項目の人物: B は適用不能を記録（重みは空）、E は計算でき比較の向き、A は等重み
+OK  明示の継続の比較: 5 対とも B・E で preferred > over、A は等重み（新旧・新規同士の比較が重みに入る）
+OK  比較の向きの反転: 5 対とも B の向きが逆
+OK  優先の表明なし: 5 対とも B は等重み（再正規化だけ）
+OK  今回だけの優先: その巡は B で preferred > over、次の巡は等重みに戻る（5 対）
+OK  持続性が不明の比較: 述べた巡の採点にだけ効き（既存の規則）、次の巡の重みには入れない（5 対）
+OK  間接的な比較: 保留で重みを変えない（5 対）
+OK  重みの対象は本人が表明した希望の項目だけ（全ケースで 1 巡目の重みの項目が 2 つ以下）
+   lawn_area|surf_paved|natural_no_number|exist=0 {'lawn_area': None, 'surf_paved': 1.0}  {'A': 0, 'B': 0, 'E': 0}
+   seats|planted_trees|natural_no_number|exist=0 {'seats': None, 'planted_trees': 1.0} +ntree#3@PT_019 {'A': 0, 'B': 0, 'E': 0}
+   lawn_area|social_spots|natural_no_number|exist=0 {'lawn_area': None, 'social_spots': 1.0}  {'A': 0, 'B': 0, 'E': 0}
+   covered_seats|event_area|natural_no_number|exist=0 {'covered_seats': 1.0, 'event_area': None} +bench#2@VG_g4_2_193、+roof#2@RF_VG_g4_2_193 {'A': 0, 'B': 0, 'E': 0}
+   stage_center_link|event_area|natural_no_number|exist=0 {'stage_center_link': None, 'event_area': None}  {'A': 0, 'B': 0, 'E': 0}
+   lawn_area|surf_paved|explicit_persistent|exist=1 {'lawn_area': 0.6333333333, 'surf_paved': 0.3666666667}  {'A': 0, 'B': 0, 'E': 0}
+   seats|planted_trees|explicit_persistent|exist=1 {'seats': 0.6333333333, 'planted_trees': 0.3666666667} +bench#1@K_T5、+ntree#3@PT_018 {'A': 0, 'B': 0, 'E': 0}
+   lawn_area|social_spots|explicit_persistent|exist=1 {'lawn_area': 0.6333333333, 'social_spots': 0.3666666667}  {'A': 1, 'B': 1, 'E': 1}
+   covered_seats|event_area|explicit_persistent|exist=1 {'covered_seats': 0.6333333333, 'event_area': 0.3666666667} +bench#2@VG_g3_1_185、+roof#2@RF_VG_g3_1_185 {'A': 0, 'B': 0, 'E': 0}
+   stage_center_link|event_area|explicit_persistent|exist=1 {'stage_center_link': 0.6333333333, 'event_area': 0.3666666667}  {'A': 1, 'B': 1, 'E': 1}
+exit h2_weights 0
+### h2b h5_fh 22:00:14
+OK  回帰: v12 の fh12 は無効 6 件とも受容で終了する（保存値と同じ誤終了）
+OK  v13: 同じ無効 6 件は配置のない案として提示し、直後の受容では終了しない
+OK  有効な現状維持（no_change）への全員の受容で終了
+OK  有効な提案（屋根と席）への全員の受容で終了
+OK  旧案への受容・条件付き受容・保留・受容と変更要求の併存では終了しない
+OK  無効提案の直後の受容では終了せず、次の有効案への受容で終了（P003）
+OK  配置のない出力（no_agreement）の直後の受容では終了しない
+OK  形式の誤りが 2 回で技術失敗（提案なし）
+OK  推定重みを入力に混ぜると、応答関数を呼ぶ前に停止（boundary_stop、呼び出し 0）
+OK  保存した出力の再生は入力ハッシュが一致する時だけ（一致: 呼び出し 0・同じ配置、不一致: 再生せず呼ぶ）
+OK  FH の入力に、種類ごとの寸法・権限・移動できる個体（保存木は空）・置き場の座標と向き・芝生と舗装の形・屋根の支柱と被覆・ステージの向きと正面の規則が入る
+exit h5_fh 0
+### h2b h6_fake 22:00:15
+OK  公開情報だけの正常な対照 4 役割は通る
+OK  禁止情報・識別値を混ぜた対照 6 件は応答関数の前で停止し、一時台帳に stopped_before_call を残す
+OK  中断の後の再開: 完了した 5 呼び出しは再生され、残りの 10 呼び出しだけ応答関数を呼ぶ
+OK  基準配置が違う再開では保存応答を再利用しない（reuse_rejected を記録して呼び直す）
+OK  欠測（応答なし）の後は同じ呼び出しの 2 回目で取得し、台帳に no_output を残す
+OK  同じ応答の重複の適用を防ぐ
+OK  支援側のモジュールは評価側の evaluate13 を読み込まない（評価結果を選択へ戻す経路がない）
+OK  既存の実 API 台帳は変わらない
+exit h6_fake 0
+### h2b h7_compare 22:00:16
+OK  CS1 は CS0 を含み、共通候補の未達数・総合値・人物ごとの効用が同じ方式の中で全件一致
+OK  候補の追加（CS0→CS1）・評価の定義の変更（存在の最低水準の有無）・重みの方式（A・B・E）の効果を別々に記録
+OK  同じ基準案から B と FH（模擬）の次案を作り、同じ独立評価（評価側の条件）で比べられる
+OK  分母（予定・評価可能・改善機会・両立候補・選択）と除外の理由を記録
+exit h7_compare 0
+### h2b h8_diag 22:04:20
+OK  L 字型の経路: 本人の第一候補と重点の物理量が同じでも、別項目の重みの低下で効用差が縮み、集約で共有案が替わる例がある（実際の式）
+OK  2×3: 別々の希望でも同じ空間での両立案が選ばれるが、決め手は未達数（その案だけが 2 編集で両方の存在の最低水準を満たす。未達 0 の候補が 1 件）で、屋根の下の交流の場への加点ではない
+OK  2×3: 屋根の下の交流の場の希望を一つだけ足しても選択は同じ（この基準案では寄与しない。次点の未達が増えるだけ）
+exit h8_diag 0
+### h2b h10_estimate 22:07:07
+OK  台帳の実績から価格を回帰し、残差を記録
+OK  3 種の実行を分けて論理呼び出し・最大試行・通常・最悪・時間を出した
+OK  停止枠案を出した（承認ではない）
+{"1 実LLM 抽出・更新診断（人工の発話 60）": {"logical": {"I′": 60}, "max_attempts": {"I′": 120}, "normal_usd": 0.85, "worst_usd": 2.95, "time_h": 0.13}, "2・3 固定履歴の FH（2 場面 × 2 反復 × 10 巡）": {"logical": {"FH": 40}, "max_attempts": {"FH": 80}, "normal_usd": 2.67, "worst_usd": 8.26, "time_h": 0.17, "note": "CS0・CS1 × A・B・E の選び直しは API なし（計算だけ）"}, "4 自然対話（1×3・1×5 × 2 反復 × FH・A・B＝12 対話、最大 10 案）": {"logical": {"本人役": 264, "I′": 172, "FH": 40}, "max_attempts": {"本人役": 528, "I′": 344, "FH": 80}, "normal_usd": 11.17, "worst_usd": 37.32, "time_h_calls": 0.76, "note": "I′ は A・B の対話だけ（同じ場面・反復の初回の解釈は A・B で共有するので −4）。E は保存履歴上の比較で API なし"}}
+{"chars_per_token_estimate": 1.48, "iprime_chars": 4235, "FH_v13_chars_round0": 23193, "FH_v13_chars_round10": 52122, "FH_v13_tokens_round0_est": 15712, "FH_v13_tokens_round10_est": 35310, "FH_stageB_tokens_mean": 1062, "persona_R2_tokens_mean": 7584, "persona_note": "本人役は画像 2 枚つき（R2 と同じ形式を仮定）。v13 の物体の説明の追加分は未測定（+10〜20% を仮定）"} {"normal_usd": 14.69, "worst_usd": 48.53}
+exit h10_estimate 0
+### h2b figures 22:07:07
+/Users/coro/project-master-root/doc/research/spatial_consensus/step2_v2/pref_weights/v13/report/figures/v13_fig3_roof_stage.png /Users/coro/project-master-root/doc/research/spatial_consensus/step2_v2/pref_weights/v13/report/figures/v13_fig4_lawn_paving_roof_social.png
+exit figures 0
+### done 22:07:09
+### 追加の通し（h2b の U10・図の修正の後、h2b を使う単位を最終のファイルで再実行）22:10:13
+### h2b h5_fh
+OK  回帰: v12 の fh12 は無効 6 件とも受容で終了する（保存値と同じ誤終了）
+OK  v13: 同じ無効 6 件は配置のない案として提示し、直後の受容では終了しない
+OK  有効な現状維持（no_change）への全員の受容で終了
+OK  有効な提案（屋根と席）への全員の受容で終了
+OK  旧案への受容・条件付き受容・保留・受容と変更要求の併存では終了しない
+OK  無効提案の直後の受容では終了せず、次の有効案への受容で終了（P003）
+OK  配置のない出力（no_agreement）の直後の受容では終了しない
+OK  形式の誤りが 2 回で技術失敗（提案なし）
+OK  推定重みを入力に混ぜると、応答関数を呼ぶ前に停止（boundary_stop、呼び出し 0）
+OK  保存した出力の再生は入力ハッシュが一致する時だけ（一致: 呼び出し 0・同じ配置、不一致: 再生せず呼ぶ）
+OK  FH の入力に、種類ごとの寸法・権限・移動できる個体（保存木は空）・置き場の座標と向き・芝生と舗装の形・屋根の支柱と被覆・ステージの向きと正面の規則が入る
+exit h5_fh 0
+### h2b h6_fake
+OK  公開情報だけの正常な対照 4 役割は通る
+OK  禁止情報・識別値を混ぜた対照 6 件は応答関数の前で停止し、一時台帳に stopped_before_call を残す
+OK  中断の後の再開: 完了した 5 呼び出しは再生され、残りの 10 呼び出しだけ応答関数を呼ぶ
+OK  基準配置が違う再開では保存応答を再利用しない（reuse_rejected を記録して呼び直す）
+OK  欠測（応答なし）の後は同じ呼び出しの 2 回目で取得し、台帳に no_output を残す
+OK  同じ応答の重複の適用を防ぐ
+OK  支援側のモジュールは評価側の evaluate13 を読み込まない（評価結果を選択へ戻す経路がない）
+OK  既存の実 API 台帳は変わらない
+exit h6_fake 0
+### h2b h7_compare
+OK  CS1 は CS0 を含み、共通候補の未達数・総合値・人物ごとの効用が同じ方式の中で全件一致
+OK  候補の追加（CS0→CS1）・評価の定義の変更（存在の最低水準の有無）・重みの方式（A・B・E）の効果を別々に記録
+OK  同じ基準案から B と FH（模擬）の次案を作り、同じ独立評価（評価側の条件）で比べられる
+OK  分母（予定・評価可能・改善機会・両立候補・選択）と除外の理由を記録
+exit h7_compare 0
+### h2b h8_diag
+OK  L 字型の経路: 本人の第一候補と重点の物理量が同じでも、別項目の重みの低下で効用差が縮み、集約で共有案が替わる例がある（実際の式）
+OK  2×3: 別々の希望でも同じ空間での両立案が選ばれるが、決め手は未達数（その案だけが 2 編集で両方の存在の最低水準を満たす。未達 0 の候補が 1 件）で、屋根の下の交流の場への加点ではない
+OK  2×3: 屋根の下の交流の場の希望を一つだけ足しても選択は同じ（この基準案では寄与しない。次点の未達が増えるだけ）
+exit h8_diag 0
+### h2b h10_estimate
+OK  台帳の実績から価格を回帰し、残差を記録
+OK  3 種の実行を分けて論理呼び出し・最大試行・通常・最悪・時間を出した
+OK  停止枠案を出した（承認ではない）
+{"1 実LLM 抽出・更新診断（人工の発話 60）": {"logical": {"I′": 60}, "max_attempts": {"I′": 120}, "normal_usd": 0.85, "worst_usd": 2.95, "time_h": 0.13}, "2・3 固定履歴の FH（2 場面 × 2 反復 × 10 巡）": {"logical": {"FH": 40}, "max_attempts": {"FH": 80}, "normal_usd": 2.67, "worst_usd": 8.26, "time_h": 0.17, "note": "CS0・CS1 × A・B・E の選び直しは API なし（計算だけ）"}, "4 自然対話（1×3・1×5 × 2 反復 × FH・A・B＝12 対話、最大 10 案）": {"logical": {"本人役": 264, "I′": 172, "FH": 40}, "max_attempts": {"本人役": 528, "I′": 344, "FH": 80}, "normal_usd": 11.17, "worst_usd": 37.32, "time_h_calls": 0.76, "note": "I′ は A・B の対話だけ（同じ場面・反復の初回の解釈は A・B で共有するので −4）。E は保存履歴上の比較で API なし"}}
+{"chars_per_token_estimate": 1.48, "iprime_chars": 4235, "FH_v13_chars_round0": 23193, "FH_v13_chars_round10": 52122, "FH_v13_tokens_round0_est": 15712, "FH_v13_tokens_round10_est": 35310, "FH_stageB_tokens_mean": 1062, "persona_R2_tokens_mean": 7584, "persona_note": "本人役は画像 2 枚つき（R2 と同じ形式を仮定）。v13 の物体の説明の追加分は未測定（+10〜20% を仮定）"} {"normal_usd": 14.69, "worst_usd": 48.53}
+exit h10_estimate 0
+### h2b figures
+/Users/coro/project-master-root/doc/research/spatial_consensus/step2_v2/pref_weights/v13/report/figures/v13_fig3_roof_stage.png /Users/coro/project-master-root/doc/research/spatial_consensus/step2_v2/pref_weights/v13/report/figures/v13_fig4_lawn_paving_roof_social.png
+exit figures 0
+### h2b u10
+verification/u10_check_second_half.rerun2.json saved_as_rerun
+OK  v13 のコード（前半・後半の実装・分析・テスト）に、理想図・私的条件・評価側の出力（支援側の読み先として）・鍵を指す文字列がない
+OK  分析コードが旧スクリプト R（R2）から使うのは公開環境 env() だけ
+OK  v13 のコードが公開版の対話・LLM・通信の層を読み込まない（境界の検査の一覧 consensus_pub.boundary だけ）
+OK  支援側のモジュールは評価側の evaluate13 を読み込まない
+OK  支援側の出力（evaluator_only 以外）に、ペルソナの私的条件の識別子・記述がない
+OK  FH の入力の境界は実際の検査（fh13.check_input）で、違反は応答関数の前に停止（v12 の固定の真の値を使わない）
+OK  全役割の偽通信で、違反の対照は全て応答関数の前に停止
+OK  API の台帳が開始時と同じ（送信 0 回）
+exit u10 0
+### done2 22:16:34

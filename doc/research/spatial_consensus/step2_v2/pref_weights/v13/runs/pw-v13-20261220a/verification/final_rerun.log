@@ -1,0 +1,142 @@
+# pw-dev-v13 前半: 最終のコードでの通し実行（2026-12-20 19:53:47）
+## H1-B〜H・J（並列）
+### b_registry
+OK  種類ごとの区別（登録・初期配置・追加・移動・撤去・個体別・寸法と形・上限・置き場・希望・測定・候補生成）を一つの表から引ける
+OK  屋根の利用可否・既存木の保存／一部移植可を、環境の設定で切り替えられる
+OK  未登録・利用不可・候補あり・候補不足を別の状態で返す
+OK  未登録の種類は希望として記録できない。利用不可の種類は記録・測定はできる
+OK  初期配置にある屋根を数え、被覆を測定できる（編集はできない）
+OK  屋根の追加は権限外（op_not_permitted）、撤去も権限外
+OK  候補生成は屋根に触る候補を作らない
+OK  種類の状態は『権限外』（未登録・利用不可とは別）
+OK  無効な編集 15 例を、候補生成と同じ関数と FH 形式の検証が同じ理由で拒否する
+OK  候補生成の全候補が、FH 形式の編集に直しても同じ検証を通り同じ配置になる
+OK  公開操作仕様だけから作った 2 編集以下の有効な配置の集合が、候補集合と一致する
+OK  撤去した ID を再発行しない（v13 は bench#2、v12 は bench#1 を再び使う）
+OK  保存・再開で台帳が一致する（提示済みの案から作り直す・JSON の往復）
+OK  使用済みの ID を明示して追加すると拒否する（id_retired）
+OK  新植の取り消しの後の新植は別の ID（ntree#2）
+OK  同じ物理配置でも、移植と『撤去＋新植』を別の配置として残す
+OK  移植は transplanted、撤去＋新植は removed と planted に数える
+OK  由来（初期配置との照合）と ID の接頭辞が食い違わない
+OK  環境・権限・置き場・形・評価規則を変えると env_key が変わる
+OK  鍵の違う古い候補を評価器が拒否する
+OK  同じ環境の候補は評価できる
+OK  基準の環境で、置き場が v12 の E12 と同じ（木 25・机 11・向かい合うベンチ 11）
+OK  E12 互換の列挙が v12 の enumerate12('E12') と同じ候補（ID・編集・配置・鍵・特徴量）
+OK  P2 互換の列挙が v12 の enumerate12('P2') と同じ候補（初期配置・人工の途中状態）
+OK  期待される差: 上限の時の追加＋撤去を、v12 は拒否し v13 は許す
+exit b_registry 0
+### c_routes
+OK  人工の格子 8 例が期待どおり（分断・接続・行き止まり・円の先の行き止まり・開けた面・環状＋横断・出入口一つ・袋状）
+OK  連結成分の分け方が旧版（paths11.components）と同じ
+OK  v13 の中で数え直した v12 の判定が、v12 の関数の値と一致する（E12 の 30 通り）
+OK  v12 の保存値（D-pave の 2 案）を、v12 の関数で再現できる
+OK  通過は到達を含む（通過が真なら到達も真）
+  saved round0 R_pave→center_plaza {'route_center': True, 'route_center_paved': False} {'reach': True, 'through': True, 'kind': 'across', 'reach_paved': False, 'through_paved': False, 'kind_paved': None, 'paved_entries': []}
+  saved round1 R_pave→center_ew {'route_center': True, 'route_center_paved': True} {'reach': True, 'through': True, 'kind': 'across', 'reach_paved': True, 'through_paved': True, 'kind_paved': 'cut', 'paved_entries': ['東（ロータリー側）', '西（道路側）']}
+exit c_routes 0
+### d_trees
+OK  既存木のそば 3 席・新植のそば 0 席（新植の前）
+OK  新植の後: 既存木のそば 3・新植のそば 3・いずれかのそば 6（同じベンチを二度数えない）
+OK  既存の項目 rest_seats は全ての木で数えるので、新植の後に 3 → 6 になる（seats_near_planted と同じベンチが両方に入る＝項目の間の重なり 3 席）
+OK  新植の本数と近傍席は v12 の測定（object_measures）と同じ値
+OK  既存木と新植の両方に近いベンチは、いずれかのそばでは一度（3 席）、重なりは 3 席と報告
+OK  保存: 既存木の移動・撤去は個体の保護で拒否
+OK  保存: 新植は 3 本まで。4 本目は上限で拒否。新植の取り消し＋別の新植は可
+OK  一部移植可: 列挙した木は移植・撤去できる。列挙外は instance_not_listed で拒否
+OK  一部移植可: 移植は新植の上限を使わない（移植 2 本の後も新植 3 本まで、4 本目は拒否）。撤去しても上限は増えない
+OK  保存の希望の判定: その場にある・移植された・撤去された を区別
+OK  移植の前後: 元の位置のベンチは木のそばでなくなる（3 → 0 席）
+OK  移植の前後: 移植先のベンチは、移植した木のそばの席として数える（0 → 3 席）
+OK  範囲つき: 東西の和が全域の値と一致（本数・近傍席）
+{"planted_trees": 0, "trees_preserved": 29, "trees_transplanted": 0, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 0, "seats_near_any_tree": 3, "rest_seats_in_scope": 3} {"planted_trees": 1, "trees_preserved": 29, "trees_transplanted": 0, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 3, "seats_near_any_tree": 6, "rest_seats_in_scope": 6}
+{"planted_trees": 0, "trees_preserved": 29, "trees_transplanted": 0, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 0, "seats_near_any_tree": 3, "rest_seats_in_scope": 3, "near_transplanted": 0} {"planted_trees": 0, "trees_preserved": 28, "trees_transplanted": 1, "trees_removed": 0, "seats_near_existing": 3, "seats_near_planted": 0, "seats_near_any_tree": 3, "rest_seats_in_scope": 3, "near_transplanted": 3}
+exit d_trees 0
+### e_lawn_paving
+OK  基準 30 通りを全列挙した（芝生 5 × 舗装 6）
+OK  CS1 の芝生の形（v11 の規則）を足しても、基準の形どうしの行は同じ値
+OK  拡張後も、基準の形どうしの行は同じ値（共通の形・範囲・尺度は変わらない）
+{"n_combinations": 30, "n_valid": 16, "n_invalid_overlap": 14, "lawn_and_paved_through": {"n": 0, "max_lawn": null}, "lawn_and_paved_plaza_in_center": {"n": 0, "max_lawn": null, "max_paved_plaza": null}, "lawn_and_paved_reach": {"n": 0, "max_lawn": null}, "lawn_and_normal_through": {"n": 0, "max_lawn": null}, "all_three（芝生・舗装の面での通過・中央の舗装のまとまり）": {"n": 0, "max_lawn": null}}
+{"n_combinations": 306, "n_valid": 148, "n_invalid_overlap": 158, "lawn_and_paved_through": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_paved_plaza_in_center": {"n": 0, "max_lawn": null, "max_paved_plaza": null}, "lawn_and_paved_reach": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_normal_through": {"n": 75, "max_lawn": {"lawn": "g27x13_WE", "paving": "south_path", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": false, "reach_paved": false, "through": true}}, "all_three（芝生・舗装の面での通過・中央の舗装のまとまり）": {"n": 0, "max_lawn": null}}
+{"n_combinations": 2805, "n_valid": 389, "n_invalid_overlap": 2416, "lawn_and_paved_through": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_paved_plaza_in_center": {"n": 192, "max_lawn": {"lawn": "g27x13_WE", "paving": "p27x13_WW", "lawn_area": 351.0, "paved_usable_m2": 348.25, "paved_usable_center_m2": 348.25, "through_paved": false, "reach_paved": false, "through": true}, "max_paved_plaza": {"lawn": "g27x13_WW", "paving": "p27x13_WE", "lawn_area": 349.5, "paved_usable_m2": 351.0, "paved_usable_center_m2": 351.0, "through_paved": false, "reach_paved": false, "through": true}}, "lawn_and_paved_reach": {"n": 11, "max_lawn": {"lawn": "g13x27_WW", "paving": "center_ns", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": true, "reach_paved": true, "through": true}}, "lawn_and_normal_through": {"n": 267, "max_lawn": {"lawn": "g27x13_WE", "paving": "south_path", "lawn_area": 351.0, "paved_usable_m2": 0.0, "paved_usable_center_m2": 0.0, "through_paved": false, "reach_paved": false, "through": true}}, "all_three（芝生・舗装の面での通過・中央の舗装のまとまり）": {"n": 0, "max_lawn": null}}
+exit e_lawn_paving 0
+### f_roof
+OK  屋根の下に利用可能席がある（被覆 3 席）／屋根と席が別の場所（屋根 1・席 3・被覆 0 席）を区別
+OK  屋根を撤去した後は被覆 0（席はそのまま）
+OK  支柱がベンチの正面を塞ぐと利用不可になり、被覆の席に数えない（被覆はされている）
+OK  支柱とベンチの外形が重なると違反（overlap）
+OK  外形の一部だけが被覆の中のベンチは数えない
+OK  屋根どうしの重なり・芝生の上・新植の木・既存木・ステージの上を、それぞれの違反として返す。縁で接するだけの屋根は可
+OK  複数の屋根が同じ席にかかっても席は一度だけ数え、面積は和集合
+OK  屋根（支柱と余白）でイベントに使える面積が減る。出入口の接続は記録する
+OK  範囲つき: 南の屋根・被覆の席は南で数え、北では 0
+OK  対照の 7 配置で、参照実装と高速版の判定が一致
+OK  通常の幾何処理（参照実装）と高速処理の判定（違反・利用可能性・被覆・障害物の面）が、列挙の全ての組合せで一致
+OK  FH 形式の編集の検証（高速版）の可否と違反が、参照実装の違反と全件一致
+OK  候補評価（評価器）の屋根・ステージの値が、参照実装の測定と全件一致
+{"初期配置": {"combos": 8779, "permission_ok": 8672, "geometry_ok": 8295, "mismatch_ref_fast": 0, "mismatch_fh": 0, "mismatch_evaluator": 0, "with_roof": 3048, "covered_seats_positive": 5}, "途中状態（芝生 small・ベンチ・屋根・机）": {"combos": 20707, "permission_ok": 18818, "geometry_ok": 12452, "mismatch_ref_fast": 0, "mismatch_fh": 0, "mismatch_evaluator": 0, "with_roof": 12308, "covered_seats_positive": 5632}}
+exit f_roof 0
+### g_stage
+OK  北側にあるだけ（外向き）と、正面から中央の利用空間につながる（中央向き）を区別
+OK  同じ位置・外形でも、向きで判定が変わる（北の 2 か所）
+OK  占有でイベントに使える面積が減る（全ての置き場）
+OK  正面と中央の間を障害物で分断すると、つながらない（ステージの数は 1 のまま）
+OK  中央のセルが使えない時は、中央の利用空間は空で理由を返す（つながらない）
+OK  芝生は中央の利用空間に含まれる（芝生が最大の形でも、中央向きのステージはつながる）
+OK  中央の利用空間の面積が、v11 の center_space と同じ値（3 配置）
+OK  ステージの置き場は固定の『中央』の外なので、基準の芝生の形とは重ならない
+OK  芝生の上のステージは違反（stage_on_lawn）
+   ST_N04_in 1 1.0 -35.0 10
+   ST_N04_out 0 0.0 -35.0 10
+   ST_N05_in 1 1.0 -38.0 10
+   ST_N05_out 0 0.0 -38.0 10
+   ST_S03_in 1 1.0 -62.0 10
+   ST_S03_out 0 0.0 -62.0 10
+   ST_E04_in 1 1.0 -43.25 10
+   ST_E04_out 0 0.0 -43.25 10
+   ST_W04_in 1 1.0 -39.25 10
+   ST_W04_out 0 0.0 -39.25 10
+   ST_W05_in 1 1.0 -54.75 10
+   ST_W05_out 0 0.0 -54.75 10
+   ST_W06_in 1 1.0 -47.25 10
+   ST_W06_out 0 0.0 -47.25 10
+exit g_stage 0
+### h_setup
+OK  同じ空き面積 27 m² でも、3 × 3 m が収まる配置（3 区画）と収まらない配置（0）を区別
+OK  縦横の入替え: 2 × 6 m は、9 × 3 m の空きに横向きで 1 区画だけ収まる
+OK  範囲で切った判定ができる（東・西・北・南・中央・外周）
+OK  芝生を数えない設定では、芝生を広げると区画が減る。数える設定では変わらない
+OK  物体の設置（屋根・ステージの数）とは別の項目: 屋根とステージを置くと、その数は増え、設置可能な区画は減る
+OK  外周の単純な空き面積は大きいが、区画の数は面積÷9 より少ない（面積だけで判断しない）
+{"初期配置（芝生なし）": {"全域": 132, "東": 71, "西": 64, "北": 66, "南": 61, "中央": 80, "外周": 22, "roof_count": 0, "stage_count": 0}, "芝生 mid": {"全域": 80, "東": 38, "西": 40, "北": 40, "南": 37, "中央": 31, "外周": 22, "roof_count": 0, "stage_count": 0}, "芝生 large": {"全域": 50, "東": 25, "西": 24, "北": 24, "南": 24, "中央": 0, "外周": 22, "roof_count": 0, "stage_count": 0}, "芝生 mid＋屋根＋ステージ": {"全域": 75, "東": 35, "西": 38, "北": 40, "南": 31, "中央": 29, "外周": 20, "roof_count": 1, "stage_count": 1}}
+exit h_setup 0
+### j_roof_social
+OK  E13_base: 初期配置からの一巡（2 編集）で、屋根の下の席は作れるが、交流の場（3 編集が要る）は作れない
+OK  E13_base: 交流の場は 2 巡で作れる
+OK  E13_base: 屋根の下の交流の場は、何巡かけても作れない（机の置き場を被覆できる屋根の置き場がない＝候補不足）
+OK  E13_ct（拡張）: 屋根の下の交流の場は、初期配置からの一巡では作れず、2 巡（4 編集）で作れる
+OK  E13_ct: 向かい合うベンチ 2 台がある案からは、机＋屋根の一巡で屋根の下の交流の場ができる
+OK  屋根と交流の場が別の場所で個別に成立する案（屋根 1・交流の場 1・屋根の下の交流の場 0）と、同じ机・席が被覆されている案（1）を、対象 ID と幾何から区別
+OK  屋根の下の席（別のベンチ）と交流の場が別々に成立しても、屋根の下の交流の場には数えない
+OK  屋根の下の交流の場は独立した測定量で、他の項目の値に加点しない（同じ場所の案と別の場所の案で、屋根の数・交流の場の数は同じ）
+{"base": {"profile": "E13_base", "n_slots": {"bench_base": 35, "tree": 25, "table": 11, "bench_facing": 11, "roof": 27, "stage": 14}, "roof_by_family": {"roof_bench": 4, "roof_grid": 23}, "one_round_from_initial": {"n_candidates": 8295, "roof_count>0": 3048, "covered_seats>0": 5, "table_count>0": 1372, "social_spots>0": 0, "covered_social_spots>0": 0}, "n_spots_possible": 10, "n_spots_with_covering_roof_slot": 0, "n_covered_spots_reachable": 0, "min_rounds_covered_spot": null, "min_rounds_social_spot": 2}, "ct": {"profile": "E13_ct", "n_slots": {"bench_base": 35, "tree": 25, "table": 33, "bench_facing": 33, "roof": 28, "stage": 14}, "roof_by_family": {"roof_table": 5, "roof_grid": 23}, "one_round_from_initial": {"n_candidates": 15192, "roof_count>0": 4400, "covered_seats>0": 16, "table_count>0": 5250, "social_spots>0": 0, "covered_social_spots>0": 0}, "n_spots_possible": 32, "n_spots_with_covering_roof_slot": 5, "n_covered_spots_reachable": 5, "min_rounds_covered_spot": 2, "min_rounds_social_spot": 2}}
+exit j_roof_social 0
+### i_compute（単独）
+OK  CS0 の候補は全て CS1 にもある（CS1 は CS0 を含む）
+OK  共通候補の物理配置の鍵と特徴量が全件一致
+OK  共通候補の測定値（v13 の全項目と範囲つきの 4 項目）が抽出した 400 件で一致
+OK  共通の置き場（木・机・向かい合うベンチ・屋根・ステージ）・権限・幾何の設定が CS0 と CS1 で同じ
+OK  範囲（東西南北・中央・外周）が CS0・CS1 のどちらの spec から作っても固定の範囲と同じ
+OK  env_key は CS0 と CS1 で違う（候補・測定の取り違えを防ぐ）
+OK  全ての列挙が打ち切りなし（全列挙）
+OK  組合せ数＝1＋単独の操作数＋その 2 件の組（型を限った編集なし）
+OK  候補数＝組合せ − 置き場・対象の衝突 − 権限外 − 重複 − 幾何違反
+   E13_base・初期配置 {"n_slots_total": 123, "n_single_ops": 132, "n_combinations": 8779, "excluded": {"slot_or_object_conflict": 0, "not_permitted": 107, "duplicate_identity": 0, "geometry": 377}, "n_valid": 8295, "n_physical": 8295, "sec_with_features": 13.44, "sec_without_features": 4.3, "est_all_measures_sec": 128.4, "peak_rss_mb": 629.0}
+   E13_base・途中状態 {"n_slots_total": 123, "n_single_ops": 337, "n_combinations": 56954, "excluded": {"slot_or_object_conflict": 4920, "not_permitted": 107, "duplicate_identity": 12915, "geometry": 11802}, "n_valid": 27210, "n_physical": 27210, "sec_with_features": 50.89, "sec_without_features": 18.23, "est_all_measures_sec": 519.7, "peak_rss_mb": 1942.2}
+   E13_base＋CS1・途中状態 {"n_slots_total": 123, "n_single_ops": 569, "n_combinations": 162166, "excluded": {"slot_or_object_conflict": 14220, "not_permitted": 1326, "duplicate_identity": 39420, "geometry": 20009}, "n_valid": 87191, "n_physical": 87191, "sec_with_features": 151.18, "sec_without_features": 64.96, "est_all_measures_sec": 1680.2, "peak_rss_mb": 5687.9}
+   E13_transplant・初期配置 {"n_slots_total": 123, "n_single_ops": 184, "n_combinations": 17021, "excluded": {"slot_or_object_conflict": 725, "not_permitted": 107, "duplicate_identity": 0, "geometry": 565}, "n_valid": 15624, "n_physical": 14649, "sec_with_features": 24.29, "sec_without_features": 7.43, "est_all_measures_sec": 209.7, "peak_rss_mb": 1067.6}
+   E12_compat・初期配置（v12 相当） {"n_slots_total": 82, "n_single_ops": 91, "n_combinations": 4187, "excluded": {"slot_or_object_conflict": 0, "not_permitted": 16, "duplicate_identity": 0, "geometry": 120}, "n_valid": 4051, "n_physical": 4051, "sec_with_features": 6.47, "sec_without_features": 2.12, "est_all_measures_sec": 68.7, "peak_rss_mb": 354.0}
+   E13_ct・初期配置（拡張） {"n_slots_total": 168, "n_single_ops": 177, "n_combinations": 15754, "excluded": {"slot_or_object_conflict": 0, "not_permitted": 107, "duplicate_identity": 0, "geometry": 455}, "n_valid": 15192, "n_physical": 15192, "sec_with_features": 23.48, "sec_without_features": 6.95, "est_all_measures_sec": 198.7, "peak_rss_mb": 1053.6}
+{"n_cs0": 27210, "n_cs1": 87191, "n_common": 27210, "n_only_cs0": 0, "n_only_cs1": 59981, "common_same_physical_key": 27210, "common_same_features": 27210, "measure_sample_n": 400, "measure_sample_same": 400, "common_slots_equal（木・机・向かい合うベンチ・屋根・ステージ）": true, "scopes_recomputed_from_cs_specs_equal_fixed": true, "env_key": {"cs0": "d27093456b060527", "cs1": "03b3f5e9359e2a3d"}, "rules_equal": true, "settings_equal": true, "v12_build_e12_on_cs1_spec": {"tree": {"cs0": 25, "cs1": 22, "only_cs1": 0, "only_cs0": 3}, "table": {"cs0": 11, "cs1": 11, "only_cs1": 0, "only_cs0": 0}}}
+exit i_compute 0
