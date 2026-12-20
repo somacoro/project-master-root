@@ -1,0 +1,152 @@
+{
+ "version": "pw-dev-v14-posthoc-1",
+ "prereg": "protocol/prereg_v14.json（sha256 は prereg_v14.sha256。変更していない）",
+ "recorded_at": "2026-12-21",
+ "rule": "条件書の保存後に、結果を見て（または実装の途中で）加えた・変えたことを全て記録する。分類: measurement_fix（測定の修正）／failure_classification（失敗分類の修正）／support_selection（支援側の選択・解釈の変更）／test_input（試験入力の訂正）／design_decision（条件書が決めていない設計の選択）／bookkeeping（名前・保存の整理）。改善の効果は分類ごとに分け、一括して扱わない",
+ "items": [
+  {
+   "id": "PH-1",
+   "unit": "V14-1_eval_fix",
+   "category": "measurement_fix / failure_classification",
+   "seen_results_before": false,
+   "what": "v13 H2-7 の再評価を段階に分けた: S1＝測定の修正だけ（失敗分類は v13 のまま）、S2＝FH の無効案を基準案に置き換えず除外、S3＝重点を公開原発話からの独立判定（focus_public14）に替える",
+   "why": "依頼 ■1・■2「測定の修正・失敗分類の修正・支援側の選択方法の変更を一括して改善効果と扱わない」。段階の分け方は条件書の V14-1・V14-2 の項目から機械的に作った（結果を見て段階を足していない）"
+  },
+  {
+   "id": "PH-2",
+   "unit": "V14-1b_support_side",
+   "category": "bookkeeping",
+   "seen_results_before": false,
+   "what": "支援側の評価器（_Eval13）と参照測定の照合（C7）を、V14-1 から別の作業単位 V14-1b_support_side に分けた",
+   "why": "評価側の再評価（V14-1）と支援側の照合を、出力の場所（evaluator_only/ と support 側）ごとに分けるため。基準は変えていない"
+  },
+  {
+   "id": "PH-3",
+   "unit": "V14-3_meaning",
+   "category": "support_selection（解釈の規則の追加）",
+   "seen_results_before": true,
+   "what": "interpret14 に stage_place_fill（「〜にステージを置きたい」の原発話全文の読み。v13 の全文の規則に「置き」がなかった）を足し、stage_relation を種類ごとの判定（同じ種類の接続の読みがある時だけ設置の読みを落とす）に直した",
+   "why": "k3 の 2 回目で place_fulltext_only が NG（全文だけの経路で設置の希望が取れない）。また全文の経路で接続の level_goal が落ちる誤りを同時に見つけた。3 回目（k3_meaning.rerun1.json）で 16/16。事前の期待（STAGE_CASES）は変えていない"
+  },
+  {
+   "id": "PH-4",
+   "unit": "V14-3_meaning",
+   "category": "test_input",
+   "seen_results_before": true,
+   "what": "NEG_CASES の same_utterance_independent に、芝生の希望を構造化出力（NEG_ITEMS）で与えた",
+   "why": "旧 4 項目の芝生には原発話全文の規則がなく、構造化出力なしでは独立した希望が作られない（試験入力の不足）。期待（芝生の希望は残り、条件付きの否定は保留）は変えていない"
+  },
+  {
+   "id": "PH-5",
+   "unit": "V14-3_meaning",
+   "category": "bookkeeping（記録の出力の追加）",
+   "seen_results_before": true,
+   "what": "RecordStore14.export_records に、最低水準の source・level_origin14 と、max_levels13・held_interpretations・held_alias13/14・not_requested14・unsupported13・op_priorities・target_missing14 の行を足した",
+   "why": "k3 の初回が records_after の要約（文字列）を辞書として読んで停止。診断に必要な由来を対話の終わりの記録から読むため。記録の内容（適用・重み）は変えていない"
+  },
+  {
+   "id": "PH-6",
+   "unit": "V14-5_scale_diag",
+   "category": "test_input",
+   "seen_results_before": true,
+   "what": "K≥11 の対照（ITEMS11）の 11 項目目を surf_soil → roof_count → route_center_reach に替えた",
+   "why": "surf_soil は希望にならず、roof_count と stage_count は records13 の same_purpose_alias（同じ発話の同じ目的群は最初の一つだけを重みの対象）で別名になり、どれも K=10 のままだった。K=11 を作るための入力の訂正で、判定の期待（K=10 は 1 仮説・K≥11 は no_hypothesis と not_applicable）は変えていない"
+  },
+  {
+   "id": "PH-7",
+   "unit": "V14-5_scale_diag",
+   "category": "design_decision（条件書の s2 の具体化）",
+   "seen_results_before": false,
+   "what": "s2（1 編集の増分をそろえる）の具体的な規則: 項目ごとに基準案からの 1 編集の増分の中央値を取り、全項目の Δs を現在の Δs の平均にそろえるよう上限 hi を替える（下限 lo は固定）。一つずつ切り替える",
+   "why": "条件書は「1 編集の増分をそろえる」とだけ書いていた。計算の前に実装で決め、結果を見て変えていない（k5 の出力の sensitivity_rule_note）"
+  },
+  {
+   "id": "PH-8",
+   "unit": "V14-5_scale_diag",
+   "category": "measurement_fix（診断の再計算の精度）",
+   "seen_results_before": true,
+   "what": "保存行からの選び直し（rescore）を、表示用に 6 桁へ丸めた値ではなく、正規化の範囲と丸めない重みで計算するよう直した",
+   "why": "初回は 4649 行中 4648 行の total が丸めの分だけ合わなかった（選択は再現）。直した後は差 0。方式の採点は変えていない（診断の側の修正）"
+  },
+  {
+   "id": "PH-9",
+   "unit": "V14-6_apply_consistency",
+   "category": "test_input",
+   "seen_results_before": true,
+   "what": "一部の操作が不成立の例で、旧来の適用に ID なしの操作を渡していたのを、pipeline13 と同じく正規化済みの操作（ID つき）に直し、例を「ベンチの追加＋保護木の移動」に替えた。同じ置き場への 2 台の追加の例を足した",
+   "why": "初回は旧来の適用が KeyError で落ち、比較になっていなかった。期待（apply13・apply_chosen14 は全体を不成立、旧来の適用は一部だけ当てる）は変えていない"
+  },
+  {
+   "id": "PH-10",
+   "unit": "V14-4_iprime14（interpret14）",
+   "category": "support_selection（解釈の規則の修正）",
+   "seen_results_before": false,
+   "what": "hold_blocks_all で、構造化の否定の希望（direction −）を保留にする時、同じ構造化の項目から作った上限（max_level13。direction の欄がない）も保留にするよう直した",
+   "why": "単体テストの作成中に、「席を削ってまで新しい木を増やさなくていい」の構造化の否定で、希望は保留になるのに上限 0 本が残る誤りを見つけた（k4 の結果を見る前）。k4 は修正前のコードで走り始めていたので止めて走らせ直した。条件書の期待（両方を保留・上限を作らない）は変えていない"
+  },
+  {
+   "id": "PH-11",
+   "unit": "V14-7_runner",
+   "category": "design_decision",
+   "seen_results_before": false,
+   "what": "終了の判定は、本人役の出力の公開の明示反応の欄（choice: accept／request_change／hold、to: 案 ID）だけを読み、fh13.termination の規則で判定する（全方式で共通）。I′ は A・B（・E）の支援処理の解釈だけに使い、FH の対話では呼ばない",
+   "why": "条件書は反応の読み方を決めていなかった。依頼の確認値（本人役 248・I′ 168・FH 40）は I′ を A・B だけで呼ぶ前提で、段階B の termination_check（公開イベントの明示反応だけを読む）と同じ考え方を再利用した。v6 の stance は評価側だけの自己申告なので使わない。正式な採用は研究上の判断（未採用）"
+  },
+  {
+   "id": "PH-12",
+   "unit": "V14-7_runner",
+   "category": "test_input",
+   "seen_results_before": true,
+   "what": "模擬の私的資料の文言から「評価側の条件」の語を外した",
+   "why": "最初の試走で、本人役の入力が境界の検査（評価側の印）で正しく止まった。模擬の文言の誤りで、検査は変えていない"
+  },
+  {
+   "id": "PH-13",
+   "unit": "V14-8_u10_fake",
+   "category": "design_decision（偽通信の機能の追加）",
+   "seen_results_before": false,
+   "what": "Transport14 に、形の誤った応答の再試行（invalid_output。試行に数える）、課金不明の呼び出しの自動の再試行の禁止（billing_unknown_pending）、適用の鍵（apply_key。入力・環境・基準が違う時は台帳の applied の行を再利用しない）を足した",
+   "why": "k8 の設計の時点（実行の前）に、依頼 ■8 の確認項目（課金不明を模した停止・誤再利用の防止）を満たすのに必要と判断した"
+  },
+  {
+   "id": "PH-14",
+   "unit": "V14-8_u10_fake",
+   "category": "bookkeeping（モジュールの整理）",
+   "seen_results_before": false,
+   "what": "配置の内容の鍵 state_key を evaluate14 から中立のモジュール keys14 に移し、evaluate14 は同じ関数を再公開する",
+   "why": "支援側（apply14・render14・runner14）が評価側のモジュールを読み込まないようにするため。定義は変えていない（test_same_definition）"
+  },
+  {
+   "id": "PH-15",
+   "unit": "V14-4_iprime14",
+   "category": "検査対象の追加（条件書にあり実装に漏れていた変化）",
+   "seen_results_before": false,
+   "what": "重み更新の対照の変化に withdrawal（比較の巡の後、次の巡で劣後の項目の希望を取り下げる）を加え、7 対 × 8 変化にした。期待は比較の巡で a、次の巡で劣後の項目が重みの項目から外れること（向きは判定しない＝None）",
+   "why": "条件書 V14-4 の controls に『訂正／撤回』とあるのに、実装は訂正だけだった。V14-4 の結果を見る前（PH-10 の再実行の途中）に気づき、1 件を手元で通して期待どおりの形（撤回した項目が外れ、比較の記録は残る）を確かめてから全体を再実行した"
+  },
+  {
+   "id": "PH-16",
+   "unit": "V14-6_apply_consistency",
+   "category": "観察したが変えなかった点",
+   "seen_results_before": true,
+   "what": "公開配置図の識別性: 屋根の支柱は 768 px の画像で 2〜3 px の点、机は色と大きさだけで区別し凡例がない。V14-6 の検査は生成・一致（内容の鍵・環境の鍵・版・バイト列）だけを測り、識別できるかは測っていない",
+   "why": "描画を変えると画像の版・本人役の入力・偽通信の本文・費用の見積もりが変わり、V14-7〜9 をやり直す必要がある。識別性の基準は満たしたと扱わず、未完了（人の目視の確認と描画の判断が要る）として報告する"
+  },
+  {
+   "id": "PH-17",
+   "unit": "V14-4_iprime14（影響: V14-3・5・7・8・9 を再実行）",
+   "category": "実装の修正（条件書の優先規則の実装漏れ。結果を見た後）",
+   "seen_results_before": true,
+   "what": "interpret14 に comparison_dedup を足した。構造化結果の比較（importance_comparison 等）の span と重なる全文の規則の希望・最低水準・比較で、比較の項目（または同じ種類）を指すものを落とす。runner/ と fakecomm/ の旧出力は superseded_pre_ph17/ に移して保持し、作り直した",
+   "why": "V14-4 の重み更新の対照 56 行のうち 2 行（芝生｜舗装の広場、ステージ｜舗装の広場の撤回）が期待と違った。原因: 比較の発話『今後も舗装の広場より…を優先してほしい』で、全文の規則（interpret12.object_fulltext）が比較の中の『舗装の広場』から敷地全体の舗装の希望（surf_paved|site）を新しく足し、範囲『中央』の撤回のあとも残った。また『ステージ』を設置（stage_count）と読む二つ目の比較（interpret13.fulltext）が足されていた。条件書 V14-4 の優先規則（規則は構造化結果に同じ意味の根拠がない時だけ足す）と、比較は項目を自動で追加しない既存の規則に合わない。期待（撤回後に劣後の項目が重みから外れる）は変えていない。修正前の k4 の出力は iprime/k4_iprime14.json に残す"
+  },
+  {
+   "id": "PH-18",
+   "unit": "V14-11_verify（U10 の出力の検査）",
+   "category": "観察したが変えなかった点",
+   "seen_results_before": true,
+   "what": "U10 の出力の検査（評価側の保存物と境界の試験の台帳を除く）が NG。V14-8 の検査記録 fakecomm/k8_fake.json（と superseded_pre_ph17/ の同名ファイル）の v13_mixed_outputs[].ids に、v13 の混在ファイルで見つけた評価側の条件のラベル 4 件（X-c1・X-c2・Y-c1・Y-c2）をそのまま書いていた。私的条件の記述はなく、runner/ の状態・一時台帳・画像・支援の入力には入っていない（V14-8 で検査済み）",
+   "why": "確定した出力は上書きせず、検査の基準も結果を見た後に緩めない。NG のまま報告する。次の版では、この記録を evaluator_only/ に置くか、件数とハッシュだけを書く（研究資料を外部に送る・コミットする前に判断が要る）"
+  }
+ ]
+}
