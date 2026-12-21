@@ -1,0 +1,93 @@
+{
+ "run_id": "pw-v16-20261221a",
+ "unit": "V16-3a",
+ "kind": "mock_saved（評価側の模擬の応答の保存。送信 0 回）",
+ "api_calls": 0,
+ "prereg_sha256": "a07de9b093e54970c2a0ea731aa9ca859dba5eb1f0d55993e50b1008a11409af",
+ "version_key": {
+  "impl16": "c772afdb24fb97fc",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "deps": {
+   "consensus_w13": "e0000f0f49c6af0d",
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v16.py": "b62792d4a3d62bf4",
+   "spatial_step2_pw_v16_diag.py": "2401b08a157896a1"
+  },
+  "prereg": "a07de9b093e54970"
+ },
+ "saved_at": "2026-12-21T08:34:34+09:00",
+ "results": {
+  "run1": {
+   "killed": true
+  },
+  "run2": {
+   "resume": {
+    "released_not_sent": 0,
+    "settled_from_ledger": 0,
+    "ledger_written_from_saved_response": 0,
+    "uncertain_held": 1,
+    "hold_rows_written": 1,
+    "outputs_rebuilt": 1,
+    "continued_calls": 0
+   },
+   "stopped": {
+    "reason": "billing_unknown_limit",
+    "detail": 2,
+    "call_key": "D15-05",
+    "at": "2026-12-21T08:34:34+09:00",
+    "clears_on_restart": false,
+    "note": "単純な再起動では解除しない。続ける時は原因を確かめ、新しい run（必要なら新しい承認）で行う"
+   },
+   "n_outputs": 57
+  },
+  "created": "new",
+  "composition": {
+   "empty": 4,
+   "held": 3,
+   "gold": 25,
+   "partial": 2,
+   "wrong": 8,
+   "subfield": 2,
+   "alt": 8,
+   "format_invalid": 2,
+   "usage_missing": 1,
+   "no_response": 1,
+   "kill_mid_send": 1,
+   "not_executed_tail": 3
+  },
+  "how_built_counts": {
+   "empty": 4,
+   "held": 3,
+   "gold": 25,
+   "partial": 2,
+   "mutation": 6,
+   "variant": 5,
+   "subfield": 2,
+   "gold_full_span": 5
+  },
+  "files_sha256": {
+   "outputs.jsonl": "792a741178f29f28",
+   "responses.jsonl": "2b0627d338b05869",
+   "journal.jsonl": "6da5c0cb28718618",
+   "budget.json": "315239d5c211af7f",
+   "fake_ledger.jsonl": "bb6b74ccb14843b6",
+   "stop_state.json": "ffcac225922a47ea",
+   "run_manifest.json": "14c90c42644409b0",
+   "reconcile.jsonl": "75644ea82fb68941"
+  }
+ },
+ "criteria": {
+  "模擬の構成（位置ごとの種類）を採点の前に保存し、種類の数が宣言どおり（gold 25・alt 8・wrong 8・空 4・保留 3・一部欠落 2・型不正 2・形式不正 2・応答なし 2 試行 1・usage の欠け 1・途中の中断 1・未実行 3）": true,
+  "保存した応答は v16 の送信の経路の形（outputs・responses・journal・模擬台帳・予算・停止）で、出所は mock_constructed（実LLM の成功に数えない）": true,
+  "課金不明の累積 2 回（usage の欠け・送信の途中の中断）で止まり、末尾 3 件は未実行（行なし）": true
+ },
+ "all_criteria_met": true,
+ "sec": 0.2,
+ "note": "模擬の応答は期待（正解・変種）から作った。採点器・分類・分母の流れの確認に使い、抽出性能の値ではない。中身は evaluator_only/mock_saved/M2/"
+}

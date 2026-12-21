@@ -1,0 +1,609 @@
+{
+ "model_cfg": {
+  "model": "gpt-6.2-sol",
+  "max_completion_tokens": 1200,
+  "reasoning_effort": "low"
+ },
+ "prices_used_per_1m": {
+  "gpt-6.2-sol": {
+   "input": 2.5,
+   "output": 10.0
+  }
+ },
+ "pricing": {
+  "version": "i16-conservative-cachewrite-v1",
+  "rule": "予約・精算・停止判定とも、入力トークンは全て 30 分のキャッシュ書き込みの単価 $2.50/1M、出力（推論を含む completion_tokens 全て）は $10/1M で数える。推論トークンは completion_tokens の内訳（reasoning_tokens）として返るので、出力の合計に二重に足さない。キャッシュ読み取りの割引は使わない",
+  "v15_record_kept": "v15 の単価の記録（v15/runs/pw-v15-20261221a/v4/v4_estimate.json の pricing）は変えずに残す",
+  "official_check_2026_12_21": {
+   "how": "公式の公開ページを読んだ（研究資料・利用者の情報は送っていない。照会はモデル名と公開 URL だけ）",
+   "sources_read": [
+    "https://developers.openai.com/api/docs/guides/reasoning",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+   ],
+   "reasoning": [
+    "推論トークンは出力トークンとして課金される（推論の手引き）",
+    "手引きの usage の例では output_tokens 1186 の中に reasoning_tokens 1024 が含まれる（内訳。足し直すと二重に数える）",
+    "Responses API の max_output_tokens は推論・可視の出力・書式のトークンを合わせた上限。上限に達すると incomplete になり、可視の応答がなくても入力と推論の費用が掛かりうる",
+    "手引きは使い始めに推論と出力のために 25,000 トークン以上を確保するよう勧めている（今回の上限は 1 試行 1,200 なので打ち切りの危険がある）"
+   ],
+   "pricing_short_context_per_1m": {
+    "input": 2.0,
+    "cached_input": 0.1,
+    "cache_write_30m": 2.5,
+    "cache_write_12h": 5.0,
+    "output": 10.0
+   },
+   "long_context": "入力 272,000 トークン超の送信は、その送信の全入力・出力に長文脈の単価（入力 $4.00・出力 $15.00）。今回の入力長は対象外",
+   "regional_processing": "2026-03-05 以降に公開のモデルは地域処理で 10% 加算。gpt-6.2-sol の公開日はページに記載がない。既定の送信先では地域処理を選ばない（見積りでは感度として 10% 増しも示す）",
+   "model_page": [
+    "Reasoning token support の記載あり",
+    "Chat Completions は対応",
+    "推論の強さ none は拒否されると記載（low が使えるかは記載なし）",
+    "structured_outputs の記載はあるが json_object の記載はない",
+    "最大出力 128,000・文脈 1,050,000"
+   ],
+   "page_last_updated": "3 ページとも更新日の表示なし"
+  },
+  "chat_completions_cap": "Chat Completions の max_completion_tokens が推論を含む上限であることは、v15 の結果書 §7.5（本体による確認、Chat Completions の作成の API の参照ページ）に基づく。この版の確認では推論の手引きに Chat Completions の記載がなかった",
+  "unconfirmed": [
+   "reasoning_effort=low・max_completion_tokens・response_format=json_object が gpt-6.2-sol で受理されるかは公式ページで確認できていない（過去の実送信 pw-r1-20261214a・pw-i3-20261215a で同じ送信形が受理された記録はある）",
+   "gpt-6.2-sol の推論の強さの既定値（今回は low を明示する）",
+   "地域処理の 10% 加算の対象か",
+   "v16 の指示は v5・v15 より長い（7,116 文字）。実入力の比が過去と同じかは送信するまで分からない（予約は上界で行い、上界を超えれば止まる）",
+   "推論を含む出力が 1,200 を超えて打ち切られる割合（過去の実送信の打ち切りの数は見積りに示す）"
+  ]
+ },
+ "retry": {
+  "max_attempts_per_call": 2,
+  "retry_on": [
+   "transport_transient（timeout・接続断・5xx・429・408）",
+   "format_invalid（JSON でない・必須の欄がない・打ち切り finish_reason=length）",
+   "no_response（空の応答）"
+  ],
+  "no_retry_on": [
+   "内容の不正解・空の根拠・保留・一部の欄の欠け・下位の欄の型の不正（意味の結果として採点する）",
+   "認証・設定の不備（その場で止める）",
+   "送ったか分からない試行（自動で送り直さない）"
+  ],
+  "stop_on": [
+   "transport_auth_config",
+   "課金不明の試行が run 全体で 2 回",
+   "予約の上界を実 usage が超えた（bound_exceeded）",
+   "上限（金額・試行数・出力トークン・台帳の絶対上限）",
+   "再開の照合で説明できない差（reconcile_mismatch）",
+   "承認・許可の欠け"
+  ],
+  "stops_persist": "停止は stop_state.json と予算の状態に残り、単純な再起動では解除しない",
+  "after_attempts": "最大試行の後も失敗した呼び出しは技術失敗（failure_class 付き）として記録し、次の呼び出しへ進む。内容の採点から除き、別に数える"
+ },
+ "iprime_version": "pw-iprime-v16",
+ "system_prompt16_sha256": "e08db4c869e91ff1bbae4535af4d8d596e83b5345f5ced6e5b07cbad5f97d704",
+ "system_prompt_chars": 7116,
+ "output_spec": "指示文の中の JSON の形（OUTPUT_SCHEMA は送らない）",
+ "response_format": {
+  "type": "json_object"
+ },
+ "score_version_for_classification": "pw-score-v16",
+ "inputs": {
+  "inputs_sha256": "4d2b137ce395b62ee487bae5571cdd3bb9482ffb6edf3ff903fd600950eaccc7",
+  "plan_sha256": "18c60a1ec5b563ec97cd485d3927a1c2517ef8e85bd02fc8b41c15bb979099dc",
+  "inputs_path": "doc/research/spatial_consensus/step2_v2/pref_weights/v16/protocol/diag16_inputs.json",
+  "plan_path": "doc/research/spatial_consensus/step2_v2/pref_weights/v16/protocol/diag16_plan.json"
+ },
+ "code_sha256": {
+  "python-backend/analysis/spatial_step2_pw_v16_send.py": "cb9f46e9456732ea6d959192171d36d5eb184263d3790f84faaf870b01944c53",
+  "python-backend/plaza_backend/consensus_w16/send16.py": "b1f74be12ca1d4f25b002e8ac15a23bc6eaacf5f21712f1f3fd74f9c82d1a6be",
+  "python-backend/plaza_backend/consensus_w16/iprime16.py": "7028d94bee4db10144fc8f24061c876042af770e6856810f26498aead904bc09",
+  "python-backend/plaza_backend/consensus_w16/score16.py": "176e008778911772396d5883bee4b74fe5854f7bfb6770e12f0f236cfe531f46",
+  "python-backend/plaza_backend/consensus_w15/iprime15.py": "e3bd44e9936d944522abb31f784d6acd24f86d5252f0ca3a572d06ecf7a8f53f",
+  "python-backend/plaza_backend/consensus_pub/llm_io.py": "42f94d69cd54e3da208ede6748de68de965f95e0eaa1c5c415c474a00b54de99",
+  "python-backend/plaza_backend/llm_client.py": "cf5fb4c3e20e0c0b20d295a694bd4305c58ce0863b8ca93f27d56b11278d15f5"
+ },
+ "caps": {
+  "approved_usd": 2.5,
+  "max_attempts": 120,
+  "max_output_tokens": 144000,
+  "per_call_output_cap": 1200,
+  "prices": {
+   "gpt-6.2-sol": {
+    "input": 2.5,
+    "output": 10.0
+   }
+  },
+  "stop_on_bound_exceeded": true
+ },
+ "send_version": "pw-send-v16",
+ "phase": "step2_pw_v16_iprime",
+ "role": "I_prime16",
+ "stage": "pw_v16_diag",
+ "real_run_prefix": "pw-i16-",
+ "max_attempts_per_call": 2,
+ "max_billing_unknown": 2,
+ "n_calls": 60,
+ "order": [
+  "D15-39",
+  "D15-41",
+  "D15-20",
+  "D15-23",
+  "D15-45",
+  "D15-51",
+  "D15-53",
+  "D15-50",
+  "D15-35",
+  "D15-49",
+  "D15-52",
+  "D15-56",
+  "D15-32",
+  "D15-11",
+  "D15-21",
+  "D15-55",
+  "D15-01",
+  "D15-24",
+  "D15-08",
+  "D15-25",
+  "D15-54",
+  "D15-47",
+  "D15-27",
+  "D15-19",
+  "D15-31",
+  "D15-30",
+  "D15-46",
+  "D15-06",
+  "D15-03",
+  "D15-37",
+  "D15-22",
+  "D15-12",
+  "D15-18",
+  "D15-38",
+  "D15-26",
+  "D15-02",
+  "D15-28",
+  "D15-57",
+  "D15-10",
+  "D15-07",
+  "D15-40",
+  "D15-14",
+  "D15-34",
+  "D15-33",
+  "D15-43",
+  "D15-42",
+  "D15-17",
+  "D15-13",
+  "D15-60",
+  "D15-48",
+  "D15-09",
+  "D15-16",
+  "D15-15",
+  "D15-58",
+  "D15-36",
+  "D15-29",
+  "D15-59",
+  "D15-05",
+  "D15-44",
+  "D15-04"
+ ],
+ "requests": [
+  {
+   "call_key": "D15-39",
+   "order": 0,
+   "request_sha256": "4718641df81e14a8a27380372e3cd7e41b010016f0f58b6579f44214ed9bd9e0",
+   "payload_sha256": "7872f67c7469d5cbd122e106da8dc21b24e2ee36d4b2ad60dd8edb88a66c11cc",
+   "input_bound": 19889
+  },
+  {
+   "call_key": "D15-41",
+   "order": 1,
+   "request_sha256": "ca21cd8d18112ccd5e3a3d2a192efa1a04d573d79ad899459bfd1b7221759256",
+   "payload_sha256": "2442ae1dfb3e761e492c91d525adcda25c47fc3650f64c254e49fd594b894120",
+   "input_bound": 19877
+  },
+  {
+   "call_key": "D15-20",
+   "order": 2,
+   "request_sha256": "2df8fed87b3926fea912d724b4d1d70ac400eefa9cc48e822eff79f640b0df22",
+   "payload_sha256": "2c51ae9a0b288c739b674516ea2868f53de557db6d71861588397fad187b59da",
+   "input_bound": 19872
+  },
+  {
+   "call_key": "D15-23",
+   "order": 3,
+   "request_sha256": "22283ef185de6d268e5bec5eb15f0c526d1ba54f54a6f46fa904883f5a8ac98b",
+   "payload_sha256": "40579c2140e9ecc6e15b4c6f34527a476f08280dc71d76c264779d8cb1fc5e91",
+   "input_bound": 19862
+  },
+  {
+   "call_key": "D15-45",
+   "order": 4,
+   "request_sha256": "5aedb5a93cdcbac431dc076e587de41c9af9d2b84bf053f318f6dd6ed3d1e5e9",
+   "payload_sha256": "a85e01e54a60b8483e5b44bb5ba90474e812e1407491e4cb93a711f307a142d0",
+   "input_bound": 19877
+  },
+  {
+   "call_key": "D15-51",
+   "order": 5,
+   "request_sha256": "26732746afb3fb6d4b90945470cb9ed927e192a80c041b0d5d76e8cd85d2cf8e",
+   "payload_sha256": "a512515591f825937bb7c78fe6cfa34caa5ff74cd1f4a8b2397b43749eb0c007",
+   "input_bound": 19889
+  },
+  {
+   "call_key": "D15-53",
+   "order": 6,
+   "request_sha256": "9ae3dea5e9cef26674d28b719cecbd6f993eccc048d8bd984222a8d7d06441f4",
+   "payload_sha256": "d2cdc78f9103ac0b8db8d79189f07ac87dc5483dec9c437b2464ed6b3f80f114",
+   "input_bound": 19883
+  },
+  {
+   "call_key": "D15-50",
+   "order": 7,
+   "request_sha256": "df502f1a502b0071b73725b6e0612e0217b464761a738c4e49307b9d857af15c",
+   "payload_sha256": "438fde673bf1251e2a90926aa3c9060adf879417130e884cab3c9b25d2ee0b15",
+   "input_bound": 19871
+  },
+  {
+   "call_key": "D15-35",
+   "order": 8,
+   "request_sha256": "dce30f7d71c841222560bc2b221605042b022c1e000af4a0c36391cafda43a9a",
+   "payload_sha256": "1f193ba614a9bb56ceac113ff6d20920b8ff9d56f731bc392b1121b80bab5cbc",
+   "input_bound": 20011
+  },
+  {
+   "call_key": "D15-49",
+   "order": 9,
+   "request_sha256": "ec208a80ebd318a31e5a408381831683d985075fe129e90d03e08a65033bef10",
+   "payload_sha256": "93dd6b456e538c60efb18f13d0cf8d89e82fa3981567a7bef86f5856b2732f77",
+   "input_bound": 19904
+  },
+  {
+   "call_key": "D15-52",
+   "order": 10,
+   "request_sha256": "104669526fa363983436b5be6cfa66b99f680374f8ab5b5d515a77bf66e7b9a8",
+   "payload_sha256": "4d7e42c78219a227ca74a835ac393e1b3103007f13d08246fecc5bd2da4df5ab",
+   "input_bound": 19862
+  },
+  {
+   "call_key": "D15-56",
+   "order": 11,
+   "request_sha256": "e48e17ac626d80a91ec1bf626e5f76d570b3edb30a55d5639686ad75af3762c2",
+   "payload_sha256": "66a67a1ad1b6ac5c5bda1911e6a790905ef9568e4672ec76be6703c769fe54e7",
+   "input_bound": 19874
+  },
+  {
+   "call_key": "D15-32",
+   "order": 12,
+   "request_sha256": "8b33fbf73935e0ff47336b6739cba300fb3266a2c77de539cf1f0a3e838a2596",
+   "payload_sha256": "16fc08a5ee8f49b63523e2ab342cc35ab67c2c552488ab739dbc4eb1f71a9f06",
+   "input_bound": 19859
+  },
+  {
+   "call_key": "D15-11",
+   "order": 13,
+   "request_sha256": "9fb33b04521e6a25cffa83b7c506f98a02a1ad4bba1b3c67a5ec92d514bce97c",
+   "payload_sha256": "fb68b2db83e6368bc5b0f8619130f503a1642f44c8e43cc21f24162d04dd40cf",
+   "input_bound": 19874
+  },
+  {
+   "call_key": "D15-21",
+   "order": 14,
+   "request_sha256": "95073f588b5a9555ba454afce509b4372c929dfba0bf4135fe0b237650398937",
+   "payload_sha256": "b990f4891b0fe43b55f234239f82a64994dc3db2506c6a8c626dd4f3bc0d5bdb",
+   "input_bound": 19869
+  },
+  {
+   "call_key": "D15-55",
+   "order": 15,
+   "request_sha256": "833e4932d0e0049f7cad4c8f2bd817fb7d9e4d5a08548d1dd58f8793491a5274",
+   "payload_sha256": "dbd82e9c4453b47adbe1c103a13c23ed6ffd010ca7830fe1370b3facc90adc69",
+   "input_bound": 19889
+  },
+  {
+   "call_key": "D15-01",
+   "order": 16,
+   "request_sha256": "f28d0dd6807461ba991375993ddbd5c754bd382034af008dd4bcba74b0412134",
+   "payload_sha256": "3c9abf9a5c683b5da25261e0266d589c7caf82bb293e466e817f872c6013d257",
+   "input_bound": 19883
+  },
+  {
+   "call_key": "D15-24",
+   "order": 17,
+   "request_sha256": "a9a53182d4360fb90fc045bb47aa5a4459e0f836a8c7ad15741c3adb131a79e8",
+   "payload_sha256": "83ac7396134113cd8365ddeff4dcab9f46e55b53c7ec890bc9d84ef3e9693107",
+   "input_bound": 19871
+  },
+  {
+   "call_key": "D15-08",
+   "order": 18,
+   "request_sha256": "74a9339857ae0a27f674d227434aeff009cff63a31d34a508d5b2b6740da4ef3",
+   "payload_sha256": "6c9640968ceed078682db80191fa62ee9fe0bcaf08b24d0b8c021241b19579de",
+   "input_bound": 19904
+  },
+  {
+   "call_key": "D15-25",
+   "order": 19,
+   "request_sha256": "1968f35780b93c10f6abb0ef7259a058a556d421e5f7ee0434220a501b6e4009",
+   "payload_sha256": "dacf20861821bfcd8932fabb15e9d5c7bf5714728b667e658eb6b101e48889d5",
+   "input_bound": 19859
+  },
+  {
+   "call_key": "D15-54",
+   "order": 20,
+   "request_sha256": "fd0ded12d53da300b96166d2ef47945d9f8fbd1a3f43e1911501a6e19036fcd9",
+   "payload_sha256": "d1f911a5ef5549d1b3df150f07e281f9316605eb44ef0ab53866b4b9e637ed14",
+   "input_bound": 19892
+  },
+  {
+   "call_key": "D15-47",
+   "order": 21,
+   "request_sha256": "29d7f66622c23924ccb5b2f224fa133650003e9837f957791740a56ec4ad5e6b",
+   "payload_sha256": "e5d23cbd92ba5d689aaf02d76ca1cd774c744e553bbc8b9ff277549c5e6439b2",
+   "input_bound": 19862
+  },
+  {
+   "call_key": "D15-27",
+   "order": 22,
+   "request_sha256": "4c1264604c706f9ab2bb4ceb8b470192162ff10bcb83ebfa54aff01b77cddabb",
+   "payload_sha256": "acf2f01df2eea4c602bc1bb676a195fc40be1f9ce658c914c5f4c93af6f0c126",
+   "input_bound": 19865
+  },
+  {
+   "call_key": "D15-19",
+   "order": 23,
+   "request_sha256": "02b3c605554bcd427093fa53c8876f239c37d81de661933fd30ef10173f0e754",
+   "payload_sha256": "5fde4abc8110e29e53cae3743974524ae4676ffbdc55a7d06daae580ac99eda8",
+   "input_bound": 19878
+  },
+  {
+   "call_key": "D15-31",
+   "order": 24,
+   "request_sha256": "b45e66dfee4bb736b3cfec83222a71f978290707cc535695820b9a8e2ed4a8a2",
+   "payload_sha256": "6334aa457ff0a680ef1bd28dfe35c9f96b3b5d27b4558f9d643d8321c227a71b",
+   "input_bound": 19886
+  },
+  {
+   "call_key": "D15-30",
+   "order": 25,
+   "request_sha256": "ef8617549d6250387c5ba30357b5b729e630b5d34f1db78ee1edb1f7e3cdbad4",
+   "payload_sha256": "0db0ea55e30f94968d58248c4a975d55c4da0c75a9d51620e24e5c37473f0953",
+   "input_bound": 19868
+  },
+  {
+   "call_key": "D15-46",
+   "order": 26,
+   "request_sha256": "de43633de2b815c0cb8a62f5a06d5715893c3c1dda49137b838a99e9b0f0f91f",
+   "payload_sha256": "3750c20312806c5d16762eeb7a9aae9b7260dc80e56c6a52ed710ff4eb7fa8cf",
+   "input_bound": 19859
+  },
+  {
+   "call_key": "D15-06",
+   "order": 27,
+   "request_sha256": "29ec780d329bfa4a2709cbfbc677a48bdcfc4a56d18a20e09767101c64f0b126",
+   "payload_sha256": "250895ba042347540bbbfe19ef498c0daa4e9a9f0c0d2e369784a215ed9d56bd",
+   "input_bound": 19874
+  },
+  {
+   "call_key": "D15-03",
+   "order": 28,
+   "request_sha256": "7523de4284010008bdd8707def2a27e74224fe3f3fa84634c97f63bc691a0115",
+   "payload_sha256": "89bdea8a458b268fcc1376c1e0ed2cc080c39bd9fa31b8d41249f9633582cec3",
+   "input_bound": 19901
+  },
+  {
+   "call_key": "D15-37",
+   "order": 29,
+   "request_sha256": "50d404febabd6e56c241adb2b9995a3cd87ac1a0a95f5b14816e79484d78eeaa",
+   "payload_sha256": "22c38495501feae126b8e94ca71cb9e3e257d6a8f301846756456ab4593a3d1c",
+   "input_bound": 19850
+  },
+  {
+   "call_key": "D15-22",
+   "order": 30,
+   "request_sha256": "503bf7081ccec9535f00eea86a976f78c760f8e180c84b98b0c05976ca75e7de",
+   "payload_sha256": "5c10815c2dfa5e6a9c204e1573177b388c037e83e5808dc4dca87cc16eb9ce0e",
+   "input_bound": 19863
+  },
+  {
+   "call_key": "D15-12",
+   "order": 31,
+   "request_sha256": "c68ed40e5093499e49e734981864d21c02bb19833e46feb7fb2704f94f1103b9",
+   "payload_sha256": "c6a392af46343ba45d3863674c04b606986756ae6d3c5bec5721fc9b09effc33",
+   "input_bound": 19907
+  },
+  {
+   "call_key": "D15-18",
+   "order": 32,
+   "request_sha256": "672ab6a03873cb47782b093f5c25fe4dbe7073b1ef6cbb1314d17772671c06f9",
+   "payload_sha256": "42f8775c86b0727210c60853a65ba0a55101aceb9d8e217d1e7e70644ec722d8",
+   "input_bound": 19887
+  },
+  {
+   "call_key": "D15-38",
+   "order": 33,
+   "request_sha256": "20a5e991e5d892ad408fb903c3d1a30cfe02bbd5a9d6a04a877819eee4490e94",
+   "payload_sha256": "9abfb88884da231a24b0dc00016946fdd2a7ca9880d29eb90f02a0d5f15ed8a5",
+   "input_bound": 19916
+  },
+  {
+   "call_key": "D15-26",
+   "order": 34,
+   "request_sha256": "032692b1f34f8b2e2b23ef14e27de387fc1cc8e14c7369c9eb0f64875e8aa482",
+   "payload_sha256": "4ddc71a1eb85aa3caa14fdc41ad8b6453e77eea7147c0033a52a5b5d59d68764",
+   "input_bound": 19871
+  },
+  {
+   "call_key": "D15-02",
+   "order": 35,
+   "request_sha256": "3ece753d13a1cf47374b8736142b2f6ec3bfaf012f28dfe38846fd94a20750aa",
+   "payload_sha256": "c3e32bb3042598b9b623dc68e3af9b59d940897dad0d30a7eb4123e5bfbe5660",
+   "input_bound": 19883
+  },
+  {
+   "call_key": "D15-28",
+   "order": 36,
+   "request_sha256": "d80c315b62e074716d6325a981933f101c06bed81fa411832c3d93c100a7af05",
+   "payload_sha256": "f1da6b123713332c6ba53ea8a861ba1f562c43f5fae7b8d33922e6b567525bd8",
+   "input_bound": 19866
+  },
+  {
+   "call_key": "D15-57",
+   "order": 37,
+   "request_sha256": "f65adff75f1083009ec1d22702abe7c3d570c10e7fa0f6c0a5ac253a39c9d5cb",
+   "payload_sha256": "da89e7bf1c05421f82e80f5d0a51cc17e80065e2c32e1788cf42d4f81137d508",
+   "input_bound": 19868
+  },
+  {
+   "call_key": "D15-10",
+   "order": 38,
+   "request_sha256": "b08b04ce80b475122c3c0bd5273d09948c4451d2d3c07ea71a16d557b04d5845",
+   "payload_sha256": "f3fed002ceba2bdd8fd9fbdb80f3a4e26da8a48594847fdcc877c9dac3f3f145",
+   "input_bound": 19898
+  },
+  {
+   "call_key": "D15-07",
+   "order": 39,
+   "request_sha256": "2a230d5d86c5bcaa749ba88aa9a9d142b62df6228aeb8cef69c75d3e1b6f82b4",
+   "payload_sha256": "02701ebd678577080989f6ae5d5af4cff58f9360c5865e96ed923aa161465590",
+   "input_bound": 19898
+  },
+  {
+   "call_key": "D15-40",
+   "order": 40,
+   "request_sha256": "172e4f9c7d37227fb5dc74d867f0053938f199386c294376da24a1cbd0262d09",
+   "payload_sha256": "92a7b3b1eb0b2fbf7824d8c5b02e48a71a3525c717c942e423ba36e0957ef523",
+   "input_bound": 19874
+  },
+  {
+   "call_key": "D15-14",
+   "order": 41,
+   "request_sha256": "a83915ad5e32326037dc1161401f1e7bca0ec181f00b830845ae98dc64ed6ca4",
+   "payload_sha256": "39672a510f5bdeeec16a8de563877b3db0c70e89fcce1cef183bd739305bcdf7",
+   "input_bound": 19886
+  },
+  {
+   "call_key": "D15-34",
+   "order": 42,
+   "request_sha256": "572ef18f299a0577c6cea7ac1b05e1c55d747b9bdeae8ffa6954570d2ed4ff85",
+   "payload_sha256": "0044a33268f422d729a51bc3c6263ca00e22b977952bd1b6eaf7ecba35cd8c68",
+   "input_bound": 19999
+  },
+  {
+   "call_key": "D15-33",
+   "order": 43,
+   "request_sha256": "760f3bfe2cbc76f8699c0132b17cee4c87ddc22a12c9c619f652d9608cc914f7",
+   "payload_sha256": "dd7212ffd62c652dd9e4cf99f0164d226000e9cb30ee6c0e573056647daaec13",
+   "input_bound": 19910
+  },
+  {
+   "call_key": "D15-43",
+   "order": 44,
+   "request_sha256": "ab14cd6d923722fccbca024e91e4fdd111e765a9ab58d5b15bab5bf706c2af53",
+   "payload_sha256": "696cc84db28cdcc28f7ffae65cd36514ccb5c9ed7ba624e4a9a1fc5b083fef93",
+   "input_bound": 19896
+  },
+  {
+   "call_key": "D15-42",
+   "order": 45,
+   "request_sha256": "87e5d88f5b2e52fd8bff9a74f1ae49aca43f9088483b939aff723f7da9a7c2ec",
+   "payload_sha256": "1ae02482e8a5379afd18f3761211f2271c22583cc90323bafbf85daf740be5f5",
+   "input_bound": 19868
+  },
+  {
+   "call_key": "D15-17",
+   "order": 46,
+   "request_sha256": "f959a71e3af6b5345aaddf9205e22798481f0e9dfaee7352b986a0ce78586db6",
+   "payload_sha256": "715f3c3c6be67ab441189b04c8378e3dc82ddbc7cedc84d7eca6659aafc2c119",
+   "input_bound": 19388
+  },
+  {
+   "call_key": "D15-13",
+   "order": 47,
+   "request_sha256": "bcda6ef020139721fe73714a6561f0ddb77e8fc72d678c8b5aa7b9219319cbd2",
+   "payload_sha256": "76a099aeafd98112c48eb6bade618616c8f1b73724b88157ca738426649e87da",
+   "input_bound": 19877
+  },
+  {
+   "call_key": "D15-60",
+   "order": 48,
+   "request_sha256": "ced26936c9b470cce0d7c4cabbad8d7ab3e6a145e980a32e618725164ee19d02",
+   "payload_sha256": "2beb882ef4484e6d9edc45e5575d261d6f9c66df7c09a900e3fc8ddee78faf1b",
+   "input_bound": 19441
+  },
+  {
+   "call_key": "D15-48",
+   "order": 49,
+   "request_sha256": "c5eba58438781593c6205bd03e164746ffd4755a9583aed707b4c0952d830604",
+   "payload_sha256": "132e79c1624bc1e5c1772fe12a6349d95e363ad6ff09f35b2af1915829d8da7b",
+   "input_bound": 19875
+  },
+  {
+   "call_key": "D15-09",
+   "order": 50,
+   "request_sha256": "2ef8c34cd2424cc7c115246088e86e9aecf24d1f162cfb56e1a86bca319208ee",
+   "payload_sha256": "6e06062cf08edc2a78e2b801c47d292f76682de77c44c1c4b41d79c35b8fbe2f",
+   "input_bound": 19892
+  },
+  {
+   "call_key": "D15-16",
+   "order": 51,
+   "request_sha256": "51bc84555a0ffda400cccca52bb556d3ce9867657eccad95d76a266ad384ba45",
+   "payload_sha256": "4a3645cb3082d1c9910f20eac33965935e30cfc1ce094ae646eb82e9effab4b1",
+   "input_bound": 20014
+  },
+  {
+   "call_key": "D15-15",
+   "order": 52,
+   "request_sha256": "e3de67296fa26fa4938f0c3133a9249669ad315fc4be0271ebeebaae86ae2c3e",
+   "payload_sha256": "000f8ee765e089615ff690bf1b4cbabdd007cc626d9c637ffd91b5b684a0c9f3",
+   "input_bound": 19880
+  },
+  {
+   "call_key": "D15-58",
+   "order": 53,
+   "request_sha256": "170887af77d6876eeff40c6de3c3d306183fb0d5a6df9480b840d873ef4d339b",
+   "payload_sha256": "aaad50299b3584355d4845dbf1759cfac227029baef9b1a2db914613a158f2df",
+   "input_bound": 19874
+  },
+  {
+   "call_key": "D15-36",
+   "order": 54,
+   "request_sha256": "8f7b747ae1084364b6af9f259fbf606c1d640513061c82a418277ede9e1db3f9",
+   "payload_sha256": "7b8cd53e68e6d19b14d0452b62707302f77b5d8ba105caba8e64c41cdb3cf795",
+   "input_bound": 19874
+  },
+  {
+   "call_key": "D15-29",
+   "order": 55,
+   "request_sha256": "10347657bb784282e78a383b5e1adf7d91ed0f0cc80091a196f3329a69231c35",
+   "payload_sha256": "3624c0f0e2fe1c6ddeea9ab70e7de8812501ee48af5f08a58da9a474d511c4f7",
+   "input_bound": 19874
+  },
+  {
+   "call_key": "D15-59",
+   "order": 56,
+   "request_sha256": "d4adc5ad14964fcdd5d03b3be084bbdf727c76a57a6e8959389f47fd293dacfe",
+   "payload_sha256": "ce8377ad4882f24546bf2124b25c658a318be6206bfcb48c1513e7000edea7b4",
+   "input_bound": 19868
+  },
+  {
+   "call_key": "D15-05",
+   "order": 57,
+   "request_sha256": "68b43f79f4eb04be8445fe7f208e3b8cb3f1934b9512c1ab07198d47d48e0f6d",
+   "payload_sha256": "78c84d6279512442365a668d0c4fe7a1dd5d068af1c3250f83ad1d78ca7373be",
+   "input_bound": 19892
+  },
+  {
+   "call_key": "D15-44",
+   "order": 58,
+   "request_sha256": "5e1e8312c4a76af3ef3f96c0033ab5ac3e3fab01881d801bfb96eb754fcdc31a",
+   "payload_sha256": "47bef169a16e35207b031c71d6dc10df87aaf4b0197a9ca260856de11c16314f",
+   "input_bound": 19889
+  },
+  {
+   "call_key": "D15-04",
+   "order": 59,
+   "request_sha256": "1bc49387e941c7e296d6ce4a114b3b2debb5f2b9e24af7e1e7052fe40686fb04",
+   "payload_sha256": "ebe2a0a50eb298e8abae09aa27ca7a765e47d593fd2ef3ae67e87a522a1bf87b",
+   "input_bound": 19892
+  }
+ ],
+ "design_sha256": "77278826358f47083eb9433258264abcec11fe6dec18a632fd64fc7bef6680c7"
+}

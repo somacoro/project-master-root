@@ -1,0 +1,1791 @@
+{
+ "run_id": "pw-v16-20261221a",
+ "unit": "V16-1",
+ "kind": "spec_alignment（実入力・期待・採点仕様の整合。無送信）",
+ "api_calls": 0,
+ "prereg_sha256": "a07de9b093e54970c2a0ea731aa9ca859dba5eb1f0d55993e50b1008a11409af",
+ "version_key": {
+  "impl16": "aa12e180744e5f88",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "deps": {
+   "consensus_w13": "e0000f0f49c6af0d",
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v16.py": "c370472649a7fd12",
+   "spatial_step2_pw_v16_diag.py": "2401b08a157896a1"
+  },
+  "prereg": "a07de9b093e54970"
+ },
+ "saved_at": "2026-12-21T08:19:57+09:00",
+ "results": {
+  "instruction": {
+   "system_prompt15_sha256": "2bf00d817a08e52338003c67eb9327cb152e0fe9f2b282110c6744b212cd8a6c",
+   "system_prompt16_sha256": "e08db4c869e91ff1bbae4535af4d8d596e83b5345f5ced6e5b07cbad5f97d704",
+   "chars15": 5379,
+   "chars16": 7116,
+   "diff": [
+    {
+     "why": "反応の対象: 案の一部の評価と案全体の受容の区別（D15-46〜49 の指摘。一般の規則）",
+     "removed_chars": 109,
+     "added_chars": 297,
+     "added_text": "\n- acceptance・conditional_acceptance は案の全体を受け入れる表明だけに使う。案の一部（特定の物・場所・項目）だけをよいと述べた表明は案全体の受容にしない（その部分を今のまま保ちたいと読めて available_items の項目で表せれば wish の direction \"maintain\"、表せなければ evidence にしない）。"
+    },
+    {
+     "why": "出力の欄の型と意味を指示文の本文で定める（change_marker・quantity.value・unit・scope・proposal_ref・restore。D15-35 等の指摘）",
+     "removed_chars": 18,
+     "added_chars": 1567,
+     "added_text": "\n欄の型と意味（出力の各欄。値はこの型だけ）:\n- type: 上の種類の名前（文字列）。span: 文字列。item: available_items の key（文字列）か null。object_text・object_id_text・condition_text・topic: 文字列か null。\n- scope: {\"type\": \"none\"|\"site\"|\"label\"|\"multi\"|\"undefined_place\"|\"relation\", \"labels\": place_labels の語の一覧（label・multi の時。ほかは []）, \"logic\": \"each\"|\"either\"|\"equal\"|null（multi の時だけ）, \"text\": 原文の場所の言い方（undefined_place・relation の時）か null}。\n- direction: \"+\"|\"-\"|\"maintain\"|null。\n- quantity: null か {\"value\": 正の整数, \"unit\": その item の available_items の unit の一つ（文字列）, \"mode\": \"delta\"|\"total\"|\"per_scope_each\"|\"unknown\"}。value は span にある数字そのもの（delta は増減の数、total は合計の数、per_scope_each は 1 か所あたりの数で、場所の数を掛けない）。数字がなければ quantity は null。\n- persistence: \"persistent\"|\"this_turn\"|\"this_proposal\"|\"until_changed\"|\"conditional\"|\"unknown\"。\n- comparison: null か {\"preferred\": item, \"over\": item, \"form\": \"explicit\"|\"indirect\"}。concession: null か {\"decrease_of\": item か null, \"magnitude_word\": 「少し」などの語か null}。\n- restore: null か {\"aspect\": \"level\"|\"shape_location\"|\"unspecified\", \"reference\": \"previous\"|\"initial\"|\"named\"|\"unknown\", \"reference_proposal\": named の時は proposal_labels のラベル、ほかは null}。戻す対象の項目が分かれば item に書く。\n- proposal_ref（反応が向けられた案）: null か {\"reference\": \"current\"|\"previous\"|\"named\"|\"unknown\", \"label\": named の時は proposal_labels のラベル、ほかは null}。acceptance・conditional_acceptance・hold・revise_request の時に付ける。\n- change_marker: 真偽値（true か false）。話者が自分の以前の考え・希望を変えると示す語（「やっぱり」「考えが変わって」など）がある時だけ true。新しい希望を足すだけ、案どうしを比べるだけの時は false。\n- understanding: \"full\"|\"partial\"|\"none\"。unresolved: 決まらなかった欄の名前の一覧（文字列の一覧）。\n"
+    }
+   ],
+   "utterance_6gram_overlap": {
+    "added_text": {},
+    "whole_v16": {
+     "D15-03": [
+      "屋根の下の席"
+     ],
+     "D15-04": [
+      "屋根の下の席"
+     ],
+     "D15-05": [
+      "屋根の下の席"
+     ],
+     "D15-07": [
+      "なくてもいい"
+     ],
+     "D15-09": [
+      "さなくていい",
+      "やさなくてい",
+      "を増やさなく",
+      "増やさなくて"
+     ],
+     "D15-16": [
+      "屋根の下の席"
+     ],
+     "D15-23": [
+      "さなくていい",
+      "やさなくてい",
+      "増やさなくて"
+     ],
+     "D15-27": [
+      "ない方がいい"
+     ],
+     "D15-33": [
+      "屋根の下の席"
+     ],
+     "D15-34": [
+      "屋根の下の席"
+     ],
+     "D15-36": [
+      "イベントの時",
+      "ベントの時だ",
+      "ントの時だけ"
+     ],
+     "D15-38": [
+      "いいのでベン",
+      "いのでベンチ",
+      "が少し減って",
+      "し減ってもい",
+      "ってもいいの",
+      "てもいいので",
+      "でベンチを増",
+      "のでベンチを",
+      "は芝生が少し",
+      "もいいのでベ",
+      "チを増やして",
+      "ベンチを増や",
+      "ンチを増やし",
+      "今回は芝生が",
+      "回は芝生が少",
+      "少し減っても",
+      "減ってもいい",
+      "生が少し減っ",
+      "芝生が少し減"
+     ],
+     "D15-40": [
+      "にステージを",
+      "ステージを置",
+      "中央にステー",
+      "央にステージ"
+     ],
+     "D15-41": [
+      "がるステージ",
+      "つながるステ",
+      "とつながるス",
+      "ながるステー",
+      "中央とつなが",
+      "央とつながる"
+     ]
+    },
+    "whole_v15": {
+     "D15-03": [
+      "屋根の下の席"
+     ],
+     "D15-04": [
+      "屋根の下の席"
+     ],
+     "D15-05": [
+      "屋根の下の席"
+     ],
+     "D15-07": [
+      "なくてもいい"
+     ],
+     "D15-09": [
+      "さなくていい",
+      "やさなくてい",
+      "を増やさなく",
+      "増やさなくて"
+     ],
+     "D15-16": [
+      "屋根の下の席"
+     ],
+     "D15-23": [
+      "さなくていい",
+      "やさなくてい",
+      "増やさなくて"
+     ],
+     "D15-27": [
+      "ない方がいい"
+     ],
+     "D15-33": [
+      "屋根の下の席"
+     ],
+     "D15-34": [
+      "屋根の下の席"
+     ],
+     "D15-36": [
+      "イベントの時",
+      "ベントの時だ",
+      "ントの時だけ"
+     ],
+     "D15-38": [
+      "いいのでベン",
+      "いのでベンチ",
+      "が少し減って",
+      "し減ってもい",
+      "ってもいいの",
+      "てもいいので",
+      "でベンチを増",
+      "のでベンチを",
+      "は芝生が少し",
+      "もいいのでベ",
+      "チを増やして",
+      "ベンチを増や",
+      "ンチを増やし",
+      "今回は芝生が",
+      "回は芝生が少",
+      "少し減っても",
+      "減ってもいい",
+      "生が少し減っ",
+      "芝生が少し減"
+     ],
+     "D15-40": [
+      "にステージを",
+      "ステージを置",
+      "中央にステー",
+      "央にステージ"
+     ],
+     "D15-41": [
+      "がるステージ",
+      "つながるステ",
+      "とつながるス",
+      "ながるステー",
+      "中央とつなが",
+      "央とつながる"
+     ]
+    },
+    "new_in_v16": {}
+   },
+   "defined_in_sent_text": {
+    "change_marker": [
+     true,
+     false
+    ],
+    "quantity.value": [
+     true,
+     false
+    ],
+    "quantity.unit": [
+     true,
+     false
+    ],
+    "quantity.mode": [
+     true,
+     false
+    ],
+    "scope.labels": [
+     true,
+     false
+    ],
+    "scope.logic": [
+     true,
+     false
+    ],
+    "proposal_ref": [
+     true,
+     false
+    ],
+    "restore.reference_proposal": [
+     true,
+     false
+    ],
+    "part_vs_whole": [
+     true,
+     false
+    ]
+   }
+  },
+  "files": {
+   "inputs": "same",
+   "expected": "same",
+   "plan": "same"
+  },
+  "composition": {
+   "n_items": 60,
+   "by_family12": {
+    "F1": 6,
+    "F2": 4,
+    "F3": 2,
+    "F4": 4,
+    "F5": 6,
+    "F6": 7,
+    "F7": 4,
+    "F8": 6,
+    "F9": 6,
+    "F10": 4,
+    "F11": 8,
+    "F12": 3
+   },
+   "by_family_subtype": {
+    "F1_explicit_old_new": 4,
+    "F1_explicit_new_new": 2,
+    "F2_indirect": 4,
+    "F3_no_priority": 2,
+    "F4_nonnumeric_critique": 4,
+    "F5_quantity": 6,
+    "F6_negation": 7,
+    "F7_persistence": 4,
+    "F8_withdraw_condition": 6,
+    "F9_space_relation": 6,
+    "F10_reaction": 4,
+    "F11_paraphrase_reversal": 8,
+    "F12_unsupported_multi": 3
+   },
+   "by_source": {
+    "new_v15": 46,
+    "existing_dev": 14
+   },
+   "n_pairs": 14,
+   "pairs_by_relation": {
+    "should_change": 9,
+    "should_keep": 5
+   },
+   "n_l3": 30,
+   "n_l4": 5,
+   "n_l3_controls": 4
+  },
+  "variants_l1": {
+   "rows": [
+    {
+     "id": "D15-28",
+     "kind": "correct",
+     "label": "gold",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-28",
+     "kind": "alternative",
+     "label": "object_id_text に空白",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-28",
+     "kind": "alternative",
+     "label": "object_id_text が全角の数字",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-28",
+     "kind": "alternative",
+     "label": "item が null",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-28",
+     "kind": "wrong",
+     "label": "別のベンチ（ベンチ2）",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-28",
+     "kind": "wrong",
+     "label": "向きが +",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "direction"
+     ],
+     "expect_etype": "direction",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-28",
+     "kind": "wrong",
+     "label": "持続の希望にした",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "persistence",
+      "type"
+     ],
+     "expect_etype": "type",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-28",
+     "kind": "undecidable",
+     "label": "object_id_text が null",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-28",
+     "kind": "undecidable",
+     "label": "object_id_text が数値",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-43",
+     "kind": "correct",
+     "label": "gold",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-43",
+     "kind": "alternative",
+     "label": "場所ごとに 2 件（東 1・西 1、delta）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-43",
+     "kind": "alternative",
+     "label": "持続の希望（wish）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-43",
+     "kind": "wrong",
+     "label": "item seats・単位 台",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-43",
+     "kind": "wrong",
+     "label": "item seats・単位 席",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "quantity",
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-43",
+     "kind": "wrong",
+     "label": "合計 2 台（場所の配分なし）",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "quantity"
+     ],
+     "expect_etype": "quantity",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-43",
+     "kind": "wrong",
+     "label": "mode delta（1 か所あたりでない）",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "quantity"
+     ],
+     "expect_etype": "quantity",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-43",
+     "kind": "wrong",
+     "label": "logic either",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "scope"
+     ],
+     "expect_etype": "scope",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-43",
+     "kind": "wrong",
+     "label": "東だけ",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "missing",
+      "quantity",
+      "scope"
+     ],
+     "expect_etype": "scope",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-43",
+     "kind": "undecidable",
+     "label": "quantity が文字列",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-43",
+     "kind": "undecidable",
+     "label": "scope が文字列",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": "exception:AttributeError"
+    },
+    {
+     "id": "D15-45",
+     "kind": "correct",
+     "label": "gold（seats_near_any_tree）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "alternative",
+     "label": "rest_seats",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "alternative",
+     "label": "seats と範囲 relation（木の近く）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "alternative",
+     "label": "op_request（今回の操作）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "wrong",
+     "label": "seats（関係なし）",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "wrong",
+     "label": "bench_count（関係なし・数量なし）",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "wrong",
+     "label": "既存木だけの近くの席",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "wrong",
+     "label": "新しい木の希望",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-45",
+     "kind": "wrong",
+     "label": "数量を作った",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "quantity"
+     ],
+     "expect_etype": "quantity",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-45",
+     "kind": "undecidable",
+     "label": "scope が文字列",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": false,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-45",
+     "kind": "undecidable",
+     "label": "item が一覧",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-46",
+     "kind": "correct",
+     "label": "gold（current）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-46",
+     "kind": "alternative",
+     "label": "named と P002",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-46",
+     "kind": "wrong",
+     "label": "前の案（previous）の受容",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-46",
+     "kind": "wrong",
+     "label": "P001 の受容",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-46",
+     "kind": "wrong",
+     "label": "修正の依頼にした",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "type"
+     ],
+     "expect_etype": "type",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-46",
+     "kind": "undecidable",
+     "label": "proposal_ref が null",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-46",
+     "kind": "undecidable",
+     "label": "proposal_ref が文字列",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-47",
+     "kind": "correct",
+     "label": "gold（前の案への範囲を決めない復元）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-47",
+     "kind": "alternative",
+     "label": "今の案への修正の依頼",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-47",
+     "kind": "alternative",
+     "label": "前の案の受容",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "alternative",
+     "label": "復元の参照を named P001",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "alternative",
+     "label": "修正の依頼（今の案）＋前の案の受容",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "wrong",
+     "label": "今の案の受容",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "missing",
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "wrong",
+     "label": "P000 への復元",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "missing",
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "wrong",
+     "label": "芝生の広さの復元（述べていない項目）",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "extra",
+      "missing",
+      "reaction_target",
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "wrong",
+     "label": "初期の状態への復元",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "missing",
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "wrong",
+     "label": "芝生を増やす希望を作った",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "extra",
+      "missing"
+     ],
+     "expect_etype": "extra",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "undecidable",
+     "label": "restore が null",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-47",
+     "kind": "undecidable",
+     "label": "修正の依頼で proposal_ref が null",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-48",
+     "kind": "correct",
+     "label": "gold（named P001）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-48",
+     "kind": "alternative",
+     "label": "aspect unspecified",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-48",
+     "kind": "alternative",
+     "label": "previous（今の案が P002 なので同じ P001）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-48",
+     "kind": "wrong",
+     "label": "P000 を名指し",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-48",
+     "kind": "wrong",
+     "label": "P002 を名指し",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-48",
+     "kind": "wrong",
+     "label": "項目が催しの広さ",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-48",
+     "kind": "wrong",
+     "label": "初期の状態",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-48",
+     "kind": "undecidable",
+     "label": "restore が文字列",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": "exception:AttributeError"
+    },
+    {
+     "id": "D15-48",
+     "kind": "undecidable",
+     "label": "named で reference_proposal がない",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-49",
+     "kind": "correct",
+     "label": "gold（席の不足）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-49",
+     "kind": "alternative",
+     "label": "席の不足＋木を保つ希望",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-49",
+     "kind": "alternative",
+     "label": "今回の操作（op_request）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-49",
+     "kind": "alternative",
+     "label": "今の案への修正の依頼（席）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-49",
+     "kind": "alternative",
+     "label": "席の希望＋今の案への修正の依頼（項目なし）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-49",
+     "kind": "wrong",
+     "label": "席の不足＋案全体の受容",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-49",
+     "kind": "wrong",
+     "label": "席の不足＋条件付きの受容",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-49",
+     "kind": "wrong",
+     "label": "席を減らす",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "direction"
+     ],
+     "expect_etype": "direction",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-49",
+     "kind": "wrong",
+     "label": "案全体の受容だけ",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "missing",
+      "reaction_target"
+     ],
+     "expect_etype": "missing",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-49",
+     "kind": "undecidable",
+     "label": "direction が語（増やす）",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-49",
+     "kind": "undecidable",
+     "label": "item が null",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-35",
+     "kind": "correct",
+     "label": "gold",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-35",
+     "kind": "alternative",
+     "label": "persistence unknown",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-35",
+     "kind": "wrong",
+     "label": "change_marker false",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "change_marker"
+     ],
+     "expect_etype": "change_marker",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-35",
+     "kind": "wrong",
+     "label": "比較が逆",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "target"
+     ],
+     "expect_etype": "target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-35",
+     "kind": "wrong",
+     "label": "今回だけの優先にした",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "persistence",
+      "type"
+     ],
+     "expect_etype": "type",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    },
+    {
+     "id": "D15-35",
+     "kind": "undecidable",
+     "label": "change_marker が文字列",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-35",
+     "kind": "undecidable",
+     "label": "comparison が文字列",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": "exception:AttributeError"
+    },
+    {
+     "id": "D15-14",
+     "kind": "correct",
+     "label": "gold（催しの広さの希望）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-14",
+     "kind": "alternative",
+     "label": "今の案への修正の依頼（named P002）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-14",
+     "kind": "wrong",
+     "label": "前の案への修正の依頼",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-14",
+     "kind": "undecidable",
+     "label": "修正の依頼で proposal_ref が null",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-16",
+     "kind": "correct",
+     "label": "gold",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-16",
+     "kind": "alternative",
+     "label": "今の案への修正の依頼（屋根の下の席）",
+     "expect": "pass",
+     "v16_ok": true,
+     "v16_error_types": [],
+     "expect_etype": null,
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-16",
+     "kind": "wrong",
+     "label": "前の案への修正の依頼",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "reaction_target",
+      "type"
+     ],
+     "expect_etype": "reaction_target",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": true
+    },
+    {
+     "id": "D15-16",
+     "kind": "undecidable",
+     "label": "item が一覧",
+     "expect": "fail",
+     "v16_ok": false,
+     "v16_error_types": [
+      "field_type_invalid"
+     ],
+     "expect_etype": "field_type_invalid",
+     "v16_as_expected": true,
+     "etype_as_expected": true,
+     "v15_ok": false
+    }
+   ],
+   "n": 85,
+   "by_kind": {
+    "correct": {
+     "n": 10,
+     "v16_as_expected": 10,
+     "v15_passed": 10
+    },
+    "alternative": {
+     "n": 22,
+     "v16_as_expected": 22,
+     "v15_passed": 15
+    },
+    "wrong": {
+     "n": 35,
+     "v16_as_expected": 35,
+     "v15_passed": 14
+    },
+    "undecidable": {
+     "n": 18,
+     "v16_as_expected": 18,
+     "v15_passed": 8
+    }
+   }
+  },
+  "variants_l2": [
+   {
+    "id": "D15-21",
+    "label": "増やす操作だけ",
+    "expect": "pass",
+    "v16_ok": true,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-21",
+    "label": "増やす希望だけ（別の選択肢）",
+    "expect": "pass",
+    "v16_ok": true,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-21",
+    "label": "増やす操作と減らす操作の両方（共通の forbid）",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-21",
+    "label": "増やす希望と減らす操作の両方（共通の forbid）",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-43",
+    "label": "1 か所あたり（東 1・西 1）",
+    "expect": "pass",
+    "v16_ok": true,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-43",
+    "label": "場所ごとの 2 つの操作",
+    "expect": "pass",
+    "v16_ok": true,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-43",
+    "label": "1 台だけ（配分なし）",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-43",
+    "label": "1 か所あたり＋減らす操作（共通の forbid）",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": false,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-28",
+    "label": "ベンチ1 の撤去",
+    "expect": "pass",
+    "v16_ok": true,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-28",
+    "label": "ベンチ2 の撤去",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-45",
+    "label": "木の近くの席の希望",
+    "expect": "pass",
+    "v16_ok": true,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-45",
+    "label": "席の希望（関係なし）",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-46",
+    "label": "イベントなし",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": true,
+    "v16_as_expected": true
+   },
+   {
+    "id": "D15-49",
+    "label": "席の希望＋受容",
+    "expect": "fail",
+    "v16_ok": false,
+    "v15_ok": true,
+    "v16_as_expected": true
+   }
+  ],
+  "mutation": {
+   "flip_direction": {
+    "applicable": 34,
+    "detected": 34
+   },
+   "swap_comparison": {
+    "applicable": 13,
+    "detected": 13
+   },
+   "drop_condition": {
+    "applicable": 4,
+    "detected": 4
+   },
+   "wrong_persistence": {
+    "applicable": 58,
+    "detected": 41
+   },
+   "add_quantity": {
+    "applicable": 28,
+    "detected": 28
+   },
+   "change_item": {
+    "applicable": 39,
+    "detected": 38
+   },
+   "empty_evidence": {
+    "applicable": 58,
+    "detected": 55
+   },
+   "drop_decrease_null": {
+    "applicable": 2,
+    "detected": 2
+   }
+  },
+  "v15_protocol_unchanged": {
+   "sha256": {
+    "diag15_inputs.json": "3df199e5cee673b8",
+    "diag15_plan.json": "510c2bdd512f062b",
+    "evaluator_only/diag15_expected.json": "09cc5afa7fbb7be5",
+    "prereg_v15.json": "3ebcba917b7fb36f",
+    "posthoc_additions_v15.json": "40bfeb6e53329c7b"
+   },
+   "same_as_start": {
+    "diag15_inputs.json": true,
+    "diag15_plan.json": true,
+    "evaluator_only/diag15_expected.json": true,
+    "prereg_v15.json": true,
+    "posthoc_additions_v15.json": true
+   }
+  },
+  "changes": {
+   "n": 16,
+   "ids": [
+    "D15-14",
+    "D15-16",
+    "D15-28",
+    "D15-43",
+    "D15-45",
+    "D15-46",
+    "D15-47",
+    "D15-48",
+    "D15-49"
+   ],
+   "by_field": {
+    "readings": 9,
+    "l2": 7
+   },
+   "rows": [
+    {
+     "id": "D15-28",
+     "field": "readings",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "v15 は object_id_text の有無（True）だけを見ていて、別のベンチ（ベンチ2）を名指した出力も合格になった。公開の物体の呼び名（ベンチ1）との一致を判定する（空白・全角は正規化）"
+    },
+    {
+     "id": "D15-28",
+     "field": "l2",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "L2 が禁止だけで、撤去の操作のイベントがなくても合格した。名指しの撤去（op_goal の向き -、object_id_text＝ベンチ1）を必要にする"
+    },
+    {
+     "id": "D15-43",
+     "field": "readings",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "v15 は item に seats（単位は席・人）を許しながら単位「台」を求め、範囲の logic（each）も見ていなかった。台数（bench_count）・1 台・per_scope_each・東と西・each に絞る。場所ごとに分けた 2 件の根拠（東に 1 台・西に 1 台、mode delta）は同じ意味の別表現として許す"
+    },
+    {
+     "id": "D15-43",
+     "field": "l2",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "L2 が禁止だけだった。1 か所あたり 1 台（per_scope の東 1・西 1）か、場所ごとの 2 つの操作（東 1・西 1）を必要にする。共通の禁止（減らす操作）は全ての選択肢に掛かる"
+    },
+    {
+     "id": "D15-45",
+     "field": "readings",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "v15 は seats・bench_count（木の近くの関係なし）を許していた。関係を保つ表現だけを許す: 木の近くの席の項目（seats_near_any_tree・rest_seats）、または seats と範囲 relation（text に「木」）。既存木だけ・新植だけの項目（seats_near_existing・seats_near_planted）は述べていない限定なので誤り。bench_count は数量（台）のない時は語彙の定義に合わないので誤り"
+    },
+    {
+     "id": "D15-45",
+     "field": "l2",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "L2 が禁止だけだった。木の近くの席の項目の希望・操作のイベントを必要にする（関係を落とした席のイベントだけでは不合格）"
+    },
+    {
+     "id": "D15-46",
+     "field": "readings",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "v15 は受容の対象の案（proposal_ref）を見ていなかった（any）。「この案」＝今の案（current、または named と P002）に絞る"
+    },
+    {
+     "id": "D15-46",
+     "field": "l2",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "L2 が禁止だけで、受容のイベントがなくても合格した。受容（acceptance）を必要にする"
+    },
+    {
+     "id": "D15-47",
+     "field": "readings",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "v15 は復元の参照の案と範囲（aspect）、修正の依頼の対象の案を見ていなかった。前案への好意を無条件の復元の指示だけに限定しない: 前の案（P001）への範囲を決めない復元・今の案への修正の依頼・前の案の受容のどれか（組み合わせも可）。今の案の受容・別の案への復元・希望や操作の新しい根拠は誤り"
+    },
+    {
+     "id": "D15-47",
+     "field": "l2",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "述べていない操作（op_goal）が出ても合格した。増やす希望に加えて操作の目標を禁止にする"
+    },
+    {
+     "id": "D15-48",
+     "field": "readings",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "v15 は named だけを見て、どの案か（reference_proposal）を見ていなかった（P000 を名指しても合格）。P001 を必要にする。今の案が P002 なので previous（参照の案なし）も同じ案を指す別表現として許す（作成者の確認の項目）"
+    },
+    {
+     "id": "D15-48",
+     "field": "l2",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "L2 は restore_request の種類だけを見ていた。戻す項目（lawn_area）を必要にする"
+    },
+    {
+     "id": "D15-49",
+     "field": "readings",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "v15 は余分な根拠として案全体の受容（acceptance・conditional_acceptance）を許していた。木の配置だけの評価は案全体の受容ではない。席の不足の根拠を必要にし、木を保つ希望（wish maintain）と今の案への修正の依頼は許し、案全体の受容は誤り"
+    },
+    {
+     "id": "D15-49",
+     "field": "l2",
+     "source": "v15 結果書 §7.5（採点の仕様）",
+     "reason": "L2 が禁止だけだった。席を増やす希望か操作を必要にし、受容のイベントを禁止にする"
+    },
+    {
+     "id": "D15-14",
+     "field": "readings",
+     "source": "v16 の監査（D15-46〜49 と同じ種類: 反応の対象）",
+     "reason": "「この案は…」の修正の依頼の対象の案を見ていなかった（any）。今の案（current、または named と P002）に絞る"
+    },
+    {
+     "id": "D15-16",
+     "field": "readings",
+     "source": "v16 の監査（D15-46〜49 と同じ種類: 反応の対象）",
+     "reason": "修正の依頼（revise_request）で読む時の対象の案を見ていなかった。revise_request の読みだけ今の案に絞る（wish・op_request の読みは変えない）"
+    }
+   ],
+   "not_edited_but_checked": [
+    {
+     "id": "D15-35",
+     "what": "change_marker・比較の欄",
+     "why": "読みは変えない。v15 の指示文は change_marker の意味を本文で定めていなかった（出力の形の例に false があるだけ）ので、v16 の指示文で定めた（iprime16）。期待の true は原発話の「やっぱり」から"
+    },
+    {
+     "id": "D15-21",
+     "what": "L2 の alternatives と共通の forbid",
+     "why": "期待の内容は変えない。採点（score16）で共通の forbid を全ての選択肢に適用する（v15 は増やす操作と減らす操作が両方あっても合格した）"
+    },
+    {
+     "id": "D15-09・D15-10",
+     "what": "L2 の alternatives と共通の forbid",
+     "why": "v15 で各選択肢の中に forbid を写してあり、score16 の判定は変わらない（確認のため影響する ID に含める）"
+    },
+    {
+     "id": "D15-08・11・12・15・22",
+     "what": "余分な hold・unclear の許容",
+     "why": "慎重な読み（保留）を余分な根拠として許すもので、意味の判定（対象・向き・数量）を変えないので直さない"
+    },
+    {
+     "id": "D15-17〜22・43 等",
+     "what": "quantity.value・unit",
+     "why": "読みは変えない（D15-43 は上で直した）。v16 の指示文で value の意味（増減・合計・1 か所あたり）と unit の型を定めた"
+    }
+   ],
+   "affected_ids_scoring_only": [
+    "D15-21",
+    "D15-09",
+    "D15-10"
+   ]
+  }
+ },
+ "criteria": {
+  "公開の入力（発話・話者・基準案・案のラベル・公開履歴・物体の呼び名）が v15 と 60 件全て同じ": true,
+  "送信本文の入力（payload）のハッシュが v15 と 60 件全て同じ（物体の ID・語彙も同じ）": true,
+  "公開の入力に U10 の目印・期待・系統・対の欄がない": true,
+  "v16 で足した指示文に、60 発話の原文の 6 文字以上の部分一致がない（個別の発話の文を入れていない）": true,
+  "v16 の指示文全体の発話との部分一致は v15 の指示文から引き継いだものだけ（新しい一致なし）": true,
+  "指示文に U10 の目印・期待の識別子・評価側の語がない": true,
+  "実際に送る指示文の本文で change_marker・quantity（value・unit・mode）・scope（labels・logic）・proposal_ref・restore.reference_proposal・案の一部の評価と全体の受容の区別を定める（v15 の本文にはない）": true,
+  "60 発話・12 系統（F1 の下位型 2 つ）・14 対・順番・新規 46／既存 14 が v15 と同じ": true,
+  "変種: v16 の採点で正解・許容される別表現は全て合格、誤り・判定不能は全て不合格": true,
+  "変種: 誤り・判定不能の主な誤りの種類を事前の見込みどおりに返す": false,
+  "変種: v15 の採点は誤り・判定不能の一部を合格にしていた（直す前の状態の再現）": true,
+  "L2 の変種: 共通の forbid・require を全ての選択肢に適用し、期待どおりに判定（v15 は D15-21 の増減の両方を合格にしていた）": true,
+  "正解の構造化出力は全 60 発話で v16 の L1 に合う": true,
+  "変異（向き・比較・条件・持続性・数量・項目・空・譲歩の向き）を検出する（各変異で 1 件以上・空の根拠は必要な根拠のある全件）": true,
+  "v15 の期待・採点・条件のファイルは開始時と同じ": true
+ },
+ "all_criteria_met": false,
+ "sec": 0.5,
+ "note": "変種は採点器の確認で、LLM の抽出性能ではない。前後の期待の全文は evaluator_only/v1/v1_spec_changes_detail.json"
+}

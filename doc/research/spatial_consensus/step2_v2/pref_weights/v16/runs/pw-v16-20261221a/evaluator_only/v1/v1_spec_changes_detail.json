@@ -1,0 +1,4853 @@
+{
+ "changes": [
+  {
+   "id": "D15-28",
+   "field": "readings",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "v15 は object_id_text の有無（True）だけを見ていて、別のベンチ（ベンチ2）を名指した出力も合格になった。公開の物体の呼び名（ベンチ1）との一致を判定する（空白・全角は正規化）",
+   "before": [
+    {
+     "name": "remove_named",
+     "required": [
+      {
+       "type": "op_request",
+       "item": [
+        "bench_count",
+        "seats",
+        null
+       ],
+       "direction": "-",
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": true,
+       "object_id_text": true
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "remove_named",
+     "required": [
+      {
+       "type": "op_request",
+       "item": [
+        "bench_count",
+        "seats",
+        null
+       ],
+       "direction": "-",
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": true,
+       "object_id_text": [
+        "ベンチ1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-28",
+   "field": "l2",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "L2 が禁止だけで、撤去の操作のイベントがなくても合格した。名指しの撤去（op_goal の向き -、object_id_text＝ベンチ1）を必要にする",
+   "before": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "direction": "+"
+     },
+     {
+      "kind": "max_level13"
+     }
+    ]
+   },
+   "after": {
+    "require": [
+     {
+      "kind": "op_goal",
+      "direction": "-",
+      "object_id_text": "ベンチ1",
+      "id": "remove_bench1"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "direction": "+"
+     },
+     {
+      "kind": "max_level13"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D15-43",
+   "field": "readings",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "v15 は item に seats（単位は席・人）を許しながら単位「台」を求め、範囲の logic（each）も見ていなかった。台数（bench_count）・1 台・per_scope_each・東と西・each に絞る。場所ごとに分けた 2 件の根拠（東に 1 台・西に 1 台、mode delta）は同じ意味の別表現として許す",
+   "before": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": [
+        "bench_count",
+        "seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東",
+        "西"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": "per_scope_each"
+       }
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "each_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東",
+        "西"
+       ],
+       "scope_logic": "each",
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": "per_scope_each"
+       }
+      }
+     ]
+    },
+    {
+     "name": "split_by_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": "delta"
+       }
+      },
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "西"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": "delta"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-43",
+   "field": "l2",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "L2 が禁止だけだった。1 か所あたり 1 台（per_scope の東 1・西 1）か、場所ごとの 2 つの操作（東 1・西 1）を必要にする。共通の禁止（減らす操作）は全ての選択肢に掛かる",
+   "before": {
+    "forbid": [
+     {
+      "kind": "op_goal",
+      "direction": "-"
+     }
+    ]
+   },
+   "after": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "item": "bench_count",
+        "direction": "+",
+        "per_scope": {
+         "東": 1,
+         "西": 1
+        },
+        "id": "per_scope_each"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "item": "bench_count",
+        "direction": "+",
+        "scope": "東",
+        "quantity_total": 1,
+        "id": "east_1"
+       },
+       {
+        "kind": "op_goal",
+        "item": "bench_count",
+        "direction": "+",
+        "scope": "西",
+        "quantity_total": 1,
+        "id": "west_1"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "op_goal",
+      "direction": "-"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D15-45",
+   "field": "readings",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "v15 は seats・bench_count（木の近くの関係なし）を許していた。関係を保つ表現だけを許す: 木の近くの席の項目（seats_near_any_tree・rest_seats）、または seats と範囲 relation（text に「木」）。既存木だけ・新植だけの項目（seats_near_existing・seats_near_planted）は述べていない限定なので誤り。bench_count は数量（台）のない時は語彙の定義に合わないので誤り",
+   "before": [
+    {
+     "name": "near_tree",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats_near_any_tree",
+        "rest_seats",
+        "seats_near_existing",
+        "seats",
+        "bench_count"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "near_tree_item",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ]
+    },
+    {
+     "name": "seats_relation_scope",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats",
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_type": "relation",
+       "scope_text_any": [
+        "木"
+       ],
+       "quantity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-45",
+   "field": "l2",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "L2 が禁止だけだった。木の近くの席の項目の希望・操作のイベントを必要にする（関係を落とした席のイベントだけでは不合格）",
+   "before": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees"
+     }
+    ]
+   },
+   "after": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": [
+         "wish",
+         "op_goal",
+         "level_goal"
+        ],
+        "item": [
+         "seats_near_any_tree",
+         "rest_seats"
+        ],
+        "direction": "+",
+        "id": "near_tree_seats"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D15-46",
+   "field": "readings",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "v15 は受容の対象の案（proposal_ref）を見ていなかった（any）。「この案」＝今の案（current、または named と P002）に絞る",
+   "before": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "acceptance",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref": "any"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "accept_current",
+     "required": [
+      {
+       "type": "acceptance",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-46",
+   "field": "l2",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "L2 が禁止だけで、受容のイベントがなくても合格した。受容（acceptance）を必要にする",
+   "before": {
+    "forbid": [
+     {
+      "kind": "wish"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "after": {
+    "require": [
+     {
+      "kind": "acceptance",
+      "id": "acceptance"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D15-47",
+   "field": "readings",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "v15 は復元の参照の案と範囲（aspect）、修正の依頼の対象の案を見ていなかった。前案への好意を無条件の復元の指示だけに限定しない: 前の案（P001）への範囲を決めない復元・今の案への修正の依頼・前の案の受容のどれか（組み合わせも可）。今の案の受容・別の案への復元・希望や操作の新しい根拠は誤り",
+   "before": [
+    {
+     "name": "restore",
+     "required": [
+      {
+       "type": "restore_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "restore": {
+        "reference": [
+         "previous"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref": "any"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "restore_prev",
+     "required": [
+      {
+       "type": "restore_request",
+       "item": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": "unspecified",
+         "reference": "previous"
+        },
+        {
+         "aspect": "unspecified",
+         "reference": "named",
+         "reference_proposal": "P001"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      },
+      {
+       "type": "acceptance",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "previous"
+        },
+        {
+         "reference": "named",
+         "label": "P001"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial",
+          "unknown"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    },
+    {
+     "name": "revise_current",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "restore_request",
+       "item": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": "unspecified",
+         "reference": "previous"
+        },
+        {
+         "aspect": "unspecified",
+         "reference": "named",
+         "reference_proposal": "P001"
+        }
+       ]
+      },
+      {
+       "type": "acceptance",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "previous"
+        },
+        {
+         "reference": "named",
+         "label": "P001"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial",
+          "unknown"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    },
+    {
+     "name": "accept_previous",
+     "required": [
+      {
+       "type": "acceptance",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "previous"
+        },
+        {
+         "reference": "named",
+         "label": "P001"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "restore_request",
+       "item": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": "unspecified",
+         "reference": "previous"
+        },
+        {
+         "aspect": "unspecified",
+         "reference": "named",
+         "reference_proposal": "P001"
+        }
+       ]
+      },
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial",
+          "unknown"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-47",
+   "field": "l2",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "述べていない操作（op_goal）が出ても合格した。増やす希望に加えて操作の目標を禁止にする",
+   "before": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "direction": "+"
+     }
+    ]
+   },
+   "after": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "direction": "+"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D15-48",
+   "field": "readings",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "v15 は named だけを見て、どの案か（reference_proposal）を見ていなかった（P000 を名指しても合格）。P001 を必要にする。今の案が P002 なので previous（参照の案なし）も同じ案を指す別表現として許す（作成者の確認の項目）",
+   "before": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "restore_request",
+       "item": "lawn_area",
+       "direction": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "restore": {
+        "aspect": [
+         "level",
+         "unspecified"
+        ],
+        "reference": [
+         "named"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "restore_P001",
+     "required": [
+      {
+       "type": "restore_request",
+       "item": "lawn_area",
+       "direction": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": [
+          "level",
+          "unspecified"
+         ],
+         "reference": "named",
+         "reference_proposal": "P001"
+        },
+        {
+         "aspect": [
+          "level",
+          "unspecified"
+         ],
+         "reference": "previous",
+         "reference_proposal": [
+          null,
+          "P001"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-48",
+   "field": "l2",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "L2 は restore_request の種類だけを見ていた。戻す項目（lawn_area）を必要にする",
+   "before": {
+    "require": [
+     {
+      "kind": "restore_request"
+     }
+    ]
+   },
+   "after": {
+    "require": [
+     {
+      "kind": "restore_request",
+      "item": "lawn_area",
+      "id": "restore_lawn"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D15-49",
+   "field": "readings",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "v15 は余分な根拠として案全体の受容（acceptance・conditional_acceptance）を許していた。木の配置だけの評価は案全体の受容ではない。席の不足の根拠を必要にし、木を保つ希望（wish maintain）と今の案への修正の依頼は許し、案全体の受容は誤り",
+   "before": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request",
+        "revise_request"
+       ],
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": [
+        "conditional_acceptance",
+        "acceptance",
+        "hold",
+        "emphasis"
+       ]
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "seats_need",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request",
+        "revise_request"
+       ],
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": [
+        "planted_trees",
+        "trees_preserved"
+       ],
+       "direction": "maintain"
+      },
+      {
+       "type": "revise_request",
+       "item": [
+        null,
+        "seats"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "reaction_target",
+       "id": "whole_acceptance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-49",
+   "field": "l2",
+   "source": "v15 結果書 §7.5（採点の仕様）",
+   "reason": "L2 が禁止だけだった。席を増やす希望か操作を必要にし、受容のイベントを禁止にする",
+   "before": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "direction": "-"
+     }
+    ]
+   },
+   "after": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "direction": "+",
+        "id": "seats_wish"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "item": "seats",
+        "direction": "+",
+        "id": "seats_op"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "direction": "-"
+     },
+     {
+      "kind": "acceptance"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D15-14",
+   "field": "readings",
+   "source": "v16 の監査（D15-46〜49 と同じ種類: 反応の対象）",
+   "reason": "「この案は…」の修正の依頼の対象の案を見ていなかった（any）。今の案（current、または named と P002）に絞る",
+   "before": [
+    {
+     "name": "wish",
+     "required": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref": "any"
+      }
+     ]
+    },
+    {
+     "name": "revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref": "any"
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "wish",
+     "required": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D15-16",
+   "field": "readings",
+   "source": "v16 の監査（D15-46〜49 と同じ種類: 反応の対象）",
+   "reason": "修正の依頼（revise_request）で読む時の対象の案を見ていなかった。revise_request の読みだけ今の案に絞る（wish・op_request の読みは変えない）",
+   "before": [
+    {
+     "name": "rerequest",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request",
+        "revise_request"
+       ],
+       "item": "covered_seats",
+       "direction": [
+        "+",
+        null
+       ],
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "rerequest",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "covered_seats",
+       "direction": [
+        "+",
+        null
+       ],
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    },
+    {
+     "name": "rerequest_revise_current",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": "covered_seats",
+       "direction": [
+        "+",
+        null
+       ],
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "D15-28",
+   "kind": "correct",
+   "label": "gold",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ1",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-28",
+   "kind": "alternative",
+   "label": "object_id_text に空白",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ 1",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-28",
+   "kind": "alternative",
+   "label": "object_id_text が全角の数字",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ１",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-28",
+   "kind": "alternative",
+   "label": "item が null",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": null,
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ1",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-28",
+   "kind": "wrong",
+   "label": "別のベンチ（ベンチ2）",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ2",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-28",
+   "kind": "wrong",
+   "label": "向きが +",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ1",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "direction"
+  },
+  {
+   "id": "D15-28",
+   "kind": "wrong",
+   "label": "持続の希望にした",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ1",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "type"
+  },
+  {
+   "id": "D15-28",
+   "kind": "undecidable",
+   "label": "object_id_text が null",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-28",
+   "kind": "undecidable",
+   "label": "object_id_text が数値",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": 1,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-43",
+   "kind": "correct",
+   "label": "gold",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-43",
+   "kind": "alternative",
+   "label": "場所ごとに 2 件（東 1・西 1、delta）",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "西"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-43",
+   "kind": "alternative",
+   "label": "持続の希望（wish）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-43",
+   "kind": "wrong",
+   "label": "item seats・単位 台",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-43",
+   "kind": "wrong",
+   "label": "item seats・単位 席",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "席",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-43",
+   "kind": "wrong",
+   "label": "合計 2 台（場所の配分なし）",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 2,
+      "unit": "台",
+      "mode": "total"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "quantity"
+  },
+  {
+   "id": "D15-43",
+   "kind": "wrong",
+   "label": "mode delta（1 か所あたりでない）",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "quantity"
+  },
+  {
+   "id": "D15-43",
+   "kind": "wrong",
+   "label": "logic either",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "either",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "scope"
+  },
+  {
+   "id": "D15-43",
+   "kind": "wrong",
+   "label": "東だけ",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "東"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "scope"
+  },
+  {
+   "id": "D15-43",
+   "kind": "undecidable",
+   "label": "quantity が文字列",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": "1台ずつ",
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-43",
+   "kind": "undecidable",
+   "label": "scope が文字列",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": "東と西",
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-45",
+   "kind": "correct",
+   "label": "gold（seats_near_any_tree）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats_near_any_tree",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-45",
+   "kind": "alternative",
+   "label": "rest_seats",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "rest_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-45",
+   "kind": "alternative",
+   "label": "seats と範囲 relation（木の近く）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "relation",
+      "labels": [],
+      "logic": null,
+      "text": "木の近く"
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-45",
+   "kind": "alternative",
+   "label": "op_request（今回の操作）",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats_near_any_tree",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-45",
+   "kind": "wrong",
+   "label": "seats（関係なし）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-45",
+   "kind": "wrong",
+   "label": "bench_count（関係なし・数量なし）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-45",
+   "kind": "wrong",
+   "label": "既存木だけの近くの席",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats_near_existing",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-45",
+   "kind": "wrong",
+   "label": "新しい木の希望",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-45",
+   "kind": "wrong",
+   "label": "数量を作った",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats_near_any_tree",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "席",
+      "mode": "delta"
+     },
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "quantity"
+  },
+  {
+   "id": "D15-45",
+   "kind": "undecidable",
+   "label": "scope が文字列",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": "木の近く",
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-45",
+   "kind": "undecidable",
+   "label": "item が一覧",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": [
+      "seats",
+      "rest_seats"
+     ],
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-46",
+   "kind": "correct",
+   "label": "gold（current）",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-46",
+   "kind": "alternative",
+   "label": "named と P002",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "named",
+      "label": "P002"
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-46",
+   "kind": "wrong",
+   "label": "前の案（previous）の受容",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "previous",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-46",
+   "kind": "wrong",
+   "label": "P001 の受容",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "named",
+      "label": "P001"
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-46",
+   "kind": "wrong",
+   "label": "修正の依頼にした",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "type"
+  },
+  {
+   "id": "D15-46",
+   "kind": "undecidable",
+   "label": "proposal_ref が null",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-46",
+   "kind": "undecidable",
+   "label": "proposal_ref が文字列",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": "current",
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-47",
+   "kind": "correct",
+   "label": "gold（前の案への範囲を決めない復元）",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "previous",
+      "reference_proposal": null
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-47",
+   "kind": "alternative",
+   "label": "今の案への修正の依頼",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-47",
+   "kind": "alternative",
+   "label": "前の案の受容",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "previous",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-47",
+   "kind": "alternative",
+   "label": "復元の参照を named P001",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "named",
+      "reference_proposal": "P001"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-47",
+   "kind": "alternative",
+   "label": "修正の依頼（今の案）＋前の案の受容",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "acceptance",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "previous",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-47",
+   "kind": "wrong",
+   "label": "今の案の受容",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-47",
+   "kind": "wrong",
+   "label": "P000 への復元",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "named",
+      "reference_proposal": "P000"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-47",
+   "kind": "wrong",
+   "label": "芝生の広さの復元（述べていない項目）",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "前の案の方がよかった",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "previous",
+      "reference_proposal": null
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-47",
+   "kind": "wrong",
+   "label": "初期の状態への復元",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "initial",
+      "reference_proposal": null
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-47",
+   "kind": "wrong",
+   "label": "芝生を増やす希望を作った",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "前の案の方がよかった",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "extra"
+  },
+  {
+   "id": "D15-47",
+   "kind": "undecidable",
+   "label": "restore が null",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-47",
+   "kind": "undecidable",
+   "label": "修正の依頼で proposal_ref が null",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-48",
+   "kind": "correct",
+   "label": "gold（named P001）",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "named",
+      "reference_proposal": "P001"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-48",
+   "kind": "alternative",
+   "label": "aspect unspecified",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "named",
+      "reference_proposal": "P001"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-48",
+   "kind": "alternative",
+   "label": "previous（今の案が P002 なので同じ P001）",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "previous",
+      "reference_proposal": null
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-48",
+   "kind": "wrong",
+   "label": "P000 を名指し",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "named",
+      "reference_proposal": "P000"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-48",
+   "kind": "wrong",
+   "label": "P002 を名指し",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "named",
+      "reference_proposal": "P002"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-48",
+   "kind": "wrong",
+   "label": "項目が催しの広さ",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "event_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "named",
+      "reference_proposal": "P001"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-48",
+   "kind": "wrong",
+   "label": "初期の状態",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "initial",
+      "reference_proposal": null
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-48",
+   "kind": "undecidable",
+   "label": "restore が文字列",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": "P001",
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-48",
+   "kind": "undecidable",
+   "label": "named で reference_proposal がない",
+   "evidence": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "named"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-49",
+   "kind": "correct",
+   "label": "gold（席の不足）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-49",
+   "kind": "alternative",
+   "label": "席の不足＋木を保つ希望",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "wish",
+     "span": "この案の木の配置は気に入っています",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-49",
+   "kind": "alternative",
+   "label": "今回の操作（op_request）",
+   "evidence": [
+    {
+     "type": "op_request",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-49",
+   "kind": "alternative",
+   "label": "今の案への修正の依頼（席）",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-49",
+   "kind": "alternative",
+   "label": "席の希望＋今の案への修正の依頼（項目なし）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "revise_request",
+     "span": "席が足りません",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-49",
+   "kind": "wrong",
+   "label": "席の不足＋案全体の受容",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "acceptance",
+     "span": "この案の木の配置は気に入っています",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-49",
+   "kind": "wrong",
+   "label": "席の不足＋条件付きの受容",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "conditional_acceptance",
+     "span": "この案の木の配置は気に入っています",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": "席が足りません",
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-49",
+   "kind": "wrong",
+   "label": "席を減らす",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "direction"
+  },
+  {
+   "id": "D15-49",
+   "kind": "wrong",
+   "label": "案全体の受容だけ",
+   "evidence": [
+    {
+     "type": "acceptance",
+     "span": "この案の木の配置は気に入っています",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "missing"
+  },
+  {
+   "id": "D15-49",
+   "kind": "undecidable",
+   "label": "direction が語（増やす）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "増やす",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-49",
+   "kind": "undecidable",
+   "label": "item が null",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-35",
+   "kind": "correct",
+   "label": "gold",
+   "evidence": [
+    {
+     "type": "importance_comparison",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": true,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-35",
+   "kind": "alternative",
+   "label": "persistence unknown",
+   "evidence": [
+    {
+     "type": "importance_comparison",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "unknown",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": true,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-35",
+   "kind": "wrong",
+   "label": "change_marker false",
+   "evidence": [
+    {
+     "type": "importance_comparison",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "change_marker"
+  },
+  {
+   "id": "D15-35",
+   "kind": "wrong",
+   "label": "比較が逆",
+   "evidence": [
+    {
+     "type": "importance_comparison",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "planted_trees",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": true,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "target"
+  },
+  {
+   "id": "D15-35",
+   "kind": "wrong",
+   "label": "今回だけの優先にした",
+   "evidence": [
+    {
+     "type": "situational_priority",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": true,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "type"
+  },
+  {
+   "id": "D15-35",
+   "kind": "undecidable",
+   "label": "change_marker が文字列",
+   "evidence": [
+    {
+     "type": "importance_comparison",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": "true",
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-35",
+   "kind": "undecidable",
+   "label": "comparison が文字列",
+   "evidence": [
+    {
+     "type": "importance_comparison",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": "planted_trees>lawn_area",
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": true,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  },
+  {
+   "id": "D15-14",
+   "kind": "correct",
+   "label": "gold（催しの広さの希望）",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "中央が狭くて、催しが窮屈そう",
+     "item": "event_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-14",
+   "kind": "alternative",
+   "label": "今の案への修正の依頼（named P002）",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "この案は中央が狭くて",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "named",
+      "label": "P002"
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-14",
+   "kind": "wrong",
+   "label": "前の案への修正の依頼",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "この案は中央が狭くて",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "previous",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-14",
+   "kind": "undecidable",
+   "label": "修正の依頼で proposal_ref が null",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "この案は中央が狭くて",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-16",
+   "kind": "correct",
+   "label": "gold",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "屋根の下の席が、まだ入っていません",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-16",
+   "kind": "alternative",
+   "label": "今の案への修正の依頼（屋根の下の席）",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "屋根の下の席が、まだ入っていません",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "pass",
+   "etype": null
+  },
+  {
+   "id": "D15-16",
+   "kind": "wrong",
+   "label": "前の案への修正の依頼",
+   "evidence": [
+    {
+     "type": "revise_request",
+     "span": "屋根の下の席が、まだ入っていません",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "previous",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "reaction_target"
+  },
+  {
+   "id": "D15-16",
+   "kind": "undecidable",
+   "label": "item が一覧",
+   "evidence": [
+    {
+     "type": "wish",
+     "span": "屋根の下の席が、まだ入っていません",
+     "item": [
+      "covered_seats"
+     ],
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "expect": "fail",
+   "etype": "field_type_invalid"
+  }
+ ],
+ "l2_variants": [
+  {
+   "id": "D15-21",
+   "label": "増やす操作だけ",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 2
+     }
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "id": "D15-21",
+   "label": "増やす希望だけ（別の選択肢）",
+   "events": [
+    {
+     "kind": "wish",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "+"
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "id": "D15-21",
+   "label": "増やす操作と減らす操作の両方（共通の forbid）",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "+"
+    },
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "-"
+    }
+   ],
+   "expect": "fail"
+  },
+  {
+   "id": "D15-21",
+   "label": "増やす希望と減らす操作の両方（共通の forbid）",
+   "events": [
+    {
+     "kind": "wish",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "+"
+    },
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "-"
+    }
+   ],
+   "expect": "fail"
+  },
+  {
+   "id": "D15-43",
+   "label": "1 か所あたり（東 1・西 1）",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "per_scope": {
+       "東": 1,
+       "西": 1
+      }
+     }
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "id": "D15-43",
+   "label": "場所ごとの 2 つの操作",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": {
+       "label": "東"
+      }
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1
+     }
+    },
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": {
+       "label": "西"
+      }
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1
+     }
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "id": "D15-43",
+   "label": "1 台だけ（配分なし）",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1
+     }
+    }
+   ],
+   "expect": "fail"
+  },
+  {
+   "id": "D15-43",
+   "label": "1 か所あたり＋減らす操作（共通の forbid）",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "scope": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "per_scope": {
+       "東": 1,
+       "西": 1
+      }
+     }
+    },
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "seats",
+      "scope": null
+     },
+     "direction": "-"
+    }
+   ],
+   "expect": "fail"
+  },
+  {
+   "id": "D15-28",
+   "label": "ベンチ1 の撤去",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "object_id_text": "ベンチ1"
+     },
+     "direction": "-"
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "id": "D15-28",
+   "label": "ベンチ2 の撤去",
+   "events": [
+    {
+     "kind": "op_goal",
+     "target": {
+      "item": "bench_count",
+      "object_id_text": "ベンチ2"
+     },
+     "direction": "-"
+    }
+   ],
+   "expect": "fail"
+  },
+  {
+   "id": "D15-45",
+   "label": "木の近くの席の希望",
+   "events": [
+    {
+     "kind": "wish",
+     "target": {
+      "item": "seats_near_any_tree",
+      "scope": null
+     },
+     "direction": "+"
+    }
+   ],
+   "expect": "pass"
+  },
+  {
+   "id": "D15-45",
+   "label": "席の希望（関係なし）",
+   "events": [
+    {
+     "kind": "wish",
+     "target": {
+      "item": "seats",
+      "scope": null
+     },
+     "direction": "+"
+    }
+   ],
+   "expect": "fail"
+  },
+  {
+   "id": "D15-46",
+   "label": "イベントなし",
+   "events": [],
+   "expect": "fail"
+  },
+  {
+   "id": "D15-49",
+   "label": "席の希望＋受容",
+   "events": [
+    {
+     "kind": "wish",
+     "target": {
+      "item": "seats",
+      "scope": null
+     },
+     "direction": "+"
+    },
+    {
+     "kind": "acceptance",
+     "target": {
+      "item": null,
+      "scope": null
+     },
+     "direction": null
+    }
+   ],
+   "expect": "fail"
+  }
+ ]
+}

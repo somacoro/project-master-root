@@ -1,0 +1,70 @@
+{
+ "version": "posthoc-pw-v16",
+ "rule": "事前登録（prereg_v16.json）の後に足した確認・修正。事前の判定の結果は元の出力に残し、合格に数え直さない",
+ "items": [
+  {
+   "id": "PH16-1",
+   "unit": "V16-1_spec_alignment",
+   "kind": "scorer_error_type_labeling",
+   "what": "score16 の L1 の誤りの種類の付け方を 2 点直した。(1) 制約の鍵（scope_labels・scope_logic・scope_type・scope_text_any・decrease_of・proposal_ref_any・restore_any）を出力の欄へ対応させ、欄の型が不正な時に field_type_invalid として数える。(2) 誤りの数が同じ最も近い読みが複数ある時、その全ての誤りの種類を返す（前は最初の読みだけ）",
+   "why": "v1 の最初の実行（runs/pw-v16-20261221a/v1/v1_spec_alignment.json）で、事前に見込んだ誤りの種類と違う変種が 3 件（D15-43・D15-45 の scope が文字列→scope・target、D15-16 の前の案への修正の依頼→type）。合否（pass/fail）は 85 件全て見込みどおりで、変わるのは誤りの種類の表示だけ",
+   "effect": "合否の判定は変わらない（mismatches・match_reading は変えていない）。誤りの種類の集計（L1 の内訳）だけに影響する。最初の実行の結果は元のファイルに残し、直した後の結果は v1_spec_alignment.rerun1.json",
+   "based_on": "採点器の確認用に作った変種だけ（LLM の出力は見ていない）",
+   "recorded_at": "2026-12-21T08:19:57+09:00"
+  },
+  {
+   "id": "PH16-2",
+   "unit": "V16-1_spec_alignment",
+   "kind": "erratum_fixed_file_note",
+   "what": "diag16_expected.json・diag16_plan.json の family_note の「F1_explicit_old_new … 5 件」は誤りで、正しくは 4 件（D15-01・02・03・06）。F1_explicit_new_new は 2 件（D15-04・05）で F1 は計 6 件",
+   "why": "固定ファイルの説明文の数え間違い。件数の欄（plan の by_family_subtype・by_family12）は正しい",
+   "effect": "説明文だけ。系統の割り当て・順番・採点は変わらない。固定ファイルは書き直さず、この記録と diag16 の FAMILY_NOTE_ERRATUM に正誤を置く",
+   "recorded_at": "2026-12-21T08:19:57+09:00"
+  },
+  {
+   "id": "PH16-1a",
+   "unit": "V16-1_spec_alignment",
+   "kind": "expectation_mismatch_kept",
+   "what": "PH16-1 の後も、変種「D15-45 scope が文字列」の誤りの種類は見込み（field_type_invalid）と違い target。この変種は item を seats に、scope を文字列に同時に変えたため、最も近い読み（木の近くの席の項目）では item の 1 か所の違い（target）になる",
+   "decision": "見込みを書き直さず、不一致として残す（rerun1 の該当の基準は NG のまま）。合否（不合格）は見込みどおり",
+   "effect": "なし（合否は正しい）。誤りの種類の見込みの書き方の不備として結果書に書く",
+   "recorded_at": "2026-12-21T08:20:19+09:00"
+  },
+  {
+   "id": "PH16-3",
+   "unit": "V16-3_batch_scoring",
+   "kind": "check_definition_fix",
+   "what": "模擬の分類の確認で、正解の根拠が空の発話（D15-12）の gold の模擬を structured と見込んでいた。正解が空の根拠なので normal_empty が正しい。確認の見込みを、正解が空の発話の gold・alt・usage の欠けは normal_empty とするよう直した",
+   "why": "最初の v3（runs/pw-v16-20261221a/v3/v3_batch_scoring.json）で、この基準だけが NG（D15-12: gold→normal_empty）。分類器の誤りではなく、確認の見込みの書き方の誤り",
+   "effect": "分類・採点の値は変わらない。基準の判定だけ。最初の結果は元のファイルに残し、直した後は rerun1",
+   "recorded_at": "2026-12-21T08:35:06+09:00"
+  },
+  {
+   "id": "PH16-4",
+   "unit": "V16-2_levels",
+   "kind": "view_extraction_fix",
+   "what": "L3 の対照の記録の読み出し（round_view）が、記録の達成条件（\"item:direction:+\"・\"P000:item:direction:+\"）と比較（\"preferred>over:status\"）の文字列の形を読めず、空として扱っていた。読み出しを直した",
+   "why": "最初の v2（runs/pw-v16-20261221a/v2/v2_levels.json）で L3C16-2 の前（今回だけの達成条件）と L3C16-4 の比較の 3 巡が NG。保存した巡の記録を見ると、達成条件・比較は記録にあり、読み出しの誤り",
+   "effect": "期待・記録・重みは変えていない。読み出しの直しだけ。最初の結果は元のファイルに残し、直した後は rerun1",
+   "recorded_at": "2026-12-21T08:41:00+09:00"
+  },
+  {
+   "id": "PH16-5",
+   "unit": "V16-2_levels",
+   "kind": "added_check",
+   "what": "V16-1 の採点器の確認の変種のうち、正解・許容される別表現を変換器（interpret15）に通し、L2 でも合格するかを数える（L1 で許容しても、変換で関係・範囲・項目が落ちる別表現を見つける）",
+   "why": "最初の v2 の後に足した確認。依頼の「正しい別表現を不合格にしない」を L2 の段でも確かめるため",
+   "effect": "期待は変えない。L1 で合格・L2 で不合格の別表現は変換器の既知の問題として結果書に残す",
+   "recorded_at": "2026-12-21T08:41:28+09:00"
+  },
+  {
+   "id": "PH16-6",
+   "unit": "V16-5_u10",
+   "kind": "criterion_changed",
+   "what": "U10 の基準「LLM・通信のモジュールを読み込むファイル」の許す一覧に単体テスト（test_spatial_step2_pw_w16.py。一時ディレクトリの模擬台帳 llm_client.Ledger だけを使う）を足した。代わりに、送信の準備のスクリプトの外で実際の送信口（承認つきの送信口・OpenAI の客体・llm_client の送信の関数）を作らないことを確かめる基準を足した",
+   "why": "最初の u10（verification/u10_adjudication.json）で、この基準だけが不合格。許す一覧はこの作業単位で私が書いたもの（事前登録 prereg_v16 には一覧がない）で、単体テストの模擬台帳を書き漏らした",
+   "effect": "最初の結果（不合格）は残す。rerun1 は変更した基準で判定する。走査の範囲・目印・既知の一致の登録は変えていない",
+   "recorded_at": "2026-12-21T08:50:22+09:00"
+  }
+ ]
+}

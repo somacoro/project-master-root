@@ -1,0 +1,186 @@
+{
+ "run_id": "pw-v16-20261221a",
+ "unit": "V16-6_design_estimate",
+ "kind": "estimate（送信 0 回）",
+ "api_calls": 0,
+ "saved_at": "2026-12-21T08:51:07+09:00",
+ "results": {
+  "n_logical_calls": 60,
+  "max_attempts": 120,
+  "input_bound_tokens": {
+   "sum": 1192234,
+   "mean": 19871,
+   "max": 20014
+  },
+  "output_cap_per_attempt": 1200,
+  "model_cfg": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1200,
+   "reasoning_effort": "low"
+  },
+  "past_run": {
+   "run_id": "pw-i3-20261215a",
+   "n_ok_rows": 130,
+   "ratio_prompt_to_bound": {
+    "mean": 0.254,
+    "max": 0.2545
+   },
+   "completion_tokens_incl_reasoning": {
+    "mean": 189.6,
+    "p95": 360,
+    "max": 376
+   },
+   "reasoning_tokens_within_completion": {
+    "mean": 0,
+    "p95": 0,
+    "max": 0
+   },
+   "latency_ms": {
+    "mean": 3718,
+    "p95": 5290.0,
+    "max": 12899.5
+   },
+   "finish_length": 0,
+   "n_completion_over_1200": 0
+  },
+  "reasoning_tokens_rule": "推論トークンは completion_tokens の内訳。出力の合計（completion_tokens）に足し直さない",
+  "time": {
+   "reference_sec": 223,
+   "conservative_sec": 381,
+   "max_attempts_sec": 7200,
+   "note": "逐次の送信。最大は全試行が 60 秒（送信口の既定のタイムアウト）か p95 の大きい方まで掛かった場合"
+  },
+  "cost_usd": {
+   "reference": 0.719,
+   "conservative": 1.169,
+   "conservative_with_regional_10pct": 1.286,
+   "max_attempts_upper_bound": 7.401,
+   "reservation_per_attempt": {
+    "mean": 0.06168,
+    "max": 0.06204
+   },
+   "definitions": {
+    "reference": "過去の実送信の実入力/上界の比の平均×各本文の上界を標準の入力単価 $2.00、出力（推論を含む）は過去の平均を $10.00。1 試行ずつ",
+    "conservative": "比の最大×上界を保守的な入力単価 $2.50、出力（推論を含む）は過去の p95 を $10.00、さらに再試行の余裕 20%",
+    "max_attempts_upper_bound": "全呼び出しが最大 2 試行、入力は本文の上界全て、出力は上限 1,200 全てを保守的な単価で（予約の合計の最大）",
+    "reservation_per_attempt": "1 試行の送信の前に予約する最悪値（上界の入力×$2.50＋1,200×$10）"
+   }
+  },
+  "cap_risk": {
+   "reference_calls_completed": 60,
+   "conservative_calls_completed": 60,
+   "worst_all_max_output_calls_completed": 40,
+   "worst_all_two_attempts_calls_completed": 20,
+   "billing_unknown_two_holds_usd": 0.1241,
+   "unexecuted_handling": "上限・停止で送れなかった呼び出しは未実行（not_executed）・途中停止（stopped_midway）として記録し、計画の 60 件を分母にした値と、技術失敗を除いた値を両方示す。差し替え・選び直しはしない。続ける場合は新しい run と新しい承認で行い、同じ run の上限は上げない（予算の状態は上限の変更を拒否する）"
+  },
+  "stop_cap": {
+   "candidate_usd": 2.5,
+   "rule_v15_style_recommendation": 2.5,
+   "rule": "保守の見積りの 2 倍を 0.5 ドル単位に切り上げ（最低 1 ドル）。候補（$2.50）と並べて示す",
+   "max_attempts_cap": 120,
+   "max_output_tokens_total": 144000,
+   "per_call_output_cap": 1200,
+   "billing_unknown_stop": 2,
+   "status": "提案（未承認）。採否・額は利用者が決める"
+  },
+  "approval_conditions_proposal": {
+   "status": "提案（承認記録ではない。承認記録は作っていない）",
+   "run_id_proposal": "pw-i16-YYYYMMDDa（送信の日付。例: 承認日が 2026-12-22 なら pw-i16-20261222a）",
+   "design_path": "doc/research/spatial_consensus/step2_v2/pref_weights/v16/protocol/send/design16.json",
+   "design_sha256": "77278826358f47083eb9433258264abcec11fe6dec18a632fd64fc7bef6680c7",
+   "model": "gpt-6.2-sol",
+   "reasoning_effort": "low",
+   "response_format": "json_object",
+   "caps": {
+    "approved_usd": 2.5,
+    "max_attempts": 120,
+    "max_output_tokens": 144000,
+    "per_call_output_cap": 1200
+   },
+   "max_billing_unknown": 2,
+   "ledger_baseline_now": {
+    "rows": 8819,
+    "usd": 68.2246355,
+    "sha256": "17cc1de641446f6924c22bc6333cfb216bd73303fa1d6822e66eeeadaf154411"
+   },
+   "ledger_baseline_note": "承認の時点で台帳の行数・額・ハッシュを読み直して承認記録に書く（今の値は参考）。台帳の行が増えていれば照合で止まる",
+   "approval_fields_required": [
+    "approved_usd",
+    "approved_by",
+    "approved_at",
+    "quote",
+    "run_id",
+    "design_sha256",
+    "model",
+    "ledger_at_approval_usd",
+    "ledger_rows_at_approval",
+    "max_attempts",
+    "max_output_tokens_total",
+    "per_call_output_cap",
+    "max_billing_unknown",
+    "run_id_prefix"
+   ],
+   "enable_steps": [
+    "REAL_ENABLED16 を True にする（コードのハッシュが変わるので設計を作り直し、承認記録の設計のハッシュも新しくする）",
+    "承認記録を保存する",
+    "PLAZA_STEP2_REAL_API=<run_id> を設定し、PLAZA_API_DISABLED を解除する（実行の時だけ）"
+   ],
+   "open_items": [
+    "reasoning_effort=low・max_completion_tokens・response_format=json_object が gpt-6.2-sol で受理されるかは公式ページで確認できていない（過去の実送信 pw-r1-20261214a・pw-i3-20261215a で同じ送信形が受理された記録はある）",
+    "gpt-6.2-sol の推論の強さの既定値（今回は low を明示する）",
+    "地域処理の 10% 加算の対象か",
+    "v16 の指示は v5・v15 より長い（7,116 文字）。実入力の比が過去と同じかは送信するまで分からない（予約は上界で行い、上界を超えれば止まる）",
+    "推論を含む出力が 1,200 を超えて打ち切られる割合（過去の実送信の打ち切りの数は見積りに示す）",
+    "期待の独立した人による確認（作成者が送信前に確かめる項目は結果書の一覧）",
+    "U10 の最終走査（v16 の終了時）の判定"
+   ]
+  },
+  "pricing": {
+   "version": "i16-conservative-cachewrite-v1",
+   "rule": "予約・精算・停止判定とも、入力トークンは全て 30 分のキャッシュ書き込みの単価 $2.50/1M、出力（推論を含む completion_tokens 全て）は $10/1M で数える。推論トークンは completion_tokens の内訳（reasoning_tokens）として返るので、出力の合計に二重に足さない。キャッシュ読み取りの割引は使わない",
+   "v15_record_kept": "v15 の単価の記録（v15/runs/pw-v15-20261221a/v4/v4_estimate.json の pricing）は変えずに残す",
+   "official_check_2026_12_21": {
+    "how": "公式の公開ページを読んだ（研究資料・利用者の情報は送っていない。照会はモデル名と公開 URL だけ）",
+    "sources_read": [
+     "https://developers.openai.com/api/docs/guides/reasoning",
+     "https://developers.openai.com/api/docs/pricing",
+     "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+    ],
+    "reasoning": [
+     "推論トークンは出力トークンとして課金される（推論の手引き）",
+     "手引きの usage の例では output_tokens 1186 の中に reasoning_tokens 1024 が含まれる（内訳。足し直すと二重に数える）",
+     "Responses API の max_output_tokens は推論・可視の出力・書式のトークンを合わせた上限。上限に達すると incomplete になり、可視の応答がなくても入力と推論の費用が掛かりうる",
+     "手引きは使い始めに推論と出力のために 25,000 トークン以上を確保するよう勧めている（今回の上限は 1 試行 1,200 なので打ち切りの危険がある）"
+    ],
+    "pricing_short_context_per_1m": {
+     "input": 2.0,
+     "cached_input": 0.1,
+     "cache_write_30m": 2.5,
+     "cache_write_12h": 5.0,
+     "output": 10.0
+    },
+    "long_context": "入力 272,000 トークン超の送信は、その送信の全入力・出力に長文脈の単価（入力 $4.00・出力 $15.00）。今回の入力長は対象外",
+    "regional_processing": "2026-03-05 以降に公開のモデルは地域処理で 10% 加算。gpt-6.2-sol の公開日はページに記載がない。既定の送信先では地域処理を選ばない（見積りでは感度として 10% 増しも示す）",
+    "model_page": [
+     "Reasoning token support の記載あり",
+     "Chat Completions は対応",
+     "推論の強さ none は拒否されると記載（low が使えるかは記載なし）",
+     "structured_outputs の記載はあるが json_object の記載はない",
+     "最大出力 128,000・文脈 1,050,000"
+    ],
+    "page_last_updated": "3 ページとも更新日の表示なし"
+   },
+   "chat_completions_cap": "Chat Completions の max_completion_tokens が推論を含む上限であることは、v15 の結果書 §7.5（本体による確認、Chat Completions の作成の API の参照ページ）に基づく。この版の確認では推論の手引きに Chat Completions の記載がなかった",
+   "unconfirmed": [
+    "reasoning_effort=low・max_completion_tokens・response_format=json_object が gpt-6.2-sol で受理されるかは公式ページで確認できていない（過去の実送信 pw-r1-20261214a・pw-i3-20261215a で同じ送信形が受理された記録はある）",
+    "gpt-6.2-sol の推論の強さの既定値（今回は low を明示する）",
+    "地域処理の 10% 加算の対象か",
+    "v16 の指示は v5・v15 より長い（7,116 文字）。実入力の比が過去と同じかは送信するまで分からない（予約は上界で行い、上界を超えれば止まる）",
+    "推論を含む出力が 1,200 を超えて打ち切られる割合（過去の実送信の打ち切りの数は見積りに示す）"
+   ]
+  }
+ },
+ "sec": 0.1,
+ "note": "実送信の結果ではない。過去の実送信（v5 の I′、同じモデル・同じ送信形）の台帳を読むだけで使い、台帳は変えない"
+}
