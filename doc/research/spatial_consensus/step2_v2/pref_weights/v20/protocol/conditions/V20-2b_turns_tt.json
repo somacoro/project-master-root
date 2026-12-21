@@ -1,0 +1,112 @@
+{
+ "request": "【2】【3】",
+ "unit": "V20-2b_turns_tt",
+ "why": "V20-2 の C09・C10 の今回だけの依頼（『今回はもう少し屋根の下の席を増やしてほしい』。数量なし・covered_seats は数える項目でない）は、interpret13 の op_request の規則で水準が決まらず、事象・記録・拒否のどれにもならなかった（黙って落ちる）。このため C09・C10 は、配置のない試行・変更なしの有効案をまたぐ今回だけの依頼の経路を通っていなかった。V20-2 の基準は巡・試行の整合だけを見ていたので合格になっている（合格を数え直さない）",
+ "interpretation_not_changed": "解釈の規則は変えない（v19 と同じ）。数量なしの依頼が黙って落ちることは発見として記録し、扱い（保留の記録にする等）は判断事項にする",
+ "script": {
+  "request": "今回は屋根の下の席を2席にしてほしいです。",
+  "evidence": "op_request・this_turn・covered_seats・quantity 2 席（total）",
+  "rounds": "X: opening・依頼・RX[1]・受容…／Y: opening・RY[0]・RY[0]・受容…"
+ },
+ "cases": [
+  {
+   "name": "T01_ttq_normal",
+   "methods": [
+    "A",
+    "B",
+    "E"
+   ],
+   "inject": {},
+   "resume_points": [
+    "round1:applied_before_state_append",
+    "round2:I:X"
+   ],
+   "first_valid_after_request": "P002"
+  },
+  {
+   "name": "T02_ttq_nolayout",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "no_candidates"
+   },
+   "resume_points": [
+    "before:round2:proposed",
+    "round2:I:X",
+    "round2:applied_before_state_append",
+    "round3:P:X"
+   ],
+   "first_valid_after_request": "P003"
+  },
+  {
+   "name": "T03_ttq_nochange",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "base_only"
+   },
+   "resume_points": [
+    "round1:applied_before_state_append",
+    "round2:I:X"
+   ],
+   "first_valid_after_request": "P002"
+  },
+  {
+   "name": "T04_ttq_nolayout_nochange",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "no_candidates",
+    "P003": "base_only"
+   },
+   "resume_points": [
+    "round2:applied_before_state_append",
+    "round3:I:X"
+   ],
+   "first_valid_after_request": "P003"
+  }
+ ],
+ "cases_v19": [
+  {
+   "name": "V19_ttq_normal",
+   "method": "B",
+   "inject": {}
+  },
+  {
+   "name": "V19_ttq_nochange",
+   "method": "B",
+   "inject": {
+    "P002": "base_only"
+   }
+  }
+ ],
+ "expected": {
+  "scope_of_request": "依頼は基準案 P001 に対する今回の依頼。基準案が P001 の呼び出し（配置のない試行を挟んでも基準案は P001 のまま）の選択の達成条件に入り、新しい有効案（変更なしを含む）の後の呼び出しには入らない",
+  "unmet": "依頼の後の最初の有効案で未達なら、その試行の適用の後に未達の記録をちょうど 1 件書き、以後の全ての呼び出しの人物別記録に 1 件だけ残る（再開をまたいでも二重にならない）。達成なら記録しない",
+  "not_persistent": "依頼を継続の希望・水準にしない",
+  "v19": "v19 の経路では未達の記録が選択の呼び出しの中だけにあり、次の呼び出しの人物別記録に残らない（版の差の再現。配置のない試行は v19 の経路では止まるので通常と変更なしだけ）"
+ },
+ "criteria_each": [
+  "依頼が op_goal（今回だけ・基準案 P001）として解釈される",
+  "基準案が P001 で選択のある呼び出しの達成条件にだけ依頼が入る",
+  "未達の記録が、最初の有効案の試行にだけ、未達の時だけ 1 件",
+  "最初の有効案より後の呼び出しの人物別記録に未達の記録がちょうど 1 件（それ以前は 0 件）",
+  "依頼が継続の希望・水準の記録にならない"
+ ],
+ "not_claimed": "模擬の応答での確認。依頼を次の案へ持ち越す・却下の理由を本人役に示す・自動の再提案は実装しない（依頼【3】）",
+ "recorded_at": "2026-12-22T01:31:45+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-2b_turns_tt.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v20.py": "dab5aaae1e06c44d",
+   "python-backend/analysis/spatial_step2_pw_v20_turns.py": "2812c1a474f74984",
+   "python-backend/plaza_backend/consensus_w20/__init__.py": "157df1ef33b009ca",
+   "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+   "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+   "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93"
+  }
+ }
+}

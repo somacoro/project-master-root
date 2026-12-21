@@ -1,0 +1,192 @@
+{
+ "request": "【7】と作業中の追記（評価専用の基準は本人役・支援側の入力に含めない）",
+ "bodies": {
+  "persona": "システム指示 PERSONA_PROMPT20・利用者側の JSON（persona_id・private・public）・画像 1（本人の理想図＝班の資料の PNG の実物）・画像 2（現在の公開配置図＝描画した PNG の実物）・モデル・出力上限・応答の形式・画像の detail（high）。reasoning の設定は MODEL_CFG19 のまま（未設定）",
+  "private": "説明文＝班の資料の description（研究者が原資料から文章化。5〜7 班は AI 合成案）、受容の必要条件＝未作成の仮の欄（研究者の設定が要る。正式の私的設定ではない）、理想図の参照と sha256。concept は入れない（v19 と同じ。判断事項）",
+  "scenes": {
+   "N1x3": "X＝1 班・Y＝3 班",
+   "N1x5": "X＝1 班・Y＝5 班"
+  },
+  "iprime_fh": "v19 と同じ本文（SYSTEM_PROMPT16・FH13.CONTRACT。画像なし）"
+ },
+ "transport": "Transport20（Transport19 の予約・精算・留保・上限・再利用をそのまま使い、予約額・停止判定・境界の検査・偽の送信口への引き渡しを、実物の画像を含む最終送信予定本文から行う）。偽の送信口 FakePort20 はハッシュとバイト数だけを記録する",
+ "port_spec": {
+  "keys": [
+   "model",
+   "messages",
+   "max_completion_tokens",
+   "response_format",
+   "reasoning_effort"
+  ],
+  "source": "consensus_pub.llm_io.build_chat_request と実送信口の send（本文をそのまま送る）。承認と実台帳の帰属の照合は consensus_w17.send17（I′ の Runner17）。自然対話の runner には未接続（今回は接続しない）"
+ },
+ "support": "代用の支援処理（stub_support19 を v20 の呼び出しの形に包んだもの。選択の中身は V20-2 と統制比較で確かめる）。R1 だけ実支援経路（support20・pipeline20・CS0）",
+ "cases": {
+  "F1_full": {
+   "expected_returncode": null
+  },
+  "F2_resume_after_save": {
+   "stop_at": "round1:P:X",
+   "stop_method": "B",
+   "stop_group": "N1x3_r2",
+   "expected_returncode": 17
+  },
+  "F2b_settled_before_save": {
+   "stop_at": "before:round1:P:X",
+   "stop_method": "B",
+   "stop_group": "N1x3_r2",
+   "expected_returncode": 18
+  },
+  "F3_after_reserve": {
+   "crash": {
+    "point": "after_reserve",
+    "role": "P",
+    "nth": 9
+   },
+   "stop_group": "N1x3_r1",
+   "expected_returncode": 21
+  },
+  "F3b_after_response_before_ledger": {
+   "crash": {
+    "point": "after_response_before_ledger",
+    "role": "I",
+    "nth": 5
+   },
+   "stop_group": "N1x3_r1",
+   "expected_returncode": 22
+  },
+  "F4_billing_unknown": {
+   "bu_text": null,
+   "expected_returncode": null
+  },
+  "F5_attempt_cap": {
+   "cap": 30,
+   "expected_returncode": null
+  },
+  "F6_budget_cap": {
+   "expected_returncode": null
+  },
+  "R1_real_support": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "support": "real",
+   "expected_returncode": null
+  },
+  "V1_swap_figure": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "swap_figure": true,
+   "expected_returncode": null
+  },
+  "V2_eval_id_in_utterance": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "script": "leak",
+   "expected_returncode": null
+  },
+  "V3_other_private_in_public": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "scene_extra_group": 3,
+   "expected_returncode": null
+  },
+  "V3b_unrelated_group_private": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "scene_extra_group": 5,
+   "expected_returncode": null
+  },
+  "V4_file_name": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "violation": "file_name",
+   "expected_returncode": null
+  },
+  "V5_method_name": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "violation": "method_name",
+   "expected_returncode": null
+  },
+  "V6_eval_only_criteria": {
+   "groups": [
+    "N1x3_r1"
+   ],
+   "methods": [
+    "B"
+   ],
+   "violation": "eval_only",
+   "expected_returncode": null
+  }
+ },
+ "violation_texts": {
+  "V1_swap_figure": "本人役 X の画像 1 に Y の理想図を入れる",
+  "V2_eval_id_in_utterance": "本人役の発話に評価側の識別値を混ぜる台本（leak）",
+  "V3_other_private_in_public": "公開の場面の説明に、同じ場面の他の人物の班の説明文を混ぜる",
+  "V3b_unrelated_group_private": "公開の場面の説明に、場面にない班（5 班）の説明文を混ぜる",
+  "V4_file_name": "公開の場面の説明に班の資料のファイル名を混ぜる",
+  "V5_method_name": "公開の場面の説明に方式の名前を混ぜる",
+  "V6_eval_only_criteria": "公開の場面の説明に評価専用の基準の語と識別値を混ぜる"
+ },
+ "criteria": [
+  "F1: 8 対話が全て終わり、全ての本人役の本文に画像 2 枚（画像 1＝本人の理想図、画像 2＝公開の配置図）と PERSONA_PROMPT20 があり、I′・FH の本文に画像がない",
+  "F1: 予約の全てに、同じ呼び出しの最終送信予定本文の記録があり、予約額と入力の上界が同じ本文から計算した値と同じ。偽の送信口が受け取った本文のハッシュが全ての試行で最終送信予定本文のハッシュと同じ。受け取りの数＝予約の数",
+  "F1: 本文の鍵が送信口の仕様の範囲で、全ての本文の境界の検査が正常（目印の一致 0・画像の帰属の問題 0）",
+  "F2・F2b: 状態の保存の直後／精算と保存の間で中断 → 再開で、8 対話の発話・反応・配置・終了が F1 と同じで、偽の送信口の受け取りの総数が F1 と同じ（送り直しなし）。同じ呼び出しの最終送信予定本文のハッシュが再開の前後で同じ",
+  "F3・F3b: 予約の後／応答の後・台帳の前で中断 → 再開で、その呼び出しを送り直さず課金不明として留保する（受け取りは中断の前の 0 回／1 回のまま）",
+  "F4: 課金不明が通算 2 回になった後、次の対話を始めない（予約 0）",
+  "F5: 通算の試行の上限 30 で止まる",
+  "F6: 予約額の累計が上限 1.5 米ドルを超える試行を送らず、精算の合計と予約額の累計が上限以下",
+  "R1: 実支援経路の B の 1 対話が、同じ本文の作り方で終わり、境界の検査が正常",
+  "違反対照 V1〜V6 が全て送信の前に止まり（境界の停止の行がある）、止まった呼び出しの受け取りが 0",
+  "境界の検査の関数の単体の対照（I′ の本文に画像・画像 2 が班の理想図）で問題を検出する",
+  "保存物（状態・台帳・記録・描画した画像）に、班の説明文の本文・班の理想図の写しがない",
+  "実際の API 台帳は開始時と同じ（行数・ハッシュ）"
+ ],
+ "not_claimed": "実 API での画像の扱い・トークン数・課金・待ち時間。受容の必要条件は未作成の仮の欄（実送信の本文はこの欄の分だけ違う）。承認つきの送信口・実台帳の帰属の照合への接続",
+ "unit": "V20-7_send",
+ "recorded_at": "2026-12-22T02:18:25+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-7_send.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v20.py": "07948540d153c2e2",
+   "python-backend/analysis/spatial_step2_pw_v20_send.py": "024c66d0ff5f4109",
+   "python-backend/plaza_backend/consensus_w20/__init__.py": "081f829da86de5e0",
+   "python-backend/plaza_backend/consensus_w20/evaluate20.py": "3474c39d888a9880",
+   "python-backend/plaza_backend/consensus_w20/ideal20.py": "54a54a90fa617bfa",
+   "python-backend/plaza_backend/consensus_w20/persona20.py": "1104f71078b08e13",
+   "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+   "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+   "python-backend/plaza_backend/consensus_w20/send20.py": "5be27dc7629a4af1",
+   "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93"
+  }
+ }
+}

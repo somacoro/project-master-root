@@ -1,0 +1,144 @@
+{
+ "request": "【3】",
+ "purpose": "公開発話から独立評価までの接続を同じ模擬対話で確かめ、人物・時点ごとの評価記録を作る。支援側と評価側の測るものの対応、v19 の訂正済み結果の回帰、未反映の代表例の追跡、FH の入力の境界",
+ "dialogues": [
+  {
+   "sim": "v2",
+   "case": "C01_normal",
+   "method": "A"
+  },
+  {
+   "sim": "v2",
+   "case": "C01_normal",
+   "method": "B"
+  },
+  {
+   "sim": "v2",
+   "case": "C01_normal",
+   "method": "E"
+  },
+  {
+   "sim": "v2",
+   "case": "C01_normal",
+   "method": "FH"
+  },
+  {
+   "sim": "v2",
+   "case": "C02_nolayout_mid",
+   "method": "B"
+  },
+  {
+   "sim": "v2",
+   "case": "C03_nochange",
+   "method": "B"
+  },
+  {
+   "sim": "v2",
+   "case": "C05_both_silent",
+   "method": "B"
+  },
+  {
+   "sim": "v2",
+   "case": "C12_persona_none",
+   "method": "FH"
+  },
+  {
+   "sim": "v2b",
+   "case": "T02_ttq_nolayout",
+   "method": "B"
+  },
+  {
+   "sim": "v2b",
+   "case": "T03_ttq_nochange",
+   "method": "B"
+  }
+ ],
+ "dialogue_source": "V20-2（v2/sim/main）と V20-2b（v2b/sim/main）が保存した状態（模擬の本人役・模擬の I′。実 LLM ではない）。新しい対話は実行しない",
+ "evaluator_inputs": {
+  "public_only": {
+   "utterances": [
+    "utterance_id",
+    "person",
+    "round",
+    "text",
+    "reaction_choice",
+    "reaction_to",
+    "about",
+    "output_class"
+   ],
+   "proposals": [
+    "proposal_id",
+    "base_proposal_id",
+    "valid",
+    "has_layout",
+    "state",
+    "ops_text",
+    "class19"
+   ],
+   "attempt_log": [
+    "round",
+    "proposal_id",
+    "base",
+    "valid",
+    "class"
+   ],
+   "terminated": [
+    "reason",
+    "proposal_id"
+   ]
+  },
+  "not_given": "I′ の出力・解釈・人物別記録・重み・採点・支援処理の記録（support_trace）・内部の終了判定・方式名",
+  "conditions": "評価側の人工条件 4 件（評価側の領域。ハッシュだけをここに書く）",
+  "candidates": "各試行の基準案から公開環境 E13_base・候補集合 CS0 で列挙した候補（方式に依らない。FH も同じ）",
+  "focus": "evaluate19.focus_public19（公開発話の語の規則）。重点不明は不明のまま"
+ },
+ "person_time_fields": [
+  "重点の判定可否・区分・根拠の発話・有効期間",
+  "改善候補の有無（CS0）",
+  "他者の既充足を全て保つ改善候補の有無",
+  "選択による改善・維持・悪化（outcome19）",
+  "本人のその他の公開の希望と、他者の公開の希望の基準案→次案の値",
+  "既充足の維持・喪失、未充足からの新規充足（重点不明の人物・時点も数える）",
+  "双方の条件充足",
+  "次の巡の明示反応と全員受容"
+ ],
+ "next_kind_map": {
+  "proposed": "proposed",
+  "no_change": "no_change",
+  "invalid_content": "invalid",
+  "no_candidates": "no_candidates",
+  "method_not_applicable": "method_not_applicable",
+  "no_agreement": "no_agreement",
+  "technical_failure": "technical_failure",
+  "state_mismatch": "state_mismatch"
+ },
+ "measurement_correspondence": "v19 の V19-2 の保存結果（v2_sem.rerun1.json）の数量の対照 24 件・先行の希望つきの対照 7 件。公開文を focus_public19 で読み、支援側の達成条件（保存値）と、意味から書いた独立の判定（保存値）と並べる。新しい支援側の実行はしない",
+ "regression": "v19 の C5_temp_persist 第 1 巡・C1_nocmp 第 2 巡（CS0・CS1 × A・B・E）を、保存した表の第一候補の配置・保存した機会・評価側の注釈から outcome19 で再計算し、v4d_agg_detail.json の保存値と比べる",
+ "traces": "既存の記録の代表例: v19 C5 第 1 巡の X の屋根の下の席（改善候補はあるが選ばれない）、V20-2 の数量なしの今回だけの依頼（解釈で落ちる）、模擬対話で重点が改善しなかった人物・時点（自動の区分）、探索打切りの例の有無",
+ "criteria": [
+  "全ての対話・試行で、発話 → I′ → 記録 → 達成条件 → 選択・適用 → 提示 → 反応・終了 → 評価の ID と状態の鍵がつながる（FH は I′・記録・採点の段がないことを確かめる）",
+  "評価の関数に渡した入力の欄が公開の欄だけで、FH と B で同じ関数・同じ候補の作り方",
+  "配置のない試行・技術失敗・無効案を改善・維持の成功に数えず、理由ごとに数える",
+  "重点不明の人物・時点も含めて、測定可能な既充足条件の維持・喪失を数える",
+  "支援側と評価側の読みの対応を 31 件の全てで記録し、評価側の達成判定が意味と食い違う形を区分した",
+  "v19 の C5 第 1 巡・C1 第 2 巡の outcome19 の再計算が保存値と一致し、重点改善・人工条件の新規充足・受容を別の欄にした",
+  "代表例で、原発話から次巡の扱いまでを追えた（原因不明・評価不能を区別し、未反映を他者への配慮や撤回と読まない）",
+  "FH の入力の記録に I′ の解釈・人物別記録・重み・採点の語と理由の鍵がない"
+ ],
+ "not_claimed": "模擬の応答・人工条件での接続の確認。方式の比較・受容の推定ではない。評価側の人工条件は本人役の私的条件ではない",
+ "mock_eval_conditions_sha16": "4746652a64e9456a",
+ "unit": "V20-3_trace",
+ "recorded_at": "2026-12-22T01:41:26+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-3_trace.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v20.py": "dab5aaae1e06c44d",
+   "python-backend/analysis/spatial_step2_pw_v20_trace.py": "c483d06fb5bb9a1c",
+   "python-backend/plaza_backend/consensus_w20/__init__.py": "081f829da86de5e0",
+   "python-backend/plaza_backend/consensus_w20/evaluate20.py": "ed4bf791d8a0df4b",
+   "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+   "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+   "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93"
+  }
+ }
+}

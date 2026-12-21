@@ -1,0 +1,71 @@
+{
+ "request": "【6】",
+ "existing": {
+  "where": "python-backend/plaza_backend/consensus_pub/evaluate_pub.py（段階 A。物体数固定・追加削除なし）",
+  "what": "同種の物体をハンガリアン法（consensus.assign.match_hungarian）で対応付けた位置の差（平均・最大 m）。対応しない物体（missed・spurious）は列挙するだけ。本人別。私的条件の充足・反応と別の欄",
+  "decisions": "教授相談 P5（各人の理想図と最終配置との差を求めて合算し共有配置を評価する。差の定義・集団での要約・主指標の選択は未決）、利用者決定 U6（配置差の合計を代理指標とし、各人の受容・全員の受容と分ける）"
+ },
+ "aux_metrics": [
+  {
+   "id": "D1",
+   "label": "同種の物体の位置の差",
+   "unit": "m"
+  },
+  {
+   "id": "D2",
+   "label": "対応しない物体の数",
+   "unit": "個（種類別）"
+  },
+  {
+   "id": "D3",
+   "label": "領域の面積と重なり（芝生・舗装）",
+   "unit": "m2・比"
+  },
+  {
+   "id": "D4",
+   "label": "関係（木の近くの席・屋根の下の席・中央とつながるステージ・中央の通り抜け）",
+   "unit": "項目ごとの値"
+  }
+ ],
+ "not_adopted": {
+  "main_metric_change": "主指標を理想配置との差にしない（重点・私的条件・明示受容を別に報告する方針のまま）",
+  "heterogeneous_total": "異なる種類・単位の量を一つの距離に合算しない（重みと単位の換算の根拠がない）",
+  "unmatched_penalty": "対応しない物体への罰則を置かない（罰則の大きさの根拠がない。D2 で数を別に出す）"
+ },
+ "controls": {
+  "IC1_identical": "同じ配置: D1 の全種類の最大の差 0、D2 0、D3 芝生 IoU 1.0・舗装 IoU なし（面積 0）、D4 全て一致",
+  "IC2_move_bench": "ベンチ 1 台を x 方向に 3 m: ベンチの最大の差 3.0・平均 1.5、木 0",
+  "IC3_swap_ids": "ベンチ 2 台の ID の入れ替え: ベンチの差 0（ID を見ない対応）",
+  "IC4_add_bench": "配置にベンチを 1 台追加: ベンチ layout_only 1・ref_only 0・最大の差 0",
+  "IC5_remove_bench": "配置からベンチを 1 台撤去: ベンチ ref_only 1・layout_only 0",
+  "IC6_lawn_shrink": "中央の芝生 large→mid: 参照 729・配置 441・共通 441（格子の誤差 1 m2 以内）・IoU 0.6049（±0.01）",
+  "IC7_paving_add": "舗装 none→south_path（25×3 m）: 参照 0・配置 75・共通 0・IoU 0.0",
+  "IC8_type_separation": "ベンチ 1 台の種類を別の種類にする: ベンチ ref_only 1、別の種類 layout_only 1（種類をまたいで対応しない）",
+  "IC9_relation_diff": "保存した模擬対話の有効案のうち、関係の項目の値が違う 2 案: その項目の same が False で、値が測定器の直接の値と一致（違う 2 案がなければ『該当なし』と記録し、不合格にしない）",
+  "IC10_isolation": "支援側のファイル（pipeline20・support20・runner20・persona20・__init__）に ideal20・evaluate20 の参照がない"
+ },
+ "criteria": [
+  "既存の定義と P5・U6 の対応、班の資料の形（理想図に物体の配置がない）を記録した",
+  "補助指標の評価側の対照 10 件が事前の期待どおり",
+  "補助指標の関数は評価側だけにあり、支援側のファイルから参照されない",
+  "正式採用しない事項に、選択肢と理由を残した"
+ ],
+ "not_claimed": "補助指標は開発案。班の理想配置（参照）は作らない（新しい理想図の生成に当たる）ので、自然対話の場面での値は出さない",
+ "unit": "V20-6_ideal",
+ "recorded_at": "2026-12-22T01:53:28+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-6_ideal.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v20.py": "07948540d153c2e2",
+   "python-backend/analysis/spatial_step2_pw_v20_ideal.py": "018b3008773e23e4",
+   "python-backend/analysis/spatial_step2_pw_v20_trace.py": "127dfa7d6aabe222",
+   "python-backend/plaza_backend/consensus_w20/__init__.py": "081f829da86de5e0",
+   "python-backend/plaza_backend/consensus_w20/evaluate20.py": "3474c39d888a9880",
+   "python-backend/plaza_backend/consensus_w20/ideal20.py": "54a54a90fa617bfa",
+   "python-backend/plaza_backend/consensus_w20/persona20.py": "1104f71078b08e13",
+   "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+   "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+   "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93"
+  }
+ }
+}

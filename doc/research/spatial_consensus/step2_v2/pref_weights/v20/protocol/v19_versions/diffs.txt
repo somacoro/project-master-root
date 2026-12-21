@@ -1,0 +1,17 @@
+--- spatial_step2_pw_v19_cf.py@ace5cf0d9541e37f
++++ spatial_step2_pw_v19_cf.py@50041e8a7aa5d746
+@@ -327,3 +327,6 @@
+         st = structure_check(res)
+-        crit["構造の判定が、条件の固定の時点の判定と同じ"] = J(st) == J(V.load(CF_EVAL)["structure_check_at_fix"])
++        evf = V.load(CF_EVAL)
++        crit["構造の判定が、条件の固定の時点の判定と同じ"] = J(st) == J(evf["structure_check_at_fix"])
++        now_sum = {f"{n}|r{k}": {p: {"cls": o.get("cls"), **{cs: [(o.get("sets") or {}).get(cs, {}).get("n_improving"), (o.get("sets") or {}).get(cs, {}).get("n_joint")] for cs in CSS}} for p, o in r["opportunity"]["persons"].items()} for (n, k), r in sorted(res.items())}
++        crit["改善機会の数（②③）が、条件の固定の時点（方式の選択の前）に保存した値と全ての人物・時点で同じ"] = J(now_sum) == J(evf["opportunity_summary_at_fix"])
+         rows = []
+--- spatial_step2_pw_v19.py@3526bd6da9d9a354
++++ spatial_step2_pw_v19.py@008f4577ae7e6a0a
+@@ -281,3 +281,3 @@
+        "confirm_fix": "spatial_step2_pw_v19_cf", "confirm_opp": "spatial_step2_pw_v19_cf", "confirm_run": "spatial_step2_pw_v19_cf", "confirm_agg": "spatial_step2_pw_v19_cf", "confirm_fig": "spatial_step2_pw_v19_fig",
+-       "runner": "spatial_step2_pw_v19_run", "fake": "spatial_step2_pw_v19_run", "estimate": "spatial_step2_pw_v19_run", "u10": "spatial_step2_pw_v19_end", "endcheck": "spatial_step2_pw_v19_end", "manifest": "spatial_step2_pw_v19_end"}
++       "runner": "spatial_step2_pw_v19_run", "runner2": "spatial_step2_pw_v19_run", "fake": "spatial_step2_pw_v19_run", "estimate": "spatial_step2_pw_v19_run", "u10": "spatial_step2_pw_v19_end", "endcheck": "spatial_step2_pw_v19_end", "manifest": "spatial_step2_pw_v19_end"}
+ 

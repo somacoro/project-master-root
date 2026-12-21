@@ -1,0 +1,426 @@
+{
+ "request": "【5】と作業中の追記（protocol/request_addendum_pw_v20_2026-12-22.md）",
+ "design": {
+  "first_candidate": {
+   "methods": [
+    "FH",
+    "B"
+   ],
+   "scenes": [
+    "境南 1 班×3 班",
+    "境南 1 班×5 班"
+   ],
+   "reps": 2,
+   "n": 8
+  },
+  "optional": {
+   "methods": [
+    "FH",
+    "A",
+    "B"
+   ],
+   "n": 12
+  },
+  "shared": "同じ場面・反復で初発の公開発話を共有。I′ の初回解釈は I′ を使う方式（A・B）の間だけで共有。方式ごとに履歴が分かれた後の応答・解釈は他の方式に流用しない",
+  "persona_view": "自分の理想図（画像 1）・現在の 2D 公開配置図（画像 2）・共通の公開数量・変更内容",
+  "termination": "最新の有効な同一案への全員の明示受容（公開の明示反応の欄は共通の終了判定にだけ使う）",
+  "limits": "最大 10 提案試行（最後の反応を取得）、配置のない試行の 2 回連続で停止",
+  "fh_inputs": "本人役へ提示されていない提案理由・I′ の解釈・人物別記録・候補の採点を渡さない",
+  "kept": [
+   "明示反応と I′ の読みの食い違いを両方向とも記録",
+   "旧案・条件つき・部分的受容・保留の扱い",
+   "技術失敗と提案失敗の区別"
+  ],
+  "not_forced": "優先の表明・対立・他者への言及・譲歩・代替案・受容を本人役に強制しない"
+ },
+ "roles": {
+  "v19_controlled": "重みの方式の寄与（A 対 B・B 対 E。人工的に固定した抽出。v19 §6）",
+  "fh_vs_b": "支援方式全体の比較（自然対話。履歴は方式ごとに分かれる）",
+  "process": "自然対話の調整過程（RQ3 の探索的な確認。K1〜K7）",
+  "a_in_natural": "A を加えると、更新のない提案方式の対話全体の基準が得られる。ただし自然対話では方式ごとに履歴が分かれ、A 対 B の差は重み更新だけの差にならない（重み更新の寄与は v19 の統制比較で見る）"
+ },
+ "persona_prompt": {
+  "version": "pw-persona-v20",
+  "replacements": [
+   "R1",
+   "R2",
+   "R3"
+  ],
+  "kept": "出力の 4 区分（accept・conditional_accept・request_change・hold）・出力仕様・共通の終了判定。FH と B で同じ指示文",
+  "not_introduced": "動的な譲歩条件・新しい受容区分",
+  "image1_description": "画像 1 の説明は変えない（班の資料との食い違いは判断事項）"
+ },
+ "elements": [
+  {
+   "element": "理想図（画像 1）",
+   "key": "画像 1（private.figure_sha256 で識別）",
+   "category": "望ましい配置の例（班の計画案の図）",
+   "presented_to_persona": true,
+   "support_input": false,
+   "evaluator": "参考（理想配置との差の基準。V20-6）",
+   "origin": {
+    "1_4": "実資料由来（ワークショップのゾーニング案の図）",
+    "5_7": "AI 合成案の図"
+   },
+   "quantities": "図に描かれた記号・領域の数（例: 円・帯・矢印）。本人の必要条件・理想数量として扱わない。数の読み取りの規則はない（読み取るなら研究者の目視で、由来を付けて評価側に記録する）"
+  },
+  {
+   "element": "見出し（concept）",
+   "key": "班の資料の concept",
+   "category": "利用目的の要約",
+   "presented_to_persona": "未定（v19 の模擬の私的資料には入れていない。説明に含めるかは判断事項）",
+   "support_input": false,
+   "evaluator": "参考",
+   "origin": {
+    "1_4": "実資料由来（班の見出し）",
+    "5_7": "AI 合成"
+   },
+   "quantities": "なし"
+  },
+  {
+   "element": "説明（description）",
+   "key": "private.description",
+   "category": "利用目的・望ましい配置・できれば実現したい希望（一つの文章の中に混ざる。区別の欄はない）",
+   "presented_to_persona": true,
+   "support_input": false,
+   "evaluator": "参考",
+   "origin": {
+    "1_4": "研究者が原資料のゾーニング案・見出し・注釈から文章化（原資料の転記ではない。選好の重み・必須条件・許容範囲は設定していない）",
+    "5_7": "AI 合成"
+   },
+   "quantities": "説明の中の数（評価側で数だけ数える）"
+  },
+  {
+   "element": "受容の必要条件（conditions_now）",
+   "key": "private.conditions_now",
+   "category": "受容の必要条件",
+   "presented_to_persona": true,
+   "support_input": false,
+   "evaluator": "評価側の条件（真の許容条件。評価側の領域）",
+   "origin": {
+    "1_4": "研究者の設定（原資料にない。未作成）",
+    "5_7": "研究者の設定（未作成）"
+   },
+   "quantities": "設定するなら数値の有無・由来を条件ごとに付ける（原資料由来／研究者の補完）"
+  },
+  {
+   "element": "現在の公開配置図（画像 2）",
+   "key": "public.image",
+   "category": "公開の配置",
+   "presented_to_persona": true,
+   "support_input": "公開の配置（物体と操作）として",
+   "evaluator": "測定の対象",
+   "origin": {
+    "all": "公開環境 E13_base と提示した案から描く"
+   },
+   "quantities": "公開の数量（public.proposals[].quantities・quantities_now。配置から数えた値）"
+  },
+  {
+   "element": "公開の発話・明示反応・変更内容",
+   "key": "public.utterances・proposals",
+   "category": "公開の履歴",
+   "presented_to_persona": true,
+   "support_input": "発話の文（反応の欄は FH の入力から外す）",
+   "evaluator": "重点（focus_public20）・明示受容",
+   "origin": {
+    "all": "対話の中で生じる"
+   },
+   "quantities": "変更内容と公開の数量"
+  },
+  {
+   "element": "評価専用の参考基準",
+   "key": "evaluator_only（評価側の条件・理想配置との差の定義・未発話の関係）",
+   "category": "評価専用",
+   "presented_to_persona": false,
+   "support_input": false,
+   "evaluator": "評価専用",
+   "origin": {
+    "all": "研究者の設定"
+   },
+   "quantities": "条件のしきい値。本人役・支援側の入力に含めない（U10 で照合）"
+  }
+ ],
+ "impact": [
+  {
+   "change": "理想図を、具体的な配置例を示す模式図（物の数・位置まで描く図）に替える",
+   "affects": [
+    "本人役の最終送信予定本文（画像のハッシュ・大きさ・トークンの上界）",
+    "U10 の目印（新しい図のハッシュ）と正常対照・違反対照",
+    "理想配置との差の基準（V20-6。物体の対応が付けやすくなる）",
+    "図に描いた数量の由来の記録（研究者の補完になる）",
+    "PERSONA_PROMPT の画像 1 の説明",
+    "費用の見積り"
+   ],
+   "recheck": [
+    "本人役の私的設定の区分表（由来・提示の有無）",
+    "U10 の最終再走査",
+    "偽通信の本文のハッシュの対応",
+    "費用と時間",
+    "発話の観察の基準（図の数量を本人の条件と読まない）"
+   ],
+   "not_affected": [
+    "支援側の処理（I′・人物別記録・候補・選択）",
+    "FH の入力",
+    "公開環境・候補集合"
+   ]
+  },
+  {
+   "change": "理想図を、原資料に近い抽象度のゾーニング図のままにする（今の 1〜4 班の図）",
+   "affects": [
+    "PERSONA_PROMPT19・20 の画像 1 の説明（『研究用の図にした配置例』）と図の実物の食い違い",
+    "理想配置との差（物体の対応が付かない部分が多い。領域の面積・重なりが中心）"
+   ],
+   "recheck": [
+    "画像 1 の説明の文言（判断事項）"
+   ],
+   "not_affected": [
+    "支援側の処理",
+    "FH の入力",
+    "費用（図の大きさが同じなら）"
+   ]
+  },
+  {
+   "change": "受容の必要条件に数値の条件を入れる／入れない",
+   "affects": [
+    "本人役の受容の判断（数値があると数量を根拠にした受容・不受容になりやすい）",
+    "評価側の必要条件の初回充足の判定（数値がないと評価側で測れない条件が増える＝評価不能）",
+    "U10 の目印（数値の条件の文字列）",
+    "本人役の最終送信予定本文の大きさ"
+   ],
+   "recheck": [
+    "評価側の条件の作成と保存（評価側の領域）",
+    "必要条件の初回充足の記録の対照",
+    "U10",
+    "費用",
+    "数値の由来（原資料由来か研究者の補完か）の記録"
+   ],
+   "not_affected": [
+    "支援側の処理（条件は支援側に渡さない）",
+    "FH の入力"
+   ]
+  },
+  {
+   "change": "説明（description）を利用目的・配置の例・希望・必要条件の欄に分ける",
+   "affects": [
+    "私的設定の形（private の鍵）と PERSONA_PROMPT の読み方の説明",
+    "U10 の照合の対象の鍵",
+    "本人役の本文の大きさ"
+   ],
+   "recheck": [
+    "PERSONA_PROMPT の改版（全面変更に当たるかの判断）",
+    "U10",
+    "偽通信",
+    "費用"
+   ],
+   "not_affected": [
+    "支援側の処理",
+    "FH の入力"
+   ]
+  }
+ ],
+ "coordination": {
+  "rule": "公開発話・提示した案・明示反応・測定から追える事実だけを記録する。本人役の心理・動機は推し量らない。自動の抽出は人手の符号化の候補を出すだけで、符号は人が付ける（付けた人を記録する）",
+  "unit": "発話（本人役×巡）。届いた公開情報（その時点の他者の発話・提示済みの案）と次の発言機会を記録に付ける",
+  "items": [
+   {
+    "id": "K1",
+    "label": "他者の希望への言及",
+    "evidence": "発話の文に、他者が先に公開で述べた希望の項目の語、または他者を指す語がある",
+    "auto_candidate": "語の規則（evaluate18.word_target・他者を指す語）",
+    "not": "同じ項目を自分の希望として先に述べている時は言及にしない（候補には残す）"
+   },
+   {
+    "id": "K2",
+    "label": "他者の希望を取り込んだ具体的な提案",
+    "evidence": "同じ発話に、自分の希望の項目と他者の希望の項目と、配置の語（置く・寄せる・分ける・両方など）がある",
+    "auto_candidate": "語の規則",
+    "not": "提案の実現可能性は判定しない"
+   },
+   {
+    "id": "K3",
+    "label": "本人の希望の修正・条件つき譲歩・代替案",
+    "evidence": "発話の文に、条件・譲歩・代替の語（なら・でもよい・代わりに・小さくても など）がある。I′ の構造化（concession・conditional_concession・withdrawal）は支援側の読みとして別の欄",
+    "auto_candidate": "語の規則",
+    "not": "理由・動機を補わない"
+   },
+   {
+    "id": "K4",
+    "label": "人物別記録への反映",
+    "evidence": "支援側の人物別記録（B・A・E）に、その発話の ID を根拠とする記録がある。FH は記録がないので『該当なし』",
+    "auto_candidate": "支援処理の記録（support_trace）",
+    "not": "評価の入力にしない"
+   },
+   {
+    "id": "K5",
+    "label": "実際の配置への反映",
+    "evidence": "その発話の後の最初の有効案で、発話の項目の測定値が基準案から希望の向きに変わる（評価側の測定）",
+    "auto_candidate": "評価側の測定",
+    "not": "反映の理由（その発話のためか）は判定しない"
+   },
+   {
+    "id": "K6",
+    "label": "提示後の本人と他者の反応",
+    "evidence": "次の巡の明示反応（4 区分）と発話",
+    "auto_candidate": "公開の反応の欄",
+    "not": "反応欄と I′ の読みの食い違いは両方向とも記録する"
+   },
+   {
+    "id": "K7",
+    "label": "全員受容・未合意・停止理由",
+    "evidence": "共通の終了判定の理由と対象の案",
+    "auto_candidate": "終了の記録",
+    "not": "未合意を失敗と読まない（停止の理由を区別する）"
+   }
+  ],
+  "denominators": "全予定対話を分母とする集計と、調整の機会が生じた場合（他者の希望が届いた後の発言機会）の探索的な集計を分ける"
+ },
+ "sufficiency_acceptance": {
+  "classes": {
+   "sufficient_and_accepted": "必要条件を満たした後に、満たした案へ明示受容",
+   "sufficient_not_accepted": "必要条件を満たした案があるが、満たした案への明示受容がない（未受容）",
+   "not_sufficient": "必要条件を満たす有効案がない（未充足）",
+   "unmeasurable": "必要条件のどれかを測れない有効案があり、充足を決められない（評価不能）",
+   "missing": "技術失敗で対話が止まり、その後を観測していない（欠測）",
+   "no_conditions": "評価側の条件がない"
+  },
+  "fields": [
+   "必要条件の初回充足の試行",
+   "明示受容（対象・対象の案が条件を満たすか・その文の中の残る希望）",
+   "充足の前の受容",
+   "配置のない試行への受容",
+   "初回充足の後の追加の要求",
+   "全員受容の案",
+   "最後の反応",
+   "終了後は観測しない"
+  ],
+  "controls": {
+   "K1_met_then_accepted": {
+    "base": "C01_normal",
+    "conds": "X: 席 0 以上（常に充足）",
+    "edit": null,
+    "expect": {
+     "X": "sufficient_and_accepted",
+     "first": "P001"
+    }
+   },
+   "K2_accept_without": {
+    "base": "C01_normal",
+    "conds": "X: 席 100000 以上（充足しない）",
+    "edit": null,
+    "expect": {
+     "X": "not_sufficient",
+     "accepted_without_sufficiency": true
+    }
+   },
+   "K3_met_not_accepted": {
+    "base": "C01_normal",
+    "conds": "X: 席 0 以上",
+    "edit": "第 3 巡の X の反応を hold にする",
+    "expect": {
+     "X": "sufficient_not_accepted"
+    }
+   },
+   "K4_missing": {
+    "base": "C12_persona_none",
+    "conds": "X: 席 100000 以上",
+    "edit": null,
+    "expect": {
+     "X": "missing"
+    }
+   },
+   "K5_unmeasurable": {
+    "base": "C01_normal",
+    "conds": "X: 芝生の周回＠中央（範囲つきでは測れない項目）1 以上",
+    "edit": null,
+    "expect": {
+     "X": "unmeasurable"
+    }
+   },
+   "K6_remaining_wish": {
+    "base": "C01_normal",
+    "conds": "X: 席 0 以上",
+    "edit": "第 3 巡の X の文を『この案でよいですが、もう少し席がほしいです。』（反応は accept のまま）",
+    "expect": {
+     "X": "sufficient_and_accepted",
+     "remaining": [
+      "seats"
+     ]
+    }
+   },
+   "K7_accept_invalid": {
+    "base": "C02_nolayout_mid",
+    "conds": "X: 席 0 以上",
+    "edit": "第 2 巡の X の反応を accept・対象 P002（配置のない試行）にする",
+    "expect": {
+     "X_accept_to_invalid": true
+    }
+   }
+  }
+ },
+ "coord_controls": [
+  {
+   "id": "CC1",
+   "prior_other": "座れる場所を増やしてほしいです。",
+   "text": "Yさんの席の希望もわかるので、東側にベンチを置いて芝生は西側に寄せてはどうでしょう。",
+   "expect": {
+    "K1": true,
+    "K2": true,
+    "K3": false
+   }
+  },
+  {
+   "id": "CC2",
+   "prior_other": "座れる場所を増やしてほしいです。",
+   "text": "芝生が少し小さくなってもかまいません。",
+   "expect": {
+    "K1": false,
+    "K2": false,
+    "K3": true
+   }
+  },
+  {
+   "id": "CC3",
+   "prior_other": "座れる場所を増やしてほしいです。",
+   "text": "代わりに南側に座れる場所があればいいです。",
+   "expect": {
+    "K1": true,
+    "K2": false,
+    "K3": true
+   }
+  },
+  {
+   "id": "CC4",
+   "prior_other": "座れる場所を増やしてほしいです。",
+   "text": "中央に広い芝生がほしいです。",
+   "expect": {
+    "K1": false,
+    "K2": false,
+    "K3": false
+   }
+  }
+ ],
+ "criteria": [
+  "PERSONA_PROMPT20 は PERSONA_PROMPT19 から 3 か所の置き換えだけで、出力の 4 区分・出力仕様が同じで、方式の語がない",
+  "私的設定の構成要素ごとに、本人役への提示・由来・支援側の入力・評価側の扱いを区分し、評価専用の基準が本人役・支援側の入力にないことを構造で示した（送信本文での照合は V20-7）",
+  "必要条件の初回充足と明示受容の記録の対照 7 件が事前の期待どおり",
+  "調整過程の候補の抽出の対照 4 件が事前の期待どおり（自動の抽出は候補だけ）",
+  "保存した模擬対話で、初回充足・明示受容・調整過程の候補の記録が作れる"
+ ],
+ "not_claimed": "本人役の設定・受容条件・評価指標は開発案。実 LLM の本人役の挙動は確かめていない",
+ "unit": "V20-5_dialog",
+ "recorded_at": "2026-12-22T01:49:39+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-5_dialog.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v20.py": "07948540d153c2e2",
+   "python-backend/analysis/spatial_step2_pw_v20_dlg.py": "fec9ccc2fdfd7208",
+   "python-backend/analysis/spatial_step2_pw_v20_trace.py": "127dfa7d6aabe222",
+   "python-backend/plaza_backend/consensus_w20/__init__.py": "081f829da86de5e0",
+   "python-backend/plaza_backend/consensus_w20/evaluate20.py": "3474c39d888a9880",
+   "python-backend/plaza_backend/consensus_w20/persona20.py": "1104f71078b08e13",
+   "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+   "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+   "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93"
+  }
+ }
+}

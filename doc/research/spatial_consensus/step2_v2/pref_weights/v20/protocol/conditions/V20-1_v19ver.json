@@ -1,0 +1,58 @@
+{
+ "request": "【1】",
+ "purpose": "v19 の統制比較の版差の復元と影響の区別、固定ファイルと実行入力の対応、評価側の注釈の参照経路の限定確認（v19 の原結果は保持し、数え直さない）",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-1_v19ver.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+   "python-backend/analysis/spatial_step2_pw_v19_cf.py": "50041e8a7aa5d746",
+   "python-backend/analysis/spatial_step2_pw_v20.py": "13ea890729806f99",
+   "python-backend/analysis/spatial_step2_pw_v20_ver.py": "d98b699ed2d432f2"
+  }
+ },
+ "edits": [
+  {
+   "file": "python-backend/analysis/spatial_step2_pw_v19_cf.py",
+   "tool_use_id": "toolu_01HThDn36G1wMfFuxQ4NZdwC",
+   "at_utc": "2026-12-21T12:46:42.551Z",
+   "from": "ace5cf0d9541e37f",
+   "to": "50041e8a7aa5d746"
+  },
+  {
+   "file": "python-backend/analysis/spatial_step2_pw_v19.py",
+   "tool_use_id": "toolu_01S8TMvfZshDSoq8Ft3vdB5Q",
+   "at_utc": "2026-12-21T12:49:40.248Z",
+   "from": "3526bd6da9d9a354",
+   "to": "008f4577ae7e6a0a"
+  }
+ ],
+ "limited_recompute": {
+  "cells": [
+   [
+    "C5_temp_persist",
+    "CS0"
+   ],
+   [
+    "C5_temp_persist",
+    "CS1"
+   ],
+   [
+    "C1_nocmp",
+    "CS1"
+   ]
+  ],
+  "why": "C5 第 1 巡は方式間で第一候補が変わった唯一の組、C1 第 2 巡は CS0 と CS1 で第一候補が変わった組（v19 結果書 §6.5・§6.7）。代表の区画であり、全 12 区画の再実行ではない",
+  "how": "別のプロセスで、評価側のモジュール（spatial_step2_pw_v19_cfe ほか）の読込みを禁止し、ファイルの読込みを監査して、v19 と同じ関数（CS.run_history19・table_hook）で選択を再計算する。保存した候補別の表の展開後のハッシュ（v4c_run.json）と比べる"
+ },
+ "criteria": [
+  "固定時の 2 ファイルのソースを、作業記録の置換の逆適用で復元でき、ハッシュが記録と一致する（一致しなければ復元不能として推測で確定しない）",
+  "違いの箇所（関数・代入）が、比較の計算を作る関数（履歴・根拠・基準配置・候補・選択・機会）に含まれない",
+  "consensus_w19 の各ファイルと分析の補助（_cs・_cfe・_gen）のハッシュが、固定時と今で同じ。依存の版が固定時と今で同じ",
+  "固定ファイルの履歴（巡・人物・文・根拠）と基準配置（状態・鍵）が、実行の入力を作る関数の今の出力と同じ。opp_key・run_key が保存値と同じ",
+  "保存した 36 表の圧縮後のハッシュが v4c_run.json の記録と同じ",
+  "評価側の注釈の読込みを禁止した再計算で、代表 3 区画の全ての巡の表（展開後のハッシュ）が保存値と同じ。読み込んだファイルに評価側の資料がない"
+ ],
+ "not_claimed": "全 12 区画の再実行・全候補の独立の再採点ではない。v19 の比較の結論の再判定ではない",
+ "unit": "V20-1_v19ver",
+ "recorded_at": "2026-12-22T00:56:12+09:00"
+}

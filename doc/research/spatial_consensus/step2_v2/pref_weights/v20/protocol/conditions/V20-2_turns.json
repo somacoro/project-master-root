@@ -1,0 +1,318 @@
+{
+ "request": "【2】",
+ "purpose": "実支援経路（runner・pipeline・支援関数）で、巡・提案試行・有効案・発話の参照の案・次案の基準案を区別し、配置のない試行・変更なしの有効案・一人だけの発話・両者の無発話・反応欄だけ・それらの連続・途中の保存と再開で、最新の有効案から正しい状態で次案生成へ進むこと。本人役・I′ の出力の区分（正常な無発話・反応のみ・欄の欠落・型不正・通信失敗・I′ の技術失敗）",
+ "paths": {
+  "v19": "runner19＋make_support19（の写しに候補の提供者の注入だけを足したもの）＋pipeline19。実際の pipeline を通す（代用の支援処理ではない）",
+  "v20": "runner20＋support20＋pipeline20。実際の pipeline を通す。候補集合 CS0・方式 B（通常の事例だけ A・B・E・FH）",
+  "stub": "v19 の stub_support19 の試験（V19-6・V19-7）は選択を通さない代用の支援処理だった（区別のため、今回は使わない）"
+ },
+ "cases": [
+  {
+   "name": "C01_normal",
+   "script": "normal",
+   "methods": [
+    "A",
+    "B",
+    "E",
+    "FH"
+   ],
+   "inject": {},
+   "resume_points": [
+    "round1:P:Y",
+    "before:round1:proposed",
+    "round1:applied_before_state_append",
+    "round2:I:X"
+   ]
+  },
+  {
+   "name": "C02_nolayout_mid",
+   "script": "normal",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "no_candidates"
+   },
+   "resume_points": [
+    "round1:proposed",
+    "round1:applied_before_state_append",
+    "round2:P:X"
+   ]
+  },
+  {
+   "name": "C03_nochange",
+   "script": "normal",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "base_only"
+   },
+   "resume_points": [
+    "round1:applied_before_state_append",
+    "round2:I:Y"
+   ]
+  },
+  {
+   "name": "C04_one_speaker",
+   "script": "one_speaker",
+   "methods": [
+    "B"
+   ],
+   "inject": {},
+   "resume_points": [
+    "round1:P:Y",
+    "round2:I:X"
+   ]
+  },
+  {
+   "name": "C05_both_silent",
+   "script": "both_silent",
+   "methods": [
+    "B"
+   ],
+   "inject": {},
+   "resume_points": [
+    "round1:P:Y",
+    "round1:applied_before_state_append"
+   ]
+  },
+  {
+   "name": "C06_rx_only",
+   "script": "rx_only",
+   "methods": [
+    "B"
+   ],
+   "inject": {},
+   "resume_points": [
+    "round1:proposed"
+   ]
+  },
+  {
+   "name": "C07_silence_nolayout",
+   "script": "silence5",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "no_candidates"
+   },
+   "resume_points": [
+    "round1:applied_before_state_append",
+    "round2:P:Y",
+    "before:round2:proposed"
+   ]
+  },
+  {
+   "name": "C08_two_nolayout",
+   "script": "normal",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "no_candidates",
+    "P003": "no_candidates"
+   },
+   "resume_points": [
+    "round2:applied_before_state_append"
+   ]
+  },
+  {
+   "name": "C09_thisturn_nolayout",
+   "script": "tt",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "no_candidates"
+   },
+   "resume_points": [
+    "round2:applied_before_state_append"
+   ]
+  },
+  {
+   "name": "C10_thisturn_nochange",
+   "script": "tt",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "base_only"
+   },
+   "resume_points": [
+    "round2:I:X"
+   ]
+  },
+  {
+   "name": "C11_situational_nolayout",
+   "script": "sit",
+   "methods": [
+    "B"
+   ],
+   "inject": {
+    "P002": "no_candidates"
+   },
+   "resume_points": [
+    "round1:proposed"
+   ]
+  },
+  {
+   "name": "C12_persona_none",
+   "script": "p_none",
+   "methods": [
+    "B",
+    "FH"
+   ],
+   "inject": {},
+   "resume_points": []
+  },
+  {
+   "name": "C13_persona_missing",
+   "script": "p_missing",
+   "methods": [
+    "B"
+   ],
+   "inject": {},
+   "resume_points": []
+  },
+  {
+   "name": "C14_persona_retry",
+   "script": "p_retry",
+   "methods": [
+    "B"
+   ],
+   "inject": {},
+   "resume_points": [
+    "round1:P:X"
+   ]
+  },
+  {
+   "name": "C15_opening_norx",
+   "script": "open_norx",
+   "methods": [
+    "B"
+   ],
+   "inject": {},
+   "resume_points": []
+  },
+  {
+   "name": "C16_iprime_fail",
+   "script": "i_fail",
+   "methods": [
+    "B"
+   ],
+   "inject": {},
+   "resume_points": [
+    "round1:I:X",
+    "round2:P:X"
+   ]
+  }
+ ],
+ "cases_v19": [
+  {
+   "name": "V19_normal",
+   "script": "normal",
+   "method": "B",
+   "inject": {}
+  },
+  {
+   "name": "V19_nolayout_mid",
+   "script": "normal",
+   "method": "B",
+   "inject": {
+    "P002": "no_candidates"
+   }
+  },
+  {
+   "name": "V19_both_silent",
+   "script": "both_silent",
+   "method": "B",
+   "inject": {}
+  },
+  {
+   "name": "V19_one_speaker",
+   "script": "one_speaker",
+   "method": "B",
+   "inject": {}
+  },
+  {
+   "name": "V19_nochange",
+   "script": "normal",
+   "method": "B",
+   "inject": {
+    "P002": "base_only"
+   }
+  },
+  {
+   "name": "V19_persona_none",
+   "script": "p_none",
+   "method": "B",
+   "inject": {}
+  },
+  {
+   "name": "V19_persona_missing",
+   "script": "p_missing",
+   "method": "B",
+   "inject": {}
+  }
+ ],
+ "injection": "配置のない試行＝候補の提供者の出力を空にする（pipeline は候補なしの経路を通る）。変更なしの有効案＝候補を基準案と同じ配置（編集 0）だけにする（pipeline は選択・適用の経路を通り、適用後の鍵が基準案と同じ）",
+ "criteria_v20_each_dialogue": [
+  "試行の記録が巡 0 から連続し、試行 ID が P{巡+1}",
+  "各試行の基準案が、それまでの最新の有効案",
+  "発話の参照の案（about）が、その巡の試行の基準案",
+  "支援処理の各呼び出しで、巡 0 から今回の巡までを飛ばさず処理し、選択を飛ばした巡がない",
+  "支援処理の各呼び出しの巡の基準案が計画と同じで、計画の区分が試行の記録と同じ",
+  "各呼び出しで、本文のある発話をちょうど 1 回ずつ解釈し、本文のない発話を解釈しない",
+  "有効案を失わない（提示済みの有効案が全て支援処理の計画の follow にある）",
+  "注入した試行の区分（候補なし＝配置のない試行、基準案だけ＝変更なしの有効案）"
+ ],
+ "expected_termination": {
+  "C01_normal": "all_explicit_accept",
+  "C02_nolayout_mid": "all_explicit_accept",
+  "C03_nochange": "all_explicit_accept",
+  "C04_one_speaker": "all_explicit_accept",
+  "C05_both_silent": "all_explicit_accept",
+  "C06_rx_only": "all_explicit_accept",
+  "C07_silence_nolayout": "all_explicit_accept",
+  "C08_two_nolayout": "consecutive_no_layout_attempts",
+  "C09_thisturn_nolayout": "all_explicit_accept",
+  "C10_thisturn_nochange": "all_explicit_accept",
+  "C11_situational_nolayout": "all_explicit_accept",
+  "C12_persona_none": "technical_failure",
+  "C13_persona_missing": "technical_failure",
+  "C14_persona_retry": "all_explicit_accept",
+  "C15_opening_norx": "all_explicit_accept",
+  "C16_iprime_fail": "all_explicit_accept"
+ },
+ "expected_persona": {
+  "C12_persona_none": "communication_failure",
+  "C13_persona_missing": "invalid_output（missing_field:utterance）",
+  "C14_persona_retry": "1 回目 type:utterance の不正、2 回目で回復",
+  "C15_opening_norx": "opening の reaction の欄の欠落を不正にせず、欠落として記録",
+  "C16_iprime_fail": "I′ の技術失敗（2 回応答なし）を technical_failure として渡し、空の根拠にしない"
+ },
+ "resume": "各中断点で子プロセスを止め（os._exit）、別のプロセスで同じ実行の場所から再開する。中断なしの実行の署名（終了理由・提案・試行の記録・発話・I′ の区分・終了の判定・支援処理の記録〔巡の計画・人物別記録・重み・選択・未達の記録〕）と一致すること",
+ "regression": "C01_normal の方式 B で、v20 の経路と v19 の経路（V19_normal）の提案の配置の鍵・選んだ候補が同じ",
+ "v19_expected_issues": {
+  "V19_nolayout_mid": "配置のない試行の次の巡で、pipeline が P002 を選択を飛ばした巡として止まり、実装上の異常で対話が止まる（不具合の再現）",
+  "V19_both_silent": "両者無発話の巡が巡の並びから消え、試行 ID がずれて実装上の異常で止まる",
+  "V19_persona_none": "本人役の通信失敗が本文なしの発話として続行される",
+  "V19_persona_missing": "utterance の欄の欠落が無発話として通る"
+ },
+ "not_claimed": "模擬の応答での動作確認。実 LLM の応答の分布・抽出の挙動は確かめていない。候補集合 CS1 は通常の経路（V20-1 の再計算）以外では確かめていない",
+ "unit": "V20-2_turns",
+ "recorded_at": "2026-12-22T01:14:26+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-2_turns.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v20.py": "13ea890729806f99",
+   "python-backend/analysis/spatial_step2_pw_v20_gen.py": "335b90091ec47877",
+   "python-backend/analysis/spatial_step2_pw_v20_turns.py": "0fc2844d455b2da3",
+   "python-backend/plaza_backend/consensus_w20/__init__.py": "157df1ef33b009ca",
+   "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+   "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+   "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93"
+  }
+ }
+}

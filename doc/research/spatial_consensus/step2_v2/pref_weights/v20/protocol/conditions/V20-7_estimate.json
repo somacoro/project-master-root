@@ -1,0 +1,81 @@
+{
+ "request": "【7】",
+ "purpose": "8 対話・12 対話の論理呼び出し・通信の試行・参考・保守・上限の費用・停止上限・時間を、実入力相当の最終送信予定本文（画像 2 枚の実物・班の説明文・PERSONA_PROMPT20）から計算する（送信しない）",
+ "inputs": "受容しない台本（max）で 10 提案試行の FH・B を、1×3 と 1×5 の場面で 1 回ずつ（偽通信）。本人役の上界に、受容の必要条件の欄の余裕 600 バイトを足す",
+ "bound_rule": "入力トークンの上界＝要求本文（画像を除く。システム指示・利用者側の本文・出力仕様を含む）の UTF-8 バイト数＋メッセージごとに 16＋1 送信 64＋画像 1 枚 3,000（bytes-upper-bound-v1。v14・v18 の見積りと同じ式）（v20: 画像は実物の PNG。上界は 1 枚 3,000 のまま。参考のトークン数はタイルの式で別に出す）",
+ "prices": {
+  "conservative": {
+   "in": 2.5e-06,
+   "out": 1e-05,
+   "note": "台帳と同じ保守的な単価（米ドル／トークン）"
+  },
+  "official": {
+   "in": 2e-06,
+   "cached_in": 1e-07,
+   "out": 1e-05,
+   "regional_uplift": 0.1,
+   "note": "v17 の同日の公式資料の再確認（暫定値）"
+  }
+ },
+ "model_cfg": {
+  "P": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1000,
+   "reasoning_effort": null,
+   "n_images": 2,
+   "image_detail": "high"
+  },
+  "I": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1200,
+   "reasoning_effort": null,
+   "n_images": 0
+  },
+  "FH": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1500,
+   "reasoning_effort": null,
+   "n_images": 0
+  }
+ },
+ "plans": {
+  "natural_FH_B": "2 場面 × 2 反復 × FH・B ＝ 8 対話（初発と I′ の初回の解釈を共有）",
+  "natural_FH_A_B": "2 場面 × 2 反復 × FH・A・B ＝ 12 対話"
+ },
+ "levels": {
+  "upper": "全ての論理呼び出しが 2 試行・入力は役割の最大の上界・出力は上限いっぱい・保守的な単価（停止上限の案）",
+  "conservative": "1 試行・入力は上界の平均・出力は上限いっぱい・保守的な単価",
+  "reference": "1 試行・入力は（画像を除く本文の上界）× 0.254（v17 の I′ の実測の比。本人役・FH には実測がなく同じ比を仮に使う）＋画像の参考のトークン（タイルの式）・出力は I′ 166／本人役 200／FH 400（仮定）・公式の単価（キャッシュなし）",
+  "reference_v19_method": "v19 と同じ計算（上界全体 × 0.254）も並べる"
+ },
+ "rules": {
+  "pre_confirmation_usd": 30,
+  "approved_usd": 0,
+  "note": "委任条件は一度の実施で 30 米ドル以上が見込まれる場合に事前確認するもの。停止上限と見込額を分ける。今回の試算は承認を兼ねない"
+ },
+ "criteria": [
+  "10 提案試行の FH・B が両方の場面で終わり、全ての本文の境界の検査が正常",
+  "役割別の入力の上界（最小・平均・最大）・画像の実物の大きさと参考のトークン・出力の上限を出す",
+  "8 対話・12 対話の論理呼び出し・通信の試行・3 つの水準の費用と、A を加える追加の費用を出す",
+  "停止上限の案と接続確認の案、30 米ドルの事前確認の要否、承認額 0 米ドルを明記する",
+  "所要時間（支援処理は実測、通信の待ちは仮定。CS0 と CS2）を出す",
+  "単価の根拠と仮定・実行判断の時に再確認する事項を残す"
+ ],
+ "unit": "V20-7_estimate",
+ "recorded_at": "2026-12-22T02:20:27+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v20/protocol/conditions/V20-7_estimate.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v20.py": "6115d1635a7d5a58",
+   "python-backend/analysis/spatial_step2_pw_v20_send.py": "c6b3113848f69302",
+   "python-backend/plaza_backend/consensus_w20/__init__.py": "081f829da86de5e0",
+   "python-backend/plaza_backend/consensus_w20/evaluate20.py": "3474c39d888a9880",
+   "python-backend/plaza_backend/consensus_w20/ideal20.py": "54a54a90fa617bfa",
+   "python-backend/plaza_backend/consensus_w20/persona20.py": "1104f71078b08e13",
+   "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+   "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+   "python-backend/plaza_backend/consensus_w20/send20.py": "5be27dc7629a4af1",
+   "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93"
+  }
+ }
+}
