@@ -1,0 +1,2738 @@
+{
+ "version": "confirm-pw-v19",
+ "recorded_at": "2026-12-21T21:46:12+09:00",
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "statement": "この条件は、方式（A・B・E）の採点・選択の結果を見る前に保存した。設計の間に見たのは、候補の列挙と評価側の測定（構造の確認）だけ。保存の後の変更は事後変更（posthoc_additions_v19.json）として区別し、条件を黙って除外・差し替えない",
+ "comparisons": {
+  "A_vs_B": "人物別の重み更新の寄与（等重み A 対 ベイズ更新 B）",
+  "B_vs_E": "重み更新の方式の違い（ベイズ更新 B 対 順位重み E）",
+  "CS0_vs_CS1": "候補生成範囲の寄与（基本の候補集合 対 芝生の形 46 とベンチの置き場を足した候補集合）"
+ },
+ "design": {
+  "unit": "履歴（6 本）。巡（3）と候補集合（2）は履歴の中の繰り返しで、独立した実験場面ではない。候補数・候補対も独立標本ではない",
+  "procedure": "各履歴・候補集合で、提示案の列（P001・P002）を固定して公開履歴を pipeline19 に通し、各巡（基準案 P000・P001・P002）で A・B・E を選び直す。第 0・1 巡は提示案に追従し（選択は記録だけ）、各方式の第一候補は適用の検査（apply_probe19）で適用できることを確かめる。方式の選択を次巡へつながない（方式ごとに履歴が分かれないようにする）",
+  "extraction": "人工的に固定した構造化根拠（台本に書いた正しい解釈）。実 LLM の抽出ではない。出力の由来は artificial",
+  "not_observed": "本人役の反応・受容。未提示の案への反応は推定しない"
+ },
+ "histories": {
+  "C1_nocmp": {
+   "script": [
+    {
+     "round": "round0",
+     "person": "X",
+     "text": "西側に新しい木を植えてほしいです。屋根の下で座れる場所もほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "西側に新しい木を植えてほしい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "屋根の下で座れる場所もほしい",
+       "item": "covered_seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round0",
+     "person": "Y",
+     "text": "座れる場所を増やしてほしいです。イベントに使える広い場所もほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "座れる場所を増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "イベントに使える広い場所もほしい",
+       "item": "event_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "X",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round1",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "X",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    }
+   ],
+   "utterance_ids": [
+    "X-0",
+    "Y-1",
+    "X-2",
+    "Y-3",
+    "X-4",
+    "Y-5"
+   ]
+  },
+  "C2_within": {
+   "script": [
+    {
+     "round": "round0",
+     "person": "X",
+     "text": "中央に広い芝生がほしいです。中央に舗装された広場もほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "中央に広い芝生がほしい",
+       "item": "lawn_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "中央に舗装された広場もほしい",
+       "item": "surf_paved",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round0",
+     "person": "Y",
+     "text": "座れる場所を増やしてほしいです。西側に新しい木も植えてほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "座れる場所を増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "西側に新しい木も植えてほしい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "X",
+     "text": "今後も舗装より中央の芝生を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後も舗装より中央の芝生を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "surf_paved",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "X",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    }
+   ],
+   "utterance_ids": [
+    "X-0",
+    "Y-1",
+    "X-2",
+    "Y-3",
+    "X-4",
+    "Y-5"
+   ]
+  },
+  "C3_between": {
+   "script": [
+    {
+     "round": "round0",
+     "person": "X",
+     "text": "中央に広い芝生がほしいです。西側に新しい木も植えてほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "中央に広い芝生がほしい",
+       "item": "lawn_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "西側に新しい木も植えてほしい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round0",
+     "person": "Y",
+     "text": "中央に舗装された広場がほしいです。座れる場所も増やしてほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "中央に舗装された広場がほしい",
+       "item": "surf_paved",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "座れる場所も増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "X",
+     "text": "今後も新しい木より中央の芝生を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後も新しい木より中央の芝生を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "planted_trees",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "Y",
+     "text": "今後も席より中央の舗装を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後も席より中央の舗装を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "surf_paved",
+        "over": "seats",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round2",
+     "person": "X",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    }
+   ],
+   "utterance_ids": [
+    "X-0",
+    "Y-1",
+    "X-2",
+    "Y-3",
+    "X-4",
+    "Y-5"
+   ]
+  },
+  "C4_reversal": {
+   "script": [
+    {
+     "round": "round0",
+     "person": "X",
+     "text": "西側に新しい木を植えてほしいです。座れる場所も増やしてほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "西側に新しい木を植えてほしい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "座れる場所も増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round0",
+     "person": "Y",
+     "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "中央に広い芝生がほしい",
+       "item": "lawn_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "屋根の下で座れる場所もほしい",
+       "item": "covered_seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "X",
+     "text": "今後も席より新しい木を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後も席より新しい木を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "planted_trees",
+        "over": "seats",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "X",
+     "text": "考えが変わりました。今後も続けて、新しい木より席を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後も続けて、新しい木より席を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "seats",
+        "over": "planted_trees",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": true,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round2",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    }
+   ],
+   "utterance_ids": [
+    "X-0",
+    "Y-1",
+    "X-2",
+    "Y-3",
+    "X-4",
+    "Y-5"
+   ]
+  },
+  "C5_temp_persist": {
+   "script": [
+    {
+     "round": "round0",
+     "person": "X",
+     "text": "屋根の下で座れる場所がほしいです。中央に広い芝生もほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "屋根の下で座れる場所がほしい",
+       "item": "covered_seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "中央に広い芝生もほしい",
+       "item": "lawn_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round0",
+     "person": "Y",
+     "text": "座れる場所を増やしてほしいです。西側に新しい木も植えてほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "座れる場所を増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "西側に新しい木も植えてほしい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "X",
+     "text": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "situational_priority",
+       "span": "今回は中央の芝生より屋根の下の席を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "this_turn",
+       "comparison": {
+        "preferred": "covered_seats",
+        "over": "lawn_area",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "Y",
+     "text": "今後も新しい木より席を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後も新しい木より席を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "seats",
+        "over": "planted_trees",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round2",
+     "person": "X",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    }
+   ],
+   "utterance_ids": [
+    "X-0",
+    "Y-1",
+    "X-2",
+    "Y-3",
+    "X-4",
+    "Y-5"
+   ]
+  },
+  "C6_noimprove": {
+   "script": [
+    {
+     "round": "round0",
+     "person": "X",
+     "text": "中央にステージを置いてほしいです。座れる場所も増やしてほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "中央にステージを置いてほしい",
+       "item": "stage_count",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "座れる場所も増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round0",
+     "person": "Y",
+     "text": "西側に新しい木を植えてほしいです。イベントに使える広い場所もほしいです。",
+     "evidence": [
+      {
+       "type": "wish",
+       "span": "西側に新しい木を植えてほしい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      },
+      {
+       "type": "wish",
+       "span": "イベントに使える広い場所もほしい",
+       "item": "event_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "X",
+     "text": "今後も席より中央のステージを優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後も席より中央のステージを優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "stage_count",
+        "over": "seats",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round1",
+     "person": "Y",
+     "text": "今後もイベントの広さより新しい木を優先してほしいです。",
+     "evidence": [
+      {
+       "type": "importance_comparison",
+       "span": "今後もイベントの広さより新しい木を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "planted_trees",
+        "over": "event_area",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    },
+    {
+     "round": "round2",
+     "person": "X",
+     "text": "この案を見ました。",
+     "evidence": []
+    },
+    {
+     "round": "round2",
+     "person": "Y",
+     "text": "この案を見ました。",
+     "evidence": []
+    }
+   ],
+   "utterance_ids": [
+    "X-0",
+    "Y-1",
+    "X-2",
+    "Y-3",
+    "X-4",
+    "Y-5"
+   ]
+  }
+ },
+ "persons": [
+  "X",
+  "Y"
+ ],
+ "rounds": [
+  0,
+  1,
+  2
+ ],
+ "bases": {
+  "P000": "公開環境 E13_base の初期配置",
+  "ops": {
+   "P001": [
+    [
+     {
+      "op": "set_region_variant",
+      "id": "R_lawn_c",
+      "variant": "mid"
+     },
+     {
+      "op": "add_object",
+      "type": "bench",
+      "slot": "K_T1"
+     }
+    ],
+    [
+     {
+      "op": "add_object",
+      "type": "bench",
+      "slot": "K_T10"
+     }
+    ]
+   ],
+   "P002": [
+    [
+     {
+      "op": "add_object",
+      "type": "bench",
+      "slot": "K_T17"
+     },
+     {
+      "op": "add_object",
+      "type": "tree",
+      "slot": "PT_004"
+     }
+    ]
+   ]
+  },
+  "note": "公開の操作を初期配置に重ねた人工の案（P001＝芝生を中の形にしてベンチ 2 台、P002＝さらにベンチ 1 台と西側の新しい木 1 本）。どの方式の選択結果も使っていない。全ての履歴で同じ",
+  "states": {
+   "P001": {
+    "state_key": "4e5d8cad2d99e651a9d7ca7e",
+    "layout_key": "9a89ae6d73adfba33f61c4c8",
+    "physical_key": "fff63551ac156e2d"
+   },
+   "P002": {
+    "state_key": "b294e57d90f5522c61eb6b80",
+    "layout_key": "72131a9ff1a29eff33557ad9",
+    "physical_key": "9aa53d4688039188"
+   }
+  },
+  "state_json": {
+   "P001": {
+    "objects": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 3.06,
+      "z": 35.53,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T10",
+      "type": "tree",
+      "x": 20.53,
+      "z": 39.17,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T11",
+      "type": "tree",
+      "x": 25.63,
+      "z": 40.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T12",
+      "type": "tree",
+      "x": 27.09,
+      "z": 37.23,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T13",
+      "type": "tree",
+      "x": 30.97,
+      "z": 39.9,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T14",
+      "type": "tree",
+      "x": 30.0,
+      "z": 36.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T15",
+      "type": "tree",
+      "x": 38.5,
+      "z": 40.87,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T16",
+      "type": "tree",
+      "x": 38.64,
+      "z": 31.26,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T17",
+      "type": "tree",
+      "x": 38.5,
+      "z": 22.67,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T18",
+      "type": "tree",
+      "x": 37.28,
+      "z": 13.35,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T19",
+      "type": "tree",
+      "x": 6.21,
+      "z": 7.86,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 5.0,
+      "z": 31.41,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T20",
+      "type": "tree",
+      "x": 2.09,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T21",
+      "type": "tree",
+      "x": 6.46,
+      "z": 2.04,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T22",
+      "type": "tree",
+      "x": 10.83,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T23",
+      "type": "tree",
+      "x": 11.8,
+      "z": 1.55,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T24",
+      "type": "tree",
+      "x": 21.26,
+      "z": 2.52,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T25",
+      "type": "tree",
+      "x": 25.87,
+      "z": 3.98,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T26",
+      "type": "tree",
+      "x": 24.17,
+      "z": 1.31,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T27",
+      "type": "tree",
+      "x": 29.51,
+      "z": 3.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T28",
+      "type": "tree",
+      "x": 32.91,
+      "z": 6.89,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T29",
+      "type": "tree",
+      "x": 34.37,
+      "z": 1.8,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T3",
+      "type": "tree",
+      "x": 1.84,
+      "z": 29.22,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T4",
+      "type": "tree",
+      "x": 2.33,
+      "z": 25.83,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T5",
+      "type": "tree",
+      "x": 1.36,
+      "z": 22.43,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T6",
+      "type": "tree",
+      "x": 2.09,
+      "z": 17.57,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T7",
+      "type": "tree",
+      "x": 3.3,
+      "z": 15.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T8",
+      "type": "tree",
+      "x": 1.36,
+      "z": 12.48,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T9",
+      "type": "tree",
+      "x": 8.16,
+      "z": 40.39,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 5.31,
+      "z": 35.53,
+      "yaw_deg": 90.0,
+      "slot": "K_T1"
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 20.53,
+      "z": 36.92,
+      "yaw_deg": 180.0,
+      "slot": "K_T10"
+     }
+    ],
+    "regions": [
+     {
+      "id": "R_ground",
+      "use": "paving",
+      "labels": [
+       "土の広場（近似）"
+      ],
+      "shape": {
+       "type": "rect",
+       "x0": 0,
+       "z0": 0,
+       "x1": 42.5,
+       "z1": 41.5
+      }
+     },
+     {
+      "id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": {
+        "type": "rect",
+        "x0": 21.5,
+        "z0": 20.5,
+        "x1": 21.5,
+        "z1": 20.5
+       },
+       "small": {
+        "type": "rect",
+        "x0": 15.0,
+        "z0": 14.0,
+        "x1": 28.0,
+        "z1": 27.0
+       },
+       "mid": {
+        "type": "rect",
+        "x0": 11.0,
+        "z0": 10.0,
+        "x1": 32.0,
+        "z1": 31.0
+       },
+       "large": {
+        "type": "rect",
+        "x0": 8.0,
+        "z0": 7.0,
+        "x1": 35.0,
+        "z1": 34.0
+       },
+       "octagon": {
+        "type": "polygon",
+        "pts": [
+         [
+          14.0,
+          7.0
+         ],
+         [
+          29.0,
+          7.0
+         ],
+         [
+          35.0,
+          13.0
+         ],
+         [
+          35.0,
+          28.0
+         ],
+         [
+          29.0,
+          34.0
+         ],
+         [
+          14.0,
+          34.0
+         ],
+         [
+          8.0,
+          28.0
+         ],
+         [
+          8.0,
+          13.0
+         ]
+        ]
+       }
+      },
+      "variant": "mid",
+      "shape": {
+       "type": "rect",
+       "x0": 11.0,
+       "z0": 10.0,
+       "x1": 32.0,
+       "z1": 31.0
+      }
+     },
+     {
+      "id": "R_out_nw",
+      "use": "outside",
+      "labels": [
+       "北西の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         0.0,
+         34.08
+        ],
+        [
+         0.0,
+         41.5
+        ],
+        [
+         7.18,
+         41.5
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_out_se",
+      "use": "outside",
+      "labels": [
+       "南東の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         36.31,
+         0.0
+        ],
+        [
+         42.5,
+         0.0
+        ],
+        [
+         42.5,
+         18.06
+        ],
+        [
+         36.31,
+         6.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_pave",
+      "use": "paving",
+      "surface": "paved",
+      "labels": [
+       "舗装（編集できる領域）"
+      ],
+      "variant": "none",
+      "shape": {
+       "type": "rect",
+       "x0": 21.25,
+       "z0": 20.75,
+       "x1": 21.25,
+       "z1": 20.75
+      },
+      "variants": {
+       "none": {
+        "type": "rect",
+        "x0": 21.25,
+        "z0": 20.75,
+        "x1": 21.25,
+        "z1": 20.75
+       },
+       "south_path": {
+        "type": "rect",
+        "x0": 0.5,
+        "z0": 0.0,
+        "x1": 25.5,
+        "z1": 3.0
+       },
+       "toilet_surround": {
+        "type": "rect",
+        "x0": 6.88,
+        "z0": 32.32,
+        "x1": 18.89,
+        "z1": 41.5
+       },
+       "center_plaza": {
+        "type": "rect",
+        "x0": 14.25,
+        "z0": 13.75,
+        "x1": 28.25,
+        "z1": 27.75
+       },
+       "center_ns": {
+        "type": "rect",
+        "x0": 22.5,
+        "z0": 0.0,
+        "x1": 25.5,
+        "z1": 41.5
+       },
+       "center_ew": {
+        "type": "polygon",
+        "pts": [
+         [
+          0.0,
+          18.5
+         ],
+         [
+          42.5,
+          23.5
+         ],
+         [
+          42.5,
+          26.5
+         ],
+         [
+          0.0,
+          21.5
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "id": "R_toilet",
+      "use": "facility",
+      "labels": [
+       "トイレ"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         9.13,
+         40.39
+        ],
+        [
+         16.17,
+         40.39
+        ],
+        [
+         16.89,
+         36.02
+        ],
+        [
+         12.28,
+         34.32
+        ],
+        [
+         10.1,
+         34.81
+        ],
+        [
+         8.88,
+         39.17
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   "P002": {
+    "objects": [
+     {
+      "id": "T1",
+      "type": "tree",
+      "x": 3.06,
+      "z": 35.53,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T10",
+      "type": "tree",
+      "x": 20.53,
+      "z": 39.17,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T11",
+      "type": "tree",
+      "x": 25.63,
+      "z": 40.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T12",
+      "type": "tree",
+      "x": 27.09,
+      "z": 37.23,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T13",
+      "type": "tree",
+      "x": 30.97,
+      "z": 39.9,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T14",
+      "type": "tree",
+      "x": 30.0,
+      "z": 36.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T15",
+      "type": "tree",
+      "x": 38.5,
+      "z": 40.87,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T16",
+      "type": "tree",
+      "x": 38.64,
+      "z": 31.26,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T17",
+      "type": "tree",
+      "x": 38.5,
+      "z": 22.67,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T18",
+      "type": "tree",
+      "x": 37.28,
+      "z": 13.35,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T19",
+      "type": "tree",
+      "x": 6.21,
+      "z": 7.86,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T2",
+      "type": "tree",
+      "x": 5.0,
+      "z": 31.41,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T20",
+      "type": "tree",
+      "x": 2.09,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T21",
+      "type": "tree",
+      "x": 6.46,
+      "z": 2.04,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T22",
+      "type": "tree",
+      "x": 10.83,
+      "z": 4.47,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T23",
+      "type": "tree",
+      "x": 11.8,
+      "z": 1.55,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T24",
+      "type": "tree",
+      "x": 21.26,
+      "z": 2.52,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T25",
+      "type": "tree",
+      "x": 25.87,
+      "z": 3.98,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T26",
+      "type": "tree",
+      "x": 24.17,
+      "z": 1.31,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T27",
+      "type": "tree",
+      "x": 29.51,
+      "z": 3.5,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T28",
+      "type": "tree",
+      "x": 32.91,
+      "z": 6.89,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T29",
+      "type": "tree",
+      "x": 34.37,
+      "z": 1.8,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T3",
+      "type": "tree",
+      "x": 1.84,
+      "z": 29.22,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T4",
+      "type": "tree",
+      "x": 2.33,
+      "z": 25.83,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T5",
+      "type": "tree",
+      "x": 1.36,
+      "z": 22.43,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T6",
+      "type": "tree",
+      "x": 2.09,
+      "z": 17.57,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T7",
+      "type": "tree",
+      "x": 3.3,
+      "z": 15.15,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T8",
+      "type": "tree",
+      "x": 1.36,
+      "z": 12.48,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "T9",
+      "type": "tree",
+      "x": 8.16,
+      "z": 40.39,
+      "yaw_deg": 0.0
+     },
+     {
+      "id": "bench#1",
+      "type": "bench",
+      "x": 5.31,
+      "z": 35.53,
+      "yaw_deg": 90.0,
+      "slot": "K_T1"
+     },
+     {
+      "id": "bench#2",
+      "type": "bench",
+      "x": 20.53,
+      "z": 36.92,
+      "yaw_deg": 180.0,
+      "slot": "K_T10"
+     },
+     {
+      "id": "bench#3",
+      "type": "bench",
+      "x": 36.25,
+      "z": 22.67,
+      "yaw_deg": 270.0,
+      "slot": "K_T17"
+     },
+     {
+      "id": "ntree#1",
+      "type": "tree",
+      "x": 7.0,
+      "z": 13.0,
+      "yaw_deg": 0.0,
+      "slot": "PT_004"
+     }
+    ],
+    "regions": [
+     {
+      "id": "R_ground",
+      "use": "paving",
+      "labels": [
+       "土の広場（近似）"
+      ],
+      "shape": {
+       "type": "rect",
+       "x0": 0,
+       "z0": 0,
+       "x1": 42.5,
+       "z1": 41.5
+      }
+     },
+     {
+      "id": "R_lawn_c",
+      "use": "lawn",
+      "labels": [
+       "中央"
+      ],
+      "variants": {
+       "none": {
+        "type": "rect",
+        "x0": 21.5,
+        "z0": 20.5,
+        "x1": 21.5,
+        "z1": 20.5
+       },
+       "small": {
+        "type": "rect",
+        "x0": 15.0,
+        "z0": 14.0,
+        "x1": 28.0,
+        "z1": 27.0
+       },
+       "mid": {
+        "type": "rect",
+        "x0": 11.0,
+        "z0": 10.0,
+        "x1": 32.0,
+        "z1": 31.0
+       },
+       "large": {
+        "type": "rect",
+        "x0": 8.0,
+        "z0": 7.0,
+        "x1": 35.0,
+        "z1": 34.0
+       },
+       "octagon": {
+        "type": "polygon",
+        "pts": [
+         [
+          14.0,
+          7.0
+         ],
+         [
+          29.0,
+          7.0
+         ],
+         [
+          35.0,
+          13.0
+         ],
+         [
+          35.0,
+          28.0
+         ],
+         [
+          29.0,
+          34.0
+         ],
+         [
+          14.0,
+          34.0
+         ],
+         [
+          8.0,
+          28.0
+         ],
+         [
+          8.0,
+          13.0
+         ]
+        ]
+       }
+      },
+      "variant": "mid",
+      "shape": {
+       "type": "rect",
+       "x0": 11.0,
+       "z0": 10.0,
+       "x1": 32.0,
+       "z1": 31.0
+      }
+     },
+     {
+      "id": "R_out_nw",
+      "use": "outside",
+      "labels": [
+       "北西の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         0.0,
+         34.08
+        ],
+        [
+         0.0,
+         41.5
+        ],
+        [
+         7.18,
+         41.5
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_out_se",
+      "use": "outside",
+      "labels": [
+       "南東の斜めの縁の外（近似）"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         36.31,
+         0.0
+        ],
+        [
+         42.5,
+         0.0
+        ],
+        [
+         42.5,
+         18.06
+        ],
+        [
+         36.31,
+         6.89
+        ]
+       ]
+      }
+     },
+     {
+      "id": "R_pave",
+      "use": "paving",
+      "surface": "paved",
+      "labels": [
+       "舗装（編集できる領域）"
+      ],
+      "variant": "none",
+      "shape": {
+       "type": "rect",
+       "x0": 21.25,
+       "z0": 20.75,
+       "x1": 21.25,
+       "z1": 20.75
+      },
+      "variants": {
+       "none": {
+        "type": "rect",
+        "x0": 21.25,
+        "z0": 20.75,
+        "x1": 21.25,
+        "z1": 20.75
+       },
+       "south_path": {
+        "type": "rect",
+        "x0": 0.5,
+        "z0": 0.0,
+        "x1": 25.5,
+        "z1": 3.0
+       },
+       "toilet_surround": {
+        "type": "rect",
+        "x0": 6.88,
+        "z0": 32.32,
+        "x1": 18.89,
+        "z1": 41.5
+       },
+       "center_plaza": {
+        "type": "rect",
+        "x0": 14.25,
+        "z0": 13.75,
+        "x1": 28.25,
+        "z1": 27.75
+       },
+       "center_ns": {
+        "type": "rect",
+        "x0": 22.5,
+        "z0": 0.0,
+        "x1": 25.5,
+        "z1": 41.5
+       },
+       "center_ew": {
+        "type": "polygon",
+        "pts": [
+         [
+          0.0,
+          18.5
+         ],
+         [
+          42.5,
+          23.5
+         ],
+         [
+          42.5,
+          26.5
+         ],
+         [
+          0.0,
+          21.5
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "id": "R_toilet",
+      "use": "facility",
+      "labels": [
+       "トイレ"
+      ],
+      "shape": {
+       "type": "polygon",
+       "pts": [
+        [
+         9.13,
+         40.39
+        ],
+        [
+         16.17,
+         40.39
+        ],
+        [
+         16.89,
+         36.02
+        ],
+        [
+         12.28,
+         34.32
+        ],
+        [
+         10.1,
+         34.81
+        ],
+        [
+         8.88,
+         39.17
+        ]
+       ]
+      }
+     }
+    ]
+   }
+  }
+ },
+ "structures": {
+  "no_comparison": {
+   "label": "比較表明なし",
+   "histories": [
+    "C1_nocmp"
+   ],
+   "judge": "公開履歴に比較・優先の表明がない（全ての巡）"
+  },
+  "compatible": {
+   "label": "本人の重点改善と他者の既充足維持が両立可能",
+   "histories": [
+    "C2_within",
+    "C3_between",
+    "C4_reversal",
+    "C5_temp_persist",
+    "C6_noimprove"
+   ],
+   "judge": "重点が決まる人物・時点で、候補集合に両立の案（改善かつ他者の既充足を全て保つ）が 1 つ以上ある"
+  },
+  "within_person_conflict": {
+   "label": "本人内の希望間の競合",
+   "histories": [
+    "C2_within"
+   ],
+   "judge": "X の 2 つの希望（中央の芝生・中央の舗装）について、基準案から両方を上げる候補がなく、片方を上げる候補はそれぞれある（第 1 巡の候補。候補集合ごと）"
+  },
+  "between_person_conflict": {
+   "label": "人物間の競合",
+   "histories": [
+    "C3_between"
+   ],
+   "judge": "X の重点（中央の芝生）と Y の重点（中央の舗装）について、両方を基準案より改善する候補がない（第 1 巡の候補）。候補集合（CS0・CS1）ごとに判定する"
+  },
+  "priority_reversal": {
+   "label": "優先関係の逆転",
+   "histories": [
+    "C4_reversal"
+   ],
+   "judge": "X の継続の比較が第 1 巡（新しい木＞席）と第 2 巡（席＞新しい木）で逆になる（公開履歴）"
+  },
+  "temporary_vs_persistent": {
+   "label": "一時的優先と継続的優先",
+   "histories": [
+    "C5_temp_persist"
+   ],
+   "judge": "X の比較は今回だけ（第 1 巡だけ有効）、Y の比較は継続（第 2 巡にも有効）（公開履歴）"
+  },
+  "no_improving_candidate": {
+   "label": "改善候補なし",
+   "histories": [
+    "C6_noimprove"
+   ],
+   "judge": "X の重点（中央のステージ）を基準案より改善する候補が、CS0・CS1 のどちらにもない（置き場が中央にない）"
+  }
+ },
+ "adoption_rule": "履歴の採否は公開履歴・評価条件・候補の構造から決めた。方式間の順位差・選択差が出るかは採用条件にしていない（設計の時点で方式の採点を実行していない）。重みの影響が出ない履歴・巡も結果に残す",
+ "public_env": {
+  "name": "E13_base",
+  "env_key": "d27093456b060527",
+  "n_slots": {
+   "bench_base": 35,
+   "tree": 25,
+   "table": 11,
+   "bench_facing": 11,
+   "roof": 27,
+   "stage": 14
+  },
+  "scopes": "固定の範囲（東・西・南・北・中央。V.fixed_scopes）",
+  "norm": "公開の設定の尺度（settings.norm。凍結）",
+  "edit_permission": {
+   "permission_version": "pw-edit-permission-e13-v1",
+   "types": {
+    "bench": {
+     "add": true,
+     "remove": true,
+     "move": true,
+     "min_count": 0,
+     "max_count": 10,
+     "note": "種類単位の要約。個体別の制限は rules13"
+    },
+    "tree": {
+     "add": true,
+     "remove": true,
+     "move": false,
+     "min_count": 0,
+     "max_count": 32,
+     "note": "種類単位の要約。個体別の制限は rules13"
+    },
+    "table": {
+     "add": true,
+     "remove": true,
+     "move": false,
+     "min_count": 0,
+     "max_count": 3,
+     "note": "種類単位の要約。個体別の制限は rules13"
+    },
+    "roof": {
+     "add": true,
+     "remove": true,
+     "move": true,
+     "min_count": 0,
+     "max_count": 2,
+     "note": "種類単位の要約。個体別の制限は rules13"
+    },
+    "stage": {
+     "add": true,
+     "remove": true,
+     "move": true,
+     "min_count": 0,
+     "max_count": 1,
+     "note": "種類単位の要約。個体別の制限は rules13"
+    }
+   },
+   "regions": {
+    "edit_variant": true,
+    "create": false,
+    "delete": false
+   },
+   "per_proposal": {
+    "max_edits": 2
+   },
+   "note": "木は対話中に動かさない（初期の木の位置を変えるのは場面定義の変更）。新しい種類（テーブル・ステージ等）はカタログ外で登録しない"
+  },
+  "max_edits_per_proposal": "1 案の編集は 2 操作まで（permissions13 の規則）"
+ },
+ "candidate_sets": {
+  "CS0": {
+   "provider": "env13.provider13（permissions13.enumerate13）",
+   "spec_sha16": "f745555b407c842e",
+   "n_slots": 123
+  },
+  "CS1": {
+   "provider": "同じ。候補集合の spec に v13 の _cs1_extra（芝生の形 46 とベンチの置き場）を重ねる",
+   "spec_sha16": "401fc6076ae15cad",
+   "n_slots": 154,
+   "variants": {
+    "R_lawn_c": {
+     "n": 51,
+     "sig": "46d43b7b2b09"
+    },
+    "R_pave": {
+     "n": 6,
+     "sig": "41ab5e1e9a01"
+    }
+   }
+  },
+  "cells": {
+   "C1_nocmp|r0": {
+    "CS0": {
+     "n": 8295,
+     "set_hash": "4b9110f7dcc9e21c",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 19217,
+     "set_hash": "c45022e8cb4b16d1",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C1_nocmp|r1": {
+    "CS0": {
+     "n": 12334,
+     "set_hash": "5421656feed78991",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 37763,
+     "set_hash": "64136b80593aa8f7",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C1_nocmp|r2": {
+    "CS0": {
+     "n": 16150,
+     "set_hash": "f7e77f79aba39311",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 51075,
+     "set_hash": "8f42060b674dde3b",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C2_within|r0": {
+    "CS0": {
+     "n": 8295,
+     "set_hash": "4b9110f7dcc9e21c",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 19217,
+     "set_hash": "c45022e8cb4b16d1",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C2_within|r1": {
+    "CS0": {
+     "n": 12334,
+     "set_hash": "5421656feed78991",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 37763,
+     "set_hash": "64136b80593aa8f7",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C2_within|r2": {
+    "CS0": {
+     "n": 16150,
+     "set_hash": "f7e77f79aba39311",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 51075,
+     "set_hash": "8f42060b674dde3b",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C3_between|r0": {
+    "CS0": {
+     "n": 8295,
+     "set_hash": "4b9110f7dcc9e21c",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 19217,
+     "set_hash": "c45022e8cb4b16d1",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C3_between|r1": {
+    "CS0": {
+     "n": 12334,
+     "set_hash": "5421656feed78991",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 37763,
+     "set_hash": "64136b80593aa8f7",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C3_between|r2": {
+    "CS0": {
+     "n": 16150,
+     "set_hash": "f7e77f79aba39311",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 51075,
+     "set_hash": "8f42060b674dde3b",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C4_reversal|r0": {
+    "CS0": {
+     "n": 8295,
+     "set_hash": "4b9110f7dcc9e21c",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 19217,
+     "set_hash": "c45022e8cb4b16d1",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C4_reversal|r1": {
+    "CS0": {
+     "n": 12334,
+     "set_hash": "5421656feed78991",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 37763,
+     "set_hash": "64136b80593aa8f7",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C4_reversal|r2": {
+    "CS0": {
+     "n": 16150,
+     "set_hash": "f7e77f79aba39311",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 51075,
+     "set_hash": "8f42060b674dde3b",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C5_temp_persist|r0": {
+    "CS0": {
+     "n": 8295,
+     "set_hash": "4b9110f7dcc9e21c",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 19217,
+     "set_hash": "c45022e8cb4b16d1",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C5_temp_persist|r1": {
+    "CS0": {
+     "n": 12334,
+     "set_hash": "5421656feed78991",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 37763,
+     "set_hash": "64136b80593aa8f7",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C5_temp_persist|r2": {
+    "CS0": {
+     "n": 16150,
+     "set_hash": "f7e77f79aba39311",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 51075,
+     "set_hash": "8f42060b674dde3b",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C6_noimprove|r0": {
+    "CS0": {
+     "n": 8295,
+     "set_hash": "4b9110f7dcc9e21c",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 19217,
+     "set_hash": "c45022e8cb4b16d1",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C6_noimprove|r1": {
+    "CS0": {
+     "n": 12334,
+     "set_hash": "5421656feed78991",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 37763,
+     "set_hash": "64136b80593aa8f7",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "C6_noimprove|r2": {
+    "CS0": {
+     "n": 16150,
+     "set_hash": "f7e77f79aba39311",
+     "env_key": "d27093456b060527"
+    },
+    "CS1": {
+     "n": 51075,
+     "set_hash": "8f42060b674dde3b",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   }
+  }
+ },
+ "methods": {
+  "A": "等重み（比較の根拠を重みに使わない）",
+  "B": "ベイズ更新（格子 0.1・Luce β=1。v15 までと同じ尤度・仮説空間）",
+  "E": "順位重み",
+  "shared": "公開履歴・人物別記録・比較の根拠・候補集合・評価関数・編集条件・同点規則は同じ。重みの方式だけが違う"
+ },
+ "selection": {
+  "key": "幾何違反の有無 → 未達数 → 総合値（F＋M を小数 9 桁に丸める）→ 編集数 → 同点の鍵 → 候補の同一性",
+  "F": "人物の不効用の平均＋滑らかな最大（τ=0.05）",
+  "M": "編集の罰 1e-4 × 編集数",
+  "settings": {
+   "tie_rule": "tie-public-change-v1",
+   "restore_reading": "level"
+  },
+  "rules": "KB.INT12（v18 の統制比較の基盤と同じ）＋ interpret19・apply19。尤度・集約式・未達数の優先・同点の規則は変えていない"
+ },
+ "evaluation": {
+  "module": "consensus_w19/evaluate19.py（opportunity19・outcome19・denominators19）",
+  "measurer": "evaluate14.Measurer（評価側。支援側の採点値を読まない）",
+  "focus": "評価側の注釈（期待解釈。protocol/confirm/evaluator_only/）。重点不明は不明のまま",
+  "improvement": "本人が求める水準への接近（数量の条件があれば水準まで、なければ向き）。既充足の増加は改善にしない",
+  "others": "他者が基準案で充足していた評価側の条件を、選ばれた配置でも全て充足していること",
+  "opportunity_sets": {
+   "in_set": "その方式が利用できる候補集合（CS0 の実行は CS0、CS1 の実行は CS1）",
+   "common_eval": "共通の評価用候補（CS0 と CS1 の両方にある候補）"
+  }
+ },
+ "main_tallies": {
+  "T1": "同一履歴・巡・候補集合での第一候補の相違（A 対 B、B 対 E）。分母＝履歴×巡×候補集合の 36 組（履歴を単位に併記: 6 本）",
+  "T2": "両立機会のある人物・時点（③）における、本人の重点の改善かつ他者の既充足の維持（方式ごと・候補集合ごと）",
+  "T3": "CS0 対 CS1: 同じ方式で第一候補が変わる組、共通候補の欄の一致、候補追加による機会の変化"
+ },
+ "denominators": {
+  "planned": {
+   "histories": 6,
+   "history_x_round_x_cs": 36,
+   "person_times_per_cs": 36
+  },
+  "chain": "計画 → ①評価可能 → 改善の種類 → ②機会あり → ③両立機会あり → 本人の改善かつ他者の維持",
+  "by_structure": "構造ごとの履歴・巡の分母を併記する",
+  "not_independent": "候補数・候補対・同じ履歴の複数巡を独立した実験場面として数えない"
+ },
+ "exclusions": {
+  "rule": "計画した 36 組・36 人物・時点は全て報告する。除外は理由ごとに数える",
+  "reasons": [
+   "重点不明（focus_unknown 等。不明のまま）",
+   "基準案で測定不能（未対応）",
+   "改善候補なし・候補不足・探索打切り",
+   "他者の既充足 0 件（両立の分母に入れない）",
+   "他者の条件が測定不能",
+   "方式適用不能（B の仮説なし）",
+   "適用の失敗・状態不一致（実装上の異常。技術失敗として数え、結果に含めない）"
+  ]
+ },
+ "tracking": [
+  "希望の取得経路と人物別記録",
+  "項目間比較・重みの変化と持続",
+  "満足度・本人の候補間の効用差",
+  "未達数に入る条件と効用に入る希望",
+  "候補集合・尺度の頭打ち・編集ペナルティ",
+  "人物間集約・候補対の順位逆転・最上位群・同点規則",
+  "第一候補・適用後の配置と物理量",
+  "本人の重点希望と他者の希望への影響"
+ ],
+ "interpretation_rules": [
+  "本人内の交換関係・本人単独の順位逆転を、共有案が変わる必要条件としない",
+  "未達数の優先で重みが効かない／重みが順位を変えても第一候補が変わらない／本人の効用差の変化が人物間集約を通して共有案を変える、を区別する",
+  "ベイズ更新の優位性を前提にしない"
+ ],
+ "evidence_class": "confirm_controlled（人工的に固定した抽出の上の統制比較）。v18 の開発用履歴 5 本・14 組、r2B、L 字型の数値例は開発診断・回帰・説明例で、この確認用条件と別。実抽出済み発話の再利用・自然対話の再評価は別の証拠",
+ "authoring": {
+  "author": "Claude（AI）",
+  "checker": "Claude の自己点検＋評価側の語の規則（focus_public19）との突き合わせ",
+  "scope": "確認用の人工履歴 6 本の、人物・時点ごとの重点（36 件）と評価側の条件（24 件）",
+  "independent_human_annotation": false,
+  "written_before_method_outputs": true,
+  "note": "AI による注釈で、独立した人手評価ではない。語の規則の判定と違う箇所は、違いを記録した上でこの注釈を評価に使う（規則の側を直さない）"
+ },
+ "versions": {
+  "consensus_w19": {
+   "__init__.py": "04650ae1ce4c5124",
+   "apply19.py": "feb56896b890d9b6",
+   "config19.py": "530cc5ab07b1c35f",
+   "evaluate19.py": "13d89afa1213178c",
+   "interpret19.py": "6f083165b8da09d7",
+   "pipeline19.py": "a1f26f3d985ee1c5",
+   "records19.py": "b37719bb7984df68",
+   "runner19.py": "f18e938a3988dbab"
+  },
+  "deps": {
+   "consensus_w18": "8ecbe6af6dc25309",
+   "consensus_w15": "a80e0cdc9c0c20a1",
+   "consensus_w14": "ae2649fe2bfd4ade",
+   "consensus_w13": "e0000f0f49c6af0d",
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19_cf.py": "ace5cf0d9541e37f",
+   "spatial_step2_pw_v19_cfe.py": "73a3b41fe34e81f0",
+   "spatial_step2_pw_v19_cs.py": "a146ef98f3512358",
+   "spatial_step2_pw_v19_gen.py": "636c4b7060fbb765"
+  }
+ },
+ "keys": {
+  "opp_key": "1964d54f19844c5d"
+ },
+ "fallback": "比較に関わる未解決の問題が残る場合は、成立した条件の開発診断・探索的分析として報告し、正式な確認結果として扱えない理由を明記する",
+ "evaluator_part": {
+  "path": "protocol/confirm/evaluator_only/annotations_v19.json",
+  "sha256": "aa9b0518fe3ebea9d0556bbc533753867ec8e8e46c527552a423a36544807e41"
+ }
+}

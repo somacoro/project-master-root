@@ -1,0 +1,197 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "unit": "V19-7_send",
+ "kind": "fake_campaign",
+ "api_calls": 0,
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "version_key": {
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+   "spatial_step2_pw_v19_run.py": "cb465a1d38a95d56"
+  },
+  "prereg": "380ba5038054448b"
+ },
+ "saved_at": "2026-12-21T21:56:33+09:00",
+ "criteria": {
+  "F1: 12 対話が全て終わり、予約の全てに精算の行があり、予約額と入力の上界が最終送信予定本文から計算した値と同じ": true,
+  "F2: 中断の後の再開で、12 対話の発話・反応・配置・終了が中断なし（F1）と同じで、同じ入力への模擬の応答の呼び出しが重複しない": true,
+  "F3: 予約だけで応答の記録がない呼び出しは、再開で送り直さず課金不明として留保して止まる（再開の後の模擬の応答の呼び出し 0）": true,
+  "F4: 課金不明が通算 2 回になった後、次の対話を始めない（送信 0）": true,
+  "F5: 通算の試行の上限で止まり、上限を超える試行を送らない": true,
+  "F6: 通算の費用の上限で止まり、合計が上限を超えない": true,
+  "F7: 境界の違反は最終送信予定本文の検査で送信の前に止まる": true,
+  "実際の API 台帳は開始時と同じ（行数・ハッシュ）": true
+ },
+ "cases": {
+  "F1_full": {
+   "ledger": {
+    "n_rows": 406,
+    "n_attempts": 170,
+    "spent_usd": 8.6223475,
+    "billing_unknown_total": 0,
+    "by_status": {
+     "reserved": 170,
+     "ok": 170,
+     "applied": 42,
+     "replayed": 24
+    },
+    "by_role_sent": {
+     "P": 92,
+     "FH": 14,
+     "I": 64
+    }
+   },
+   "terminated": {
+    "N1x3_r1": {
+     "FH": "all_explicit_accept",
+     "A": "all_explicit_accept",
+     "B": "all_explicit_accept"
+    },
+    "N1x3_r2": {
+     "FH": "all_explicit_accept",
+     "A": "all_explicit_accept",
+     "B": "all_explicit_accept"
+    },
+    "N1x5_r1": {
+     "FH": "all_explicit_accept",
+     "A": "all_explicit_accept",
+     "B": "all_explicit_accept"
+    },
+    "N1x5_r2": {
+     "FH": "all_explicit_accept",
+     "A": "all_explicit_accept",
+     "B": "all_explicit_accept"
+    }
+   },
+   "reserve_vs_final": {
+    "N1x3_r1": {
+     "n_reserved": 26,
+     "n_matched": 26,
+     "mismatch": []
+    },
+    "N1x3_r2": {
+     "n_reserved": 70,
+     "n_matched": 70,
+     "mismatch": []
+    },
+    "N1x5_r1": {
+     "n_reserved": 26,
+     "n_matched": 26,
+     "mismatch": []
+    },
+    "N1x5_r2": {
+     "n_reserved": 48,
+     "n_matched": 48,
+     "mismatch": []
+    }
+   },
+   "n_dialogues": 12,
+   "by_role_sent": {
+    "P": 92,
+    "FH": 14,
+    "I": 64
+   }
+  },
+  "F2_resume": {
+   "returncodes": [
+    17,
+    0
+   ],
+   "same_as_uninterrupted": true,
+   "n_mock_calls": [
+    170,
+    170
+   ],
+   "n_same_input_calls_repeated": 55,
+   "note": "同じ入力・同じ試行番号の呼び出しの繰り返しは、同じ内容の別の論理呼び出し（別の方式の同じ公開入力）を含む。総数が中断なしと同じことで重複送信がないことを見る"
+  },
+  "F3_reserve_crash": {
+   "returncodes": [
+    21,
+    0
+   ],
+   "billing_unknown_rows": 1,
+   "resent_rows_for_held_call": 0,
+   "dialogues_stopped_by_billing_unknown": [
+    "N1x3_r1|A"
+   ],
+   "other_dialogues": {
+    "N1x3_r1|FH": "all_explicit_accept",
+    "N1x3_r1|B": "all_explicit_accept",
+    "N1x3_r2|FH": "all_explicit_accept",
+    "N1x3_r2|A": "all_explicit_accept",
+    "N1x3_r2|B": "all_explicit_accept",
+    "N1x5_r1|FH": "all_explicit_accept",
+    "N1x5_r1|A": "all_explicit_accept",
+    "N1x5_r1|B": "all_explicit_accept",
+    "N1x5_r2|FH": "all_explicit_accept",
+    "N1x5_r2|A": "all_explicit_accept",
+    "N1x5_r2|B": "all_explicit_accept"
+   },
+   "billing_unknown_total": 1,
+   "rule": "留保した呼び出しは送り直さない。その呼び出しを要る対話は止まる（未完了。差し替えない）。課金不明が通算 2 回に達するまで、他の対話は続く"
+  },
+  "F4_billing_unknown": {
+   "billing_unknown_total": 2,
+   "not_started": [
+    "N1x3_r2",
+    "N1x5_r1",
+    "N1x5_r2"
+   ],
+   "sent_in_not_started": 0,
+   "stopped_by": "billing_unknown_limit"
+  },
+  "F5_attempt_cap": {
+   "cap": 40,
+   "n_attempts": 40,
+   "stopped_by": "cap_reached",
+   "not_started": [
+    "N1x5_r1",
+    "N1x5_r2"
+   ]
+  },
+  "F6_budget_cap": {
+   "cap_usd": 1.2,
+   "spent_usd": 1.1390525,
+   "stopped_by": "budget_cap_reached",
+   "not_started": [
+    "N1x3_r2",
+    "N1x5_r1",
+    "N1x5_r2"
+   ],
+   "full_campaign_spent_usd": 8.6223475
+  },
+  "F7_boundary": {
+   "terminated": "boundary_stop",
+   "stopped_before_call_rows": 1,
+   "by_final_body_scan": 1
+  }
+ },
+ "real_ledger": {
+  "rows": 8879,
+  "sha256": "0a75b478a8b056022a33c63d8662fe5947d0b3dec683971e26256f3547da3fc5",
+  "unchanged": true
+ },
+ "inherited_from_v18": [
+  "台帳の不一致（前の行の書き換え・別の対話の行の追加）での停止",
+  "応答の後・台帳に書く前の中断の扱い",
+  "適用の後・状態に入れる前の中断で二重に適用しないこと（runner19 の該当の処理は runner18 と同じ。今回は再確認していない）"
+ ],
+ "unverified": [
+  "実 API での課金・再試行・障害の挙動",
+  "承認つきの実送信口（v17 の送信管理）との接続（今回は模擬の送信口だけ）"
+ ]
+}

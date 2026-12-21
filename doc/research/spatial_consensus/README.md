@@ -1,6 +1,6 @@
 # 個人別の空間的希望による共有配置形成研究
 
-**2026-12-21　v18 で本比較前の局所修正・評価処理・統合処理・統制比較の基盤を無送信で確認（研究 API 0 回）。実 LLM の対話と本比較は未実施。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v18 結果](step2_v2/pref_weights/v18/results_v18_2026-12-21.md) ｜ [論文管理](../../thesis_draft/README.md)
+**2026-12-21　v19 で v18 の指摘の局所修正と、確認用の人工履歴 6 本による無送信の統制比較（A・B・E × CS0・CS1）を実施。自然対話は無送信の実行準備まで（研究 API 0 回）。統合版の実 LLM 自然対話比較は未実施。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v19 結果](step2_v2/pref_weights/v19/results_v19_2026-12-21.md) ｜ [論文管理](../../thesis_draft/README.md)
 
 ## 目的と採用済み条件
 
@@ -12,6 +12,10 @@
 ## 現在地（証拠の強さを分離）
 
 - **既存の比較**　[段階B](step2_v2/stage_b/results_2026-12-08.md) は全履歴 LLM 方式 FH と初期の人物別空間制約方式 RG の主比較。[旧版の R2 と統制診断](experiments.md)で扱った対話、固定履歴の選び直し、人工例は、それぞれ条件・分母が異なる。後続のベイズ更新 B と FH の本比較には数えない。
+
+<a id="resume-pw-v19"></a>
+
+- **v19（12/21、無送信）**　[SC2PW-V19](experiments.md#sc2pw-v19)。v18 の CS1 の適用失敗の原因の特定と別版での修正、数量の経路・独立評価の局所修正、方式の結果を見る前に固定した人工履歴 6 本での統制比較、自然対話の実行処理と通算の偽通信。統制比較では第一候補の相違が A 対 B で 1/18、B 対 E で 0/18、本人の重点の改善と他者の既充足の維持は 3 方式で同じだった（[結果§6](step2_v2/pref_weights/v19/results_v19_2026-12-21.md#v19-confirm)）。[終了後の照合](step2_v2/pref_weights/v19/results_v19_2026-12-21.md#v19-review)で固定範囲・集約の説明・既充足喪失の分母を訂正。規則・指示文案・本比較案は未採用。
 
 <a id="resume-pw-v18"></a>
 
@@ -34,8 +38,8 @@
 <a id="resume-next"></a>
 ## 次の再開点
 
-1. **執筆を並行**　12/25 の 7〜8 割の草稿と 12/26 の一次提出は v10 までで成立させる。[後続版の追記と残作業](../../thesis_draft/README.md#v18-thesis-note)。 [提出条件と原稿の分担](../../thesis_draft/README.md#submission-20261221)。
-2. **[v19 の提案（未着手）](research_plan.md#pw-v19-proposal)**　局所修正と独立評価の照合を優先し、条件が整えば無送信の統制比較へ進む。自然対話は無送信準備まで。[未決事項](decisions_and_open_questions.md#pw-v18-20261221)。v17 の承認は使用済み。
+1. **執筆を並行**　[提出用原稿の現在地と研究側の分担](../../thesis_draft/README.md#v19-thesis-note)に沿い、12/25・12/26 は既存成果で進める。
+2. **[v19 後の次案](research_plan.md#after-v19-review)**　実支援の継続・再開と画像を含む入力を無送信で照合する案。自然対話の[条件は未決](decisions_and_open_questions.md#pw-v19-20261221)。v17 の承認は使用済み。
 
 ## 正本と読む順序
 

@@ -1,0 +1,25 @@
+{
+ "request": "【1】（事後集計の再現）",
+ "purpose": "v18 の保全表（supplement/evaluator_only/ の 5 表）から、順位の変化・厳密な候補対の逆転・同点の成立と解消・最上位群・同点処理後の第一候補を再計算する処理を置き、保存済みの集計（rank_review_2026-12-21.json・結果書 §6.3）と照合する",
+ "inputs": {
+  "tables": "v18/supplement/evaluator_only/H_*.json.(xz|gz)",
+  "saved": "v18/supplement/evaluator_only/rank_review_2026-12-21.json"
+ },
+ "definitions": {
+  "match": "同じ CS・巡の候補を操作の組（op_sig）で対応付ける",
+  "rank_changed": "保存した rank（同点処理後の順位）が 2 方式で違う候補数",
+  "strict_pair_reversal": "判定順（幾何違反の有無・未達数・編集罰込みの総合値〔小数 9 桁〕）で、両方式とも同点でなく大小が逆の候補対（順不同で 1 回）",
+  "tie": "判定値が同じ候補対。成立＝b だけで同点、解消＝a だけで同点",
+  "top_group": "判定値が最小の候補の集合",
+  "first_candidate": "同点処理後に選ばれた候補（保存した chosen）"
+ },
+ "denominators": "履歴×CS×巡の 14 組（H_dev は CS0・CS1 の 3 巡、ほか 4 履歴は CS0 の 2 巡）× 方式対 2（A/B・B/E）。候補対・同じ履歴の各巡を独立標本と数えない",
+ "expected": [
+  "展開した表の SHA-256 が保存済みの記録と一致する",
+  "14 組の候補数・順位変化の件数・厳密な逆転の有無・最上位群・第一候補が保存済みの集計と一致する",
+  "結果書 §6.3 の表の値（H_dev の 4 行）と一致する"
+ ],
+ "no_new_selection": "新しい選択の実行はしない（保存した行だけ）。v18 の値は変えない",
+ "unit": "V19-1b_rank",
+ "recorded_at": "2026-12-21T20:17:37+09:00"
+}

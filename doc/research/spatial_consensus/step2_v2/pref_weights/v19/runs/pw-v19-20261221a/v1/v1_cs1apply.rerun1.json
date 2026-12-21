@@ -1,0 +1,3608 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "unit": "V19-1_cs1apply",
+ "kind": "cs1_apply_cause_and_fix",
+ "api_calls": 0,
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "version_key": {
+  "impl19": "764252961769d71d",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+   "spatial_step2_pw_v19_cs.py": "a146ef98f3512358"
+  },
+  "prereg": "380ba5038054448b"
+ },
+ "saved_at": "2026-12-21T20:30:21+09:00",
+ "cause": {
+  "summary": "CS1 の候補の列挙は、提示済みの基準案に CS1 の形の候補（regions[].variants）を持たせた写し（surface10.rebase_state。config12.ScheduledEnv.cand_provider の中）から行う。pipeline14〜18 の適用（apply14）は CS0 由来の提示案そのもの（形の候補は基本の 5 つ）に行う。配置の内容の鍵（keys14.state_key）は領域の variants を含むので、同じ物理配置・同じ物体 ID でも、適用後の鍵と採点した候補の鍵が合わず state_mismatch で止まった。検査は正しく働いており、列挙と適用の基準状態の不一致が原因",
+  "why_round0_ok": "第 0 巡の基準案 P000 は候補集合の spec の初期状態（文脈の作成時に CS1 の spec から作る）なので、形の候補は CS1 のもの。CS0 で作った提示案 P001・P002 に追従した後の巡だけが失敗する",
+  "ids": "環境の鍵（env_key13。候補集合に属する欄を除く）は CS0 と CS1 で同じ。物体 ID・名指し ID・物理配置の鍵は一致していた（違いは領域の形の候補の一覧だけ）",
+  "v18_effect": "v18 の採点表（14,184・9,682 行）と各方式の選択は適用の前に作られており有効。適用後の状態・次巡への移行は起きていない（v18 は 1 巡の選び直しの設計で、次巡は提示案に追従するので、失敗は記録の欠落として現れた）",
+  "variants_presented_vs_enum": {
+   "presented_P001": {
+    "R_lawn_c": {
+     "n": 5,
+     "sig": "5aed6589b6c2"
+    },
+    "R_pave": {
+     "n": 6,
+     "sig": "41ab5e1e9a01"
+    }
+   },
+   "enum_base_round1": {
+    "state_key": "5878cdd8b56e6d707bafeca4",
+    "layout_key": "7d84531675cfeba0628c07c8",
+    "variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    },
+    "carried_over": true
+   }
+  }
+ },
+ "fix": {
+  "apply19": "列挙と同じ基準状態に適用する。提示済みの基準案との配置の鍵（形の候補を除く）の一致、形の候補が今の環境と同じことの検査を足した。適用後の内容の鍵（v14 と同じ定義）と採点した候補の一致の検査はそのまま",
+  "config19": "候補の提供者が、列挙に使った基準状態を返す（記録には鍵・形の候補の署名だけ）",
+  "pipeline19": "適用の失敗・方式の適用不能でも候補数・集合ハッシュ・選択を残す。各方式の第一候補の適用の確認（apply_probe19）",
+  "not_changed": "候補の列挙・採点・選択・同点の規則・state_key の定義・v18 以前のファイル"
+ },
+ "criteria": {
+  "v18 の組み立てで CS1 の第 1・2 巡が apply_failed（state_mismatch）で止まり、巡の記録に candidates がない（null の原因の再現）": true,
+  "別版で CS1 の第 1 巡（提示案 P001 から）と第 2 巡の選び直し（提示案 P002 から）で B の選択案を適用でき、内容の鍵が採点した候補と一致する": true,
+  "候補数が v18 の採点表と同じ（14,184・9,682）で、集合ハッシュが v18 の組み立ての提供者の記録と同じ": true,
+  "各方式の第一候補が v18 の保存した選択（v5_cs.json）と同じ": true,
+  "A・B・E の選択案をそれぞれ適用できる（各方式の第一候補の適用の確認 6 件と、方式 A・E で実際に適用した 2 件）": true,
+  "CS0 から CS1 への切替（第 0 巡 CS0 → 第 1 巡から CS1）で、適用して第 2 巡まで進める（設定の記録が CS0→CS1→CS1）": true,
+  "共通候補と CS1 固有候補（形・置き場）の両方を適用でき、適用後の内容の鍵・物理配置の鍵・測定量が採点した候補と一致する": true,
+  "適用して次巡へ進める（第 1 巡の適用 → 第 2 巡の列挙・選択・適用）。次案の形の候補は CS1 のもの": true,
+  "保存した記録から第 2 巡をやり直すと、中断なしと同じ候補集合・各方式の第一候補・適用後の物理配置になる": true,
+  "適用が失敗した時（列挙の基準状態を返さない旧版の提供者）に、原因・候補数・集合ハッシュ・選択結果が巡の記録に残る": true,
+  "検査を弱めていない: 5 つの不一致の対照が全て、期待した理由で止まる": true
+ },
+ "reproduce_v18": {
+  "round1": {
+   "round": {
+    "round": "round1",
+    "base": "P001",
+    "next": null,
+    "terminated": "apply_failed",
+    "adopted_given_proposal": null,
+    "candidates": {
+     "n": null,
+     "set_hash": null,
+     "setting": null,
+     "env_key": null,
+     "enum_base19": null
+    },
+    "chosen": {
+     "A": {
+      "cand_id": "P002_13433",
+      "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+      "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+      "physical_key": "00ec8c2052e0a04f",
+      "n_ties": 78,
+      "unmet": 1,
+      "total": 1.035888812,
+      "apply_probe19": null
+     },
+     "B": {
+      "cand_id": "P002_13433",
+      "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+      "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+      "physical_key": "00ec8c2052e0a04f",
+      "n_ties": 78,
+      "unmet": 1,
+      "total": 1.13443207,
+      "apply_probe19": null
+     },
+     "E": {
+      "cand_id": "P002_13433",
+      "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+      "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+      "physical_key": "00ec8c2052e0a04f",
+      "n_ties": 78,
+      "unmet": 1,
+      "total": 1.167617897,
+      "apply_probe19": null
+     }
+    },
+    "apply_check": {
+     "ok": false,
+     "reason": "state_mismatch",
+     "state_key_applied": "022fdbfb2d2f4e4621fcb1b8",
+     "state_key_candidate": "515b66dafd6d228d75557f56",
+     "version": "pw-apply-v14"
+    },
+    "applied_all": null,
+    "physical_key_after": null,
+    "named_ids": []
+   },
+   "rec_terminated": {
+    "reason": "apply_failed",
+    "proposal_id": "P001",
+    "round": "round1",
+    "n_proposals": 1,
+    "detail": {
+     "ok": false,
+     "reason": "state_mismatch",
+     "state_key_applied": "022fdbfb2d2f4e4621fcb1b8",
+     "state_key_candidate": "515b66dafd6d228d75557f56",
+     "version": "pw-apply-v14"
+    }
+   },
+   "provider_log": {
+    "P001": {
+     "n_valid": 14184,
+     "set_hash": "a65ea54fd29f5ca4",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "presented_variants": {
+    "R_lawn_c": {
+     "n": 5,
+     "sig": "5aed6589b6c2"
+    },
+    "R_pave": {
+     "n": 6,
+     "sig": "41ab5e1e9a01"
+    }
+   }
+  },
+  "round2": {
+   "round": {
+    "round": "round2",
+    "base": "P002",
+    "next": null,
+    "terminated": "apply_failed",
+    "adopted_given_proposal": null,
+    "candidates": {
+     "n": null,
+     "set_hash": null,
+     "setting": null,
+     "env_key": null,
+     "enum_base19": null
+    },
+    "chosen": {
+     "A": {
+      "cand_id": "P003_08092",
+      "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+      "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+      "physical_key": "001c403bdfe3c106",
+      "n_ties": 626,
+      "unmet": 1,
+      "total": 0.95796808,
+      "apply_probe19": null
+     },
+     "B": {
+      "cand_id": "P003_08092",
+      "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+      "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+      "physical_key": "001c403bdfe3c106",
+      "n_ties": 626,
+      "unmet": 1,
+      "total": 0.80534932,
+      "apply_probe19": null
+     },
+     "E": {
+      "cand_id": "P003_08092",
+      "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+      "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+      "physical_key": "001c403bdfe3c106",
+      "n_ties": 626,
+      "unmet": 1,
+      "total": 0.779539944,
+      "apply_probe19": null
+     }
+    },
+    "apply_check": {
+     "ok": false,
+     "reason": "state_mismatch",
+     "state_key_applied": "b852a6dd7294ad4e5fc1ea8e",
+     "state_key_candidate": "6311469bb536eb72b9b44503",
+     "version": "pw-apply-v14"
+    },
+    "applied_all": null,
+    "physical_key_after": null,
+    "named_ids": []
+   },
+   "rec_terminated": {
+    "reason": "apply_failed",
+    "proposal_id": "P002",
+    "round": "round2",
+    "n_proposals": 2,
+    "detail": {
+     "ok": false,
+     "reason": "state_mismatch",
+     "state_key_applied": "b852a6dd7294ad4e5fc1ea8e",
+     "state_key_candidate": "6311469bb536eb72b9b44503",
+     "version": "pw-apply-v14"
+    }
+   },
+   "provider_log": {
+    "P002": {
+     "n_valid": 9682,
+     "set_hash": "8678bddf9b7b2272",
+     "env_key": "03b3f5e9359e2a3d"
+    }
+   },
+   "presented_variants": {
+    "R_lawn_c": {
+     "n": 5,
+     "sig": "5aed6589b6c2"
+    },
+    "R_pave": {
+     "n": 6,
+     "sig": "41ab5e1e9a01"
+    }
+   }
+  }
+ },
+ "reselect_fixed_history": {
+  "note": "固定履歴の 1 巡の選び直し（v18 と同じ設計）。提示案は CS0・B の案。適用は検査として行い、次巡へは進めない",
+  "round1_from_P001": {
+   "round": "round1",
+   "base": "P001",
+   "next": "P002",
+   "terminated": null,
+   "adopted_given_proposal": false,
+   "candidates": {
+    "n": 14184,
+    "set_hash": "a65ea54fd29f5ca4",
+    "setting": "CS1",
+    "env_key": "03b3f5e9359e2a3d",
+    "enum_base19": {
+     "state_key": "5878cdd8b56e6d707bafeca4",
+     "layout_key": "7d84531675cfeba0628c07c8",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "carried_over": true
+    }
+   },
+   "chosen": {
+    "A": {
+     "cand_id": "P002_13433",
+     "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+     "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "physical_key": "00ec8c2052e0a04f",
+     "n_ties": 78,
+     "unmet": 1,
+     "total": 1.035888812,
+     "apply_probe19": {
+      "ok": true,
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "physical_key": "00ec8c2052e0a04f",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "515b66dafd6d228d75557f56",
+      "base": {
+       "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+       "presented_layout_key": "7d84531675cfeba0628c07c8",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "5878cdd8b56e6d707bafeca4",
+       "enum_layout_key": "7d84531675cfeba0628c07c8",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19",
+      "n_ops": 2,
+      "applied_all": true
+     }
+    },
+    "B": {
+     "cand_id": "P002_13433",
+     "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+     "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "physical_key": "00ec8c2052e0a04f",
+     "n_ties": 78,
+     "unmet": 1,
+     "total": 1.13443207,
+     "apply_probe19": {
+      "ok": true,
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "physical_key": "00ec8c2052e0a04f",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "515b66dafd6d228d75557f56",
+      "base": {
+       "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+       "presented_layout_key": "7d84531675cfeba0628c07c8",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "5878cdd8b56e6d707bafeca4",
+       "enum_layout_key": "7d84531675cfeba0628c07c8",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19",
+      "n_ops": 2,
+      "applied_all": true
+     }
+    },
+    "E": {
+     "cand_id": "P002_13433",
+     "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+     "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "physical_key": "00ec8c2052e0a04f",
+     "n_ties": 78,
+     "unmet": 1,
+     "total": 1.167617897,
+     "apply_probe19": {
+      "ok": true,
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "physical_key": "00ec8c2052e0a04f",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "515b66dafd6d228d75557f56",
+      "base": {
+       "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+       "presented_layout_key": "7d84531675cfeba0628c07c8",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "5878cdd8b56e6d707bafeca4",
+       "enum_layout_key": "7d84531675cfeba0628c07c8",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19",
+      "n_ops": 2,
+      "applied_all": true
+     }
+    }
+   },
+   "apply_check": {
+    "ok": true,
+    "state_key": "515b66dafd6d228d75557f56",
+    "layout_key": "92b42be3f76fc46e27632cf3",
+    "physical_key": "00ec8c2052e0a04f",
+    "env_key": "03b3f5e9359e2a3d",
+    "state_key_candidate": "515b66dafd6d228d75557f56",
+    "base": {
+     "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+     "presented_layout_key": "7d84531675cfeba0628c07c8",
+     "presented_variants": {
+      "R_lawn_c": {
+       "n": 5,
+       "sig": "5aed6589b6c2"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "env_variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "env_key": "03b3f5e9359e2a3d",
+     "enum_state_key": "5878cdd8b56e6d707bafeca4",
+     "enum_layout_key": "7d84531675cfeba0628c07c8",
+     "enum_variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "rebased": true
+    },
+    "apply_base": "enum_base",
+    "version": "pw-apply-v19"
+   },
+   "applied_all": true,
+   "physical_key_after": "00ec8c2052e0a04f",
+   "named_ids": []
+  },
+  "round2_from_P002": {
+   "round": "round2",
+   "base": "P002",
+   "next": "P003",
+   "terminated": null,
+   "adopted_given_proposal": false,
+   "candidates": {
+    "n": 9682,
+    "set_hash": "8678bddf9b7b2272",
+    "setting": "CS1",
+    "env_key": "03b3f5e9359e2a3d",
+    "enum_base19": {
+     "state_key": "515b66dafd6d228d75557f56",
+     "layout_key": "92b42be3f76fc46e27632cf3",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "carried_over": true
+    }
+   },
+   "chosen": {
+    "A": {
+     "cand_id": "P003_08092",
+     "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+     "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "physical_key": "001c403bdfe3c106",
+     "n_ties": 626,
+     "unmet": 1,
+     "total": 0.95796808,
+     "apply_probe19": {
+      "ok": true,
+      "state_key": "6311469bb536eb72b9b44503",
+      "layout_key": "8ffb781fc00a1395bf4f32ed",
+      "physical_key": "001c403bdfe3c106",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "6311469bb536eb72b9b44503",
+      "base": {
+       "presented_state_key": "022fdbfb2d2f4e4621fcb1b8",
+       "presented_layout_key": "92b42be3f76fc46e27632cf3",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "515b66dafd6d228d75557f56",
+       "enum_layout_key": "92b42be3f76fc46e27632cf3",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19",
+      "n_ops": 2,
+      "applied_all": true
+     }
+    },
+    "B": {
+     "cand_id": "P003_08092",
+     "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+     "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "physical_key": "001c403bdfe3c106",
+     "n_ties": 626,
+     "unmet": 1,
+     "total": 0.80534932,
+     "apply_probe19": {
+      "ok": true,
+      "state_key": "6311469bb536eb72b9b44503",
+      "layout_key": "8ffb781fc00a1395bf4f32ed",
+      "physical_key": "001c403bdfe3c106",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "6311469bb536eb72b9b44503",
+      "base": {
+       "presented_state_key": "022fdbfb2d2f4e4621fcb1b8",
+       "presented_layout_key": "92b42be3f76fc46e27632cf3",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "515b66dafd6d228d75557f56",
+       "enum_layout_key": "92b42be3f76fc46e27632cf3",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19",
+      "n_ops": 2,
+      "applied_all": true
+     }
+    },
+    "E": {
+     "cand_id": "P003_08092",
+     "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+     "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "physical_key": "001c403bdfe3c106",
+     "n_ties": 626,
+     "unmet": 1,
+     "total": 0.779539944,
+     "apply_probe19": {
+      "ok": true,
+      "state_key": "6311469bb536eb72b9b44503",
+      "layout_key": "8ffb781fc00a1395bf4f32ed",
+      "physical_key": "001c403bdfe3c106",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "6311469bb536eb72b9b44503",
+      "base": {
+       "presented_state_key": "022fdbfb2d2f4e4621fcb1b8",
+       "presented_layout_key": "92b42be3f76fc46e27632cf3",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "515b66dafd6d228d75557f56",
+       "enum_layout_key": "92b42be3f76fc46e27632cf3",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19",
+      "n_ops": 2,
+      "applied_all": true
+     }
+    }
+   },
+   "apply_check": {
+    "ok": true,
+    "state_key": "6311469bb536eb72b9b44503",
+    "layout_key": "8ffb781fc00a1395bf4f32ed",
+    "physical_key": "001c403bdfe3c106",
+    "env_key": "03b3f5e9359e2a3d",
+    "state_key_candidate": "6311469bb536eb72b9b44503",
+    "base": {
+     "presented_state_key": "022fdbfb2d2f4e4621fcb1b8",
+     "presented_layout_key": "92b42be3f76fc46e27632cf3",
+     "presented_variants": {
+      "R_lawn_c": {
+       "n": 5,
+       "sig": "5aed6589b6c2"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "env_variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "env_key": "03b3f5e9359e2a3d",
+     "enum_state_key": "515b66dafd6d228d75557f56",
+     "enum_layout_key": "92b42be3f76fc46e27632cf3",
+     "enum_variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "rebased": true
+    },
+    "apply_base": "enum_base",
+    "version": "pw-apply-v19"
+   },
+   "applied_all": true,
+   "physical_key_after": "001c403bdfe3c106",
+   "named_ids": []
+  },
+  "mode_A_round1": {
+   "ok": true,
+   "state_key": "515b66dafd6d228d75557f56",
+   "layout_key": "92b42be3f76fc46e27632cf3",
+   "physical_key": "00ec8c2052e0a04f",
+   "env_key": "03b3f5e9359e2a3d",
+   "state_key_candidate": "515b66dafd6d228d75557f56",
+   "base": {
+    "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+    "presented_layout_key": "7d84531675cfeba0628c07c8",
+    "presented_variants": {
+     "R_lawn_c": {
+      "n": 5,
+      "sig": "5aed6589b6c2"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    },
+    "env_variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    },
+    "env_key": "03b3f5e9359e2a3d",
+    "enum_state_key": "5878cdd8b56e6d707bafeca4",
+    "enum_layout_key": "7d84531675cfeba0628c07c8",
+    "enum_variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    },
+    "rebased": true
+   },
+   "apply_base": "enum_base",
+   "version": "pw-apply-v19"
+  },
+  "mode_E_round1": {
+   "ok": true,
+   "state_key": "515b66dafd6d228d75557f56",
+   "layout_key": "92b42be3f76fc46e27632cf3",
+   "physical_key": "00ec8c2052e0a04f",
+   "env_key": "03b3f5e9359e2a3d",
+   "state_key_candidate": "515b66dafd6d228d75557f56",
+   "base": {
+    "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+    "presented_layout_key": "7d84531675cfeba0628c07c8",
+    "presented_variants": {
+     "R_lawn_c": {
+      "n": 5,
+      "sig": "5aed6589b6c2"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    },
+    "env_variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    },
+    "env_key": "03b3f5e9359e2a3d",
+    "enum_state_key": "5878cdd8b56e6d707bafeca4",
+    "enum_layout_key": "7d84531675cfeba0628c07c8",
+    "enum_variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    },
+    "rebased": true
+   },
+   "apply_base": "enum_base",
+   "version": "pw-apply-v19"
+  }
+ },
+ "apply_and_advance": {
+  "note": "選択案（方式 B）を実際に適用して次巡へ進める確認。第 2 巡の基準案は CS1 で適用した案（CS0・B の提示案 P002 とは別の配置になり得る）",
+  "cs1_from_P001": {
+   "variant": "advance",
+   "rounds": [
+    {
+     "round": "round0",
+     "base": "P000",
+     "next": "P001",
+     "terminated": null,
+     "adopted_given_proposal": true,
+     "candidates": {
+      "n": null,
+      "set_hash": null,
+      "setting": null,
+      "env_key": null,
+      "enum_base19": null
+     },
+     "chosen": {},
+     "apply_check": null,
+     "applied_all": null,
+     "physical_key_after": null,
+     "named_ids": []
+    },
+    {
+     "round": "round1",
+     "base": "P001",
+     "next": "P002",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "candidates": {
+      "n": 14184,
+      "set_hash": "a65ea54fd29f5ca4",
+      "setting": "CS1",
+      "env_key": "03b3f5e9359e2a3d",
+      "enum_base19": {
+       "state_key": "5878cdd8b56e6d707bafeca4",
+       "layout_key": "7d84531675cfeba0628c07c8",
+       "variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "carried_over": true
+      }
+     },
+     "chosen": {
+      "A": {
+       "cand_id": "P002_13433",
+       "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+       "physical_key": "00ec8c2052e0a04f",
+       "n_ties": 78,
+       "unmet": 1,
+       "total": 1.035888812,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "515b66dafd6d228d75557f56",
+        "layout_key": "92b42be3f76fc46e27632cf3",
+        "physical_key": "00ec8c2052e0a04f",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "515b66dafd6d228d75557f56",
+        "base": {
+         "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+         "presented_layout_key": "7d84531675cfeba0628c07c8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "5878cdd8b56e6d707bafeca4",
+         "enum_layout_key": "7d84531675cfeba0628c07c8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": true
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "B": {
+       "cand_id": "P002_13433",
+       "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+       "physical_key": "00ec8c2052e0a04f",
+       "n_ties": 78,
+       "unmet": 1,
+       "total": 1.13443207,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "515b66dafd6d228d75557f56",
+        "layout_key": "92b42be3f76fc46e27632cf3",
+        "physical_key": "00ec8c2052e0a04f",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "515b66dafd6d228d75557f56",
+        "base": {
+         "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+         "presented_layout_key": "7d84531675cfeba0628c07c8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "5878cdd8b56e6d707bafeca4",
+         "enum_layout_key": "7d84531675cfeba0628c07c8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": true
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "E": {
+       "cand_id": "P002_13433",
+       "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+       "physical_key": "00ec8c2052e0a04f",
+       "n_ties": 78,
+       "unmet": 1,
+       "total": 1.167617897,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "515b66dafd6d228d75557f56",
+        "layout_key": "92b42be3f76fc46e27632cf3",
+        "physical_key": "00ec8c2052e0a04f",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "515b66dafd6d228d75557f56",
+        "base": {
+         "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+         "presented_layout_key": "7d84531675cfeba0628c07c8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "5878cdd8b56e6d707bafeca4",
+         "enum_layout_key": "7d84531675cfeba0628c07c8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": true
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      }
+     },
+     "apply_check": {
+      "ok": true,
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "physical_key": "00ec8c2052e0a04f",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "515b66dafd6d228d75557f56",
+      "base": {
+       "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+       "presented_layout_key": "7d84531675cfeba0628c07c8",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "5878cdd8b56e6d707bafeca4",
+       "enum_layout_key": "7d84531675cfeba0628c07c8",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19"
+     },
+     "applied_all": true,
+     "physical_key_after": "00ec8c2052e0a04f",
+     "named_ids": []
+    },
+    {
+     "round": "round2",
+     "base": "P002",
+     "next": "P003",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "candidates": {
+      "n": 9682,
+      "set_hash": "8678bddf9b7b2272",
+      "setting": "CS1",
+      "env_key": "03b3f5e9359e2a3d",
+      "enum_base19": {
+       "state_key": "515b66dafd6d228d75557f56",
+       "layout_key": "92b42be3f76fc46e27632cf3",
+       "variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "carried_over": true
+      }
+     },
+     "chosen": {
+      "A": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.95796808,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "B": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.80534932,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "E": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.779539944,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      }
+     },
+     "apply_check": {
+      "ok": true,
+      "state_key": "6311469bb536eb72b9b44503",
+      "layout_key": "8ffb781fc00a1395bf4f32ed",
+      "physical_key": "001c403bdfe3c106",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "6311469bb536eb72b9b44503",
+      "base": {
+       "presented_state_key": "515b66dafd6d228d75557f56",
+       "presented_layout_key": "92b42be3f76fc46e27632cf3",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "515b66dafd6d228d75557f56",
+       "enum_layout_key": "92b42be3f76fc46e27632cf3",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": false
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19"
+     },
+     "applied_all": true,
+     "physical_key_after": "001c403bdfe3c106",
+     "named_ids": []
+    }
+   ],
+   "terminated": null,
+   "n_proposals": 3,
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+     "layout_key": "7d84531675cfeba0628c07c8",
+     "physical_key": "0b4130e7fe0d8c29",
+     "variants": {
+      "R_lawn_c": {
+       "n": 5,
+       "sig": "5aed6589b6c2"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    },
+    {
+     "proposal_id": "P002",
+     "state_key": "515b66dafd6d228d75557f56",
+     "layout_key": "92b42be3f76fc46e27632cf3",
+     "physical_key": "00ec8c2052e0a04f",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    },
+    {
+     "proposal_id": "P003",
+     "state_key": "6311469bb536eb72b9b44503",
+     "layout_key": "8ffb781fc00a1395bf4f32ed",
+     "physical_key": "001c403bdfe3c106",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    }
+   ],
+   "sched_log": {
+    "P001": {
+     "round_index": 1,
+     "setting": "CS1",
+     "n": 14184,
+     "set_hash": "a65ea54fd29f5ca4",
+     "scene_id": "sakaiminami_approx+E13_base",
+     "n_slots": 154,
+     "enum_base": {
+      "state_key": "5878cdd8b56e6d707bafeca4",
+      "layout_key": "7d84531675cfeba0628c07c8",
+      "variants": {
+       "R_lawn_c": {
+        "n": 51,
+        "sig": "46d43b7b2b09"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "carried_over": true
+     }
+    },
+    "P002": {
+     "round_index": 2,
+     "setting": "CS1",
+     "n": 9682,
+     "set_hash": "8678bddf9b7b2272",
+     "scene_id": "sakaiminami_approx+E13_base",
+     "n_slots": 154,
+     "enum_base": {
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "variants": {
+       "R_lawn_c": {
+        "n": 51,
+        "sig": "46d43b7b2b09"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "carried_over": true
+     }
+    }
+   },
+   "sec": 89.4,
+   "transitions": [
+    {
+     "added": [
+      "tree:ntree#2",
+      "tree:ntree#3"
+     ],
+     "removed": [],
+     "changed": [],
+     "regions_changed": [],
+     "variants_n": {
+      "before": {
+       "R_lawn_c": 5,
+       "R_pave": 6
+      },
+      "after": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      }
+     },
+     "frm": "P001",
+     "to": "P002"
+    },
+    {
+     "added": [
+      "bench:bench#1",
+      "bench:bench#2"
+     ],
+     "removed": [],
+     "changed": [],
+     "regions_changed": [],
+     "variants_n": {
+      "before": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      },
+      "after": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      }
+     },
+     "frm": "P002",
+     "to": "P003"
+    }
+   ],
+   "direct": {
+    "n_by_kind": {
+     "cs1_only_shape": 6170,
+     "common": 4648,
+     "cs1_only_slot": 3365
+    },
+    "samples": [
+     {
+      "kind": "chosen",
+      "cand_id": "P002_13433",
+      "ops": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+      "n_edits": 2,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [
+        "tree:ntree#2",
+        "tree:ntree#3"
+       ],
+       "removed": [],
+       "changed": [],
+       "regions_changed": [],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [
+       "tree:ntree#2",
+       "tree:ntree#3"
+      ],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "common",
+      "cand_id": "P002_00047",
+      "ops": "[[\"set_region_variant\", \"R_lawn_c\", \"None\", \"mid\"]]",
+      "n_edits": 1,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [],
+       "removed": [],
+       "changed": [],
+       "regions_changed": [
+        "R_lawn_c:large→mid"
+       ],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "common",
+      "cand_id": "P002_09335",
+      "ops": "[[\"add_object\", \"bench\", \"K_T29\", \"None\"], [\"add_object\", \"tree\", \"PT_015\", \"None\"]]",
+      "n_edits": 2,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [
+        "bench:bench#1",
+        "tree:ntree#2"
+       ],
+       "removed": [],
+       "changed": [],
+       "regions_changed": [],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [
+       "bench:bench#1",
+       "tree:ntree#2"
+      ],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "common",
+      "cand_id": "P002_14183",
+      "ops": "[[\"add_object\", \"stage\", \"ST_W06_out\", \"None\"], [\"remove_object\", \"ntree#1\", \"None\", \"None\"]]",
+      "n_edits": 2,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [
+        "stage:stage#1"
+       ],
+       "removed": [
+        "tree:ntree#1"
+       ],
+       "changed": [],
+       "regions_changed": [],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [
+       "stage:stage#1"
+      ],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "cs1_only_shape",
+      "cand_id": "P002_00001",
+      "ops": "[[\"set_region_variant\", \"R_lawn_c\", \"None\", \"g13x13_CE\"]]",
+      "n_edits": 1,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [],
+       "removed": [],
+       "changed": [],
+       "regions_changed": [
+        "R_lawn_c:large→g13x13_CE"
+       ],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "cs1_only_shape",
+      "cand_id": "P002_03213",
+      "ops": "[[\"add_object\", \"bench\", \"VB_R_toilete3_172\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"g21x13_CW\"]]",
+      "n_edits": 2,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [
+        "bench:bench#1"
+       ],
+       "removed": [],
+       "changed": [],
+       "regions_changed": [
+        "R_lawn_c:large→g21x13_CW"
+       ],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [
+       "bench:bench#1"
+      ],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "cs1_only_shape",
+      "cand_id": "P002_06297",
+      "ops": "[[\"remove_object\", \"ntree#1\", \"None\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"g27x21_WW\"]]",
+      "n_edits": 2,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [],
+       "removed": [
+        "tree:ntree#1"
+       ],
+       "changed": [],
+       "regions_changed": [
+        "R_lawn_c:large→g27x21_WW"
+       ],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "cs1_only_slot",
+      "cand_id": "P002_00096",
+      "ops": "[[\"add_object\", \"bench\", \"GE_R_lawn_ce0_000\", \"None\"]]",
+      "n_edits": 1,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [
+        "bench:bench#1"
+       ],
+       "removed": [],
+       "changed": [],
+       "regions_changed": [],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [
+       "bench:bench#1"
+      ],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "cs1_only_slot",
+      "cand_id": "P002_11480",
+      "ops": "[[\"add_object\", \"bench\", \"GE_R_lawn_ce0_002\", \"None\"], [\"add_object\", \"tree\", \"PT_006\", \"None\"]]",
+      "n_edits": 2,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [
+        "bench:bench#1",
+        "tree:ntree#2"
+       ],
+       "removed": [],
+       "changed": [],
+       "regions_changed": [],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [
+       "bench:bench#1",
+       "tree:ntree#2"
+      ],
+      "layout_key_changed": true
+     },
+     {
+      "kind": "cs1_only_slot",
+      "cand_id": "P002_13162",
+      "ops": "[[\"add_object\", \"bench\", \"GN_bench#4W_041\", \"None\"], [\"remove_object\", \"ntree#1\", \"None\", \"None\"]]",
+      "n_edits": 2,
+      "ok": true,
+      "reason": null,
+      "state_key_equal_candidate": true,
+      "physical_key_equal_candidate": true,
+      "features_after_equal_candidate": true,
+      "diff": {
+       "added": [
+        "bench:bench#1"
+       ],
+       "removed": [
+        "tree:ntree#1"
+       ],
+       "changed": [],
+       "regions_changed": [],
+       "variants_n": {
+        "before": {
+         "R_lawn_c": 5,
+         "R_pave": 6
+        },
+        "after": {
+         "R_lawn_c": 51,
+         "R_pave": 6
+        }
+       }
+      },
+      "ids_added": [
+       "bench:bench#1"
+      ],
+      "layout_key_changed": true
+     }
+    ],
+    "negative_controls": {
+     "no_enum_base_v14_behaviour": {
+      "stopped": true,
+      "reason": "state_mismatch"
+     },
+     "enum_base_other_layout": {
+      "stopped": true,
+      "reason": "enum_base_layout_mismatch"
+     },
+     "enum_base_with_other_candidate_set_variants": {
+      "stopped": true,
+      "reason": "enum_base_variants_mismatch"
+     },
+     "candidate_state_tampered": {
+      "stopped": true,
+      "reason": "state_mismatch"
+     },
+     "stale_env_key": {
+      "stopped": true,
+      "reason": "stale_env"
+     }
+    }
+   }
+  },
+  "switch_cs0_to_cs1": {
+   "variant": "switch",
+   "rounds": [
+    {
+     "round": "round0",
+     "base": "P000",
+     "next": "P001",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "candidates": {
+      "n": 8295,
+      "set_hash": "4b9110f7dcc9e21c",
+      "setting": "CS0",
+      "env_key": "d27093456b060527",
+      "enum_base19": {
+       "state_key": "fbe9b2dc3bcae8da9b1c5176",
+       "layout_key": "dbaf10250d9a7440676700f8",
+       "variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "carried_over": false
+      }
+     },
+     "chosen": {
+      "A": {
+       "cand_id": "P001_00180",
+       "ops_text": "R_lawn_c→large、+ntree#1@PT_003",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+       "physical_key": "0b4130e7fe0d8c29",
+       "n_ties": 14,
+       "unmet": 1,
+       "total": 1.500779315,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+        "layout_key": "7d84531675cfeba0628c07c8",
+        "physical_key": "0b4130e7fe0d8c29",
+        "env_key": "d27093456b060527",
+        "state_key_candidate": "ff9b5b0bd97fe04d37d5d6bb",
+        "base": {
+         "presented_state_key": "fbe9b2dc3bcae8da9b1c5176",
+         "presented_layout_key": "dbaf10250d9a7440676700f8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "d27093456b060527",
+         "enum_state_key": "fbe9b2dc3bcae8da9b1c5176",
+         "enum_layout_key": "dbaf10250d9a7440676700f8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "B": {
+       "cand_id": "P001_00180",
+       "ops_text": "R_lawn_c→large、+ntree#1@PT_003",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+       "physical_key": "0b4130e7fe0d8c29",
+       "n_ties": 14,
+       "unmet": 1,
+       "total": 1.500779315,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+        "layout_key": "7d84531675cfeba0628c07c8",
+        "physical_key": "0b4130e7fe0d8c29",
+        "env_key": "d27093456b060527",
+        "state_key_candidate": "ff9b5b0bd97fe04d37d5d6bb",
+        "base": {
+         "presented_state_key": "fbe9b2dc3bcae8da9b1c5176",
+         "presented_layout_key": "dbaf10250d9a7440676700f8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "d27093456b060527",
+         "enum_state_key": "fbe9b2dc3bcae8da9b1c5176",
+         "enum_layout_key": "dbaf10250d9a7440676700f8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "E": {
+       "cand_id": "P001_00180",
+       "ops_text": "R_lawn_c→large、+ntree#1@PT_003",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+       "physical_key": "0b4130e7fe0d8c29",
+       "n_ties": 14,
+       "unmet": 1,
+       "total": 1.500779315,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+        "layout_key": "7d84531675cfeba0628c07c8",
+        "physical_key": "0b4130e7fe0d8c29",
+        "env_key": "d27093456b060527",
+        "state_key_candidate": "ff9b5b0bd97fe04d37d5d6bb",
+        "base": {
+         "presented_state_key": "fbe9b2dc3bcae8da9b1c5176",
+         "presented_layout_key": "dbaf10250d9a7440676700f8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "d27093456b060527",
+         "enum_state_key": "fbe9b2dc3bcae8da9b1c5176",
+         "enum_layout_key": "dbaf10250d9a7440676700f8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      }
+     },
+     "apply_check": {
+      "ok": true,
+      "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+      "layout_key": "7d84531675cfeba0628c07c8",
+      "physical_key": "0b4130e7fe0d8c29",
+      "env_key": "d27093456b060527",
+      "state_key_candidate": "ff9b5b0bd97fe04d37d5d6bb",
+      "base": {
+       "presented_state_key": "fbe9b2dc3bcae8da9b1c5176",
+       "presented_layout_key": "dbaf10250d9a7440676700f8",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "d27093456b060527",
+       "enum_state_key": "fbe9b2dc3bcae8da9b1c5176",
+       "enum_layout_key": "dbaf10250d9a7440676700f8",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": false
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19"
+     },
+     "applied_all": true,
+     "physical_key_after": "0b4130e7fe0d8c29",
+     "named_ids": []
+    },
+    {
+     "round": "round1",
+     "base": "P001",
+     "next": "P002",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "candidates": {
+      "n": 14184,
+      "set_hash": "a65ea54fd29f5ca4",
+      "setting": "CS1",
+      "env_key": "03b3f5e9359e2a3d",
+      "enum_base19": {
+       "state_key": "5878cdd8b56e6d707bafeca4",
+       "layout_key": "7d84531675cfeba0628c07c8",
+       "variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "carried_over": true
+      }
+     },
+     "chosen": {
+      "A": {
+       "cand_id": "P002_13433",
+       "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+       "physical_key": "00ec8c2052e0a04f",
+       "n_ties": 78,
+       "unmet": 1,
+       "total": 1.035888812,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "515b66dafd6d228d75557f56",
+        "layout_key": "92b42be3f76fc46e27632cf3",
+        "physical_key": "00ec8c2052e0a04f",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "515b66dafd6d228d75557f56",
+        "base": {
+         "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+         "presented_layout_key": "7d84531675cfeba0628c07c8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "5878cdd8b56e6d707bafeca4",
+         "enum_layout_key": "7d84531675cfeba0628c07c8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": true
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "B": {
+       "cand_id": "P002_13433",
+       "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+       "physical_key": "00ec8c2052e0a04f",
+       "n_ties": 78,
+       "unmet": 1,
+       "total": 1.13443207,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "515b66dafd6d228d75557f56",
+        "layout_key": "92b42be3f76fc46e27632cf3",
+        "physical_key": "00ec8c2052e0a04f",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "515b66dafd6d228d75557f56",
+        "base": {
+         "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+         "presented_layout_key": "7d84531675cfeba0628c07c8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "5878cdd8b56e6d707bafeca4",
+         "enum_layout_key": "7d84531675cfeba0628c07c8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": true
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "E": {
+       "cand_id": "P002_13433",
+       "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+       "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+       "physical_key": "00ec8c2052e0a04f",
+       "n_ties": 78,
+       "unmet": 1,
+       "total": 1.167617897,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "515b66dafd6d228d75557f56",
+        "layout_key": "92b42be3f76fc46e27632cf3",
+        "physical_key": "00ec8c2052e0a04f",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "515b66dafd6d228d75557f56",
+        "base": {
+         "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+         "presented_layout_key": "7d84531675cfeba0628c07c8",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 5,
+           "sig": "5aed6589b6c2"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "5878cdd8b56e6d707bafeca4",
+         "enum_layout_key": "7d84531675cfeba0628c07c8",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": true
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      }
+     },
+     "apply_check": {
+      "ok": true,
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "physical_key": "00ec8c2052e0a04f",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "515b66dafd6d228d75557f56",
+      "base": {
+       "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+       "presented_layout_key": "7d84531675cfeba0628c07c8",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 5,
+         "sig": "5aed6589b6c2"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "5878cdd8b56e6d707bafeca4",
+       "enum_layout_key": "7d84531675cfeba0628c07c8",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": true
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19"
+     },
+     "applied_all": true,
+     "physical_key_after": "00ec8c2052e0a04f",
+     "named_ids": []
+    },
+    {
+     "round": "round2",
+     "base": "P002",
+     "next": "P003",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "candidates": {
+      "n": 9682,
+      "set_hash": "8678bddf9b7b2272",
+      "setting": "CS1",
+      "env_key": "03b3f5e9359e2a3d",
+      "enum_base19": {
+       "state_key": "515b66dafd6d228d75557f56",
+       "layout_key": "92b42be3f76fc46e27632cf3",
+       "variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "carried_over": true
+      }
+     },
+     "chosen": {
+      "A": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.95796808,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "B": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.80534932,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "E": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.779539944,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      }
+     },
+     "apply_check": {
+      "ok": true,
+      "state_key": "6311469bb536eb72b9b44503",
+      "layout_key": "8ffb781fc00a1395bf4f32ed",
+      "physical_key": "001c403bdfe3c106",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "6311469bb536eb72b9b44503",
+      "base": {
+       "presented_state_key": "515b66dafd6d228d75557f56",
+       "presented_layout_key": "92b42be3f76fc46e27632cf3",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "515b66dafd6d228d75557f56",
+       "enum_layout_key": "92b42be3f76fc46e27632cf3",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": false
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19"
+     },
+     "applied_all": true,
+     "physical_key_after": "001c403bdfe3c106",
+     "named_ids": []
+    }
+   ],
+   "terminated": null,
+   "n_proposals": 3,
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+     "layout_key": "7d84531675cfeba0628c07c8",
+     "physical_key": "0b4130e7fe0d8c29",
+     "variants": {
+      "R_lawn_c": {
+       "n": 5,
+       "sig": "5aed6589b6c2"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    },
+    {
+     "proposal_id": "P002",
+     "state_key": "515b66dafd6d228d75557f56",
+     "layout_key": "92b42be3f76fc46e27632cf3",
+     "physical_key": "00ec8c2052e0a04f",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    },
+    {
+     "proposal_id": "P003",
+     "state_key": "6311469bb536eb72b9b44503",
+     "layout_key": "8ffb781fc00a1395bf4f32ed",
+     "physical_key": "001c403bdfe3c106",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    }
+   ],
+   "sched_log": {
+    "P000": {
+     "round_index": 0,
+     "setting": "CS0",
+     "n": 8295,
+     "set_hash": "4b9110f7dcc9e21c",
+     "scene_id": "sakaiminami_approx+E13_base",
+     "n_slots": 123,
+     "enum_base": {
+      "state_key": "fbe9b2dc3bcae8da9b1c5176",
+      "layout_key": "dbaf10250d9a7440676700f8",
+      "variants": {
+       "R_lawn_c": {
+        "n": 5,
+        "sig": "5aed6589b6c2"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "carried_over": false
+     }
+    },
+    "P001": {
+     "round_index": 1,
+     "setting": "CS1",
+     "n": 14184,
+     "set_hash": "a65ea54fd29f5ca4",
+     "scene_id": "sakaiminami_approx+E13_base",
+     "n_slots": 154,
+     "enum_base": {
+      "state_key": "5878cdd8b56e6d707bafeca4",
+      "layout_key": "7d84531675cfeba0628c07c8",
+      "variants": {
+       "R_lawn_c": {
+        "n": 51,
+        "sig": "46d43b7b2b09"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "carried_over": true
+     }
+    },
+    "P002": {
+     "round_index": 2,
+     "setting": "CS1",
+     "n": 9682,
+     "set_hash": "8678bddf9b7b2272",
+     "scene_id": "sakaiminami_approx+E13_base",
+     "n_slots": 154,
+     "enum_base": {
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "variants": {
+       "R_lawn_c": {
+        "n": 51,
+        "sig": "46d43b7b2b09"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "carried_over": true
+     }
+    }
+   },
+   "sec": 91.5,
+   "transitions": [
+    {
+     "added": [
+      "tree:ntree#2",
+      "tree:ntree#3"
+     ],
+     "removed": [],
+     "changed": [],
+     "regions_changed": [],
+     "variants_n": {
+      "before": {
+       "R_lawn_c": 5,
+       "R_pave": 6
+      },
+      "after": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      }
+     },
+     "frm": "P001",
+     "to": "P002"
+    },
+    {
+     "added": [
+      "bench:bench#1",
+      "bench:bench#2"
+     ],
+     "removed": [],
+     "changed": [],
+     "regions_changed": [],
+     "variants_n": {
+      "before": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      },
+      "after": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      }
+     },
+     "frm": "P002",
+     "to": "P003"
+    }
+   ]
+  },
+  "resume_round2": {
+   "variant": "resume",
+   "rounds": [
+    {
+     "round": "round0",
+     "base": "P000",
+     "next": "P001",
+     "terminated": null,
+     "adopted_given_proposal": true,
+     "candidates": {
+      "n": null,
+      "set_hash": null,
+      "setting": null,
+      "env_key": null,
+      "enum_base19": null
+     },
+     "chosen": {},
+     "apply_check": null,
+     "applied_all": null,
+     "physical_key_after": null,
+     "named_ids": []
+    },
+    {
+     "round": "round1",
+     "base": "P001",
+     "next": "P002",
+     "terminated": null,
+     "adopted_given_proposal": true,
+     "candidates": {
+      "n": null,
+      "set_hash": null,
+      "setting": null,
+      "env_key": null,
+      "enum_base19": null
+     },
+     "chosen": {},
+     "apply_check": null,
+     "applied_all": null,
+     "physical_key_after": null,
+     "named_ids": []
+    },
+    {
+     "round": "round2",
+     "base": "P002",
+     "next": "P003",
+     "terminated": null,
+     "adopted_given_proposal": false,
+     "candidates": {
+      "n": 9682,
+      "set_hash": "8678bddf9b7b2272",
+      "setting": "CS1",
+      "env_key": "03b3f5e9359e2a3d",
+      "enum_base19": {
+       "state_key": "515b66dafd6d228d75557f56",
+       "layout_key": "92b42be3f76fc46e27632cf3",
+       "variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "carried_over": true
+      }
+     },
+     "chosen": {
+      "A": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.95796808,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "B": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.80534932,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      },
+      "E": {
+       "cand_id": "P003_08092",
+       "ops_text": "+bench#1@FB_K_T8、+bench#2@FB_K_T15",
+       "op_sig": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+       "physical_key": "001c403bdfe3c106",
+       "n_ties": 626,
+       "unmet": 1,
+       "total": 0.779539944,
+       "apply_probe19": {
+        "ok": true,
+        "state_key": "6311469bb536eb72b9b44503",
+        "layout_key": "8ffb781fc00a1395bf4f32ed",
+        "physical_key": "001c403bdfe3c106",
+        "env_key": "03b3f5e9359e2a3d",
+        "state_key_candidate": "6311469bb536eb72b9b44503",
+        "base": {
+         "presented_state_key": "515b66dafd6d228d75557f56",
+         "presented_layout_key": "92b42be3f76fc46e27632cf3",
+         "presented_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "env_key": "03b3f5e9359e2a3d",
+         "enum_state_key": "515b66dafd6d228d75557f56",
+         "enum_layout_key": "92b42be3f76fc46e27632cf3",
+         "enum_variants": {
+          "R_lawn_c": {
+           "n": 51,
+           "sig": "46d43b7b2b09"
+          },
+          "R_pave": {
+           "n": 6,
+           "sig": "41ab5e1e9a01"
+          }
+         },
+         "rebased": false
+        },
+        "apply_base": "enum_base",
+        "version": "pw-apply-v19",
+        "n_ops": 2,
+        "applied_all": true
+       }
+      }
+     },
+     "apply_check": {
+      "ok": true,
+      "state_key": "6311469bb536eb72b9b44503",
+      "layout_key": "8ffb781fc00a1395bf4f32ed",
+      "physical_key": "001c403bdfe3c106",
+      "env_key": "03b3f5e9359e2a3d",
+      "state_key_candidate": "6311469bb536eb72b9b44503",
+      "base": {
+       "presented_state_key": "515b66dafd6d228d75557f56",
+       "presented_layout_key": "92b42be3f76fc46e27632cf3",
+       "presented_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "env_key": "03b3f5e9359e2a3d",
+       "enum_state_key": "515b66dafd6d228d75557f56",
+       "enum_layout_key": "92b42be3f76fc46e27632cf3",
+       "enum_variants": {
+        "R_lawn_c": {
+         "n": 51,
+         "sig": "46d43b7b2b09"
+        },
+        "R_pave": {
+         "n": 6,
+         "sig": "41ab5e1e9a01"
+        }
+       },
+       "rebased": false
+      },
+      "apply_base": "enum_base",
+      "version": "pw-apply-v19"
+     },
+     "applied_all": true,
+     "physical_key_after": "001c403bdfe3c106",
+     "named_ids": []
+    }
+   ],
+   "terminated": null,
+   "n_proposals": 3,
+   "proposals": [
+    {
+     "proposal_id": "P001",
+     "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+     "layout_key": "7d84531675cfeba0628c07c8",
+     "physical_key": "0b4130e7fe0d8c29",
+     "variants": {
+      "R_lawn_c": {
+       "n": 5,
+       "sig": "5aed6589b6c2"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    },
+    {
+     "proposal_id": "P002",
+     "state_key": "515b66dafd6d228d75557f56",
+     "layout_key": "92b42be3f76fc46e27632cf3",
+     "physical_key": "00ec8c2052e0a04f",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    },
+    {
+     "proposal_id": "P003",
+     "state_key": "6311469bb536eb72b9b44503",
+     "layout_key": "8ffb781fc00a1395bf4f32ed",
+     "physical_key": "001c403bdfe3c106",
+     "variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     }
+    }
+   ],
+   "sched_log": {
+    "P002": {
+     "round_index": 2,
+     "setting": "CS1",
+     "n": 9682,
+     "set_hash": "8678bddf9b7b2272",
+     "scene_id": "sakaiminami_approx+E13_base",
+     "n_slots": 154,
+     "enum_base": {
+      "state_key": "515b66dafd6d228d75557f56",
+      "layout_key": "92b42be3f76fc46e27632cf3",
+      "variants": {
+       "R_lawn_c": {
+        "n": 51,
+        "sig": "46d43b7b2b09"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "carried_over": true
+     }
+    }
+   },
+   "sec": 28.5,
+   "transitions": [
+    {
+     "added": [
+      "tree:ntree#2",
+      "tree:ntree#3"
+     ],
+     "removed": [],
+     "changed": [],
+     "regions_changed": [],
+     "variants_n": {
+      "before": {
+       "R_lawn_c": 5,
+       "R_pave": 6
+      },
+      "after": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      }
+     },
+     "frm": "P001",
+     "to": "P002"
+    },
+    {
+     "added": [
+      "bench:bench#1",
+      "bench:bench#2"
+     ],
+     "removed": [],
+     "changed": [],
+     "regions_changed": [],
+     "variants_n": {
+      "before": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      },
+      "after": {
+       "R_lawn_c": 51,
+       "R_pave": 6
+      }
+     },
+     "frm": "P002",
+     "to": "P003"
+    }
+   ]
+  }
+ },
+ "failure_record_control": {
+  "variant": "v12sched",
+  "rounds": [
+   {
+    "round": "round0",
+    "base": "P000",
+    "next": "P001",
+    "terminated": null,
+    "adopted_given_proposal": true,
+    "candidates": {
+     "n": null,
+     "set_hash": null,
+     "setting": null,
+     "env_key": null,
+     "enum_base19": null
+    },
+    "chosen": {},
+    "apply_check": null,
+    "applied_all": null,
+    "physical_key_after": null,
+    "named_ids": []
+   },
+   {
+    "round": "round1",
+    "base": "P001",
+    "next": null,
+    "terminated": "apply_failed",
+    "adopted_given_proposal": null,
+    "candidates": {
+     "n": 14184,
+     "set_hash": "a65ea54fd29f5ca4",
+     "setting": "CS1",
+     "env_key": "03b3f5e9359e2a3d",
+     "enum_base19": null
+    },
+    "chosen": {
+     "A": {
+      "cand_id": "P002_13433",
+      "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+      "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+      "physical_key": "00ec8c2052e0a04f",
+      "n_ties": 78,
+      "unmet": 1,
+      "total": 1.035888812,
+      "apply_probe19": {
+       "ok": false,
+       "reason": "state_mismatch",
+       "state_key_applied": "022fdbfb2d2f4e4621fcb1b8",
+       "state_key_candidate": "515b66dafd6d228d75557f56",
+       "layout_key_applied": "92b42be3f76fc46e27632cf3",
+       "layout_key_candidate": "92b42be3f76fc46e27632cf3",
+       "base": {
+        "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+        "presented_layout_key": "7d84531675cfeba0628c07c8",
+        "presented_variants": {
+         "R_lawn_c": {
+          "n": 5,
+          "sig": "5aed6589b6c2"
+         },
+         "R_pave": {
+          "n": 6,
+          "sig": "41ab5e1e9a01"
+         }
+        },
+        "env_variants": {
+         "R_lawn_c": {
+          "n": 51,
+          "sig": "46d43b7b2b09"
+         },
+         "R_pave": {
+          "n": 6,
+          "sig": "41ab5e1e9a01"
+         }
+        },
+        "env_key": "03b3f5e9359e2a3d"
+       },
+       "version": "pw-apply-v19",
+       "n_ops": 2,
+       "applied_all": false
+      }
+     },
+     "B": {
+      "cand_id": "P002_13433",
+      "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+      "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+      "physical_key": "00ec8c2052e0a04f",
+      "n_ties": 78,
+      "unmet": 1,
+      "total": 1.13443207,
+      "apply_probe19": {
+       "ok": false,
+       "reason": "state_mismatch",
+       "state_key_applied": "022fdbfb2d2f4e4621fcb1b8",
+       "state_key_candidate": "515b66dafd6d228d75557f56",
+       "layout_key_applied": "92b42be3f76fc46e27632cf3",
+       "layout_key_candidate": "92b42be3f76fc46e27632cf3",
+       "base": {
+        "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+        "presented_layout_key": "7d84531675cfeba0628c07c8",
+        "presented_variants": {
+         "R_lawn_c": {
+          "n": 5,
+          "sig": "5aed6589b6c2"
+         },
+         "R_pave": {
+          "n": 6,
+          "sig": "41ab5e1e9a01"
+         }
+        },
+        "env_variants": {
+         "R_lawn_c": {
+          "n": 51,
+          "sig": "46d43b7b2b09"
+         },
+         "R_pave": {
+          "n": 6,
+          "sig": "41ab5e1e9a01"
+         }
+        },
+        "env_key": "03b3f5e9359e2a3d"
+       },
+       "version": "pw-apply-v19",
+       "n_ops": 2,
+       "applied_all": false
+      }
+     },
+     "E": {
+      "cand_id": "P002_13433",
+      "ops_text": "+ntree#2@PT_008、+ntree#3@PT_017",
+      "op_sig": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+      "physical_key": "00ec8c2052e0a04f",
+      "n_ties": 78,
+      "unmet": 1,
+      "total": 1.167617897,
+      "apply_probe19": {
+       "ok": false,
+       "reason": "state_mismatch",
+       "state_key_applied": "022fdbfb2d2f4e4621fcb1b8",
+       "state_key_candidate": "515b66dafd6d228d75557f56",
+       "layout_key_applied": "92b42be3f76fc46e27632cf3",
+       "layout_key_candidate": "92b42be3f76fc46e27632cf3",
+       "base": {
+        "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+        "presented_layout_key": "7d84531675cfeba0628c07c8",
+        "presented_variants": {
+         "R_lawn_c": {
+          "n": 5,
+          "sig": "5aed6589b6c2"
+         },
+         "R_pave": {
+          "n": 6,
+          "sig": "41ab5e1e9a01"
+         }
+        },
+        "env_variants": {
+         "R_lawn_c": {
+          "n": 51,
+          "sig": "46d43b7b2b09"
+         },
+         "R_pave": {
+          "n": 6,
+          "sig": "41ab5e1e9a01"
+         }
+        },
+        "env_key": "03b3f5e9359e2a3d"
+       },
+       "version": "pw-apply-v19",
+       "n_ops": 2,
+       "applied_all": false
+      }
+     }
+    },
+    "apply_check": {
+     "ok": false,
+     "reason": "state_mismatch",
+     "state_key_applied": "022fdbfb2d2f4e4621fcb1b8",
+     "state_key_candidate": "515b66dafd6d228d75557f56",
+     "layout_key_applied": "92b42be3f76fc46e27632cf3",
+     "layout_key_candidate": "92b42be3f76fc46e27632cf3",
+     "base": {
+      "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+      "presented_layout_key": "7d84531675cfeba0628c07c8",
+      "presented_variants": {
+       "R_lawn_c": {
+        "n": 5,
+        "sig": "5aed6589b6c2"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "env_variants": {
+       "R_lawn_c": {
+        "n": 51,
+        "sig": "46d43b7b2b09"
+       },
+       "R_pave": {
+        "n": 6,
+        "sig": "41ab5e1e9a01"
+       }
+      },
+      "env_key": "03b3f5e9359e2a3d"
+     },
+     "version": "pw-apply-v19"
+    },
+    "applied_all": null,
+    "physical_key_after": null,
+    "named_ids": []
+   }
+  ],
+  "terminated": {
+   "reason": "apply_failed",
+   "proposal_id": "P001",
+   "round": "round1",
+   "n_proposals": 1,
+   "detail": {
+    "ok": false,
+    "reason": "state_mismatch",
+    "state_key_applied": "022fdbfb2d2f4e4621fcb1b8",
+    "state_key_candidate": "515b66dafd6d228d75557f56",
+    "layout_key_applied": "92b42be3f76fc46e27632cf3",
+    "layout_key_candidate": "92b42be3f76fc46e27632cf3",
+    "base": {
+     "presented_state_key": "ff9b5b0bd97fe04d37d5d6bb",
+     "presented_layout_key": "7d84531675cfeba0628c07c8",
+     "presented_variants": {
+      "R_lawn_c": {
+       "n": 5,
+       "sig": "5aed6589b6c2"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "env_variants": {
+      "R_lawn_c": {
+       "n": 51,
+       "sig": "46d43b7b2b09"
+      },
+      "R_pave": {
+       "n": 6,
+       "sig": "41ab5e1e9a01"
+      }
+     },
+     "env_key": "03b3f5e9359e2a3d"
+    },
+    "version": "pw-apply-v19"
+   }
+  },
+  "n_proposals": 1,
+  "proposals": [
+   {
+    "proposal_id": "P001",
+    "state_key": "ff9b5b0bd97fe04d37d5d6bb",
+    "layout_key": "7d84531675cfeba0628c07c8",
+    "physical_key": "0b4130e7fe0d8c29",
+    "variants": {
+     "R_lawn_c": {
+      "n": 5,
+      "sig": "5aed6589b6c2"
+     },
+     "R_pave": {
+      "n": 6,
+      "sig": "41ab5e1e9a01"
+     }
+    }
+   }
+  ],
+  "sched_log": {
+   "P001": {
+    "round_index": 1,
+    "setting": "CS1",
+    "n": 14184,
+    "set_hash": "a65ea54fd29f5ca4",
+    "scene_id": "sakaiminami_approx+E13_base",
+    "n_slots": 154
+   }
+  },
+  "sec": 48.1,
+  "transitions": []
+ },
+ "v18_saved": {
+  "candidates_in_v5_cs": {
+   "CS1|round0": {
+    "n": 19217,
+    "set_hash": "c45022e8cb4b16d1"
+   },
+   "CS1|round1": {
+    "n": null,
+    "set_hash": null
+   },
+   "CS1|round2": {
+    "n": null,
+    "set_hash": null
+   }
+  },
+  "n_rows_in_rank_review": {
+   "CS1|round0": 19217,
+   "CS1|round1": 14184,
+   "CS1|round2": 9682
+  }
+ },
+ "unverified": [
+  "3 人以上・別の履歴での CS1 の適用（H_dev と統制比較の確認用の履歴で使う範囲だけを確かめる）",
+  "CS1 から CS0 へ戻す切替（配置が CS1 の形の候補を持ったまま列挙される。今回の比較では使わない）"
+ ]
+}

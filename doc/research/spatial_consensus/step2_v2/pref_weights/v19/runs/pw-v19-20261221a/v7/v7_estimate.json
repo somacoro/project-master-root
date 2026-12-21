@@ -1,0 +1,239 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "unit": "V19-7_send",
+ "kind": "estimate_from_final_bodies",
+ "api_calls": 0,
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "version_key": {
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+   "spatial_step2_pw_v19_run.py": "cb465a1d38a95d56"
+  },
+  "prereg": "380ba5038054448b"
+ },
+ "saved_at": "2026-12-21T22:04:30+09:00",
+ "criteria": {
+  "作り直した最終送信予定本文のハッシュが、実行時の記録と全ての呼び出しで合う": true,
+  "役割別の入力の上界（最小・平均・最大）・出力の上限・論理呼び出し数・最大試行を出す": true,
+  "8 対話・12 対話の 3 つの水準の見積りと、A を加える追加の費用を出す": true,
+  "停止上限の案（費用・試行・課金不明・提案試行）と、少数の接続確認の案を出す": true,
+  "所要時間の内訳（支援処理の計算は実測、通信の待ちは仮定）を出す": true,
+  "単価は既存の確認記録の暫定値とし、実行判断時に再確認する事項を残す": true
+ },
+ "bounds": {
+  "by_role": {
+   "P": {
+    "n": 22,
+    "min": 14691,
+    "mean": 20594.2,
+    "max": 26440
+   },
+   "I": {
+    "n": 22,
+    "min": 19826,
+    "mean": 21272.0,
+    "max": 22692
+   },
+   "FH": {
+    "n": 10,
+    "min": 28982,
+    "mean": 44043.7,
+    "max": 62329
+   }
+  },
+  "max_out": {
+   "P": 1000,
+   "I": 1200,
+   "FH": 1500
+  },
+  "persona_first_call": 14691,
+  "private_adjustment_bytes": 1783,
+  "private_bytes": {
+   "mock": 67,
+   "real_description_groups_1_3_5": {
+    "1": 830,
+    "3": 1043,
+    "5": 1250
+   }
+  },
+  "n_images": {
+   "P": 2,
+   "I": 0,
+   "FH": 0
+  },
+  "by_round_P": {
+   "0": 14691,
+   "1": 15936,
+   "2": 17099,
+   "3": 18267,
+   "4": 19432,
+   "5": 20601,
+   "6": 21765,
+   "7": 22934,
+   "8": 24100,
+   "9": 25271,
+   "10": 26440
+  },
+  "v18": {
+   "mock_reservation_persona_first": 5384,
+   "estimate_persona_first": 12191,
+   "mock_reservation_iprime_max": 8951,
+   "estimate_iprime_max": 22788,
+   "note": "v19 は予約と見積りが同じ本文なので、この差はない（V19-6・V19-7 の照合）"
+  }
+ },
+ "plans": {
+  "natural_FH_B": {
+   "logical_calls": {
+    "P": 168,
+    "I": 88,
+    "FH": 40
+   },
+   "max_transport_attempts": {
+    "P": 336,
+    "I": 176,
+    "FH": 80
+   },
+   "upper_usd": 51.33,
+   "conservative_usd": 21.07,
+   "reference_usd": 4.25,
+   "reference_with_regional_uplift_usd": 4.67,
+   "by_role_upper_usd": {
+    "P": 25.57,
+    "I": 12.1,
+    "FH": 13.67
+   }
+  },
+  "natural_FH_A_B": {
+   "logical_calls": {
+    "P": 248,
+    "I": 168,
+    "FH": 40
+   },
+   "max_transport_attempts": {
+    "P": 496,
+    "I": 336,
+    "FH": 80
+   },
+   "upper_usd": 74.5,
+   "conservative_usd": 31.2,
+   "reference_usd": 6.24,
+   "reference_with_regional_uplift_usd": 6.86,
+   "by_role_upper_usd": {
+    "P": 37.75,
+    "I": 23.09,
+    "FH": 13.67
+   }
+  }
+ },
+ "adding_A": {
+  "extra_cost": {
+   "upper_usd": 23.17,
+   "conservative_usd": 10.13,
+   "reference_usd": 1.99
+  },
+  "value": "更新のない提案方式（等重み）の対話全体の基準が得られる（FH 対 提案方式の差と、重み更新を含む方式との差を分けて見られる）",
+  "limit": "自然対話では方式ごとに履歴が分かれるので、A 対 B の差は重み更新だけの差にならない。重み更新だけの寄与は統制比較（V19-4）で見る",
+  "recommendation": "8 対話（FH・B）を中心にし、A は任意"
+ },
+ "stop_caps": {
+  "natural_FH_B": {
+   "budget_cap_usd": 51.33,
+   "attempt_cap": 592,
+   "max_transport_attempts_per_call": 2,
+   "max_proposal_attempts_per_dialogue": 10,
+   "max_consecutive_no_layout": 2,
+   "billing_unknown_limit": 2,
+   "rule": "予約額（最終送信予定本文の上界 × 保守的な単価）の累計が上限を超える試行は送らない。課金不明は留保して送り直さない。通算 2 回で以後の対話を始めない。技術失敗・課金不明で止まった対話は未完了として数え、差し替えない"
+  },
+  "natural_FH_A_B": {
+   "budget_cap_usd": 74.5,
+   "attempt_cap": 912,
+   "max_transport_attempts_per_call": 2,
+   "max_proposal_attempts_per_dialogue": 10,
+   "max_consecutive_no_layout": 2,
+   "billing_unknown_limit": 2,
+   "rule": "予約額（最終送信予定本文の上界 × 保守的な単価）の累計が上限を超える試行は送らない。課金不明は留保して送り直さない。通算 2 回で以後の対話を始めない。技術失敗・課金不明で止まった対話は未完了として数え、差し替えない"
+  }
+ },
+ "connectivity_check": {
+  "calls": {
+   "P": 1,
+   "I": 1,
+   "FH": 1
+  },
+  "upper_usd": 0.631,
+  "purpose": "本人役の指示文の案で reaction の欄が出るか、I′ v16 が今の語彙で通るか、FH が反応欄なしの履歴で出力の形を守るかを、各 1 回で見る（結果を比較に使わない。承認が要る）"
+ },
+ "time": {
+  "plans": {
+   "natural_FH_B": {
+    "llm_wait_sec_assumed": 6280,
+    "support_attempts": 40,
+    "support_sec_per_attempt": 56.9,
+    "support_sec": 2276,
+    "total_hours_sequential": 2.4,
+    "total_hours_4_groups_parallel": 0.6,
+    "note": "通信の待ちは仮定（本人役 20 秒・I′ 15 秒・FH 40 秒／呼び出し）。支援処理は 1 提案試行あたりの選択の実測（2 人・CS0。統制比較の実行の平均）。全て最大（受容なし・10 試行）の場合"
+   },
+   "natural_FH_A_B": {
+    "llm_wait_sec_assumed": 9080,
+    "support_attempts": 80,
+    "support_sec_per_attempt": 56.9,
+    "support_sec": 4552,
+    "total_hours_sequential": 3.8,
+    "total_hours_4_groups_parallel": 0.9,
+    "note": "通信の待ちは仮定（本人役 20 秒・I′ 15 秒・FH 40 秒／呼び出し）。支援処理は 1 提案試行あたりの選択の実測（2 人・CS0。統制比較の実行の平均）。全て最大（受容なし・10 試行）の場合"
+   }
+  },
+  "support_selection_measured": {
+   "per_round_sec_controlled_comparison": {
+    "CS0": 56.9,
+    "CS1": 186.5
+   },
+   "S1_real_timing": {
+    "FH": {
+     "persona": 0.0581,
+     "iprime": 0.0,
+     "transport_fh": 0.0092,
+     "fh_validate_apply": 0.0018,
+     "render": 0.1253
+    },
+    "A": {
+     "persona": 0.0429,
+     "iprime": 0.0157,
+     "support_selection": 40.7568,
+     "render": 0.2484
+    },
+    "B": {
+     "persona": 0.0432,
+     "iprime": 0.0197,
+     "support_selection": 40.0719,
+     "render": 0.2266
+    }
+   }
+  },
+  "controlled_comparison": "API なし。V19-4c の 12 回の実行の所要時間は v4c_run.json の sec"
+ },
+ "recheck_before_run": [
+  "単価（入力・キャッシュ読み出し・出力）と地域の加算、キャッシュの書き込みの扱い（既存の確認記録は v17 の同日の公式資料）",
+  "モデル名・出力上限・reasoning の設定（本人役・I′・FH とも gpt-6.2-sol を第一候補。FH の出力上限 1,500 は未固定）",
+  "画像 1 枚あたりのトークン（上界 3,000 の仮定）と detail の設定",
+  "本人役の 1 枚目の画像（自分の模式図）の実物での大きさ",
+  "班の組の実際の私的資料・公開環境で作った最終送信予定本文での上界の測り直し（今回は模擬＋大きさの補正）",
+  "実送信の承認（v17 の承認は使用済み。新しい承認が要る）と、承認つきの送信口・実台帳の帰属の照合への接続"
+ ]
+}

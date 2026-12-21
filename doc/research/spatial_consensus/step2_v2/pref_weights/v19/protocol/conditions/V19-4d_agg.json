@@ -1,0 +1,41 @@
+{
+ "request": "【4】",
+ "purpose": "統制比較の集計。第一候補の相違（T1）、両立機会のある人物・時点での本人の改善と他者の維持（T2）、CS0 対 CS1（T3）、重みから選択までの経路の区分",
+ "inputs": {
+  "tables": "evaluator_only/confirm/tables/（V19-4c が保存した候補別の表）",
+  "opportunity": "evaluator_only/confirm/v4b_opportunity_detail.json（選択の前に保存した機会。outcome19 がそのまま写す）",
+  "conditions": "protocol/confirm/"
+ },
+ "definitions": {
+  "first_candidate": "同点処理後に選ばれた候補（操作の組で照合）",
+  "strict_pair_reversal": "v18 の事後集計と同じ（幾何違反の有無・未達数・総合値の判定値が、両方式で同点でなく大小が逆の候補対）",
+  "top_layer": "幾何違反がなく未達数が最小の候補の層",
+  "path_class": {
+   "W0_same_weights": "重みが同じ（比較の根拠なし・非適用）",
+   "W1_weights_differ_no_rank_change": "重みは違うが、候補の順位が全く同じ",
+   "W1b_rank_shift_without_strict_reversal": "順位の番号は動くが、候補対の厳密な逆転がない",
+   "W2_rank_change_outside_top_layer_only": "候補対の逆転はあるが、最上位の層（未達数が最小）の中ではない",
+   "W3_reversal_in_top_layer_same_top_group": "最上位の層の中で逆転があるが、最上位群と第一候補は同じ",
+   "W4_top_group_differs_same_first_candidate": "最上位群は変わるが、同点処理後の第一候補は同じ",
+   "W5_first_candidate_differs": "第一候補（共有案）が変わる"
+  },
+  "outcome": "evaluate19.outcome19（方式名を渡さない）。次案＝その方式の第一候補の配置（基準案と同じなら no_change）",
+  "cs_compare": "同じ履歴・巡・方式で、CS0 と CS1 の第一候補（操作の組）と、共通候補の欄（満足度・未達数・未達条件・編集の罰・幾何・測定量・人物別の効用・総合値）"
+ },
+ "denominators": {
+  "T1": "履歴×巡×候補集合の 36 組（候補集合ごとに 18。履歴 6 本を単位に併記）",
+  "T2": "人物・時点 36（候補集合ごと）→ 評価可能 → 機会あり → 両立機会あり",
+  "T3": "履歴×巡×方式の 54 組"
+ },
+ "criteria": [
+  "36 組の表を全て読み、A 対 B・B 対 E の 72 対を区分した",
+  "機会の署名が、選択の前に保存した値と全ての人物・時点で同じ（分母を選択の後に変えていない）",
+  "同じ方式の CS0 と CS1 の共通候補で、照合した欄が全候補で一致するか、不一致を数えて記録する",
+  "全予定分母（36 組・36 人物・時点・6 履歴）と条件別の分母を併記した",
+  "技術失敗・方式適用不能を結果に含めず理由ごとに数えた"
+ ],
+ "not_claimed": "方式の優劣、人間の受容、別の環境・別の表明への一般化。候補対・同じ履歴の複数巡は独立標本ではない",
+ "confirm_sha256": "b152eaed1d79eca045ae74b00b9ecfdcfcf41c0a650dd97c895f4386fa6b6dd3",
+ "unit": "V19-4d_agg",
+ "recorded_at": "2026-12-21T22:02:19+09:00"
+}

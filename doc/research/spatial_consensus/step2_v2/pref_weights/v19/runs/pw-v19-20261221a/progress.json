@@ -1,0 +1,1118 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "units": {
+  "V19-0_start": {
+   "history": [
+    {
+     "at": "2026-12-21T20:05:04+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "開始状態・依頼の写し・事前登録・進捗",
+   "depends_on": [],
+   "command": "（リポジトリの直下で）python doc/research/spatial_consensus/step2_v2/pref_weights/v19/protocol/v19_protocol.py; 同 write_prereg_v19.py",
+   "conditions": "protocol/conditions/V19-0_start.json",
+   "updated_at": "2026-12-21T20:05:04+09:00",
+   "outputs": [
+    "protocol/request_pw_v19_2026-12-21.md",
+    "protocol/start_state_pw_v19.json",
+    "protocol/uncommitted_at_start.patch",
+    "protocol/prereg_v19.json",
+    "protocol/prereg_v19.sha256"
+   ],
+   "changed_files": [
+    "doc/research/spatial_consensus/step2_v2/pref_weights/v19/protocol/v19_protocol.py",
+    "doc/research/spatial_consensus/step2_v2/pref_weights/v19/protocol/write_prereg_v19.py"
+   ],
+   "findings": [
+    "開始時の HEAD は 7bb5586（v18 はコミット済み）",
+    "v18 の manifest 415 行: 同じ 406・終了時の写しで説明できる訂正 9・説明できない 0",
+    "台帳 8879 行・USD 69.071533（v19 は追記しない）"
+   ]
+  },
+  "V19-1_cs1apply": {
+   "history": [
+    {
+     "at": "2026-12-21T20:17:44+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:19:45+09:00",
+     "status": "failed"
+    },
+    {
+     "at": "2026-12-21T20:19:51+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:23:06+09:00",
+     "status": "failed"
+    },
+    {
+     "at": "2026-12-21T20:23:18+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:26:32+09:00",
+     "status": "failed"
+    },
+    {
+     "at": "2026-12-21T20:26:49+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:30:03+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T20:30:21+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:30:21+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T22:04:41+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T22:07:52+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "v19 の CS1 の適用失敗の原因と、検査を弱めない別版（apply19・pipeline19）の局所確認",
+   "depends_on": [
+    "V19-0_start"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py cs1apply",
+   "conditions": "protocol/conditions/V19-1_cs1apply.json",
+   "updated_at": "2026-12-21T22:07:52+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+     "spatial_step2_pw_v19_cs.py": "a146ef98f3512358"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py cs1apply"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_cs.py",
+    "python-backend/analysis/spatial_step2_pw_v19_gen.py",
+    "python-backend/plaza_backend/consensus_w19/__init__.py",
+    "python-backend/plaza_backend/consensus_w19/apply19.py",
+    "python-backend/plaza_backend/consensus_w19/config19.py",
+    "python-backend/plaza_backend/consensus_w19/pipeline19.py"
+   ],
+   "implemented": "apply19（基準状態の同一性の検査つきの適用）・config19（列挙の基準状態の記録）・pipeline19（失敗時の候補の記録・各方式の適用の確認）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/v1/v1_cs1apply.rerun1.json",
+     "how": "same_as_saved"
+    }
+   ],
+   "elapsed_sec": 190.4,
+   "criteria": {
+    "n": 11,
+    "n_ok": 11,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "v18 の CS1 第 1・2 巡は apply_failed（state_mismatch）。原因は列挙と適用の基準状態の不一致（形の候補 5 対 51）",
+    "別版で適用できた。候補数 14184・9682",
+    "基準 11/11"
+   ],
+   "unverified": [
+    "3 人以上・別の履歴での CS1 の適用（H_dev と統制比較の確認用の履歴で使う範囲だけを確かめる）",
+    "CS1 から CS0 へ戻す切替（配置が CS1 の形の候補を持ったまま列挙される。今回の比較では使わない）"
+   ],
+   "handoff": []
+  },
+  "V19-1b_rank": {
+   "history": [
+    {
+     "at": "2026-12-21T20:17:37+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:17:40+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "v19 の保全表からの事後集計の再現（順位変化・厳密な逆転・同点・最上位群・第一候補）",
+   "depends_on": [
+    "V19-0_start"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py rank",
+   "conditions": "protocol/conditions/V19-1b_rank.json",
+   "updated_at": "2026-12-21T20:17:40+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "764252961769d71d",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+     "spatial_step2_pw_v19_cs.py": "8758f80f2484a19a"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py rank"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_cs.py"
+   ],
+   "implemented": "保全表からの事後集計の再現処理（load_table・pair_stats）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/v1/v1b_rank.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 2.9,
+   "criteria": {
+    "n": 6,
+    "n_ok": 6,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "14 組を再計算。厳密な逆転のある組 A/B 9・B/E 5、第一候補の相違 0",
+    "基準 6/6"
+   ],
+   "unverified": [],
+   "handoff": []
+  },
+  "V19-2_sem": {
+   "history": [
+    {
+     "at": "2026-12-21T20:40:06+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:40:06+09:00",
+     "status": "failed"
+    },
+    {
+     "at": "2026-12-21T20:41:10+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:57:01+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T21:00:47+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T21:09:22+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "意味処理の局所修正（Q9r の再確認・数量の経路・回帰）",
+   "depends_on": [
+    "V19-1_cs1apply"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py sem",
+   "conditions": "protocol/conditions/V19-2_sem.json",
+   "updated_at": "2026-12-21T21:09:22+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+     "spatial_step2_pw_v19_sem.py": "84614d741642a1b0",
+     "spatial_step2_pw_v19_cs.py": "a146ef98f3512358"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py sem"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_sem.py",
+    "python-backend/plaza_backend/consensus_w19/interpret19.py",
+    "python-backend/plaza_backend/consensus_w19/pipeline19.py",
+    "python-backend/plaza_backend/consensus_w19/records19.py"
+   ],
+   "implemented": "interpret19（今回の依頼の上限・非『台』の厳密一致・範囲ごとの数量・旧 4 項目の上限と台数・向き - の上限）・records19（上限の置換・撤回での数量の水準の失効）と対照",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/v2/v2_sem.rerun1.json",
+     "how": "saved_as_rerun"
+    }
+   ],
+   "elapsed_sec": 515.1,
+   "criteria": {
+    "n": 8,
+    "n_ok": 8,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "Q9r: 正しい組合せで東西・各 1 台・今回だけが保持される（v18 の判定は空だった）",
+    "数量の対照 24/24。v18 で独立の判定と不一致 4 件、v19 で期待未達 0 件",
+    "基準 8/8"
+   ],
+   "unverified": [
+    "実 LLM が上限・厳密一致・範囲ごとの数量をどの欄に出すか（v16 の指示文には数量の条件の欄がなく、条件は範囲の文の語から読む）",
+    "旧 4 項目の上限・台数の水準（適用しない未対応の記録にした。実装していない）",
+    "数量つきの維持（『今の 1 本のまま』）は v15 の保留のまま",
+    "減らす数量の希望（『2 本減らして』）は v15 の保留のまま",
+    "3 つ以上の範囲・『どちらか』の範囲の数量"
+   ],
+   "handoff": []
+  },
+  "V19-3_eval": {
+   "history": [
+    {
+     "at": "2026-12-21T20:48:22+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T20:48:23+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "独立評価（F18 の測定までの対照・重点の特定・改善機会と分母①〜⑥・C1/C6 の回帰・理想配置との差の現状）",
+   "depends_on": [
+    "V19-2_sem"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py evalchk",
+   "conditions": "protocol/conditions/V19-3_eval.json",
+   "updated_at": "2026-12-21T20:48:23+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "a6b039503b5201b6",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+     "spatial_step2_pw_v19_ev.py": "3e1c4c3dbd84111d"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py evalchk"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_ev.py",
+    "python-backend/plaza_backend/consensus_w19/evaluate19.py"
+   ],
+   "implemented": "evaluate19（関係の項目の範囲・水準への接近・改善機会と結果の分離・候補集合ごとの機会・分母の連鎖）と対照",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/v3/v3_eval.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 1.0,
+   "criteria": {
+    "n": 12,
+    "n_ok": 12,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "F18: v18 は範囲＝中央で全配置 0。v19 は S2 で 7 配置、S3 で 4 配置が改善候補",
+    "機会と結果の対照 17/17",
+    "基準 12/12"
+   ],
+   "unverified": [
+    "人手による独立の注釈（今回の注釈・期待は AI が作成）",
+    "評価側の語の規則が読めない言い方（数量と重点が別の文に分かれる複雑な表明、3 つ以上の項目の重点）",
+    "理想配置との差（段階 B の定義が未確定）"
+   ],
+   "handoff": []
+  },
+  "V19-5_env": {
+   "history": [
+    {
+     "at": "2026-12-21T21:24:49+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T21:24:50+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "公開環境と候補生成の必要最小限の確認（屋根の下の交流空間・芝生と舗装の両立・ステージと中央広場）",
+   "depends_on": [
+    "V19-3_eval"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py envchk",
+   "conditions": "protocol/conditions/V19-5_env.json",
+   "updated_at": "2026-12-21T21:24:50+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+     "spatial_step2_pw_v19_ev.py": "220daf980f1999b8"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py envchk"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_ev.py"
+   ],
+   "implemented": "主要な希望の候補の有無の確認（評価側）と、最小限の拡張の成立の確認",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/evaluator_only/envchk/v5_group_items.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v19-20261221a/v5/v5_env.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 0.9,
+   "criteria": {
+    "n": 7,
+    "n_ok": 7,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "置き場不足（机 11 × 屋根 27 の 297 組のうち机を覆える組 0）。拡張の案では 23/23 か所で成立（2 案で 4 操作）",
+    "中央の芝生と中央の舗装がともに正の候補: CS0 0・CS1 0。敷地全体で芝生と舗装がともに正の候補: CS0 0・CS1 0（P000 からの 1 案）",
+    "中央に置く: 置き場なし（0/14）。中央とつながる: 7/14",
+    "基準 7/7"
+   ],
+   "unverified": [
+    "班の組ごとの公開環境（今回も共通の E13_base）",
+    "2 案以上を重ねた到達可能性の全列挙（屋根の下の交流空間は構成の確認だけ）",
+    "他者との競合による不採用（方式の選択の結果で、候補集合の性質ではない）"
+   ],
+   "handoff": []
+  },
+  "V19-4a_fix": {
+   "history": [
+    {
+     "at": "2026-12-21T21:46:12+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "統制比較の確認用条件の固定（方式の選択結果を見る前）",
+   "depends_on": [
+    "V19-1_cs1apply",
+    "V19-2_sem",
+    "V19-3_eval",
+    "V19-5_env"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_fix",
+   "conditions": "protocol/conditions/V19-4a_fix.json",
+   "updated_at": "2026-12-21T21:46:12+09:00",
+   "outputs": [
+    "protocol/confirm/confirm_conditions_v19.json",
+    "protocol/confirm/confirm_conditions_v19.sha256",
+    "protocol/confirm/evaluator_only/annotations_v19.json"
+   ],
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_cf.py",
+    "python-backend/analysis/spatial_step2_pw_v19_cfe.py",
+    "python-backend/plaza_backend/consensus_w19/evaluate19.py"
+   ],
+   "findings": [
+    "確認用条件を固定した（方式の選択の前）。sha256 b152eaed1d79eca0",
+    "構造の成立: {\"no_comparison\": true, \"compatible\": true, \"within_person_conflict\": {\"CS0\": true, \"CS1\": true}, \"between_person_conflict\": {\"CS0\": true, \"CS1\": true}, \"priority_reversal\": true, \"temporary_vs_persistent\": true, \"no_improving_candidate\": true}",
+    "重点の注釈と語の規則の一致 36/36"
+   ],
+   "resume": {
+    "position": "完了（一度だけ書く）",
+    "command": "confirm_fix"
+   }
+  },
+  "V19-4b_opp": {
+   "history": [
+    {
+     "at": "2026-12-21T21:46:42+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T21:46:42+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "確認用条件の候補列挙と改善機会の判定（方式の選択の前。②③の分母）",
+   "depends_on": [
+    "V19-4a_fix"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_opp --procs 6（済んだ履歴・CS は再利用）",
+   "conditions": "protocol/conditions/V19-4b_opp.json",
+   "updated_at": "2026-12-21T21:46:42+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+     "spatial_step2_pw_v19_cf.py": "50041e8a7aa5d746",
+     "spatial_step2_pw_v19_cs.py": "a146ef98f3512358"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_opp --procs 6（済んだ履歴・CS は再利用）"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_cf.py",
+    "python-backend/analysis/spatial_step2_pw_v19_cfe.py",
+    "python-backend/plaza_backend/consensus_w19/evaluate19.py"
+   ],
+   "implemented": "確認用条件の候補の列挙と、評価側の測定による改善機会の保存（方式の選択の前）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/evaluator_only/confirm/v4b_opportunity_detail.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v19-20261221a/v4/v4b_opp.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 0.0,
+   "criteria": {
+    "n": 6,
+    "n_ok": 6,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "評価可能 15/36、機会あり CS0 13・CS1 13、両立機会あり CS0 11・CS1 11",
+    "基準 6/6"
+   ],
+   "unverified": [],
+   "handoff": []
+  },
+  "V19-4c_run": {
+   "history": [
+    {
+     "at": "2026-12-21T21:46:43+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T22:01:17+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "統制比較の実行（CS0・CS1 × A・B・E。履歴・CS・適用方式ごとに確定保存）",
+   "depends_on": [
+    "V19-4b_opp"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_run --procs 6（済んだ区画は再利用）",
+   "conditions": "protocol/conditions/V19-4c_run.json",
+   "updated_at": "2026-12-21T22:01:17+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+     "spatial_step2_pw_v19_cf.py": "50041e8a7aa5d746",
+     "spatial_step2_pw_v19_cs.py": "a146ef98f3512358"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_run --procs 6（済んだ区画は再利用）"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_cf.py",
+    "python-backend/analysis/spatial_step2_pw_v19_cfe.py",
+    "python-backend/plaza_backend/consensus_w19/evaluate19.py"
+   ],
+   "implemented": "統制比較の実行（固定した履歴・基準配置の上の選び直し、候補別の表の圧縮保存）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/v4/v4c_run.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 874.4,
+   "criteria": {
+    "n": 6,
+    "n_ok": 6,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "実行 12/12、組 36/36、失敗 0",
+    "候補別の表 36 件・30459 KB",
+    "基準 6/6"
+   ],
+   "unverified": [],
+   "handoff": []
+  },
+  "V19-4d_agg": {
+   "history": [
+    {
+     "at": "2026-12-21T22:02:19+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T22:02:38+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "統制比較の集計・機構の追跡・図",
+   "depends_on": [
+    "V19-4c_run"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_agg; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_fig",
+   "conditions": "protocol/conditions/V19-4d_agg.json",
+   "updated_at": "2026-12-21T22:04:29+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+     "spatial_step2_pw_v19_cf.py": "50041e8a7aa5d746",
+     "spatial_step2_pw_v19_cs.py": "a146ef98f3512358"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_agg; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py confirm_fig"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_cf.py",
+    "python-backend/analysis/spatial_step2_pw_v19_cfe.py",
+    "python-backend/plaza_backend/consensus_w19/evaluate19.py"
+   ],
+   "implemented": "統制比較の集計（経路の区分・機会と結果・CS0 対 CS1）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/evaluator_only/confirm/v4d_agg_detail.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v19-20261221a/v4/v4d_agg.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 18.8,
+   "criteria": {
+    "n": 5,
+    "n_ok": 5,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "第一候補の相違: CS0 A_vs_B 1/18、CS0 B_vs_E 0/18、CS1 A_vs_B 1/18、CS1 B_vs_E 0/18",
+    "重みの相違: CS0 A_vs_B 10/18、CS0 B_vs_E 10/18、CS1 A_vs_B 10/18、CS1 B_vs_E 10/18",
+    "CS0 対 CS1 の第一候補が同じ 51/54、共通候補の不一致 0/220674",
+    "基準 5/5"
+   ],
+   "unverified": [],
+   "handoff": [],
+   "figures": {
+    "output": "runs/pw-v19-20261221a/v4/v4e_figures.rerun1.json",
+    "files": [
+     "doc/research/spatial_consensus/step2_v2/pref_weights/v19/runs/pw-v19-20261221a/figures/fig_v19_1_weight_to_choice.png",
+     "doc/research/spatial_consensus/step2_v2/pref_weights/v19/runs/pw-v19-20261221a/figures/fig_v19_2_focus_and_others.png",
+     "doc/research/spatial_consensus/step2_v2/pref_weights/v19/runs/pw-v19-20261221a/figures/fig_v19_3_layouts.png"
+    ]
+   }
+  },
+  "V19-6_runner": {
+   "history": [
+    {
+     "at": "2026-12-21T21:46:52+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T21:48:27+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "自然対話の実行処理（本人役の指示文案・共通終了・無効案の共通規則・試行の数え方）の無送信確認",
+   "depends_on": [
+    "V19-2_sem",
+    "V19-3_eval"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py runner",
+   "conditions": "protocol/conditions/V19-6_runner.json",
+   "updated_at": "2026-12-21T21:51:20+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+     "spatial_step2_pw_v19_run.py": "b1c0907ca7698ee0"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py runner"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_run.py",
+    "python-backend/plaza_backend/consensus_w19/runner19.py"
+   ],
+   "implemented": "runner19（最終送信予定本文・本人役の指示文案・反応欄の扱い・試行の共通の区分・届いた公開情報の記録）と対照",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/v6/v6_runner.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 95.8,
+   "criteria": {
+    "n": 13,
+    "n_ok": 13,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "試行の区分: FH と B で同じ扱い。連続 2 回の配置なしで停止、技術失敗・状態不一致は別の理由で停止",
+    "最終送信予定本文: 255 呼び出しでハッシュ一致、予約は全て同じ本文から計算",
+    "基準 13/13"
+   ],
+   "unverified": [
+    "実 LLM の本人役が指示文の案に従って reaction を出すか",
+    "実 LLM の FH が反応欄なしの履歴でどう振る舞うか",
+    "配置のない試行の連続の上限（2）の妥当性",
+    "班の組の実際の私的資料・公開環境での実行"
+   ],
+   "handoff": [],
+   "posthoc_runner2": {
+    "output": "runs/pw-v19-20261221a/v6/v6b_runner_disagreement.json",
+    "criteria": {
+     "n": 4,
+     "n_ok": 4
+    }
+   }
+  },
+  "V19-7_send": {
+   "history": [
+    {
+     "at": "2026-12-21T21:52:21+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T21:53:11+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T21:55:48+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T21:56:33+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "同じ最終送信予定本文からの見積り・予約・停止判定・境界検査、通算の偽通信、U10、費用と時間",
+   "depends_on": [
+    "V19-6_runner"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py fake; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py u10; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py estimate",
+   "conditions": "protocol/conditions/V19-7_send.json",
+   "updated_at": "2026-12-21T22:09:30+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+     "spatial_step2_pw_v19_run.py": "cb465a1d38a95d56"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py fake; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py u10; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py estimate"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_run.py",
+    "python-backend/plaza_backend/consensus_w19/runner19.py"
+   ],
+   "implemented": "通算の偽通信（1 つの模擬台帳・予算と試行の上限・再開・課金不明・境界）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/v7/v7_fake.rerun1.json",
+     "how": "saved_as_rerun"
+    }
+   ],
+   "elapsed_sec": 45.3,
+   "criteria": {
+    "n": 8,
+    "n_ok": 8,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "12 対話を 1 つの模擬台帳で通算。予約 170 件が全て最終送信予定本文から計算した値と一致",
+    "基準 8/8"
+   ],
+   "unverified": [
+    "実 API での課金・再試行・障害の挙動",
+    "承認つきの実送信口（v17 の送信管理）との接続（今回は模擬の送信口だけ）"
+   ],
+   "handoff": [],
+   "estimate": {
+    "output": "runs/pw-v19-20261221a/v7/v7_estimate.json",
+    "criteria": {
+     "n": 6,
+     "n_ok": 6
+    },
+    "plans": {
+     "natural_FH_B": {
+      "upper_usd": 51.33,
+      "conservative_usd": 21.07,
+      "reference_usd": 4.25
+     },
+     "natural_FH_A_B": {
+      "upper_usd": 74.5,
+      "conservative_usd": 31.2,
+      "reference_usd": 6.24
+     }
+    }
+   },
+   "u10": {
+    "criteria_ok": 9,
+    "criteria_n": 9,
+    "outputs": [
+     "runs/pw-v19-20261221a/verification/u10_raw_scan.json",
+     "runs/pw-v19-20261221a/verification/u10_adjudication.json",
+     "runs/pw-v19-20261221a/verification/u10_rescan_after_write.json"
+    ]
+   }
+  },
+  "V19-8_docs": {
+   "history": [
+    {
+     "at": "2026-12-21T22:15:46+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T22:17:04+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "結果書・修論・正本の更新",
+   "depends_on": [
+    "V19-4d_agg",
+    "V19-7_send"
+   ],
+   "command": "（文書の編集）",
+   "conditions": "protocol/conditions/V19-8_docs.json",
+   "updated_at": "2026-12-21T22:17:04+09:00",
+   "outputs": [
+    {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v19/results_v19_2026-12-21.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/README.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/research_plan.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/decisions_and_open_questions.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/experiments.md"
+    },
+    {
+     "path": "doc/thesis_draft/README.md"
+    },
+    {
+     "path": "doc/thesis_draft/sc_ch4_method_boundary.md"
+    },
+    {
+     "path": "doc/thesis_draft/sc_ch5_evaluation_method.md"
+    },
+    {
+     "path": "doc/thesis_draft/sc_ch6_discussion.md"
+    },
+    {
+     "path": "doc/thesis_draft/sc_ch7_conclusion.md"
+    }
+   ],
+   "running": null,
+   "error": null,
+   "resume": {
+    "position": "完了（文書の編集）。直す時は文書を編集し、endcheck と manifest をやり直す",
+    "command": "（文書の編集）"
+   },
+   "changed_files": [
+    "doc/research/spatial_consensus/step2_v2/pref_weights/v19/results_v19_2026-12-21.md",
+    "doc/research/spatial_consensus/README.md",
+    "doc/research/spatial_consensus/research_plan.md",
+    "doc/research/spatial_consensus/decisions_and_open_questions.md",
+    "doc/research/spatial_consensus/experiments.md",
+    "doc/thesis_draft/README.md",
+    "doc/thesis_draft/sc_ch4_method_boundary.md",
+    "doc/thesis_draft/sc_ch5_evaluation_method.md",
+    "doc/thesis_draft/sc_ch6_discussion.md",
+    "doc/thesis_draft/sc_ch7_conclusion.md"
+   ]
+  },
+  "V19-9_verify": {
+   "history": [
+    {
+     "at": "2026-12-21T22:15:46+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T22:16:52+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T22:17:04+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T22:18:10+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T22:18:17+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "終了時の照合・最終の manifest",
+   "depends_on": [
+    "V19-8_docs"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py endcheck; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py manifest（最後に 1 回）",
+   "conditions": "protocol/conditions/V19-9_verify.json",
+   "updated_at": "2026-12-21T22:18:17+09:00",
+   "running": null,
+   "version_key": {
+    "impl19": "2662090a87128878",
+    "impl18": "8ecbe6af6dc25309",
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "impl14": "ae2649fe2bfd4ade",
+    "impl13": "e0000f0f49c6af0d",
+    "deps": {
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+     "spatial_step2_pw_v19_end.py": "f1585243239e0439"
+    },
+    "prereg": "380ba5038054448b"
+   },
+   "resume": {
+    "position": "完了（最後の書き込みは manifest と、その後の U10 の再走査の記録）。作り直す時は endcheck → manifest の順",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py endcheck; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v19.py manifest（最後に 1 回）"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v19_end.py"
+   ],
+   "implemented": "終了時の照合（開始時のコード・入力・台帳・v18 の manifest と保全表・リンク・単体テスト・U10 の最終走査・git の除外）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v19-20261221a/verification/endcheck_v19.rerun1.json",
+     "how": "saved_as_rerun"
+    },
+    {
+     "path": "runs/pw-v19-20261221a/verification/u10_rescan_after_endcheck.rerun1.json",
+     "how": "saved_as_rerun"
+    }
+   ],
+   "elapsed_sec": 66.5,
+   "criteria": {
+    "n": 10,
+    "n_ok": 10,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "コードの変更 0・入力の変更 0・台帳 8879 行（開始時 8879）・壊れたリンク 0・テスト 273 件（全て通過 True）・U10 True・git の除外 0・5MB 超 0"
+   ],
+   "unverified": [],
+   "handoff": [],
+   "manifest": {
+    "path": "runs/pw-v19-20261221a/manifest.json（同じ内容なら上書きしない・違えば *.rerunN.json）",
+    "written_after": [
+     "runs/pw-v19-20261221a/verification/u10_after_manifest.json"
+    ],
+    "rule": "manifest は進捗・再開の手引き・結果書の確定の後に作る。manifest 自身と、その後の U10 の再走査の記録は含めない"
+   }
+  }
+ },
+ "order": [
+  "V19-0_start",
+  "V19-1_cs1apply",
+  "V19-1b_rank",
+  "V19-2_sem",
+  "V19-3_eval",
+  "V19-5_env",
+  "V19-4a_fix",
+  "V19-4b_opp",
+  "V19-4c_run",
+  "V19-4d_agg",
+  "V19-6_runner",
+  "V19-7_send",
+  "V19-8_docs",
+  "V19-9_verify"
+ ],
+ "note": "status は todo・running・done・failed・held。findings・unverified・handoff は件数・状態・安全な識別子だけ（評価側の詳細は evaluator_only/）。done でも版の鍵が今と違えば出力を再利用しない。resume＝再開位置とコマンド、changed_files＝この単位で作った・変えたファイル"
+}

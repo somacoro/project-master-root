@@ -1,0 +1,1448 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "unit": "V19-3_eval",
+ "kind": "independent_evaluation_v19",
+ "api_calls": 0,
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "version_key": {
+  "impl19": "a6b039503b5201b6",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+   "spatial_step2_pw_v19_ev.py": "3e1c4c3dbd84111d"
+  },
+  "prereg": "380ba5038054448b"
+ },
+ "saved_at": "2026-12-21T20:48:23+09:00",
+ "criteria": {
+  "ステージの対照 4 件: 重点の項目・位置の範囲・関係が期待どおり（evaluate19）": true,
+  "ステージの希望の文 3 件: 項目と位置の範囲が期待どおり": true,
+  "S1: 改善候補 0（中央に置き場がない）。S2: 中央を向く 7 配置。S3: 北かつ中央を向く配置だけ（14 配置の測定と一致）": true,
+  "evaluate18 の重点（範囲＝中央）で同じ 14 配置を測ると S2・F18 の改善候補が 0 になる（v18 の誤りの再現）": true,
+  "v18 の重点の対照 24 件: F18 の範囲以外は v18 と同じ判定": true,
+  "改善の定義の対照: 既充足の増加を改善にしない・水準への接近・上限・ちょうど・維持・十分の表明": true,
+  "機会と結果の対照: 期待どおりの区分になり、他者の既充足 0 件・測定不能を維持成功に数えない": true,
+  "候補集合の外の改善を機会ありの分母に入れない（evaluate18 は入れる）": true,
+  "opportunity19・outcome19・focus_public19 の引数に方式名・支援側の記録・重み・選択がなく、outcome19 の後も機会の署名が同じ": true,
+  "候補集合ごとの機会（CS0 にはなく CS1 にある）が別の欄に出る": true,
+  "分母の連鎖の数が手計算と一致する": true,
+  "測定の回帰: ステージの 15 配置 × 2 項目 × 3 範囲で、キャッシュありの測定と参照測定が一致し、接続の値が置き場の向きの族と一致する。v18 の独立計算の 4 項目も一致": true
+ },
+ "stage": {
+  "focus_controls": [
+   {
+    "id": "S1_position_center",
+    "text": "中央にステージを設置することが一番大事です。",
+    "expected": {
+     "item": "stage_count",
+     "scope": "中央",
+     "relation": false
+    },
+    "v19": {
+     "category": "explicit_unique",
+     "item": "stage_count",
+     "scope": "中央",
+     "relation": false,
+     "direction": "+",
+     "scope_v18": null,
+     "scope_note19": null
+    },
+    "v18": {
+     "category": "explicit_unique",
+     "item": "stage_count",
+     "scope": "中央",
+     "relation": false,
+     "direction": "+"
+    },
+    "ok19": true,
+    "ok18": true
+   },
+   {
+    "id": "S2_link_center",
+    "text": "中央とつながるステージを設置することが一番大事です。",
+    "expected": {
+     "item": "stage_center_link",
+     "scope": null,
+     "relation": true
+    },
+    "v19": {
+     "category": "explicit_unique",
+     "item": "stage_center_link",
+     "scope": null,
+     "relation": true,
+     "direction": "+",
+     "scope_v18": "中央",
+     "scope_note19": "関係の項目の範囲を位置の範囲に直した（evaluate18 は関係の相手の場所の語を範囲にしていた）"
+    },
+    "v18": {
+     "category": "explicit_unique",
+     "item": "stage_center_link",
+     "scope": "中央",
+     "relation": true,
+     "direction": "+"
+    },
+    "ok19": true,
+    "ok18": false
+   },
+   {
+    "id": "S3_north_and_link",
+    "text": "北側に設置し中央とつながるステージが一番大事です。",
+    "expected": {
+     "item": "stage_center_link",
+     "scope": "北",
+     "relation": true
+    },
+    "v19": {
+     "category": "explicit_unique",
+     "item": "stage_center_link",
+     "scope": "北",
+     "relation": true,
+     "direction": "+",
+     "scope_v18": null,
+     "scope_note19": null
+    },
+    "v18": {
+     "category": "explicit_unique",
+     "item": "stage_center_link",
+     "scope": "北",
+     "relation": true,
+     "direction": "+"
+    },
+    "ok19": true,
+    "ok18": true
+   },
+   {
+    "id": "F18_v18_control",
+    "text": "中央とつながるステージが一番ほしいです。",
+    "expected": {
+     "item": "stage_center_link",
+     "scope": null,
+     "relation": true
+    },
+    "v19": {
+     "category": "explicit_unique",
+     "item": "stage_center_link",
+     "scope": null,
+     "relation": true,
+     "direction": "+",
+     "scope_v18": "中央",
+     "scope_note19": "関係の項目の範囲を位置の範囲に直した（evaluate18 は関係の相手の場所の語を範囲にしていた）"
+    },
+    "v18": {
+     "category": "explicit_unique",
+     "item": "stage_center_link",
+     "scope": "中央",
+     "relation": true,
+     "direction": "+"
+    },
+    "ok19": true,
+    "ok18": false
+   }
+  ],
+  "wish_controls": [
+   {
+    "id": "SW1",
+    "text": "中央にステージを設置してほしいです。",
+    "expected": {
+     "item": "stage_count",
+     "scope": "中央"
+    },
+    "v19": {
+     "item": "stage_count",
+     "scope": "中央",
+     "relation": false,
+     "direction": "+",
+     "scope_v18": null
+    },
+    "v18": {
+     "item": "stage_count",
+     "scope": "中央"
+    },
+    "ok19": true,
+    "ok18": true
+   },
+   {
+    "id": "SW2",
+    "text": "中央とつながるステージを設置してほしいです。",
+    "expected": {
+     "item": "stage_center_link",
+     "scope": null
+    },
+    "v19": {
+     "item": "stage_center_link",
+     "scope": null,
+     "relation": true,
+     "direction": "+",
+     "scope_v18": "中央"
+    },
+    "v18": {
+     "item": "stage_center_link",
+     "scope": "中央"
+    },
+    "ok19": true,
+    "ok18": false
+   },
+   {
+    "id": "SW3",
+    "text": "北側に設置し中央とつながるステージを設置してほしいです。",
+    "expected": {
+     "item": "stage_center_link",
+     "scope": "北"
+    },
+    "v19": {
+     "item": "stage_center_link",
+     "scope": "北",
+     "relation": true,
+     "direction": "+",
+     "scope_v18": null
+    },
+    "v18": {
+     "item": "stage_center_link",
+     "scope": "北"
+    },
+    "ok19": true,
+    "ok18": true
+   }
+  ],
+  "layout_measures": [
+   {
+    "slot": "ST_N04_in",
+    "family": "stage_in",
+    "side": "N",
+    "x": 20.0,
+    "z": 36.5,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 1.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 1.0
+   },
+   {
+    "slot": "ST_N04_out",
+    "family": "stage_out",
+    "side": "N",
+    "x": 20.0,
+    "z": 36.5,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 0.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_N05_in",
+    "family": "stage_in",
+    "side": "N",
+    "x": 23.0,
+    "z": 36.5,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 1.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 1.0
+   },
+   {
+    "slot": "ST_N05_out",
+    "family": "stage_out",
+    "side": "N",
+    "x": 23.0,
+    "z": 36.5,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 0.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_S03_in",
+    "family": "stage_in",
+    "side": "S",
+    "x": 17.0,
+    "z": 4.5,
+    "in_center": 0.0,
+    "in_north": 0.0,
+    "link": 1.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_S03_out",
+    "family": "stage_out",
+    "side": "S",
+    "x": 17.0,
+    "z": 4.5,
+    "in_center": 0.0,
+    "in_north": 0.0,
+    "link": 0.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_E04_in",
+    "family": "stage_in",
+    "side": "E",
+    "x": 37.5,
+    "z": 19.0,
+    "in_center": 0.0,
+    "in_north": 0.0,
+    "link": 1.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_E04_out",
+    "family": "stage_out",
+    "side": "E",
+    "x": 37.5,
+    "z": 19.0,
+    "in_center": 0.0,
+    "in_north": 0.0,
+    "link": 0.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_W04_in",
+    "family": "stage_in",
+    "side": "W",
+    "x": 5.5,
+    "z": 19.0,
+    "in_center": 0.0,
+    "in_north": 0.0,
+    "link": 1.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_W04_out",
+    "family": "stage_out",
+    "side": "W",
+    "x": 5.5,
+    "z": 19.0,
+    "in_center": 0.0,
+    "in_north": 0.0,
+    "link": 0.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_W05_in",
+    "family": "stage_in",
+    "side": "W",
+    "x": 5.5,
+    "z": 22.0,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 1.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 1.0
+   },
+   {
+    "slot": "ST_W05_out",
+    "family": "stage_out",
+    "side": "W",
+    "x": 5.5,
+    "z": 22.0,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 0.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   },
+   {
+    "slot": "ST_W06_in",
+    "family": "stage_in",
+    "side": "W",
+    "x": 5.5,
+    "z": 25.0,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 1.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 1.0
+   },
+   {
+    "slot": "ST_W06_out",
+    "family": "stage_out",
+    "side": "W",
+    "x": 5.5,
+    "z": 25.0,
+    "in_center": 0.0,
+    "in_north": 1.0,
+    "link": 0.0,
+    "link_scope_center": 0.0,
+    "link_scope_north": 0.0
+   }
+  ],
+  "opportunity": {
+   "S1_position_center|v19": {
+    "focus": {
+     "item": "stage_count",
+     "scope": "中央"
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 0,
+    "no_opportunity_reason": "no_improving_candidate",
+    "improving_slots": []
+   },
+   "S1_position_center|v18": {
+    "focus": {
+     "item": "stage_count",
+     "scope": "中央"
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 0,
+    "no_opportunity_reason": "no_improving_candidate",
+    "improving_slots": []
+   },
+   "S2_link_center|v19": {
+    "focus": {
+     "item": "stage_center_link",
+     "scope": null
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 7,
+    "no_opportunity_reason": null,
+    "improving_slots": [
+     "ST_N04_in",
+     "ST_N05_in",
+     "ST_S03_in",
+     "ST_E04_in",
+     "ST_W04_in",
+     "ST_W05_in",
+     "ST_W06_in"
+    ]
+   },
+   "S2_link_center|v18": {
+    "focus": {
+     "item": "stage_center_link",
+     "scope": "中央"
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 0,
+    "no_opportunity_reason": "no_improving_candidate",
+    "improving_slots": []
+   },
+   "S3_north_and_link|v19": {
+    "focus": {
+     "item": "stage_center_link",
+     "scope": "北"
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 4,
+    "no_opportunity_reason": null,
+    "improving_slots": [
+     "ST_N04_in",
+     "ST_N05_in",
+     "ST_W05_in",
+     "ST_W06_in"
+    ]
+   },
+   "S3_north_and_link|v18": {
+    "focus": {
+     "item": "stage_center_link",
+     "scope": "北"
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 4,
+    "no_opportunity_reason": null,
+    "improving_slots": [
+     "ST_N04_in",
+     "ST_N05_in",
+     "ST_W05_in",
+     "ST_W06_in"
+    ]
+   },
+   "F18_v18_control|v19": {
+    "focus": {
+     "item": "stage_center_link",
+     "scope": null
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 7,
+    "no_opportunity_reason": null,
+    "improving_slots": [
+     "ST_N04_in",
+     "ST_N05_in",
+     "ST_S03_in",
+     "ST_E04_in",
+     "ST_W04_in",
+     "ST_W05_in",
+     "ST_W06_in"
+    ]
+   },
+   "F18_v18_control|v18": {
+    "focus": {
+     "item": "stage_center_link",
+     "scope": "中央"
+    },
+    "evaluable": true,
+    "cls": "improve",
+    "n_improving": 0,
+    "no_opportunity_reason": "no_improving_candidate",
+    "improving_slots": []
+   }
+  },
+  "s3_split": {
+   "north_and_linked": [
+    "ST_N04_in",
+    "ST_N05_in",
+    "ST_W05_in",
+    "ST_W06_in"
+   ],
+   "north_not_linked": [
+    "ST_N04_out",
+    "ST_N05_out",
+    "ST_W05_out",
+    "ST_W06_out"
+   ],
+   "linked_not_north": [
+    "ST_E04_in",
+    "ST_S03_in",
+    "ST_W04_in"
+   ]
+  },
+  "finding": "v18 の F18 は重点の項目（中央との接続）は正しく、範囲を『中央』にしていた。測定は『範囲の中に中心があるステージのうち、正面が中央につながる数』なので、範囲＝中央では公開環境の全ての置き場で 0 になる。v19 は関係の語の中の『中央』を位置の範囲にせず、関係の語を除いた残りの文から位置を読む。『中央に置く』は公開環境に置き場がなく、改善候補なし（置き場不足）として別に数える"
+ },
+ "focus_regression": {
+  "n": 24,
+  "rows": [
+   {
+    "id": "F01_new_tree_unique",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F02_existing_tree_maintain",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F03_tree_ambiguous",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F04_pair_persistent",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F05_pair_three_wishes",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F06_pair_this_turn_past",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F07_pair_unknown_persistence",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F08_covered_seats_relation",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F09_roof_count",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F10_seats_near_tree_relation",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F11_decrease",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F12_withdrawn",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F13_not_required_keeps_focus",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F14_multiple",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F15_scope_west",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": "西",
+     "v19": "西"
+    }
+   },
+   {
+    "id": "F16_other_person_ignored",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F17_existing_vs_new_pair",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F18_stage_link_relation",
+    "ok18": true,
+    "ok19": true,
+    "differs": [
+     "scope"
+    ],
+    "scope": {
+     "v18": "中央",
+     "v19": null
+    }
+   },
+   {
+    "id": "F19_stage_count",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F20_this_turn_unique_current",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F21_this_turn_unique_past",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F22_tree_resolved_by_single_wish",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F23_tree_unresolved_two_tree_wishes",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": null,
+     "v19": null
+    }
+   },
+   {
+    "id": "F24_tree_unique_resolved",
+    "ok18": true,
+    "ok19": true,
+    "differs": [],
+    "scope": {
+     "v18": "西",
+     "v19": "西"
+    }
+   }
+  ],
+  "differs_ids": [
+   "F18_stage_link_relation"
+  ]
+ },
+ "improvement_definition": [
+  {
+   "case": "I01 数量なし・増やす: 1→2 は改善",
+   "kind": "improve",
+   "change": "improved",
+   "expected": [
+    "improve",
+    "improved"
+   ],
+   "ok": true,
+   "physical_delta": 1,
+   "level_met": [
+    null,
+    null
+   ]
+  },
+  {
+   "case": "I02 下限 3: 1→2 は接近（改善）",
+   "kind": "improve",
+   "change": "improved",
+   "expected": [
+    "improve",
+    "improved"
+   ],
+   "ok": true,
+   "physical_delta": 1,
+   "level_met": [
+    false,
+    false
+   ]
+  },
+  {
+   "case": "I03 下限 3: 1→4 は改善（水準に達する）",
+   "kind": "improve",
+   "change": "improved",
+   "expected": [
+    "improve",
+    "improved"
+   ],
+   "ok": true,
+   "physical_delta": 3,
+   "level_met": [
+    false,
+    true
+   ]
+  },
+  {
+   "case": "I04 下限 3 を既に満たす: 3→4 は改善にしない",
+   "kind": "satisfied_maintain",
+   "change": "maintained",
+   "expected": [
+    "satisfied_maintain",
+    "maintained"
+   ],
+   "ok": true,
+   "physical_delta": 1,
+   "level_met": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "I05 下限 3 を既に満たす: 3→2 は悪化",
+   "kind": "satisfied_maintain",
+   "change": "worsened",
+   "expected": [
+    "satisfied_maintain",
+    "worsened"
+   ],
+   "ok": true,
+   "physical_delta": -1,
+   "level_met": [
+    true,
+    false
+   ]
+  },
+  {
+   "case": "I06 上限 2 を超えている: 4→3 は接近（改善）",
+   "kind": "improve",
+   "change": "improved",
+   "expected": [
+    "improve",
+    "improved"
+   ],
+   "ok": true,
+   "physical_delta": -1,
+   "level_met": [
+    false,
+    false
+   ]
+  },
+  {
+   "case": "I07 上限 2 を満たす: 2→1 は改善にしない",
+   "kind": "satisfied_maintain",
+   "change": "maintained",
+   "expected": [
+    "satisfied_maintain",
+    "maintained"
+   ],
+   "ok": true,
+   "physical_delta": -1,
+   "level_met": [
+    true,
+    true
+   ]
+  },
+  {
+   "case": "I08 上限 2 を満たす: 2→3 は悪化",
+   "kind": "satisfied_maintain",
+   "change": "worsened",
+   "expected": [
+    "satisfied_maintain",
+    "worsened"
+   ],
+   "ok": true,
+   "physical_delta": 1,
+   "level_met": [
+    true,
+    false
+   ]
+  },
+  {
+   "case": "I09 ちょうど 3: 1→2 は接近、5→4 も接近",
+   "kind": "improve",
+   "change": "improved",
+   "expected": [
+    "improve",
+    "improved"
+   ],
+   "ok": true,
+   "physical_delta": -1,
+   "level_met": [
+    false,
+    false
+   ]
+  },
+  {
+   "case": "I10 ちょうど 3: 2→4 は変化なし（距離が同じ）",
+   "kind": "improve",
+   "change": "unchanged",
+   "expected": [
+    "improve",
+    "unchanged"
+   ],
+   "ok": true,
+   "physical_delta": 2,
+   "level_met": [
+    false,
+    false
+   ]
+  },
+  {
+   "case": "I11 維持: 2→3 は維持",
+   "kind": "maintain",
+   "change": "maintained",
+   "expected": [
+    "maintain",
+    "maintained"
+   ],
+   "ok": true,
+   "physical_delta": 1,
+   "level_met": [
+    null,
+    null
+   ]
+  },
+  {
+   "case": "I12 維持: 2→1 は悪化",
+   "kind": "maintain",
+   "change": "worsened",
+   "expected": [
+    "maintain",
+    "worsened"
+   ],
+   "ok": true,
+   "physical_delta": -1,
+   "level_met": [
+    null,
+    null
+   ]
+  },
+  {
+   "case": "I13 十分と述べた: 2→3 は改善にしない",
+   "kind": "satisfied_maintain",
+   "change": "maintained",
+   "expected": [
+    "satisfied_maintain",
+    "maintained"
+   ],
+   "ok": true,
+   "physical_delta": 1,
+   "level_met": [
+    null,
+    null
+   ]
+  },
+  {
+   "case": "I14 減らす: 3→2 は改善",
+   "kind": "improve",
+   "change": "improved",
+   "expected": [
+    "improve",
+    "improved"
+   ],
+   "ok": true,
+   "physical_delta": -1,
+   "level_met": [
+    null,
+    null
+   ]
+  },
+  {
+   "case": "I15 公開発話からの数量の条件（少なくとも 3 本）が重点の水準になる",
+   "level19": {
+    "value": 3,
+    "unit": "本",
+    "bound": "min",
+    "bound_stated": "min",
+    "note": null
+   },
+   "ok": true
+  },
+  {
+   "case": "I16 後の『増やさなくていい』が十分の表明として重点に付く（重点は消さない）",
+   "sufficiency": [
+    {
+     "utterance_id": "X-1",
+     "matched": "木は増やさなくていいです"
+    }
+   ],
+   "ok": true
+  }
+ ],
+ "outside_opportunity": {
+  "evaluate18": {
+   "outcome": "own_improved_others_kept",
+   "n_opportunity_common": 0,
+   "with_opportunity": 1,
+   "own_improved_others_kept": 1
+  },
+  "evaluate19": {
+   "outcome": "own_improved_others_kept",
+   "with_opportunity": 0,
+   "no_opportunity": {
+    "no_improving_candidate": 1
+   },
+   "improved_outside_opportunity": 1
+  },
+  "note": "共通の候補に改善の案がない（0 件）のに、選ばれた配置が改善した場合。evaluate18 は結果の区分から機会ありに数える（選択の後に分母が変わる）。evaluate19 は機会なしのまま、機会の外の改善として別に数える"
+ },
+ "outcome_controls": {
+  "rows": [
+   {
+    "case": "O01 改善し他者を保つ",
+    "person": "X",
+    "expected": {
+     "outcome": "own_improved_others_kept",
+     "in_set": true,
+     "joint_in_set": true
+    },
+    "got": {
+     "outcome": "own_improved_others_kept",
+     "in_set": true,
+     "joint_in_set": true
+    },
+    "ok": true,
+    "both_conditions_met": true,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O02 改善し他者の既充足が失われる",
+    "person": "X",
+    "expected": {
+     "outcome": "own_improved_others_lost",
+     "in_set": true,
+     "joint_in_set": true
+    },
+    "got": {
+     "outcome": "own_improved_others_lost",
+     "in_set": true,
+     "joint_in_set": true
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": [
+     "Y-c"
+    ]
+   },
+   {
+    "case": "O03 他者の既充足 0 件",
+    "person": "Y",
+    "expected": {
+     "outcome": "own_improved_others_zero",
+     "in_set": true,
+     "joint_in_set": null
+    },
+    "got": {
+     "outcome": "own_improved_others_zero",
+     "in_set": true,
+     "joint_in_set": null
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": [
+     "X-c"
+    ]
+   },
+   {
+    "case": "O04 他者の既充足が次案で測定不能",
+    "person": "X",
+    "expected": {
+     "outcome": "own_improved_others_unmeasurable",
+     "in_set": true
+    },
+    "got": {
+     "outcome": "own_improved_others_unmeasurable",
+     "in_set": true
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O05 変化なし・機会あり",
+    "person": "X",
+    "expected": {
+     "outcome": "own_unchanged_with_opportunity",
+     "in_set": true
+    },
+    "got": {
+     "outcome": "own_unchanged_with_opportunity",
+     "in_set": true
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": [
+     "X-c"
+    ]
+   },
+   {
+    "case": "O06 改善候補なし",
+    "person": "X",
+    "expected": {
+     "outcome": "no_improving_candidate",
+     "in_set": false
+    },
+    "got": {
+     "outcome": "no_improving_candidate",
+     "in_set": false
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": [
+     "X-c"
+    ]
+   },
+   {
+    "case": "O07 候補不足（候補が空）",
+    "person": "X",
+    "expected": {
+     "outcome": "candidate_shortage",
+     "in_set": false
+    },
+    "got": {
+     "outcome": "candidate_shortage",
+     "in_set": false
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": [
+     "X-c"
+    ]
+   },
+   {
+    "case": "O08 探索打切り",
+    "person": "X",
+    "expected": {
+     "outcome": "search_truncated",
+     "in_set": false
+    },
+    "got": {
+     "outcome": "search_truncated",
+     "in_set": false
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": [
+     "X-c"
+    ]
+   },
+   {
+    "case": "O09 重点不明",
+    "person": "X",
+    "expected": {
+     "outcome": "focus_unknown",
+     "counted": false
+    },
+    "got": {
+     "outcome": "focus_unknown",
+     "counted": false
+    },
+    "ok": true,
+    "both_conditions_met": true,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O10 技術失敗",
+    "person": "X",
+    "expected": {
+     "outcome": "technical_failure",
+     "counted": false
+    },
+    "got": {
+     "outcome": "technical_failure",
+     "counted": false
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O11 状態不一致（実装上の異常）",
+    "person": "X",
+    "expected": {
+     "outcome": "state_mismatch",
+     "counted": false
+    },
+    "got": {
+     "outcome": "state_mismatch",
+     "counted": false
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O12 無効案",
+    "person": "X",
+    "expected": {
+     "outcome": "invalid_proposal",
+     "counted": false
+    },
+    "got": {
+     "outcome": "invalid_proposal",
+     "counted": false
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O13 重点の量を基準案で測定できない（未対応）",
+    "person": "X",
+    "expected": {
+     "outcome": "unevaluable",
+     "counted": false
+    },
+    "got": {
+     "outcome": "unevaluable",
+     "counted": false
+    },
+    "ok": true,
+    "both_conditions_met": true,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O14 候補集合の外の改善（機会の外）",
+    "person": "X",
+    "expected": {
+     "outcome": "own_improved_others_kept",
+     "in_set": false,
+     "improved_outside_opportunity": true
+    },
+    "got": {
+     "outcome": "own_improved_others_kept",
+     "in_set": false,
+     "improved_outside_opportunity": true
+    },
+    "ok": true,
+    "both_conditions_met": true,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O15 悪化・機会あり",
+    "person": "Y",
+    "expected": {
+     "outcome": "own_worsened_with_opportunity",
+     "in_set": true,
+     "disadvantaged": true
+    },
+    "got": {
+     "outcome": "own_worsened_with_opportunity",
+     "in_set": true,
+     "disadvantaged": true
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": [
+     "Y-c"
+    ]
+   },
+   {
+    "case": "O16 CS0 に機会がなく CS1 にある（CS1 の方式が改善案を選ぶ）",
+    "person": "X",
+    "expected": {
+     "outcome": "own_improved_others_kept",
+     "in_set": true,
+     "in_common_eval": false
+    },
+    "got": {
+     "outcome": "own_improved_others_kept",
+     "in_set": true,
+     "in_common_eval": false
+    },
+    "ok": true,
+    "both_conditions_met": true,
+    "unmet_conditions_next": []
+   },
+   {
+    "case": "O17 方式適用不能",
+    "person": "X",
+    "expected": {
+     "outcome": "method_not_applicable",
+     "counted": false
+    },
+    "got": {
+     "outcome": "method_not_applicable",
+     "counted": false
+    },
+    "ok": true,
+    "both_conditions_met": false,
+    "unmet_conditions_next": []
+   }
+  ],
+  "denominators_X": {
+   "planned": 17,
+   "excluded_technical": {
+    "technical_failure": 1,
+    "state_mismatch": 1,
+    "invalid_proposal": 1,
+    "method_not_applicable": 1
+   },
+   "not_evaluable": {
+    "focus_unknown": 1,
+    "unevaluable": 1
+   },
+   "evaluable": 11,
+   "maintain_type": {
+    "n": 0,
+    "kept": 0,
+    "worsened": 0
+   },
+   "improve_type": 11,
+   "no_opportunity": {
+    "no_improving_candidate": 2,
+    "candidate_shortage": 1,
+    "search_truncated": 1
+   },
+   "with_opportunity": 7,
+   "others_satisfied_zero_with_opportunity": 1,
+   "others_unmeasurable_with_opportunity": 0,
+   "no_joint_candidate": 0,
+   "with_joint_opportunity": 6,
+   "among_opportunity": {
+    "improved": 5,
+    "unchanged": 2,
+    "worsened": 0
+   },
+   "among_joint": {
+    "improved_others_kept": 2,
+    "improved_others_lost": 2,
+    "improved_others_unmeasurable": 1,
+    "unchanged": 1,
+    "worsened": 0,
+    "unchanged_or_worsened_others_lost": 0
+   },
+   "improved_outside_opportunity": 1,
+   "disadvantaged": 0,
+   "both_conditions_met_steps": 5,
+   "n_steps": 17
+  },
+  "hand_count": {
+   "planned": 17,
+   "excluded_technical": 4,
+   "not_evaluable": 2,
+   "evaluable": 11,
+   "improve_type": 11,
+   "no_opportunity": 4,
+   "with_opportunity": 7,
+   "others_satisfied_zero_with_opportunity": 1,
+   "with_joint_opportunity": 6,
+   "improved_others_kept": 2,
+   "improved_others_lost": 2,
+   "improved_others_unmeasurable": 1,
+   "joint_unchanged": 1,
+   "improved_outside_opportunity": 1
+  },
+  "got": {
+   "planned": 17,
+   "excluded_technical": 4,
+   "not_evaluable": 2,
+   "evaluable": 11,
+   "improve_type": 11,
+   "no_opportunity": 4,
+   "with_opportunity": 7,
+   "others_satisfied_zero_with_opportunity": 1,
+   "with_joint_opportunity": 6,
+   "improved_others_kept": 2,
+   "improved_others_lost": 2,
+   "improved_others_unmeasurable": 1,
+   "joint_unchanged": 1,
+   "improved_outside_opportunity": 1
+  },
+  "signatures": {
+   "focus_public19": [
+    "utterances",
+    "person",
+    "step_round"
+   ],
+   "opportunity19": [
+    "measurer",
+    "conditions",
+    "base_state",
+    "candidate_sets",
+    "focus_public",
+    "candidate_info"
+   ],
+   "outcome19": [
+    "measurer",
+    "conditions",
+    "base_state",
+    "next_result",
+    "opportunity",
+    "set_name"
+   ],
+   "denominators19": [
+    "pairs",
+    "persons"
+   ]
+  }
+ },
+ "measure_regression": {
+  "stage_values": 90,
+  "stage_cache_vs_reference_mismatch": 0,
+  "link_matches_slot_family": true,
+  "independent_4items_values": 16,
+  "independent_4items_mismatch": 0,
+  "c1_c6_kept": "v18 の C1（15,368 候補 × 4 項目・不一致 0）と C6（22 配置・88 値・不一致 0）の保存結果は変えていない。evaluate19 は測定器（evaluate14.Measurer）を変えず、重点の範囲と集計だけを変える"
+ },
+ "ideal_difference_status": {
+  "decisions": "教授相談 P5（各人の理想図と最終配置との差を求めて合算し共有配置を評価する。差の定義・集団での要約・主指標の選択は未決）、利用者決定 U6（配置差の合計を代理指標とし、各人の受容・全員の受容と分ける。同種ベンチの対応、対称性等の関係、受容発言と許容条件充足を別に記録）",
+  "implemented": {
+   "where": "python-backend/plaza_backend/consensus_pub/evaluate_pub.py（段階 A。物体数固定・追加削除なし）",
+   "what": "同種の物体をハンガリアン法で対応付けた位置の差（平均・最大 m）と、私的条件の充足。本人別に出す"
+  },
+  "gap": [
+   "段階 B（物体の追加・撤去、芝生・舗装の形の変更、屋根・ステージ・新植）での差の定義がない（個数が違う時の対応、種類が違う物体、領域の形の差の単位）",
+   "本人別の差と合計の要約（合計・最大・分散）と、主指標にするかは未決",
+   "pw 系（v7〜v19）の評価は、公開された重点希望の改善・私的許容条件の充足・明示受容を別の欄で持つが、理想配置との差は計算していない"
+  ],
+  "kept_separate": [
+   "評価側の理想配置との差（本人別・合計）",
+   "公開された重点希望（focus_public19）",
+   "私的許容条件の充足（conditions の met）",
+   "明示受容（公開反応欄・発話の照合）"
+  ],
+  "decision_item": "段階 B の差の定義（個数差の扱い・領域の形・重み）を著者・指導教員が決める。決まるまでは、理想配置との差を主指標にせず、既存の 3 つ（重点・私的条件・明示受容）を別に報告する"
+ },
+ "unverified": [
+  "人手による独立の注釈（今回の注釈・期待は AI が作成）",
+  "評価側の語の規則が読めない言い方（数量と重点が別の文に分かれる複雑な表明、3 つ以上の項目の重点）",
+  "理想配置との差（段階 B の定義が未確定）"
+ ]
+}

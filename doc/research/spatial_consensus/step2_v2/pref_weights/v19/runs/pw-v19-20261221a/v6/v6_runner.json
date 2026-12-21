@@ -1,0 +1,1976 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "unit": "V19-6_runner",
+ "kind": "runner19_no_send_check",
+ "api_calls": 0,
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "version_key": {
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+   "spatial_step2_pw_v19_run.py": "b1c0907ca7698ee0"
+  },
+  "prereg": "380ba5038054448b"
+ },
+ "saved_at": "2026-12-21T21:48:27+09:00",
+ "criteria": {
+  "S1: FH・A・B が全員の明示受容で終わり、A・B の提案が pipeline19 の適用の検査を通る": true,
+  "初発の本人役の呼び出しが方式間で共有され（2 回だけ送る）、I′ の初回解釈が A・B の間だけで共有され、FH では I′ を呼ばない": true,
+  "FH の入力の履歴に公開の明示反応の欄がなく、提案理由・内部の語・方式名がない（全ての FH の呼び出し）": true,
+  "本人役の入力（公開の部分）に方式の名前がなく、全ての方式で同じ鍵の構成": true,
+  "試行の区分: FH と B で、同じ並びの扱い（続行・配置なしで続行・停止）になる（S2・S3）": true,
+  "配置のない試行が 2 回続くと、FH・B とも同じ理由で止まる": true,
+  "技術失敗は FH・B とも未完了として止まり、状態不一致は実装上の異常として止まる（無効提案として続行しない）": true,
+  "S6: 10 試行の後に最終の反応を取って止まり、第 4 試行・第 4 有効案の後の状態がある": true,
+  "S7: 旧案・無効な試行・対象なしへの受容、条件つき受容、保留、変更要求では終わらず、最新の有効案への全員の明示受容で終わる。I′ の読みとの不一致を両方向とも記録する": true,
+  "S8: 無発話・反応欄のみ・正常な空の根拠・I′ の技術失敗が別の区分で記録される": true,
+  "本人役の発話ごとに、届いていた他者の発話と提示済みの試行が記録される": true,
+  "全ての呼び出しで、作り直した最終送信予定本文のハッシュが実行時の記録と同じ": true,
+  "模擬台帳の予約額と入力の上界が、最終送信予定本文から計算した値と全ての予約で同じ": true
+ },
+ "scenarios": {
+  "S1_real": {
+   "script": "early",
+   "methods": {
+    "FH": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P001",
+      "round": "round2",
+      "n_proposals": 2,
+      "n_valid": 1,
+      "latest_attempt": "P002"
+     },
+     "counts": {
+      "n_attempts": 2,
+      "n_valid": 1,
+      "n_invalid_attempts": 1,
+      "kinds": [
+       "proposed",
+       "invalid"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "invalid_content"
+      ],
+      "n_no_layout": 1,
+      "n_no_change": 0,
+      "n_proposed": 1,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "invalid",
+       "class": "invalid_content",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P001"
+      }
+     ],
+     "n_utterances": 6,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    },
+    "A": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P002",
+      "round": "round2",
+      "n_proposals": 2,
+      "n_valid": 2,
+      "latest_attempt": "P002"
+     },
+     "counts": {
+      "n_attempts": 2,
+      "n_valid": 2,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 2,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      }
+     ],
+     "n_utterances": 6,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    },
+    "B": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P002",
+      "round": "round2",
+      "n_proposals": 2,
+      "n_valid": 2,
+      "latest_attempt": "P002"
+     },
+     "counts": {
+      "n_attempts": 2,
+      "n_valid": 2,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 2,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      }
+     ],
+     "n_utterances": 6,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S2_classes_FH": {
+   "script": "req4",
+   "methods": {
+    "FH": {
+     "terminated": {
+      "reason": "consecutive_no_layout_attempts",
+      "class": "no_agreement",
+      "proposal_id": "P003",
+      "round": "round4",
+      "n_proposals": 5,
+      "n_valid": 2,
+      "n_consecutive": 2,
+      "note": "配置のない試行が続いた（方式に依らない共通の上限）。最終の反応は取っていない"
+     },
+     "counts": {
+      "n_attempts": 5,
+      "n_valid": 2,
+      "n_invalid_attempts": 3,
+      "kinds": [
+       "proposed",
+       "invalid",
+       "no_change",
+       "no_agreement",
+       "no_agreement"
+      ],
+      "final_reaction_collected": false,
+      "max_proposals": 10,
+      "early_termination": false,
+      "fourth_attempt": "P004",
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "invalid_content",
+       "no_change",
+       "no_agreement",
+       "no_agreement"
+      ],
+      "n_no_layout": 3,
+      "n_no_change": 1,
+      "n_proposed": 1,
+      "stop_class": "no_agreement",
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "invalid",
+       "class": "invalid_content",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "no_change",
+       "class": "no_change",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 4,
+       "proposal_id": "P004",
+       "round": "round3",
+       "raw_kind": "no_agreement",
+       "class": "no_agreement",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P003"
+      },
+      {
+       "attempt_index": 5,
+       "proposal_id": "P005",
+       "round": "round4",
+       "raw_kind": "no_agreement",
+       "class": "no_agreement",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P003"
+      }
+     ],
+     "n_utterances": 10,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S3_classes_B": {
+   "script": "req4",
+   "methods": {
+    "B": {
+     "terminated": {
+      "reason": "consecutive_no_layout_attempts",
+      "class": "no_candidates",
+      "proposal_id": "P003",
+      "round": "round4",
+      "n_proposals": 5,
+      "n_valid": 2,
+      "n_consecutive": 2,
+      "note": "配置のない試行が続いた（方式に依らない共通の上限）。最終の反応は取っていない"
+     },
+     "counts": {
+      "n_attempts": 5,
+      "n_valid": 2,
+      "n_invalid_attempts": 3,
+      "kinds": [
+       "proposed",
+       "no_valid_proposal",
+       "no_change",
+       "method_not_applicable",
+       "no_valid_proposal"
+      ],
+      "final_reaction_collected": false,
+      "max_proposals": 10,
+      "early_termination": false,
+      "fourth_attempt": "P004",
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "no_candidates",
+       "no_change",
+       "method_not_applicable",
+       "no_candidates"
+      ],
+      "n_no_layout": 3,
+      "n_no_change": 1,
+      "n_proposed": 1,
+      "stop_class": "no_candidates",
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "no_valid_proposal",
+       "class": "no_candidates",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "no_change",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 4,
+       "proposal_id": "P004",
+       "round": "round3",
+       "raw_kind": "method_not_applicable",
+       "class": "method_not_applicable",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P003"
+      },
+      {
+       "attempt_index": 5,
+       "proposal_id": "P005",
+       "round": "round4",
+       "raw_kind": "no_valid_proposal",
+       "class": "no_candidates",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P003"
+      }
+     ],
+     "n_utterances": 10,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S4_tech_FH": {
+   "script": "req4",
+   "methods": {
+    "FH": {
+     "terminated": {
+      "reason": "technical_failure",
+      "class": "technical_failure",
+      "proposal_id": "P002",
+      "round": "round1",
+      "detail": null,
+      "n_proposals": 1,
+      "n_valid": 1,
+      "counted_as_attempt": false,
+      "note": "技術失敗は未完了として数え差し替えない。実装上の異常は無効提案として続行しない"
+     },
+     "counts": {
+      "n_attempts": 1,
+      "n_valid": 1,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed"
+      ],
+      "final_reaction_collected": false,
+      "max_proposals": 10,
+      "early_termination": false,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "technical_failure"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 1,
+      "stop_class": "technical_failure",
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "technical_failure",
+       "class": "technical_failure",
+       "action": "stop_incomplete",
+       "valid": false,
+       "base": "P001"
+      }
+     ],
+     "n_utterances": 4,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S4_tech_B": {
+   "script": "req4",
+   "methods": {
+    "B": {
+     "terminated": {
+      "reason": "technical_failure",
+      "class": "technical_failure",
+      "proposal_id": "P002",
+      "round": "round1",
+      "detail": {
+       "exception": "RuntimeError",
+       "message": "stub: 支援処理の例外（対照）"
+      },
+      "n_proposals": 1,
+      "n_valid": 1,
+      "counted_as_attempt": false,
+      "note": "技術失敗は未完了として数え差し替えない。実装上の異常は無効提案として続行しない"
+     },
+     "counts": {
+      "n_attempts": 1,
+      "n_valid": 1,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed"
+      ],
+      "final_reaction_collected": false,
+      "max_proposals": 10,
+      "early_termination": false,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "technical_failure"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 1,
+      "stop_class": "technical_failure",
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "technical_failure",
+       "class": "technical_failure",
+       "action": "stop_incomplete",
+       "valid": false,
+       "base": "P001"
+      }
+     ],
+     "n_utterances": 4,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S5_mismatch": {
+   "script": "req4",
+   "methods": {
+    "B": {
+     "terminated": {
+      "reason": "implementation_error",
+      "class": "state_mismatch",
+      "proposal_id": "P002",
+      "round": "round1",
+      "detail": {
+       "apply_check": {
+        "ok": false,
+        "reason": "state_mismatch"
+       }
+      },
+      "n_proposals": 1,
+      "n_valid": 1,
+      "counted_as_attempt": false,
+      "note": "技術失敗は未完了として数え差し替えない。実装上の異常は無効提案として続行しない"
+     },
+     "counts": {
+      "n_attempts": 1,
+      "n_valid": 1,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed"
+      ],
+      "final_reaction_collected": false,
+      "max_proposals": 10,
+      "early_termination": false,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "state_mismatch"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 1,
+      "stop_class": "state_mismatch",
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "apply_failed",
+       "class": "state_mismatch",
+       "action": "stop_implementation_error",
+       "valid": false,
+       "base": "P001"
+      }
+     ],
+     "n_utterances": 4,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S6_max10": {
+   "script": "max",
+   "methods": {
+    "FH": {
+     "terminated": {
+      "reason": "max_proposals_after_final_reaction",
+      "proposal_id": "P010",
+      "round": "round10",
+      "n_proposals": 10,
+      "n_valid": 9,
+      "latest_attempt": "P010"
+     },
+     "counts": {
+      "n_attempts": 10,
+      "n_valid": 9,
+      "n_invalid_attempts": 1,
+      "kinds": [
+       "proposed",
+       "invalid",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": false,
+      "fourth_attempt": "P004",
+      "fourth_valid": "P005",
+      "classes": [
+       "proposed",
+       "invalid_content",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 1,
+      "n_no_change": 0,
+      "n_proposed": 9,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "invalid",
+       "class": "invalid_content",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 4,
+       "proposal_id": "P004",
+       "round": "round3",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P003"
+      },
+      {
+       "attempt_index": 5,
+       "proposal_id": "P005",
+       "round": "round4",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P004"
+      },
+      {
+       "attempt_index": 6,
+       "proposal_id": "P006",
+       "round": "round5",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P005"
+      },
+      {
+       "attempt_index": 7,
+       "proposal_id": "P007",
+       "round": "round6",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P006"
+      },
+      {
+       "attempt_index": 8,
+       "proposal_id": "P008",
+       "round": "round7",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P007"
+      },
+      {
+       "attempt_index": 9,
+       "proposal_id": "P009",
+       "round": "round8",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P008"
+      },
+      {
+       "attempt_index": 10,
+       "proposal_id": "P010",
+       "round": "round9",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P009"
+      }
+     ],
+     "n_utterances": 22,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      }
+     ],
+     "disagreements": []
+    },
+    "B": {
+     "terminated": {
+      "reason": "max_proposals_after_final_reaction",
+      "proposal_id": "P010",
+      "round": "round10",
+      "n_proposals": 10,
+      "n_valid": 10,
+      "latest_attempt": "P010"
+     },
+     "counts": {
+      "n_attempts": 10,
+      "n_valid": 10,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": false,
+      "fourth_attempt": "P004",
+      "fourth_valid": "P004",
+      "classes": [
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 10,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P002"
+      },
+      {
+       "attempt_index": 4,
+       "proposal_id": "P004",
+       "round": "round3",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P003"
+      },
+      {
+       "attempt_index": 5,
+       "proposal_id": "P005",
+       "round": "round4",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P004"
+      },
+      {
+       "attempt_index": 6,
+       "proposal_id": "P006",
+       "round": "round5",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P005"
+      },
+      {
+       "attempt_index": 7,
+       "proposal_id": "P007",
+       "round": "round6",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P006"
+      },
+      {
+       "attempt_index": 8,
+       "proposal_id": "P008",
+       "round": "round7",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P007"
+      },
+      {
+       "attempt_index": 9,
+       "proposal_id": "P009",
+       "round": "round8",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P008"
+      },
+      {
+       "attempt_index": 10,
+       "proposal_id": "P010",
+       "round": "round9",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P009"
+      }
+     ],
+     "n_utterances": 22,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      },
+      {
+       "X": "request_change",
+       "Y": "request_change"
+      },
+      {
+       "X": "request_change",
+       "Y": "hold"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S7_mixed": {
+   "script": "mixed",
+   "methods": {
+    "FH": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P005",
+      "round": "round5",
+      "n_proposals": 5,
+      "n_valid": 4,
+      "latest_attempt": "P005"
+     },
+     "counts": {
+      "n_attempts": 5,
+      "n_valid": 4,
+      "n_invalid_attempts": 1,
+      "kinds": [
+       "proposed",
+       "invalid",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": "P004",
+      "fourth_valid": "P005",
+      "classes": [
+       "proposed",
+       "invalid_content",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 1,
+      "n_no_change": 0,
+      "n_proposed": 4,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "invalid",
+       "class": "invalid_content",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 4,
+       "proposal_id": "P004",
+       "round": "round3",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P003"
+      },
+      {
+       "attempt_index": 5,
+       "proposal_id": "P005",
+       "round": "round4",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P004"
+      }
+     ],
+     "n_utterances": 12,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "conditional_accept"
+      },
+      {
+       "X": "target_missing",
+       "Y": "accept_latest_valid"
+      },
+      {
+       "X": "target_missing",
+       "Y": "accept_latest_valid"
+      },
+      {
+       "X": "hold",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    },
+    "A": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P005",
+      "round": "round5",
+      "n_proposals": 5,
+      "n_valid": 5,
+      "latest_attempt": "P005"
+     },
+     "counts": {
+      "n_attempts": 5,
+      "n_valid": 5,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": "P004",
+      "fourth_valid": "P004",
+      "classes": [
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 5,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P002"
+      },
+      {
+       "attempt_index": 4,
+       "proposal_id": "P004",
+       "round": "round3",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P003"
+      },
+      {
+       "attempt_index": 5,
+       "proposal_id": "P005",
+       "round": "round4",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P004"
+      }
+     ],
+     "n_utterances": 12,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "conditional_accept"
+      },
+      {
+       "X": "accept_old_proposal",
+       "Y": "accept_latest_valid"
+      },
+      {
+       "X": "target_missing",
+       "Y": "accept_latest_valid"
+      },
+      {
+       "X": "hold",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    },
+    "B": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P005",
+      "round": "round5",
+      "n_proposals": 5,
+      "n_valid": 5,
+      "latest_attempt": "P005"
+     },
+     "counts": {
+      "n_attempts": 5,
+      "n_valid": 5,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": "P004",
+      "fourth_valid": "P004",
+      "classes": [
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 5,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P002"
+      },
+      {
+       "attempt_index": 4,
+       "proposal_id": "P004",
+       "round": "round3",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P003"
+      },
+      {
+       "attempt_index": 5,
+       "proposal_id": "P005",
+       "round": "round4",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P004"
+      }
+     ],
+     "n_utterances": 12,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "conditional_accept"
+      },
+      {
+       "X": "accept_old_proposal",
+       "Y": "accept_latest_valid"
+      },
+      {
+       "X": "target_missing",
+       "Y": "accept_latest_valid"
+      },
+      {
+       "X": "hold",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  },
+  "S8_outcls": {
+   "script": "outcls",
+   "methods": {
+    "FH": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P003",
+      "round": "round3",
+      "n_proposals": 3,
+      "n_valid": 2,
+      "latest_attempt": "P003"
+     },
+     "counts": {
+      "n_attempts": 3,
+      "n_valid": 2,
+      "n_invalid_attempts": 1,
+      "kinds": [
+       "proposed",
+       "invalid",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "invalid_content",
+       "proposed"
+      ],
+      "n_no_layout": 1,
+      "n_no_change": 0,
+      "n_proposed": 2,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "invalid",
+       "class": "invalid_content",
+       "action": "continue_no_layout",
+       "valid": false,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      }
+     ],
+     "n_utterances": 8,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "hold",
+       "Y": "hold"
+      },
+      {
+       "X": "none",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    },
+    "B": {
+     "terminated": {
+      "reason": "all_explicit_accept",
+      "proposal_id": "P003",
+      "round": "round3",
+      "n_proposals": 3,
+      "n_valid": 3,
+      "latest_attempt": "P003"
+     },
+     "counts": {
+      "n_attempts": 3,
+      "n_valid": 3,
+      "n_invalid_attempts": 0,
+      "kinds": [
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "final_reaction_collected": true,
+      "max_proposals": 10,
+      "early_termination": true,
+      "fourth_attempt": null,
+      "fourth_valid": null,
+      "classes": [
+       "proposed",
+       "proposed",
+       "proposed"
+      ],
+      "n_no_layout": 0,
+      "n_no_change": 0,
+      "n_proposed": 3,
+      "stop_class": null,
+      "definition": {
+       "proposal_attempt": "1 巡に 1 回の提案の生成（配置のない試行を含む。技術失敗・実装上の異常で止まった試行は数えない）",
+       "transport_retry": "同じ要求の送り直し（1 論理呼び出しにつき最大 2。提案試行には数えない）",
+       "valid": "配置のある試行（proposed・no_change）",
+       "stop": "全員の明示受容／最大試行の後の最終反応／配置のない試行の連続／技術失敗／実装上の異常／課金不明・上限"
+      }
+     },
+     "attempt_log": [
+      {
+       "attempt_index": 1,
+       "proposal_id": "P001",
+       "round": "round0",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P000"
+      },
+      {
+       "attempt_index": 2,
+       "proposal_id": "P002",
+       "round": "round1",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P001"
+      },
+      {
+       "attempt_index": 3,
+       "proposal_id": "P003",
+       "round": "round2",
+       "raw_kind": "proposed",
+       "class": "proposed",
+       "action": "continue",
+       "valid": true,
+       "base": "P002"
+      }
+     ],
+     "n_utterances": 8,
+     "termination_classes": [
+      {
+       "X": "none",
+       "Y": "none"
+      },
+      {
+       "X": "hold",
+       "Y": "hold"
+      },
+      {
+       "X": "none",
+       "Y": "request_change"
+      },
+      {
+       "X": "accept_latest_valid",
+       "Y": "accept_latest_valid"
+      }
+     ],
+     "disagreements": []
+    }
+   }
+  }
+ },
+ "sharing": {
+  "persona_round0": {
+   "reserved": 2,
+   "ok": 2,
+   "replayed": 4
+  },
+  "iprime_round0": {
+   "reserved": 2,
+   "ok": 2,
+   "replayed": 2
+  },
+  "iprime_rows_FH": 0,
+  "note": "ok＝送信、replayed＝同じ入力の再利用（送らない）"
+ },
+ "inputs": {
+  "n_fh_calls": 28,
+  "n_persona_calls": 134,
+  "persona_public_keys": [
+   "current_proposal_id",
+   "image",
+   "latest_attempt",
+   "objects",
+   "proposals",
+   "quantities_now",
+   "scene",
+   "turn",
+   "utterances"
+  ],
+  "fh_history_keys": [
+   "[\"round\", \"speaker\", \"text\"]"
+  ]
+ },
+ "mixed": {
+  "classes_seen": [
+   "accept_latest_valid",
+   "accept_old_proposal",
+   "conditional_accept",
+   "hold",
+   "none",
+   "request_change",
+   "target_missing"
+  ],
+  "disagreement_directions": [],
+  "note": "不一致の向き: explicit_accept_iprime_not＝明示反応は全員受容・I′ の読みは違う（共通基準で終了）、iprime_accept_explicit_not＝I′ の読みは全員受容・明示反応は違う（続行）。この台本で現れた向きだけを記録する（両方向の対照は v18 の dis1・dis2 で確認済み。runner19 の該当の処理は v18 と同じ）"
+ },
+ "output_classes": {
+  "persona": {
+   "FH": {
+    "utterance_only": 2,
+    "reaction_only": 1,
+    "utterance_with_reaction": 4,
+    "no_utterance": 1
+   },
+   "B": {
+    "utterance_only": 2,
+    "reaction_only": 1,
+    "utterance_with_reaction": 4,
+    "no_utterance": 1
+   }
+  },
+  "iprime_B": {
+   "evidence": 4,
+   "not_called_no_utterance": 2,
+   "normal_empty": 1,
+   "technical_failure": 1
+  }
+ },
+ "final_body": {
+  "n_calls_rebuilt": 255,
+  "by_role": {
+   "P": {
+    "n": 146,
+    "bound_min": 12908,
+    "bound_max": 24657
+   },
+   "I": {
+    "n": 82,
+    "bound_min": 19826,
+    "bound_max": 22692
+   },
+   "FH": {
+    "n": 27,
+    "bound_min": 28982,
+    "bound_max": 62329
+   }
+  },
+  "reserve_vs_final": {
+   "S1_real": {
+    "n_reserved": 26,
+    "n_matched": 26,
+    "mismatch": []
+   },
+   "S2_classes_FH": {
+    "n_reserved": 15,
+    "n_matched": 15,
+    "mismatch": []
+   },
+   "S3_classes_B": {
+    "n_reserved": 20,
+    "n_matched": 20,
+    "mismatch": []
+   },
+   "S4_tech_FH": {
+    "n_reserved": 7,
+    "n_matched": 7,
+    "mismatch": []
+   },
+   "S4_tech_B": {
+    "n_reserved": 8,
+    "n_matched": 8,
+    "mismatch": []
+   },
+   "S5_mismatch": {
+    "n_reserved": 8,
+    "n_matched": 8,
+    "mismatch": []
+   },
+   "S6_max10": {
+    "n_reserved": 74,
+    "n_matched": 74,
+    "mismatch": []
+   },
+   "S7_mixed": {
+    "n_reserved": 59,
+    "n_matched": 59,
+    "mismatch": []
+   },
+   "S8_outcls": {
+    "n_reserved": 24,
+    "n_matched": 24,
+    "mismatch": []
+   }
+  },
+  "bound_rule": "入力トークンの上界＝要求本文（画像を除く。システム指示・利用者側の本文・出力仕様を含む）の UTF-8 バイト数＋メッセージごとに 16＋1 送信 64＋画像 1 枚 3,000（bytes-upper-bound-v1。v14・v18 の見積りと同じ式）",
+  "v18_gap": "v18 は予約を内部入力（システム指示なし・画像 1 枚）から、見積りを別に作り直した本文（システム指示つき・画像 2 枚）から計算していた（本人役初回 5,384 対 12,191、I′ 最大 8,951 対 22,788）。v19 は両方を build_request19 の同じ本文から計算する"
+ },
+ "persona_prompt": {
+  "chars": 1806,
+  "sha256": "bce76dbf689cd6f749185d9a80a3fa87906895c24564969511c460802d1b3104",
+  "output_spec": {
+   "P": {
+    "type": "json_object",
+    "fields": {
+     "utterance": "文字列か null（公開される発言）",
+     "reaction": "null か {choice: accept|conditional_accept|request_change|hold, to: 案の ID か null}（公開の明示反応。opening では null）"
+    },
+    "invalid": "JSON でない・utterance の欄がない・utterance が文字列でも null でもない・choice が 4 種以外・to が文字列でも null でもない・打ち切り"
+   },
+   "I": {
+    "type": "json_object",
+    "fields": {
+     "evidence": "I′ v16 の指示文の欄（type・span・item・scope・direction・quantity・persistence・comparison ほか）の一覧。空の一覧は正常な空"
+    },
+    "invalid": "iprime15.parse15 の検査で不合格"
+   },
+   "FH": {
+    "type": "json_object",
+    "fields": {
+     "status": "proposed|no_change|no_agreement",
+     "ops": "公開の編集操作の一覧",
+     "reason": "提案理由（本人役に見せない。監査用）"
+    },
+    "invalid": "fh13.parse_output の検査で不合格"
+   }
+  },
+  "model_cfg": {
+   "P": {
+    "model": "gpt-6.2-sol",
+    "max_completion_tokens": 1000,
+    "reasoning_effort": null,
+    "n_images": 2,
+    "image_detail": "high"
+   },
+   "I": {
+    "model": "gpt-6.2-sol",
+    "max_completion_tokens": 1200,
+    "reasoning_effort": null,
+    "n_images": 0
+   },
+   "FH": {
+    "model": "gpt-6.2-sol",
+    "max_completion_tokens": 1500,
+    "reasoning_effort": null,
+    "n_images": 0
+   }
+  },
+  "consistency": {
+   "persona6": "v6 の指示文（persona6.PERSONA_PROMPT）の受け入れの方針・話し方を引き継ぎ、非公開の自己申告（stance）を公開の明示反応（reaction）に置き換えた",
+   "v18_mock": "v18 の模擬入力と同じ鍵（private・public）。配置のない試行の通知・最新の試行・物体と数量の読み方を足した",
+   "runner": "出力の検査（v_persona18）と同じ形。choice は 4 種"
+  },
+  "status": "案（未採用）。実 LLM では未確認"
+ },
+ "timing_S1_real": {
+  "FH": {
+   "persona": 0.0581,
+   "iprime": 0.0,
+   "transport_fh": 0.0092,
+   "fh_validate_apply": 0.0018,
+   "render": 0.1253
+  },
+  "A": {
+   "persona": 0.0429,
+   "iprime": 0.0157,
+   "support_selection": 40.7568,
+   "render": 0.2484
+  },
+  "B": {
+   "persona": 0.0432,
+   "iprime": 0.0197,
+   "support_selection": 40.0719,
+   "render": 0.2266
+  }
+ },
+ "unverified": [
+  "実 LLM の本人役が指示文の案に従って reaction を出すか",
+  "実 LLM の FH が反応欄なしの履歴でどう振る舞うか",
+  "配置のない試行の連続の上限（2）の妥当性",
+  "班の組の実際の私的資料・公開環境での実行"
+ ]
+}

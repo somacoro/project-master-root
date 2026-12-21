@@ -1,0 +1,1762 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "unit": "V19-1b_rank",
+ "kind": "v18_rank_review_reproduction",
+ "api_calls": 0,
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "version_key": {
+  "impl19": "764252961769d71d",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19.py": "3526bd6da9d9a354",
+   "spatial_step2_pw_v19_cs.py": "8758f80f2484a19a"
+  },
+  "prereg": "380ba5038054448b"
+ },
+ "saved_at": "2026-12-21T20:17:40+09:00",
+ "criteria": {
+  "展開した 5 表の SHA-256 が保存済みの記録と一致する": true,
+  "14 組（履歴×CS×巡）を再計算した": true,
+  "候補数・順位変化の件数・厳密な逆転の対の数・同点の成立と解消・共通の同点群の並べ替え・最上位群・第一候補・重みの相違が、保存済みの集計の全ての欄で一致する": true,
+  "結果書 §6.3 の H_dev の 4 行（候補数・A/B と B/E の順位変化・共通の最上位群）と一致する": true,
+  "厳密な逆転が 1 対以上ある組の数が結果書と同じ（A/B 9/14・B/E 5/14）で、第一候補は全組で 3 方式共通": true,
+  "同点の成立・解消、共通の最上位群の中の順序の変化が 0（結果書と同じ）で、最上位群の構成が 3 方式共通": true
+ },
+ "archives": {
+  "H_dev": {
+   "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v18/supplement/evaluator_only/H_dev.json.xz",
+   "sha256": "188a2b7c0f353b4f9e3a5d7fe7b9a265c49ba67c5ab9efba5f3155b19478ab2c",
+   "uncompressed_sha256": "a2d57f2353004379f5ab7bede2f67c4652c20fbd241ea63ac162723b0fb757a9",
+   "saved_uncompressed_sha256": "a2d57f2353004379f5ab7bede2f67c4652c20fbd241ea63ac162723b0fb757a9"
+  },
+  "H_nocmp": {
+   "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v18/supplement/evaluator_only/H_nocmp.json.gz",
+   "sha256": "1ccd689ee73a37a7cba914b7881af174cc99d0ed77758117eb7ea138d669840b",
+   "uncompressed_sha256": "43657d358b1e23011b1fc79be38bf25bc7f2da287d4923532218205a29e02199",
+   "saved_uncompressed_sha256": "43657d358b1e23011b1fc79be38bf25bc7f2da287d4923532218205a29e02199"
+  },
+  "H_reverse": {
+   "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v18/supplement/evaluator_only/H_reverse.json.gz",
+   "sha256": "6a941858dd8e1847de1c3d034f55a8b747571c412c50049d2d177659c904533c",
+   "uncompressed_sha256": "8a887275540a338be7885a23932bdfc23ca364aaedf421c3609ebd8cab2c63f9",
+   "saved_uncompressed_sha256": "8a887275540a338be7885a23932bdfc23ca364aaedf421c3609ebd8cab2c63f9"
+  },
+  "H_thisturn": {
+   "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v18/supplement/evaluator_only/H_thisturn.json.gz",
+   "sha256": "6422d7c1a299f045bb18cc77d0c5e036e8366589b1c9ecaf88d4375ab0e4bf00",
+   "uncompressed_sha256": "f65b0cb646072094bcbdb147c2724746819d08e8149753efb549884ec1a0012e",
+   "saved_uncompressed_sha256": "f65b0cb646072094bcbdb147c2724746819d08e8149753efb549884ec1a0012e"
+  },
+  "H_v17_l4": {
+   "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v18/supplement/evaluator_only/H_v17_l4.json.gz",
+   "sha256": "d62115b9d4ad0981132a88a105fcc18a04c5299ff9fbc165adab4a40d4d99a2b",
+   "uncompressed_sha256": "5f070dfd33fe8deb141104ce8776cb338697a30f14938d4e522e1bf197024588",
+   "saved_uncompressed_sha256": "5f070dfd33fe8deb141104ce8776cb338697a30f14938d4e522e1bf197024588"
+  }
+ },
+ "definitions": {
+  "match": "同じ CS・巡の候補を操作の組（op_sig）で対応付ける",
+  "rank_changed": "保存した rank（同点処理後の順位）が 2 方式で違う候補数",
+  "strict_pair_reversal": "判定順（幾何違反の有無・未達数・編集罰込みの総合値〔小数 9 桁〕）で、両方式とも同点でなく大小が逆の候補対（順不同で 1 回）",
+  "tie": "判定値が同じ候補対。成立＝b だけで同点、解消＝a だけで同点",
+  "top_group": "判定値が最小の候補の集合",
+  "first_candidate": "同点処理後に選ばれた候補（保存した chosen）"
+ },
+ "rows": [
+  {
+   "history": "H_dev",
+   "cs_round": "CS0|round0",
+   "n": 8295,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]"
+   },
+   "n_ties": {
+    "A": 14,
+    "B": 14,
+    "E": 14
+   },
+   "A_vs_B": {
+    "n_a": 8295,
+    "n_b": 8295,
+    "n_common": 8295,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 7933412,
+     "b": 7933412,
+     "both": 7933412,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 14,
+     "n_b": 14,
+     "n_common": 14,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   },
+   "B_vs_E": {
+    "n_a": 8295,
+    "n_b": 8295,
+    "n_common": 8295,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 7933412,
+     "b": 7933412,
+     "both": 7933412,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 14,
+     "n_b": 14,
+     "n_common": 14,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   }
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS0|round1",
+   "n": 4649,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 78,
+    "B": 78,
+    "E": 78
+   },
+   "A_vs_B": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 2843,
+    "strict_pair_reversals": 359842,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS0|round2",
+   "n": 2424,
+   "chosen": {
+    "A": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "B": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "E": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 494,
+    "B": 494,
+    "E": 494
+   },
+   "A_vs_B": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 624,
+    "strict_pair_reversals": 22823,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 126,
+    "strict_pair_reversals": 125,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS1|round0",
+   "n": 19217,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]"
+   },
+   "n_ties": {
+    "A": 14,
+    "B": 14,
+    "E": 14
+   },
+   "A_vs_B": {
+    "n_a": 19217,
+    "n_b": 19217,
+    "n_common": 19217,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 21778019,
+     "b": 21778019,
+     "both": 21778019,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 14,
+     "n_b": 14,
+     "n_common": 14,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   },
+   "B_vs_E": {
+    "n_a": 19217,
+    "n_b": 19217,
+    "n_common": 19217,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 21778019,
+     "b": 21778019,
+     "both": 21778019,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 14,
+     "n_b": 14,
+     "n_common": 14,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_003\", \"None\"], [\"set_region_variant\", \"R_lawn_c\", \"None\", \"large\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   }
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS1|round1",
+   "n": 14184,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 78,
+    "B": 78,
+    "E": 78
+   },
+   "A_vs_B": {
+    "n_a": 14184,
+    "n_b": 14184,
+    "n_common": 14184,
+    "same_set": true,
+    "rank_changed": 8762,
+    "strict_pair_reversals": 1716427,
+    "tie_pairs": {
+     "a": 3630462,
+     "b": 3630462,
+     "both": 3630462,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 14184,
+    "n_b": 14184,
+    "n_common": 14184,
+    "same_set": true,
+    "rank_changed": 7631,
+    "strict_pair_reversals": 1030390,
+    "tie_pairs": {
+     "a": 3630462,
+     "b": 3630462,
+     "both": 3630462,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS1|round2",
+   "n": 9682,
+   "chosen": {
+    "A": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "B": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "E": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 626,
+    "B": 626,
+    "E": 626
+   },
+   "A_vs_B": {
+    "n_a": 9682,
+    "n_b": 9682,
+    "n_common": 9682,
+    "same_set": true,
+    "rank_changed": 3367,
+    "strict_pair_reversals": 257067,
+    "tie_pairs": {
+     "a": 2055300,
+     "b": 2055300,
+     "both": 2055300,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 626,
+     "n_b": 626,
+     "n_common": 626,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 9682,
+    "n_b": 9682,
+    "n_common": 9682,
+    "same_set": true,
+    "rank_changed": 414,
+    "strict_pair_reversals": 13038,
+    "tie_pairs": {
+     "a": 2055300,
+     "b": 2055300,
+     "both": 2055300,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 626,
+     "n_b": 626,
+     "n_common": 626,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_nocmp",
+   "cs_round": "CS0|round1",
+   "n": 4649,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 78,
+    "B": 78,
+    "E": 78
+   },
+   "A_vs_B": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   },
+   "B_vs_E": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   }
+  },
+  {
+   "history": "H_nocmp",
+   "cs_round": "CS0|round2",
+   "n": 2424,
+   "chosen": {
+    "A": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "B": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "E": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 494,
+    "B": 494,
+    "E": 494
+   },
+   "A_vs_B": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   },
+   "B_vs_E": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   }
+  },
+  {
+   "history": "H_reverse",
+   "cs_round": "CS0|round1",
+   "n": 4649,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 78,
+    "B": 78,
+    "E": 78
+   },
+   "A_vs_B": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 3767,
+    "strict_pair_reversals": 399504,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_reverse",
+   "cs_round": "CS0|round2",
+   "n": 2424,
+   "chosen": {
+    "A": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "B": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "E": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 494,
+    "B": 494,
+    "E": 494
+   },
+   "A_vs_B": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 45,
+    "strict_pair_reversals": 126,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_thisturn",
+   "cs_round": "CS0|round1",
+   "n": 4649,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 78,
+    "B": 78,
+    "E": 78
+   },
+   "A_vs_B": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 2843,
+    "strict_pair_reversals": 359842,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_thisturn",
+   "cs_round": "CS0|round2",
+   "n": 2424,
+   "chosen": {
+    "A": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "B": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "E": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 494,
+    "B": 494,
+    "E": 494
+   },
+   "A_vs_B": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   },
+   "B_vs_E": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 0,
+    "strict_pair_reversals": 0,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": false
+   }
+  },
+  {
+   "history": "H_v17_l4",
+   "cs_round": "CS0|round1",
+   "n": 4649,
+   "chosen": {
+    "A": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "B": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+    "E": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 78,
+    "B": 78,
+    "E": 78
+   },
+   "A_vs_B": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 2616,
+    "strict_pair_reversals": 33670,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 4649,
+    "n_b": 4649,
+    "n_common": 4649,
+    "same_set": true,
+    "rank_changed": 70,
+    "strict_pair_reversals": 572,
+    "tie_pairs": {
+     "a": 1100018,
+     "b": 1100018,
+     "both": 1100018,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 78,
+     "n_b": 78,
+     "n_common": 78,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "b": "[[\"add_object\", \"tree\", \"PT_008\", \"None\"], [\"add_object\", \"tree\", \"PT_017\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  },
+  {
+   "history": "H_v17_l4",
+   "cs_round": "CS0|round2",
+   "n": 2424,
+   "chosen": {
+    "A": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "B": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+    "E": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]"
+   },
+   "n_ties": {
+    "A": 494,
+    "B": 494,
+    "E": 494
+   },
+   "A_vs_B": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 418,
+    "strict_pair_reversals": 9768,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   },
+   "B_vs_E": {
+    "n_a": 2424,
+    "n_b": 2424,
+    "n_common": 2424,
+    "same_set": true,
+    "rank_changed": 219,
+    "strict_pair_reversals": 5514,
+    "tie_pairs": {
+     "a": 337957,
+     "b": 337957,
+     "both": 337957,
+     "tie_formed_in_b": 0,
+     "tie_resolved_in_b": 0
+    },
+    "top_group": {
+     "n_a": 494,
+     "n_b": 494,
+     "n_common": 494,
+     "same": true
+    },
+    "common_tie_groups_with_reordering": 0,
+    "order_within_common_top_group_changed": false,
+    "first_candidate": {
+     "a": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "b": "[[\"add_object\", \"bench\", \"FB_K_T15\", \"None\"], [\"add_object\", \"bench\", \"FB_K_T8\", \"None\"]]",
+     "same": true,
+     "a_rank1": true
+    },
+    "weights_differ": true
+   }
+  }
+ ],
+ "compare_with_saved": [
+  {
+   "history": "H_dev",
+   "cs_round": "CS0|round0",
+   "recomputed": {
+    "n": 8295,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "saved": {
+    "n": 8295,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS0|round1",
+   "recomputed": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 2843,
+    "A_vs_B.strict_pair_reversals": 359842,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 2843,
+    "A_vs_B.strict_pair_reversals": 359842,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS0|round2",
+   "recomputed": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 624,
+    "A_vs_B.strict_pair_reversals": 22823,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 126,
+    "B_vs_E.strict_pair_reversals": 125,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 624,
+    "A_vs_B.strict_pair_reversals": 22823,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 126,
+    "B_vs_E.strict_pair_reversals": 125,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS1|round0",
+   "recomputed": {
+    "n": 19217,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "saved": {
+    "n": 19217,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS1|round1",
+   "recomputed": {
+    "n": 14184,
+    "A_vs_B.rank_changed": 8762,
+    "A_vs_B.strict_pair_reversals": 1716427,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 7631,
+    "B_vs_E.strict_pair_reversals": 1030390,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 14184,
+    "A_vs_B.rank_changed": 8762,
+    "A_vs_B.strict_pair_reversals": 1716427,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 7631,
+    "B_vs_E.strict_pair_reversals": 1030390,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_dev",
+   "cs_round": "CS1|round2",
+   "recomputed": {
+    "n": 9682,
+    "A_vs_B.rank_changed": 3367,
+    "A_vs_B.strict_pair_reversals": 257067,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 414,
+    "B_vs_E.strict_pair_reversals": 13038,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 9682,
+    "A_vs_B.rank_changed": 3367,
+    "A_vs_B.strict_pair_reversals": 257067,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 414,
+    "B_vs_E.strict_pair_reversals": 13038,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_nocmp",
+   "cs_round": "CS0|round1",
+   "recomputed": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "saved": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_nocmp",
+   "cs_round": "CS0|round2",
+   "recomputed": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "saved": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_reverse",
+   "cs_round": "CS0|round1",
+   "recomputed": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 3767,
+    "A_vs_B.strict_pair_reversals": 399504,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 3767,
+    "A_vs_B.strict_pair_reversals": 399504,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_reverse",
+   "cs_round": "CS0|round2",
+   "recomputed": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 45,
+    "A_vs_B.strict_pair_reversals": 126,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 45,
+    "A_vs_B.strict_pair_reversals": 126,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_thisturn",
+   "cs_round": "CS0|round1",
+   "recomputed": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 2843,
+    "A_vs_B.strict_pair_reversals": 359842,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 2843,
+    "A_vs_B.strict_pair_reversals": 359842,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_thisturn",
+   "cs_round": "CS0|round2",
+   "recomputed": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "saved": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 0,
+    "A_vs_B.strict_pair_reversals": 0,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": false,
+    "B_vs_E.rank_changed": 0,
+    "B_vs_E.strict_pair_reversals": 0,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": false
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_v17_l4",
+   "cs_round": "CS0|round1",
+   "recomputed": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 2616,
+    "A_vs_B.strict_pair_reversals": 33670,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 70,
+    "B_vs_E.strict_pair_reversals": 572,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 4649,
+    "A_vs_B.rank_changed": 2616,
+    "A_vs_B.strict_pair_reversals": 33670,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 70,
+    "B_vs_E.strict_pair_reversals": 572,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  },
+  {
+   "history": "H_v17_l4",
+   "cs_round": "CS0|round2",
+   "recomputed": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 418,
+    "A_vs_B.strict_pair_reversals": 9768,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 219,
+    "B_vs_E.strict_pair_reversals": 5514,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "saved": {
+    "n": 2424,
+    "A_vs_B.rank_changed": 418,
+    "A_vs_B.strict_pair_reversals": 9768,
+    "A_vs_B.tie_resolved_in_b": 0,
+    "A_vs_B.tie_formed_in_b": 0,
+    "A_vs_B.common_tie_groups_with_reordering": 0,
+    "A_vs_B.top_group_same": true,
+    "A_vs_B.choice_differs": false,
+    "A_vs_B.weights_differ": true,
+    "B_vs_E.rank_changed": 219,
+    "B_vs_E.strict_pair_reversals": 5514,
+    "B_vs_E.tie_resolved_in_b": 0,
+    "B_vs_E.tie_formed_in_b": 0,
+    "B_vs_E.common_tie_groups_with_reordering": 0,
+    "B_vs_E.top_group_same": true,
+    "B_vs_E.choice_differs": false,
+    "B_vs_E.weights_differ": true
+   },
+   "same_where_saved": true,
+   "saved_fields_missing": []
+  }
+ ],
+ "summary": {
+  "n_cells": 14,
+  "cells_with_strict_reversal": {
+   "A_vs_B": 9,
+   "B_vs_E": 5
+  },
+  "cells_with_weight_difference": {
+   "A_vs_B": 9,
+   "B_vs_E": 9
+  },
+  "cells_with_first_candidate_difference": {
+   "A_vs_B": 0,
+   "B_vs_E": 0
+  }
+ },
+ "note": "保存した行だけからの再計算。新しい選択の実行はない。候補対・同じ履歴の各巡を独立標本とは数えない。CS1 の第 1・2 巡の行は採点の表で、v18 では適用が失敗していた（V19-1）"
+}

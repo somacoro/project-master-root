@@ -1,0 +1,87 @@
+{
+ "run_id": "pw-v19-20261221a",
+ "unit": "V19-5_env",
+ "kind": "lawn_paving_shape_pairs（事後の追加。PH19-3）",
+ "api_calls": 0,
+ "prereg_sha256": "380ba5038054448b22f8aa365a505211768e5b3aad8ee150a3104c7908de264a",
+ "version_key": {
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v19.py": "3526bd6da9d9a354"
+  },
+  "prereg": "380ba5038054448b"
+ },
+ "saved_at": "2026-12-21T21:25:42+09:00",
+ "purpose": "芝生と舗装の両立の候補が CS0・CS1 で 0 だった理由を、形の候補の組の全列挙で確かめる。併せて、公開環境の規則だけで作れる最小限の拡張の案（舗装の形に、芝生の形の候補と同じ規則で作った形を足す）で両立の組ができるかを確かめる（採用しない）",
+ "method": "候補集合 CS1 の spec で、初期配置（芝生なし・舗装なし）に 芝生の形 × 舗装の形 の 2 操作を apply13（幾何の検査つき）で当て、中央と敷地全体の芝生・舗装の面積を評価側の測定で見る。方式の採点・選択は行わない",
+ "results": {
+  "cs1": {
+   "label": "CS1（芝生の形 51・舗装の形 6）",
+   "n_lawn_shapes": 51,
+   "n_paving_shapes": 6,
+   "pairs": 305,
+   "pairs_valid": 147,
+   "pairs_both_center_positive": 0,
+   "pairs_both_site_positive": 0,
+   "failures": {
+    "geometry_violation": 158
+   },
+   "examples": [],
+   "initial": {
+    "lawn": "none",
+    "paving": "none"
+   }
+  },
+  "extension_probe": {
+   "label": "拡張の案: 舗装の形に、芝生の形の規則で作った形を足す（間引き）",
+   "n_lawn_shapes": 51,
+   "n_paving_shapes": 19,
+   "pairs": 968,
+   "pairs_valid": 215,
+   "pairs_both_center_positive": 55,
+   "pairs_both_site_positive": 55,
+   "failures": {
+    "geometry_violation": 753
+   },
+   "examples": [
+    {
+     "lawn": "g13x13_WW",
+     "paving": "gen_g13x13_CE",
+     "lawn_center_m2": 169.0,
+     "paved_center_m2": 169.0
+    },
+    {
+     "lawn": "g13x13_WW",
+     "paving": "gen_g13x21_EE",
+     "lawn_center_m2": 169.0,
+     "paved_center_m2": 273.0
+    },
+    {
+     "lawn": "g13x13_WW",
+     "paving": "gen_g21x13_EE",
+     "lawn_center_m2": 169.0,
+     "paved_center_m2": 273.0
+    }
+   ],
+   "initial": {
+    "lawn": "none",
+    "paving": "none"
+   }
+  }
+ },
+ "finding": "CS1 の 305 組のうち幾何の検査を通るのは 147 組で、芝生と舗装がともに正の組は 0（両方が正の 158 組は全て芝生と舗装の重なりで無効）。CS0 は CS1 の部分なので同じ。舗装の形に芝生の形の規則で作った形を足すと（間引いて 13 形を追加）、ともに正の組が 55 できる。1 班×5 班の場面で芝生と舗装の両立を検証対象にするなら、舗装の形の候補を実行の前に固定する必要がある（判断事項）",
+ "status": "検討だけ（未採用）。統制比較の候補集合（CS0・CS1）は変えていない",
+ "script": "（一時の確認スクリプト。手順は method のとおり。再現: 上の手順を spatial_step2_pw_v19_ev.py の env_scene・P13.apply13 で行う）"
+}
