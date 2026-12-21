@@ -1,0 +1,182 @@
+{
+ "purpose": "v17 の実応答・期待の解釈・空の根拠の 3 経路と切り分けを、同じ人工履歴・同じ候補条件で段ごとに追う事後分析（既存の発話。新しい対話・独立した確認用の実験ではない）",
+ "representatives": [
+  "D15-01",
+  "D15-09",
+  "D15-23",
+  "D15-30",
+  "D15-36"
+ ],
+ "controls_with_prior_records": {
+  "D15-33": "L3C16-1",
+  "D15-35": "L3C16-4",
+  "D15-16": "L3C17-5"
+ },
+ "paths": {
+  "real": "保存した実応答の構造化出力（対象の発話だけ。規則の補いあり）",
+  "expected": "評価側の期待の解釈（規則の補いあり）",
+  "empty": "空の根拠（構造化根拠を除く。公開の原発話への規則の補いは働く）",
+  "real_rules_off": "実応答の構造化出力・規則の補いを止める（RULES_OFF。対話の全発話に掛かる）",
+  "empty_rules_off": "空の根拠・規則の補いを止める（構造化根拠も規則の補いも除く。RULES_OFF は全発話に掛かる）",
+  "no_utterance": "対象の発話を使わない（対象の巡を『この案を見ました。』・根拠なしに置き換える＝発話由来の追加情報なし）",
+  "no_utterance_rules_off": "対象の発話を使わず、規則の補いも止める（RULES_OFF の経路の基準）"
+ },
+ "d15_01_variants": {
+  "variant_this_turn": "当巡だけの比較（situational_priority・this_turn）。人工の変種",
+  "variant_unknown_persistence": "持続性が不明の比較。人工の変種"
+ },
+ "history": {
+  "l4": "v17 の L4 と同じ人工の 1 人（Z）の 3 発話（中央の広い芝生・座れる場所・西側の新植）。対象の発話は第 1 巡、第 2 巡は『この案を見ました。』（新しい根拠なし）",
+  "controls": "v16・v17 の対照（L3C16-1・L3C16-4・L3C17-5）の人工の事前の発話",
+  "candidate_condition": "E13_base・CS0（provider13）・方式 B の選択で次の案を決める（v17 と同じ）。A・E の重みも同じ対話で記録する"
+ },
+ "targets_fixed_before_results": {
+  "D15-01": {
+   "meaning": "継続の重要度の比較（新しい木＞芝生）",
+   "kind": "comparison",
+   "quantities": [
+    {
+     "quantity": "planted_trees@None",
+     "direction": "+",
+     "role": "reference"
+    },
+    {
+     "quantity": "lawn_area@None",
+     "direction": "+",
+     "role": "reference"
+    }
+   ]
+  },
+  "D15-09": {
+   "meaning": "条件つきの表明（席を削ってまで新しい木を増やさなくていい）",
+   "kind": "conditional_protect",
+   "quantities": [
+    {
+     "quantity": "seats@None",
+     "direction": "keep",
+     "role": "reference"
+    },
+    {
+     "quantity": "planted_trees@None",
+     "direction": "no_increase_needed",
+     "role": "reference"
+    }
+   ]
+  },
+  "D15-23": {
+   "meaning": "不要（木は増やさなくていい）",
+   "kind": "not_required",
+   "quantities": [
+    {
+     "quantity": "planted_trees@None",
+     "direction": "no_increase_needed",
+     "role": "reference"
+    }
+   ]
+  },
+  "D15-30": {
+   "meaning": "今回だけの操作の依頼（芝生を広げる）",
+   "kind": "op_request",
+   "quantities": [
+    {
+     "quantity": "lawn_area@None",
+     "direction": "+",
+     "role": "goal"
+    }
+   ]
+  },
+  "D15-36": {
+   "meaning": "条件つきの希望（イベントの時だけ屋根）",
+   "kind": "conditional_wish",
+   "quantities": [
+    {
+     "quantity": "roof_count@None",
+     "direction": "+",
+     "role": "reference"
+    }
+   ]
+  },
+  "D15-33": {
+   "meaning": "今回だけの優先（屋根の下の席＞新しい木）",
+   "kind": "situational",
+   "quantities": [
+    {
+     "quantity": "covered_seats@None",
+     "direction": "+",
+     "role": "reference"
+    },
+    {
+     "quantity": "planted_trees@None",
+     "direction": "+",
+     "role": "reference"
+    }
+   ]
+  },
+  "D15-35": {
+   "meaning": "訂正（やっぱり 新しい木＞芝生）",
+   "kind": "correction",
+   "quantities": [
+    {
+     "quantity": "planted_trees@None",
+     "direction": "+",
+     "role": "reference"
+    },
+    {
+     "quantity": "lawn_area@None",
+     "direction": "+",
+     "role": "reference"
+    }
+   ]
+  },
+  "D15-16": {
+   "meaning": "同じ希望の再要求（屋根の下の席）",
+   "kind": "rerequest",
+   "quantities": [
+    {
+     "quantity": "covered_seats@None",
+     "direction": "+",
+     "role": "reference"
+    }
+   ]
+  }
+ },
+ "tracked_values_per_candidate": [
+  "lawn_area@None",
+  "seats@None",
+  "event_area@None",
+  "planted_trees@None",
+  "planted_trees@西",
+  "roof_count@None",
+  "covered_seats@None"
+ ],
+ "provenance_rule": {
+  "evidence_of_target": {
+   "real": "保存した実応答（run・呼び出し・応答のハッシュを記録）",
+   "expected": "評価側の期待の解釈",
+   "empty・no_utterance": "なし"
+  },
+  "event_route": "R1_structured＝構造化出力の欄から、R2＝根拠の範囲の文への規則、R2F＝公開の原発話の全文への規則",
+  "history": "人工の先行履歴（構造化の入力）",
+  "pipeline_param": "再生では pipeline15 の output_origin に artificial を渡す（v17 と同じ。発話ごとの由来は渡せない）。由来はこの追跡の欄で別に持つ"
+ },
+ "rules_off_limit": "RULES_OFF は fulltext_fill・fulltext13・stage_place_fill と、全文からの意味・優先の読みを止める。interpret12 の物体の全文の読み（object_fulltext）・間接表現の保留（nat_hold）・撤去の依頼の読み（remove_request）・操作の依頼の範囲の文からの優先・置き場の読み（R2）は止まらない。規則の補いを完全に除く切替は v17 までにない（v18 の interpret18 で rule_events を落とす切替を足す。V18-2）",
+ "classes": "prereg_v18.json units.V18-1_trace.classes（重ねて付ける。v17 の same_as_expected は原分類として残す）",
+ "criteria": [
+  "保存した実応答から読んだ根拠が、v17 の採点明細の根拠と 8 発話全てで同じ",
+  "v17 の L4 の 3 経路（期待・実応答・空）の選択と重みを再現する（代表 5 例）",
+  "代表 5 例の v17 の原分類は same_as_expected のまま（変えない）",
+  "同じ発話の経路の間で、第 1 巡の候補集合（件数・set_hash）が同じ（規則の補いを止めた経路は別に記録）",
+  "代表 5 例の全てに、追跡の区分（期待との一致・空との差・記録の差・重みの差・達成条件・改善候補）が付く",
+  "対照 3 例の B の重み（発話前・当巡・次巡）が v17 結果書 §9.6 の値と同じ"
+ ],
+ "denominators": {
+  "representatives": 5,
+  "paths_per_representative": 7,
+  "d15_01_variants": 2,
+  "controls": 3,
+  "paths_per_control": 4,
+  "dialogues": 49
+ },
+ "unit": "V18-1_trace",
+ "recorded_at": "2026-12-21T16:58:19+09:00"
+}

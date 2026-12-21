@@ -1,0 +1,462 @@
+{
+ "purpose": "公開原発話からの重点希望の独立判定（対象・向き・範囲・有効期間・根拠）と、本人・他者の結果の区分を、方式の名前に依らない 1 つの評価処理（evaluate18）にする",
+ "focus_controls": [
+  {
+   "id": "F01_new_tree_unique",
+   "utterances": [
+    [
+     0,
+     "X",
+     "新しい木が一番大事です。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "planted_trees",
+    "direction": "+",
+    "origin_class": "planted",
+    "relation": false
+   }
+  },
+  {
+   "id": "F02_existing_tree_maintain",
+   "utterances": [
+    [
+     0,
+     "X",
+     "今ある木を残すことが何より大切です。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "trees_preserved",
+    "direction": "maintain",
+    "origin_class": "existing"
+   }
+  },
+  {
+   "id": "F03_tree_ambiguous",
+   "utterances": [
+    [
+     0,
+     "X",
+     "木が一番大事です。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "ambiguous_target",
+    "item": null
+   }
+  },
+  {
+   "id": "F04_pair_persistent",
+   "utterances": [
+    [
+     0,
+     "X",
+     "芝生がほしいです。新しい木を植えたいです。"
+    ],
+    [
+     0,
+     "X",
+     "芝生より新しい木を優先してほしいです。今後もそうしてください。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "pair_complete",
+    "item": "planted_trees",
+    "validity": "persistent"
+   }
+  },
+  {
+   "id": "F05_pair_three_wishes",
+   "utterances": [
+    [
+     0,
+     "X",
+     "芝生がほしいです。新しい木を植えたいです。座れる場所もほしいです。"
+    ],
+    [
+     0,
+     "X",
+     "芝生より新しい木を優先してほしいです。今後もそうしてください。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "focus_unknown",
+    "item": null
+   }
+  },
+  {
+   "id": "F06_pair_this_turn_past",
+   "utterances": [
+    [
+     0,
+     "X",
+     "芝生がほしいです。新しい木を植えたいです。"
+    ],
+    [
+     0,
+     "X",
+     "今回は芝生より新しい木を優先してほしいです。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "focus_unknown",
+    "item": null
+   }
+  },
+  {
+   "id": "F07_pair_unknown_persistence",
+   "utterances": [
+    [
+     0,
+     "X",
+     "芝生がほしいです。新しい木を植えたいです。"
+    ],
+    [
+     0,
+     "X",
+     "芝生より新しい木を優先してほしいです。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "unknown_persistence",
+    "item": null
+   }
+  },
+  {
+   "id": "F08_covered_seats_relation",
+   "utterances": [
+    [
+     0,
+     "X",
+     "屋根の下の席が一番ほしいです。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "covered_seats",
+    "relation": true
+   }
+  },
+  {
+   "id": "F09_roof_count",
+   "utterances": [
+    [
+     0,
+     "X",
+     "屋根が一番ほしいです。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "roof_count",
+    "relation": false
+   }
+  },
+  {
+   "id": "F10_seats_near_tree_relation",
+   "utterances": [
+    [
+     0,
+     "X",
+     "木の近くの席が特に大事です。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "seats_near_any_tree",
+    "relation": true
+   }
+  },
+  {
+   "id": "F11_decrease",
+   "utterances": [
+    [
+     0,
+     "X",
+     "ベンチを減らすことが一番大事です。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "seats",
+    "direction": "-"
+   }
+  },
+  {
+   "id": "F12_withdrawn",
+   "utterances": [
+    [
+     0,
+     "X",
+     "新しい木が一番大事です。"
+    ],
+    [
+     1,
+     "X",
+     "木はもういいです。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "focus_unknown",
+    "item": null
+   }
+  },
+  {
+   "id": "F13_not_required_keeps_focus",
+   "utterances": [
+    [
+     0,
+     "X",
+     "新しい木が一番大事です。これからもお願いします。"
+    ],
+    [
+     1,
+     "X",
+     "木は増やさなくていいです。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "planted_trees",
+    "has_conflict": true
+   }
+  },
+  {
+   "id": "F14_multiple",
+   "utterances": [
+    [
+     0,
+     "X",
+     "新しい木が一番大事です。屋根も一番ほしいです。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "multiple_focus",
+    "item": null
+   }
+  },
+  {
+   "id": "F15_scope_west",
+   "utterances": [
+    [
+     0,
+     "X",
+     "西側に新しい木を植えることが一番大事です。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "planted_trees",
+    "scope": "西"
+   }
+  },
+  {
+   "id": "F16_other_person_ignored",
+   "utterances": [
+    [
+     0,
+     "Y",
+     "屋根が一番ほしいです。"
+    ],
+    [
+     0,
+     "X",
+     "座れる場所がほしいです。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "focus_unknown",
+    "item": null
+   }
+  },
+  {
+   "id": "F17_existing_vs_new_pair",
+   "utterances": [
+    [
+     0,
+     "X",
+     "今ある木を残したいです。新しい木も植えたいです。"
+    ],
+    [
+     0,
+     "X",
+     "今ある木より新しい木を優先してほしいです。これからもです。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "pair_complete",
+    "item": "planted_trees",
+    "origin_class": "planted"
+   }
+  },
+  {
+   "id": "F18_stage_link_relation",
+   "utterances": [
+    [
+     0,
+     "X",
+     "中央とつながるステージが一番ほしいです。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "stage_center_link",
+    "relation": true
+   }
+  },
+  {
+   "id": "F19_stage_count",
+   "utterances": [
+    [
+     0,
+     "X",
+     "ステージが一番ほしいです。"
+    ]
+   ],
+   "step_round": 0,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "stage_count",
+    "relation": false
+   }
+  },
+  {
+   "id": "F20_this_turn_unique_current",
+   "utterances": [
+    [
+     1,
+     "X",
+     "今回は屋根の下の席が一番ほしいです。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "explicit_unique",
+    "item": "covered_seats",
+    "validity": "this_turn"
+   }
+  },
+  {
+   "id": "F21_this_turn_unique_past",
+   "utterances": [
+    [
+     0,
+     "X",
+     "今回は屋根の下の席が一番ほしいです。"
+    ]
+   ],
+   "step_round": 1,
+   "expected": {
+    "category": "focus_unknown",
+    "item": null
+   }
+  }
+ ],
+ "wish_controls": [
+  {
+   "id": "W1",
+   "text": "屋根は少なくとも1基はほしいです。",
+   "expected": {
+    "item": "roof_count",
+    "direction": "+",
+    "quantity": {
+     "value": 1,
+     "unit": "基",
+     "bound": "min"
+    }
+   }
+  },
+  {
+   "id": "W2",
+   "text": "ベンチは3台までにしてほしいです。",
+   "expected": {
+    "item": "seats",
+    "quantity": {
+     "value": 3,
+     "unit": "台",
+     "bound": "max"
+    }
+   }
+  },
+  {
+   "id": "W3",
+   "text": "木は増やさなくていいです。",
+   "expected": null
+  },
+  {
+   "id": "W4",
+   "text": "今ある木は切らないでください。",
+   "expected": {
+    "item": "trees_preserved",
+    "direction": "maintain"
+   }
+  },
+  {
+   "id": "W5",
+   "text": "屋根の下で机を囲める場所がほしいです。",
+   "expected": {
+    "item": "covered_social_spots",
+    "direction": "+"
+   }
+  }
+ ],
+ "outcome_controls": {
+  "O01": "本人の重点（新植・増やす）が改善し、他者の既充足条件（席 3 以上）を保つ → own_improved_others_kept",
+  "O02": "本人が改善し、他者の既充足条件が失われる → own_improved_others_lost",
+  "O03": "本人が改善し、他者の既充足条件が 0 件 → own_improved_others_zero（維持成功に含めない）",
+  "O04": "本人が改善し、他者の既充足条件が次案で測定不能 → own_improved_others_unmeasurable（維持成功に含めない）",
+  "O05": "次案が基準案と同じで、共通の候補に改善候補がある → own_unchanged_with_opportunity",
+  "O06": "共通の候補に改善候補がない → no_improving_candidate",
+  "O07": "共通の候補が空 → candidate_shortage",
+  "O08": "改善候補がなく探索が打ち切られた → search_truncated",
+  "O09": "無効案 → invalid_proposal",
+  "O10": "合意案なし → no_agreement",
+  "O11": "技術失敗 → technical_failure",
+  "O12": "未実行 → not_run",
+  "O13": "重点不明 → focus_unknown（私的条件で補わない）",
+  "O14": "維持の重点（今ある木を残す）で次案が保つ → maintain_kept",
+  "O15": "維持の重点で既存の木が減る（人工の配置）→ maintain_worsened",
+  "O16": "減らす重点（ベンチを減らす）で次案が減らす → 改善",
+  "O17": "本人の重点が悪化（席の重点で席が減る）→ own_worsened_with_opportunity",
+  "O18": "双方の条件充足（本人と他者の評価側の条件が次案で全て充足）の欄が、改善の区分とは別に立つ"
+ },
+ "rules": [
+  "重点不明を私的条件・支援側の推定重みで補わない（evaluate18 は支援側の記録・重みを引数に取らない）",
+  "他者の既充足 0 件・測定不能を維持成功に含めない",
+  "方式の名前・種類を引数に取らない（同じ入力なら同じ出力）",
+  "改善の機会は共通の候補（同じ公開環境・編集権限で基準案から列挙）で数える"
+ ],
+ "h7_reapply": "v13 H2-7 の固定入力（公開発話・B の提示案 3・模擬 FH の出力・評価側の条件）に evaluate18 を B と模擬 FH の両方へ同じ共通の候補で当て、v14 の再評価（S3）との違いと理由を記録する（v14 の値は変えない）",
+ "criteria": [
+  "重点の対照 21 件が期待どおり",
+  "希望の語の対照 5 件が期待どおり",
+  "結果の区分の対照 18 件が期待どおり",
+  "分母の集計で、他者の既充足 0 件・測定不能が維持成功（own_improved_others_kept）に入らない",
+  "evaluate_step18・focus_public18 の引数に方式の名前・支援側の記録・重みがない",
+  "同じ入力に方式の札（FH・A・B）を替えて当てた結果が同じ",
+  "v13 H2-7 に B と模擬 FH の両方で同じ処理を当て、区分と分母を出す（v14 の S3 との差を記録）"
+ ],
+ "unit": "V18-3c_focus",
+ "recorded_at": "2026-12-21T17:13:57+09:00"
+}

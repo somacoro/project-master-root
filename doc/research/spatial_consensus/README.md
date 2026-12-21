@@ -1,6 +1,6 @@
 # 個人別の空間的希望による共有配置形成研究
 
-**2026-12-21　v17 で I′ 単独の実抽出診断を 1 回実施（60 発話、L1 50/60）。期待は AI の作成。v17 は本人役の対話・方式間の本比較を含まない。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v17 結果](step2_v2/pref_weights/v17/results_v17_2026-12-21.md) ｜ [論文管理](../../thesis_draft/README.md)
+**2026-12-21　v18 で本比較前の局所修正・評価処理・統合処理・統制比較の基盤を無送信で確認（研究 API 0 回）。実 LLM の対話と本比較は未実施。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v18 結果](step2_v2/pref_weights/v18/results_v18_2026-12-21.md) ｜ [論文管理](../../thesis_draft/README.md)
 
 ## 目的と採用済み条件
 
@@ -12,6 +12,10 @@
 ## 現在地（証拠の強さを分離）
 
 - **既存の比較**　[段階B](step2_v2/stage_b/results_2026-12-08.md) は全履歴 LLM 方式 FH と初期の人物別空間制約方式 RG の主比較。[旧版の R2 と統制診断](experiments.md)で扱った対話、固定履歴の選び直し、人工例は、それぞれ条件・分母が異なる。後続のベイズ更新 B と FH の本比較には数えない。
+
+<a id="resume-pw-v18"></a>
+
+- **v18（12/21、無送信）**　[SC2PW-V18](experiments.md#sc2pw-v18)。v17 保存応答の事後追跡、意味処理・独立評価・対話実行の開発確認。人工履歴で重みにより候補間の順位が逆転しても最上位群と第一候補は共通だった。CS1 の編集適用などに未確認点がある（[事後照合](step2_v2/pref_weights/v18/results_v18_2026-12-21.md#v18-review)）。規則・本比較案は未採用。
 
 <a id="resume-pw-v17"></a>
 
@@ -30,8 +34,8 @@
 <a id="resume-next"></a>
 ## 次の再開点
 
-1. **執筆を並行**　12/25 の 7〜8 割の草稿と 12/26 の一次提出は v10 までで成立させる。[後続版の追記と残作業](../../thesis_draft/README.md#v17-thesis-note)。
-2. **[次の着手案](research_plan.md#pw-v18-proposal)**　[v17 の再照合](step2_v2/pref_weights/v17/results_v17_2026-12-21.md#v17-review)を踏まえ、抽出後の処理と本比較前の統合を無送信で確認する案（未着手）。v17 の承認は使用済み。本比較は別判断。
+1. **執筆を並行**　12/25 の 7〜8 割の草稿と 12/26 の一次提出は v10 までで成立させる。[後続版の追記と残作業](../../thesis_draft/README.md#v18-thesis-note)。 [提出条件と原稿の分担](../../thesis_draft/README.md#submission-20261221)。
+2. **[v19 の提案（未着手）](research_plan.md#pw-v19-proposal)**　局所修正と独立評価の照合を優先し、条件が整えば無送信の統制比較へ進む。自然対話は無送信準備まで。[未決事項](decisions_and_open_questions.md#pw-v18-20261221)。v17 の承認は使用済み。
 
 ## 正本と読む順序
 
