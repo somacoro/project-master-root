@@ -1,0 +1,184 @@
+{
+ "request": "【3】（RES-03・IMP-03・IMP-04）",
+ "purpose": "① 数量のない今回限りの操作の依頼が事象・記録・拒否のどれにも残らない経路（PH20-1）を別版で直し、解釈から評価までを確かめる。② 一時的な優先の有効期間（PH20-3）を、支援側の適用の記録と、公開履歴だけからの評価側の判定で比べる。③ v20 の数量の読みの 6 形の区別",
+ "materials": {
+  "path": "台本の本人役（TU.persona_mock20）・模擬の I′（台本の構造化出力）・runner20・support21（pipeline21・interpret21）・CS0・方式 B。応答は模擬で、選択・適用は実処理",
+  "v20_saved": "runs/pw-v20-20261222a/v2・v2b の保存した状態（読むだけ。C09・C10・C11・C01・T01 の B）",
+  "public_private": "評価側の判定は公開の欄（発話・試行の記録・提示した配置）と公開の測定だけ。支援側の内部記録は比較の相手としてだけ使う"
+ },
+ "fix": {
+  "interpret21": "op_request（v13 の項目）で事象のないもの: 数量なし・向き＋／−／維持・基準案の値を測れる → op_goal（goal_type=direction。数量は補わない。基準案より大きい／小さい／下回らないで判定）。それ以外 → held13（保留の記録。適用しない）",
+  "support_rule_kept": "今回限りの依頼・一時的な優先は、発話の時点の基準案が処理の基準案である間だけ有効（v20 までと同じ）。発話の時点と適用期間の記録を足した（this_turn_timeline21）",
+  "evaluate21": "評価側の今回限りの表明の有効期間: 述べた巡の試行から次の有効案まで（配置のない試行をまたぐ）。v20 までは述べた巡だけ"
+ },
+ "dialogues": {
+  "D": [
+   {
+    "name": "D1_tt_plus",
+    "script": "tt_plus",
+    "inject": {}
+   },
+   {
+    "name": "D2_tt_plus_nolayout",
+    "script": "tt_plus",
+    "inject": {
+     "P002": "no_candidates"
+    }
+   },
+   {
+    "name": "D3_tt_plus_nochange",
+    "script": "tt_plus",
+    "inject": {
+     "P002": "base_only"
+    }
+   },
+   {
+    "name": "D4_tt_minus_count",
+    "script": "tt_minus",
+    "inject": {}
+   },
+   {
+    "name": "D5_ttq_regression",
+    "script": "ttq",
+    "inject": {}
+   },
+   {
+    "name": "D6_normal_regression",
+    "script": "normal",
+    "inject": {}
+   },
+   {
+    "name": "D7_double_repeat",
+    "script": "double_repeat",
+    "inject": {}
+   },
+   {
+    "name": "D8_tt_maintain",
+    "script": "tt_maintain",
+    "inject": {}
+   },
+   {
+    "name": "D9_qty_minus_upstream",
+    "script": "qty_minus",
+    "inject": {}
+   }
+  ],
+  "S": [
+   {
+    "name": "S1_sit_normal",
+    "script": "sit",
+    "inject": {}
+   },
+   {
+    "name": "S2_sit_nolayout",
+    "script": "sit",
+    "inject": {
+     "P002": "no_candidates"
+    }
+   },
+   {
+    "name": "S3_sit_nochange",
+    "script": "sit",
+    "inject": {
+     "P002": "base_only"
+    }
+   },
+   {
+    "name": "S4_sit_nolayout_reversal",
+    "script": "sit_rev",
+    "inject": {
+     "P002": "no_candidates"
+    }
+   },
+   {
+    "name": "S5_persistent",
+    "script": "persist",
+    "inject": {}
+   }
+  ]
+ },
+ "expected": {
+  "D1_tt_plus": "巡 1 の X の依頼が向き付きの依頼（＋）になり、P002 の選択の達成条件に入る。P002（有効案）の後の選択には入らない。継続の希望・水準は作らない",
+  "D2_tt_plus_nolayout": "P002 が候補なし。依頼は P003 の選択（同じ基準案 P001）の達成条件に入り、P003 の後は入らない",
+  "D3_tt_plus_nochange": "P002 が変更なしの有効案。依頼は P002 の選択の達成条件に入り、P003 の選択には入らない。P002 の時点の未達の記録に残る",
+  "D4_tt_minus_count": "数える項目の減少の依頼（数量なし）が向き付きの依頼（−）になる",
+  "D5_ttq_regression": "数量つきの依頼は v21 で足す事象がなく、提案の配置の鍵が v20 の保存した T01（B）と同じ",
+  "D6_normal_regression": "今回限りの依頼のない対話は v21 で足す事象がなく、提案の配置の鍵が v20 の保存した C01（B）と同じ",
+  "D7_double_repeat": "同じ発話の継続の希望と今回限りの依頼: 依頼は 1 件だけ足され、継続の希望の事象は v20 と同じ数。次の巡の同じ依頼は、新しい基準案に 1 件だけ（前の基準案の依頼は使われない）",
+  "D8_tt_maintain": "維持の今回限りの依頼（数量なし）が向き付きの依頼（維持。基準案を下回らない）になる",
+  "D9_qty_minus_upstream": "数量つきの減少の依頼は、上流（interpret15 の単位の規則）で未対応の記録になる。v21 は何も足さず、op_goal は作らない（条件の前の試しで分かった。黙って落ちる形ではない）",
+  "function_controls": "解釈の関数の対照: 基準案の値を測れない依頼 → 保留の記録（held13）。既に事象がある依頼 → 足さない。継続の希望（wish）→ 足さない",
+  "v20_silent": "v20 の保存した C09・C10 では、巡 1 の X の依頼の事象 0・記録 0（PH20-1 の再確認）",
+  "S1_sit_normal": "支援側: P002 の選択で有効、P003 の選択で無効。評価側（v21・v20 とも）: 巡 1 で重点、巡 2 で重点でない",
+  "S2_sit_nolayout": "支援側: P002（候補なし）・P003 の選択とも有効。評価側 v21: 巡 1・2 とも重点（巡 2 は持ち越し）。評価側 v20: 巡 2 は重点でない（支援側との不一致）",
+  "S3_sit_nochange": "支援側: P002 の選択で有効、P003 で無効（変更なしの有効案で期限切れ）。評価側 v21: 巡 2 は重点でない",
+  "S4_sit_nolayout_reversal": "評価側 v21: 巡 2 の重点は言い直した側（中央の芝生）。支援側の扱いはそのまま記録し、評価側と違えば不一致として保存する（期待は置かない）",
+  "S5_persistent": "継続の優先: 支援側は P002・P003 の選択とも比較を使う。評価側は巡 1・2 とも重点（継続）",
+  "qforms": "6 形とも評価側は数量の水準を当てない（5 形は向きだけ、1 形は維持）。数量の意味（増分・範囲ごと・台数）までの判定は 6 形のどれも行っていない"
+ },
+ "criteria": [
+  "R1 v20 の保存した C09・C10 で、数量のない今回限りの依頼の事象・記録が 0（PH20-1 の経路の再確認）",
+  "R2 D1〜D4・D8: 依頼が向き付きの今回限りの依頼になり、期待した選択の達成条件に入り、次の有効案の後は入らない（数量を補わない）",
+  "R3 D9: 数量つきの減少の依頼が上流の未対応の記録に残り、v21 は足さない。関数の対照 3 件が期待どおり。9 対話の全ての op_request が、事象（依頼・未対応・保留・不採用）のどれかに残る",
+  "R4 D5・D6: 足す事象がなく、提案の配置の鍵の列が v20 の保存値と同じ（回帰）",
+  "R5 D7: 今回限りの依頼は基準案ごとに 1 件で、継続の希望に変わらない（継続の希望・水準の事象の数は interpret21 を切った時と同じ）",
+  "R6 D1〜D4・D7・D8: 評価側の判定（公開の発話と測定だけ）が全ての今回限りの依頼にあり、支援側の未達の記録との一致・不一致を保存した",
+  "R7 S1〜S3・S5: 支援側の適用期間が期待どおり（次の有効案まで有効・変更なしの有効案で期限切れ）で、発話の時点と適用期間の記録がある",
+  "R8 S1〜S3・S5: 評価側 v21 の判定が期待どおり。S2 で v20 の評価側と支援側の不一致を再現し、v21 で一致する",
+  "R9 S4: 言い直しの後の評価側 v21 の重点が言い直した側になり、支援側との一致・不一致を保存した",
+  "R10 6 形の区別: 全てで水準を当てず、数量の意味までの判定をしていないことを表にした",
+  "R11 全ての対話が終了し、技術失敗・状態不一致がない"
+ ],
+ "not_claimed": "模擬の構造化出力での機構の確認。実 LLM の抽出がこの形（op_request・this_turn）を出すかは別。有効期間の規則・向き付きの依頼の採用は判断事項。数量処理・満足度関数は変えていない",
+ "unit": "V21-3_records",
+ "recorded_at": "2026-12-22T04:15:58+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-3_records.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "d728c034a3407a80",
+   "python-backend/analysis/spatial_step2_pw_v21_rec.py": "90255b310886ba15",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+   "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "1be7cd0087b20c32",
+   "python-backend/plaza_backend/consensus_w21/support21.py": "390cc379c5e87695",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "dbc349a416ac399c",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "3869ed36efb82e04",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "d728c034a3407a80",
+   "spatial_step2_pw_v21_rec.py": "90255b310886ba15",
+   "__init__.py": "702643525cc8dd09",
+   "boundary21.py": "498494efc5ad0613",
+   "evaluate21.py": "34791602527e4ec3",
+   "interpret21.py": "e70545ac44dd26fa",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "pipeline21.py": "cf4dda9d0ac8125d",
+   "send21.py": "1be7cd0087b20c32",
+   "support21.py": "390cc379c5e87695",
+   "transport21.py": "dbc349a416ac399c",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

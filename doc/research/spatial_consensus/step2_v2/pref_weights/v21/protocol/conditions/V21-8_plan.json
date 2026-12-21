@@ -1,0 +1,151 @@
+{
+ "request": "【8】",
+ "purpose": "接続確認・予備実験・本比較を別々の実施判断の資料として、最終候補の送信本文（persona21・env21 の CS2・画像 2 枚の実物）から、呼び出し数・費用の見込額・予約の上界・停止上限の案・処理時間・失敗時の扱いを整理する（どれも実行しない）",
+ "inputs": "受容しない台本（max）で 10 提案試行の FH・B を、1×3 と 1×5 の場面で 1 回ずつ（偽通信・代用の支援処理。本文の大きさの上界を取るため）。支援処理の時間は V21-5・V21-6・V21-7 の実測（CS2）",
+ "bound_rule": "入力トークンの上界＝要求本文（画像を除く。システム指示・利用者側の本文・出力仕様を含む）の UTF-8 バイト数＋メッセージごとに 16＋1 送信 64＋画像 1 枚 3,000（bytes-upper-bound-v1。v14・v18 の見積りと同じ式）",
+ "prices": {
+  "conservative": {
+   "in": 2.5e-06,
+   "out": 1e-05,
+   "note": "台帳と同じ保守的な単価（米ドル／トークン）"
+  },
+  "official": {
+   "in": 2e-06,
+   "cached_in": 1e-07,
+   "out": 1e-05,
+   "regional_uplift": 0.1,
+   "note": "v17 の同日の公式資料の再確認（暫定値）"
+  }
+ },
+ "price_note": "v17 の 2026-12-21 の確認記録の暫定値（今回は外部照会をしていない）。実施判断の前に再確認する",
+ "model_cfg": {
+  "P": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1000,
+   "reasoning_effort": null,
+   "n_images": 2,
+   "image_detail": "high"
+  },
+  "I": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1200,
+   "reasoning_effort": null,
+   "n_images": 0
+  },
+  "FH": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1500,
+   "reasoning_effort": null,
+   "n_images": 0
+  }
+ },
+ "units": {
+  "connectivity": {
+   "title": "① 接続確認",
+   "scene": "境南 1 班×3 班の初発と、その発話の解釈、FH の 1 回目の提案",
+   "dialogues": 0,
+   "calls": {
+    "P": 1,
+    "I": 1,
+    "FH": 1
+   }
+  },
+  "pilot": {
+   "title": "② 教授相談前の独立した予備実験",
+   "scene": "境南 1 班×3 班。同じ公開の初発を共有した FH・B 各 1 対話（計 2 対話）",
+   "dialogues": 2,
+   "calls": {
+    "P": 42,
+    "I": 22,
+    "FH": 10
+   }
+  },
+  "main": {
+   "title": "③ 教授相談後の本比較",
+   "scene": "FH・B × 境南 1 班×3 班・1 班×5 班 × 2 反復 ＝ 8 対話",
+   "dialogues": 8,
+   "calls": {
+    "P": 168,
+    "I": 88,
+    "FH": 40
+   }
+  }
+ },
+ "levels": {
+  "stop_cap": "停止上限の案＝全ての論理呼び出しが 2 試行・入力は役割の最大の上界・出力は上限いっぱい・保守的な単価",
+  "expected": "見込額＝1 試行・入力は上界の平均・出力は上限いっぱい・保守的な単価（委任条件の 30 米ドルはこの額に当てる）",
+  "reference": "参考＝1 試行・入力は（画像を除く本文の上界）× 0.254（v17 の I′ の実測の比。本人役・FH は仮）＋画像の参考のトークン（タイルの式）・出力は I′ 166／本人役 200／FH 400（仮定）・公式の単価"
+ },
+ "rules": {
+  "pre_confirmation_usd": 30,
+  "approved_usd": 0,
+  "note": "委任条件は一度の実施の見込額が 30 米ドル以上の時に事前確認するもの。停止上限と見込額を分ける。今回の試算は承認を兼ねない。①〜③ のいずれも今回は実行しない"
+ },
+ "criteria": [
+  "L1 10 提案試行の FH・B が両方の場面で終わり、全ての本文の境界の検査が正常",
+  "L2 役割別の入力の上界（最小・平均・最大）と、画像の実物の大きさ・参考のトークンを出す",
+  "L3 3 つの実施単位ごとに、論理呼び出し・通信の試行の上限・停止上限の案・見込額・参考の額を出す",
+  "L4 一度の実施の見込額と停止上限を区別し、30 米ドルの事前確認の要否を実施単位ごとに示す。承認額 0 米ドルを明記する",
+  "L5 処理時間（支援処理は CS2 の実測、通信の待ちは仮定）を実施単位ごとに出す",
+  "L6 失敗時の扱い・実施判断の前の再確認事項・無送信では確認できない事項を残す"
+ ],
+ "unit": "V21-8_plan",
+ "recorded_at": "2026-12-22T05:03:19+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-8_plan.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "eccda131328aa581",
+   "python-backend/analysis/spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "python-backend/analysis/spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "python-backend/analysis/spatial_step2_pw_v21_send.py": "c6712786474593ae",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+   "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+   "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "b6c5e89186da2271",
+   "python-backend/plaza_backend/consensus_w21/support21.py": "133c01a34e9b80ed",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "ef7ca8567fab34c0",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "eccda131328aa581",
+   "spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "spatial_step2_pw_v21_send.py": "c6712786474593ae",
+   "__init__.py": "702643525cc8dd09",
+   "accept21.py": "c6e0ee0104fad00e",
+   "boundary21.py": "498494efc5ad0613",
+   "evaluate21.py": "34791602527e4ec3",
+   "fh21.py": "4fa45edc41fe77fe",
+   "interpret21.py": "e70545ac44dd26fa",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "pipeline21.py": "cf4dda9d0ac8125d",
+   "send21.py": "b6c5e89186da2271",
+   "support21.py": "133c01a34e9b80ed",
+   "transport21.py": "ef7ca8567fab34c0",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

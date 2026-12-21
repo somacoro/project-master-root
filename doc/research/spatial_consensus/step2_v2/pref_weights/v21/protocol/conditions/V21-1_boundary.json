@@ -1,0 +1,115 @@
+{
+ "request": "【1】（IMP-01・IMP-05）",
+ "purpose": "PH20-5 の再生成の経路を特定し、別版で保存の前に評価側の詳細と通常領域の集計を分ける。標準出力・進捗・例外・再開用の記録・圧縮保存物・差分・条件書・ソースの写しを走査の対象にし、正常対照と違反対照で確かめる。PH20-6・PH20-8 の既知の一致の扱いを確かめる",
+ "materials": {
+  "old_code": "python-backend/analysis/spatial_step2_pw_v20_trace.py（読むだけ。trace の命令は実行しない。回帰の計算の関数 regression_v19 だけを呼ぶ。この関数は保存も出力もしない）",
+  "v20_saved": [
+   "runs/pw-v20-20261222a/v3/v3_trace.redacted.json（通常領域。PH20-5 で置いた件数だけの版）",
+   "runs/pw-v20-20261222a/evaluator_only/v3/（評価側。読むだけ）"
+  ],
+  "markers": "v20 までの目印＋v18〜v20 の評価側の模擬の識別値＋v21 の接頭辞と評価側の資料の識別値＋1〜7 班の説明文・見出し。目印の文字列は記録に書かない（番号とハッシュだけ）",
+  "public_private": "評価側: 識別値の一覧・条件ごとの値・違反対照のファイル・止めた内容（evaluator_only/）。通常領域: 件数・位置・ハッシュ"
+ },
+ "denominators": {
+  "static_paths": "旧版のソースで、識別値の一覧を作る文・通常領域へ保存する文・標準出力へ出す文の 3 か所",
+  "regen_cells": "v19 の C5 第 1 巡・C1 第 2 巡 × CS0・CS1 × A・B・E ＝ 12 区画",
+  "write_guards": [
+   "save_result",
+   "conditions",
+   "source_snapshot",
+   "dev_trial",
+   "posthoc",
+   "progress_findings",
+   "progress_error",
+   "stdout",
+   "write_once",
+   "resume"
+  ],
+  "scan_forms": [
+   "saved_json_value",
+   "saved_json_key",
+   "stdout_log",
+   "progress",
+   "exception_text",
+   "resume_record",
+   "resume_state",
+   "gz_json",
+   "xz_json",
+   "tar_xz_member",
+   "diff_text",
+   "conditions_json",
+   "source_snapshot"
+  ],
+  "stages": [
+   "生成直後",
+   "再開後",
+   "最終保存後"
+  ],
+  "marker_kinds": [
+   "v18〜v20 の評価側の模擬の識別値",
+   "v21 の接頭辞",
+   "班の説明文",
+   "模擬の私的資料の目印"
+  ]
+ },
+ "expected": {
+  "static": "3 か所とも見つかる（PH20-5 の経路が旧版のソースに残っている）",
+  "regen": "通常領域の集計に一致 0・標準出力で止めた行 0。区画ごとの same_as_saved・充足数・人物ごとの件数が v20 の件数だけの版と同じ",
+  "write_guards": "10 種の全てで通常領域に書かずに止まる（または件数だけの文に替わる）。砂場の通常領域の走査で一致 0",
+  "scan_violation": "13 形式の全てを検出",
+  "scan_normal": "3 時点の全てで一致 0（既知の登録を使わない）",
+  "resume": "評価側の保存の後・通常領域の保存の前で止めた子プロセスの再開で、通常領域の集計が中断なしと同じ。再計算をしない（評価側の保存を再利用）",
+  "ph20_6": "v20 の移した差分の圧縮ファイルのハッシュが参照の記録と同じで、展開後のハッシュが元と同じ。v21 の開始時の差分に評価側の保存先のパスがない",
+  "ph20_8": "v20 の登録の規則では、.py の写しの中の識別値は既知になり、班の説明文・.py 以外の中身は未知のまま。v21 の検査では .py の写しの中の識別値も書く前に止まる。v21 のソースの写しに一致 0"
+ },
+ "criteria": [
+  "B1 旧版のソースに、識別値の一覧を通常領域の保存と標準出力へ渡す経路がある（静的な確認。旧版は再実行しない）",
+  "B2 v20 の通常領域に識別値つきの保存物がなく、件数だけの版と評価側の全体がある",
+  "B3 別版の再生成で、通常領域の集計に一致がなく、値が v20 の件数だけの版と同じ（12 区画）",
+  "B4 書き込みの前の検査の違反対照が 10 種とも止まり、砂場の通常領域に一致がない",
+  "B5 走査の違反対照 13 形式を全て検出する",
+  "B6 目印の種類ごとの違反対照を全て検出する",
+  "B7 正常対照（生成直後）: v21 の通常領域・圧縮保存物・差分に一致がない（既知の登録なし）",
+  "B8 再開後: 再開の出力が中断なしと同じで、再開の後の走査に一致がない",
+  "B9 PH20-6: v20 の移した差分のハッシュが合い、v21 の開始時の差分に評価側の保存先のパスがない",
+  "B10 PH20-8: v20 の規則の範囲を違反対照で確かめ（説明文・.py 以外は未知）、v21 は .py の写しの中の識別値も止める。v21 のソースの写しに一致がない",
+  "B11 最終保存後: 結果を保存した後の再走査に一致がない"
+ ],
+ "run_version": "条件を書いた時点の v21 のソースの写し（V21-1_boundary.sources.json.gz）と version_key_at_fix",
+ "not_claimed": "無送信の保存物と出力の確認。外部送信の有無は対象外（v20 の結果書のとおり、外部送信の発生を示す記録はない）",
+ "unit": "V21-1_boundary",
+ "recorded_at": "2026-12-22T03:47:33+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-1_boundary.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "201f6ec38e8084c6",
+   "python-backend/analysis/spatial_step2_pw_v21_bnd.py": "39fd1ade55ddb838",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "71cafb4e79abec49"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "ad881c84eaab176a",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "201f6ec38e8084c6",
+   "spatial_step2_pw_v21_bnd.py": "39fd1ade55ddb838",
+   "__init__.py": "702643525cc8dd09",
+   "boundary21.py": "71cafb4e79abec49"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

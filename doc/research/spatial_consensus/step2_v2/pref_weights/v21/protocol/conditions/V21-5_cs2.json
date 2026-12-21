@@ -1,0 +1,114 @@
+{
+ "request": "【5】（RES-07・IMP-05）",
+ "purpose": "自然対話の候補集合の第一候補 CS2 を両場面で使う場合の妥当性を、保存した候補別の表の読み直しと、追加形の適用の局所対照（機構の確認）で確かめる。FH と B を同じ公開環境で比べるために、公開環境そのものを CS2 の定義から作る（env21）",
+ "materials": {
+  "saved_tables": "v20 の evaluator_only/v4/cands_{CS0,CS1,CS2}_{P000,P001}.json.xz（読むだけ。測定は作り直さない）",
+  "env21": "公開環境を CS の定義の spec から作る（場面・FH の検証・描画・候補の列挙が同じ spec）。v20 は実行環境が CS0、候補集合だけ CS2 だった",
+  "dialogues": "台本の本人役・模擬の I′・模擬の FH・runner20・support21（B）。注入（舗装の形への切替を含む候補だけを残す）は機構の確認で、自然な選択の結果ではない"
+ },
+ "denominators": {
+  "cells": [
+   "CS0|P000",
+   "CS0|P001",
+   "CS1|P000",
+   "CS1|P001",
+   "CS2|P000",
+   "CS2|P001"
+  ],
+  "items": 23,
+  "scale_contexts": [
+   "env21:CS0",
+   "env21:CS1",
+   "env21:CS2",
+   "v20_schedule:CS1",
+   "v20_schedule:CS2"
+  ],
+  "fh_sample": "CS2 だけの候補（P000 から）のうち、舗装の形の切替 1 操作の全てと、2 操作の候補を 200 件おきに抽出",
+  "dialogues": [
+   "PV_B（P001 の候補を舗装の形の切替を含むものだけにする）",
+   "PV_B の中断と再開（適用の後・状態の保存の前）",
+   "PV_FH（FH が同じ舗装の形を提案）"
+  ]
+ },
+ "expected": {
+  "scales": "5 つの文脈で、旧 4 項目・地表別・v13 の項目の下限と上限が同じ",
+  "common": "CS1 と CS2 の共通候補の測定値・満足度が全件で同じ",
+  "capped": "物理量は増えるが満足度が増えない候補のある項目を列挙する（東の設置区画は尺度の上限 6 で頭打ち）",
+  "env21_candidates": "env21(CS2) の P000 からの候補は、v20 の保存した CS2|P000 と同じ数・同じ操作の署名・同じ物理配置の鍵",
+  "fh": "FH の公開入力に舗装の形 49 が入り、抽出した候補の操作は全て FH の検証で成立し、配置と測定が B の候補と同じ",
+  "PV_B": "P001 が舗装の形の適用で有効案になる。適用後の領域の形が追加形、物体 ID の集合は操作の分だけ変わり、公開配置図と数量（舗装の面積 > 0）が同じ配置から作られ、P002 は P001 を基準案に候補を列挙して進む",
+  "resume": "再開の結果（配置の鍵の列・終了）が中断なしと同じ。適用の二重の記録なし",
+  "PV_FH": "FH の提案が有効案になり、物理配置の鍵が B の P001 と同じ",
+  "eval_set": "評価側の列挙が支援の記録の候補数・集合のハッシュと同じ"
+ },
+ "criteria": [
+  "K1 実効尺度（旧 4 項目・地表別・v13 の項目）が CS0・CS1・CS2 と v20 の作り方の全ての文脈で同じ",
+  "K2 保存した表で、CS1 と CS2 の共通候補の測定値と満足度が全件で同じ（P000・P001）",
+  "K3 物理量の改善と満足度の改善を、6 区画 × 尺度のある全項目で数え、頭打ちの項目を列挙した",
+  "K4 env21(CS2) の P000 からの候補が v20 の保存した CS2|P000 と同じ（数・操作の署名・物理配置の鍵）。打ち切りなし",
+  "K5 FH の公開入力と操作の仕様が B の環境と同じで、抽出した CS2 だけの候補の操作が全て FH の検証で成立し、物理配置の鍵と測定値が B の候補と同じ",
+  "K6 PV_B: 追加した舗装の形が適用され、領域・物体 ID・公開配置図・公開の数量・次巡の基準案と候補の列挙がつながる",
+  "K7 PV_B の中断と再開の結果が中断なしと同じで、適用の二重の記録がない",
+  "K8 PV_FH: FH が同じ形を提案すると有効案になり、物理配置の鍵が B の P001 と同じ",
+  "K9 評価側の候補の列挙（同じ環境・基準案・名指し）が、支援の記録の候補数・集合のハッシュと同じ（P001・P002 の両方）",
+  "K10 芝生と舗装面の併存・両面積の増加・人物別の希望の改善を別々に数えた（保存した表）"
+ ],
+ "not_claimed": "機構の確認。注入した対話の選択は自然な選択ではない。CS2 の採用は判断事項。新しい物体・3 編集の探索・尺度と選択規則の変更はしていない",
+ "unit": "V21-5_cs2",
+ "recorded_at": "2026-12-22T04:29:45+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-5_cs2.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "8d7804df5cfa9661",
+   "python-backend/analysis/spatial_step2_pw_v21_cs2.py": "1b936b3a088b2172",
+   "python-backend/analysis/spatial_step2_pw_v21_env.py": "c6151b17c2cedab4",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+   "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+   "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "1be7cd0087b20c32",
+   "python-backend/plaza_backend/consensus_w21/support21.py": "847d6e158a1b1006",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "dbc349a416ac399c",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "87a8af9e462e5761",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "8d7804df5cfa9661",
+   "spatial_step2_pw_v21_cs2.py": "1b936b3a088b2172",
+   "spatial_step2_pw_v21_env.py": "c6151b17c2cedab4",
+   "__init__.py": "702643525cc8dd09",
+   "accept21.py": "c6e0ee0104fad00e",
+   "boundary21.py": "498494efc5ad0613",
+   "evaluate21.py": "34791602527e4ec3",
+   "fh21.py": "4fa45edc41fe77fe",
+   "interpret21.py": "e70545ac44dd26fa",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "pipeline21.py": "cf4dda9d0ac8125d",
+   "send21.py": "1be7cd0087b20c32",
+   "support21.py": "847d6e158a1b1006",
+   "transport21.py": "dbc349a416ac399c",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

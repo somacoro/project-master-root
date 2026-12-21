@@ -1,0 +1,311 @@
+{
+ "request": "【7】（IMP-05・RES-08）",
+ "purpose": "採用候補の環境（CS2）で FH・B の実際の処理を使い、最終送信予定本文から適用・再開・評価までを無送信で通す。承認つきの実行処理と台帳の帰属の照合への接続を、偽の送信口と隔離した模擬台帳だけで確かめる。条件を変えた時の応答の再利用・旧承認の流用がないことを確かめる",
+ "materials": {
+  "bodies": "本人役: PERSONA_PROMPT21・private（見出し・区分つきの説明・必要条件の欄・図の凡例）・public（場面の説明・発話・提案・数量・物体）・画像 1（研究用ゾーニング図の実物）・画像 2（公開配置図の実物）。I′・FH は画像なし",
+  "transport": "transport21.Transport21（再利用の鍵に最終送信予定本文の署名）・Gate21（設計と承認記録・実行 ID・台帳の帰属・本文と設計の照合）・FakePort21（ハッシュだけを記録）。実送信口は接続していない（mode=real は止まる）",
+  "ledgers": "試行の記録（journal.jsonl）と、実台帳と同じ形式の隔離した模擬台帳（isolated_real_format.jsonl。承認の時点の行は人工の 3 行）。実台帳は読まず・書かず、パスが同じなら Gate21 が止める",
+  "approval": "模擬の承認記録（mock=True。無送信の確認用）。実の承認は作らない・使わない",
+  "support": "G は実際の処理（B: support21・pipeline21・CS2。FH: 模擬の応答を fh21 で検証・適用）。S・A・V は代用の支援処理（選択の中身は見ない）"
+ },
+ "budget_rules": {
+  "A": "精算済み＋課金不明の留保＋次の予約の上界 ≤ 上限",
+  "B": "予約額の累計＋次の予約の上界 ≤ 上限",
+  "first_candidate": "A",
+  "f6_note": "v20 の F6 の不合格（PH20-7）は保持する。A は精算が予約より小さい分だけ予約額の累計が上限を超えうる。B はより保守的で、早く止まる"
+ },
+ "cases": {
+  "G1_real_full": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "support": "real"
+   }
+  },
+  "G2_real_resume_after_apply": {
+   "expected_returncode": 19,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "support": "real",
+    "stop_at": "round0:applied_before_state_append",
+    "stop_method": "B"
+   }
+  },
+  "S1_stub_full_8": {
+   "expected_returncode": null,
+   "opts": {}
+  },
+  "S2_resume_after_save": {
+   "expected_returncode": 17,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "stop_at": "round1:P:X",
+    "stop_method": "B"
+   }
+  },
+  "S3_resume_settled_before_save": {
+   "expected_returncode": 18,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "stop_at": "before:round1:P:X",
+    "stop_method": "B"
+   }
+  },
+  "S4_after_reserve": {
+   "expected_returncode": 21,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "crash": {
+     "point": "after_reserve",
+     "role": "P",
+     "nth": 7
+    }
+   }
+  },
+  "S5_after_response_before_journal": {
+   "expected_returncode": 22,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "crash": {
+     "point": "after_response_before_ledger",
+     "role": "I",
+     "nth": 5
+    }
+   }
+  },
+  "S6_after_journal_before_gate_ledger": {
+   "expected_returncode": 24,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "crash": {
+     "point": "after_journal_before_ledger",
+     "role": "P",
+     "nth": 7
+    }
+   }
+  },
+  "S7_billing_unknown": {
+   "expected_returncode": null,
+   "opts": {}
+  },
+  "S8_attempt_cap_by_design": {
+   "expected_returncode": null,
+   "opts": {
+    "design_max_attempts": 12
+   }
+  },
+  "S9_budget_rule_A": {
+   "expected_returncode": null,
+   "opts": {
+    "cap_usd": 1.2,
+    "budget_rule": "A",
+    "approved_usd": 1.2
+   }
+  },
+  "S10_budget_rule_B": {
+   "expected_returncode": null,
+   "opts": {
+    "cap_usd": 1.2,
+    "budget_rule": "B",
+    "approved_usd": 1.2
+   }
+  },
+  "A1_no_approval": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "no_approval"
+   }
+  },
+  "A2_prompt_changed": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "prompt_changed"
+   }
+  },
+  "A3_model_changed": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "model_changed"
+   }
+  },
+  "A4_figure_changed": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "figure_changed"
+   }
+  },
+  "A5_other_run_id": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "other_run_id"
+   }
+  },
+  "A6_old_approval": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "old_approval"
+   }
+  },
+  "A7_ledger_foreign_row": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "ledger_foreign_row"
+   }
+  },
+  "A8_ledger_baseline_changed": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "ledger_baseline_changed"
+   }
+  },
+  "A9_real_approval_in_fake_run": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "real_approval"
+   }
+  },
+  "A10_dialogue_not_in_design": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "design_dialogues": [
+     "N1x5_r1"
+    ]
+   }
+  },
+  "V1_other_sentence_in_public": {
+   "expected_returncode": null,
+   "opts": {
+    "groups": [
+     "N1x3_r1"
+    ],
+    "violation": "other_sentence"
+   }
+  }
+ },
+ "extra_controls": [
+  "U1 指示文を変えた再実行で、本人役の呼び出しを再利用しない（v18〜v20 の鍵では同じ鍵になることを関数で示す）",
+  "U2 モデルを変えた再実行で、本人役の呼び出しを再利用しない",
+  "N1 Gate21 が実台帳のパスを書き込み先として受け取らない",
+  "N2 mode=real の照合は接続していない（止まる）"
+ ],
+ "criteria": [
+  "T1 G1: FH・B の実際の処理の 2 対話が終了し、全ての最終送信予定本文の境界の検査が正常。予約・偽の送信口の受け取り・模擬台帳の行が試行ごとに 1 対 1 で、本文のハッシュが同じ",
+  "T2 G1: 初発の本人役の呼び出しは方式の間で再利用され（同じ署名）、I′ の解釈は FH に渡らない。FH の本文に I′ の解釈・人物別記録・重み・採点・評価の語がない",
+  "T3 G2: B の適用の後・状態の保存の前で中断 → 再開で、提案の配置の鍵・終了が G1 と同じ。同じ試行の送り直し・模擬台帳の重複の行がない",
+  "T4 G1 の対話の評価まで: 終了の再計算が記録と同じ。必要条件のない本人役は no_conditions。評価側の参考項目の判定を人物ごとに保存した",
+  "T5 S1: 8 対話の通算で、予約・受け取り・模擬台帳の行が 1 対 1。台帳の帰属の照合が全ての試行の前で通る",
+  "T6 S2・S3: 状態の保存の後／精算と保存の間の中断から再開して、結果と受け取りの総数が中断なしと同じ",
+  "T7 S4・S5: 予約の後／応答の後・記録の前の中断は、再開で送り直さず課金不明として留保する（模擬台帳にも留保の行）",
+  "T8 S6: 試行の記録の後・模擬台帳の前の中断は、再開の最初に欠けた行を補い、重複がなく、帰属の照合が通る",
+  "T9 S7・S8: 課金不明の通算 2 回・設計の試行の上限で止まり、以後の対話を始めない",
+  "T10 S9・S10: 費用停止の規則 A・B がそれぞれの不変条件を全ての予約で満たし、B は A 以下の試行数で止まる",
+  "T11 承認の照合の違反対照 10 件が全て送信の前に止まる（その呼び出しの受け取り 0）",
+  "T12 U1・U2: 指示文・モデルを変えると本人役の応答を再利用しない。旧い鍵では同じ鍵になることを確かめる",
+  "T13 V1 が境界の検査で送信の前に止まる。N1・N2: 実台帳のパス・実送信の照合は止まる",
+  "T14 保存物（状態・記録・台帳）に私的資料の文・研究用の図の写し・評価側の識別値がない。実際の API 台帳は開始時と同じ"
+ ],
+ "not_claimed": "偽の送信口と模擬台帳での確認。実送信口への接続・実の承認・実費用・実 LLM の応答は未確認（実送信口の部品は v21 に置いていない）",
+ "unit": "V21-7_send",
+ "recorded_at": "2026-12-22T04:51:44+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-7_send.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "5b02dc7f5bc6f8b7",
+   "python-backend/analysis/spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "python-backend/analysis/spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "python-backend/analysis/spatial_step2_pw_v21_send.py": "f3bbe8866d41a82b",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+   "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+   "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "b6c5e89186da2271",
+   "python-backend/plaza_backend/consensus_w21/support21.py": "133c01a34e9b80ed",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "ef7ca8567fab34c0",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "5b02dc7f5bc6f8b7",
+   "spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "spatial_step2_pw_v21_send.py": "f3bbe8866d41a82b",
+   "__init__.py": "702643525cc8dd09",
+   "accept21.py": "c6e0ee0104fad00e",
+   "boundary21.py": "498494efc5ad0613",
+   "evaluate21.py": "34791602527e4ec3",
+   "fh21.py": "4fa45edc41fe77fe",
+   "interpret21.py": "e70545ac44dd26fa",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "pipeline21.py": "cf4dda9d0ac8125d",
+   "send21.py": "b6c5e89186da2271",
+   "support21.py": "133c01a34e9b80ed",
+   "transport21.py": "ef7ca8567fab34c0",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

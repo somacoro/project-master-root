@@ -1,0 +1,115 @@
+{
+ "request": "【2】（RES-04・RES-06）",
+ "purpose": "境南 1 班×3 班・1 班×5 班の本人役の資料を、原資料に近い抽象度（ゾーニング図と利用目的）で設計し、図・説明・画像 1 のラベル・必要条件の欄・送信予定本文を整合させる。原図の送信条件を確認できない場合に備えて研究用ゾーニング図を作る",
+ "materials": {
+  "source": "doc/ideal_image/sakaiminami/group{1,3,5}.json（description・concept）と group{1,3,5}.png（読むだけ。本文には入れない）",
+  "old": "v6 の方法書（R2 の本人役の設定）・v20 の private20 と PERSONA_PROMPT20（読むだけ）",
+  "design": "protocol/persona_and_evaluator_only/persona_design_v21.json（文の区分・ゾーン。AI の作成）",
+  "eval_reference": "protocol/evaluator_only/eval_reference_v21.json（評価側だけ）",
+  "public_private": "私的資料の文・図は本人役と評価側の保存先だけ。通常領域は件数・区分・ハッシュ"
+ },
+ "classes": [
+  "1 実現したい活動・利用目的",
+  "2 望ましい空間構成・場所・物体間の関係",
+  "3 具体例・できれば実現したい希望",
+  "4 原資料に明示された数量・不可条件・必要条件",
+  "5 研究上の補完",
+  "6 評価側だけの参考水準",
+  "（別）公開の配置から数えた現在の量"
+ ],
+ "denominators": {
+  "groups": [
+   1,
+   3,
+   5
+  ],
+  "scenes": {
+   "N1x3": [
+    1,
+    3
+   ],
+   "N1x5": [
+    1,
+    5
+   ]
+  },
+  "mock_dialogues": "2 場面 × FH・B（台本の本人役・模擬の I′・代用の支援処理。本文の確認が目的で、選択の中身は見ない）",
+  "violations": [
+   "other_sentence_in_public",
+   "original_figure_as_image1",
+   "other_research_figure_as_image1",
+   "evaluator_reference_id_in_private",
+   "dev_word_in_private"
+  ],
+  "prompt_replacements": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q6"
+  ]
+ },
+ "expected": {
+  "explicit": "1・3・5 班とも、数量・必要条件・不可条件の明示は 0。不要の明示は 3 班の 1 文",
+  "figures": "3 枚（同じ描画処理・凡例・大きさ）。物の記号 0",
+  "bodies": "全ての本文で境界の検査が正常",
+  "violations": "5 種とも送信の前に止まる"
+ },
+ "criteria": [
+  "P1 3 班の全ての文に区分があり、文の連結が原資料の説明文と一致し、見出しが原資料と一致する",
+  "P2 手作業の区分（数量・必要条件・不可・不要）が規則の検出と一致する。3 班とも数量・必要条件・不可条件の明示は 0、不要の明示は 3 班の 1 文だけ",
+  "P3 研究用の図 3 枚を同じ描画処理・同じ凡例・同じ大きさで作り、ゾーンは全て原資料の文か原図のラベルを参照し、物の記号・数を描かない。原図・他の班の図とハッシュが違う",
+  "P4 2 場面の本人役の private の欄が heading・description・conditions_now・figure_legend だけで、開発用の仮の語・不要な識別情報がない。画像 1 のラベル・指示文の説明・図の題が同じ言い方",
+  "P5 PERSONA_PROMPT21 は PERSONA_PROMPT20 の 6 か所の置き換えで、4 区分と出力の形は同じ、方式の語がなく、必要条件がある場合とない場合の方針と、強制しないことの文がある",
+  "P6 2 場面 × FH・B の模擬対話の全ての最終送信予定本文で境界の検査が正常（本人役: 画像 1＝本人の研究用の図・画像 2＝公開の配置図。I′・FH: 画像なし・私的資料の文なし。全ての役割: 評価側の参考の識別値なし）",
+  "P7 違反対照 5 種が全て送信の前に止まる",
+  "P8 必要条件がある場合の対照で、必要条件の文が原文のまま conditions_now に入る。ない場合は一覧が空で注記がある",
+  "P9 評価側の参考の測定の項目が全て測定器にあり、測定可能・代理の項目は初期配置で値が出る。D1・D2 は非該当",
+  "P10 本文を作る処理に渡る図は研究用の図だけ（原図のハッシュは照合にだけ使う）"
+ ],
+ "not_claimed": "本人役の設計案（開発設定）。実 LLM の本人役がこの資料でどう話し・受容するか、図の抽象度の効果は確かめない。原図の外部送信の可否・見出しを渡すかは判断事項",
+ "unit": "V21-2_persona",
+ "recorded_at": "2026-12-22T04:02:36+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-2_persona.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "8bea89314c4166f3",
+   "python-backend/analysis/spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "1be7cd0087b20c32",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "e7b15558ca504c45",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "7677402c89b244f9",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "8bea89314c4166f3",
+   "spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "__init__.py": "702643525cc8dd09",
+   "boundary21.py": "498494efc5ad0613",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "send21.py": "1be7cd0087b20c32",
+   "transport21.py": "e7b15558ca504c45",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

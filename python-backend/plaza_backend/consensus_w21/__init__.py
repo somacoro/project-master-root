@@ -1,0 +1,10 @@
+"""pw-dev-v21（開発版・未採用）: 実 LLM 自然対話の予備実験・本比較に向けた局所修正。研究 API は呼ばない。
+v20 以前の consensus_w* は変えず、差分だけをここに置く。評価側の資料の識別値・私的資料の文はこのパッケージのコードに置かない（実行時に引数で受け取る）。"""
+BOUNDARY21_VERSION = "pw-boundary-v21"
+PERSONA21_VERSION = "pw-persona-v21"
+INTERPRET21_VERSION = "pw-interpret-v21"
+PIPELINE21_VERSION = "pw-pipeline-v21"
+SUPPORT21_VERSION = "pw-support-v21"
+RUNNER21_VERSION = "pw-runner-v21"
+EVALUATE21_VERSION = "pw-evaluate-v21"
+SEND21_VERSION = "pw-send-v21"

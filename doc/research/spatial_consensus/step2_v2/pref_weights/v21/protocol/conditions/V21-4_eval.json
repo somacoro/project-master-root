@@ -1,0 +1,241 @@
+{
+ "request": "【4】（RES-06・IMP-04・IMP-05）",
+ "purpose": "分析用の受容・必要条件の充足の判定と、共通の終了判定を少数の対照で確かめ、局所修正する。FH の操作列の欠落・null・不正な型・明示的な空の一覧を区別する。D1〜D4 を本人役の資料の抽象度に応じて整理する",
+ "materials": {
+  "acceptance": "人工の公開記録（発話・明示反応・試行の記録・提示した配置の値）。測定は値を返すだけの対照用の測定器",
+  "runner": "runner20・Transport19・代用の支援処理（選択の中身は見ない）・台本の本人役・模擬の I′・模擬の FH",
+  "eval_reference": "protocol/evaluator_only/eval_reference_v21.json（評価側だけ。通常領域には件数だけ）"
+ },
+ "fix": {
+  "accept21": "明示受容を、発話の時点で提示済みの最新の有効案への accept だけに限る。任意の改善つきの受容・条件付き受容・変更要求を分ける。必要条件のない人物は no_conditions（充足・未充足に数えない）。測定不能・技術失敗・停止後の未観測を分ける",
+  "fh21": "ops の欄の欠落・null・一覧でない型は形式不正（再試行の対象。2 回とも不正なら技術失敗）。status=proposed で明示的な空の一覧は、編集のない提案（配置のない試行）。変更なしは status=no_change と空の一覧だけ"
+ },
+ "denominators": {
+  "acceptance_controls": [
+   "A1_not_yet_presented",
+   "A2_old_proposal",
+   "A3_invalid_attempt",
+   "A4_latest_valid",
+   "A5_accept_with_optional_wish",
+   "A6_conditional_accept",
+   "A7_request_change",
+   "A8_no_conditions_both",
+   "A9_unmeasurable",
+   "A10_technical_failure",
+   "A11_budget_stop",
+   "A12_one_person_conditions",
+   "A13_sufficient_not_accepted",
+   "A14_accept_without_sufficiency"
+  ],
+  "termination_dialogues": [
+   "T1_iprime_accept_explicit_hold",
+   "T2_explicit_accept_iprime_request"
+  ],
+  "fh_forms": [
+   "F1_proposed_ops_missing",
+   "F2_proposed_ops_null",
+   "F3_proposed_ops_string",
+   "F3b_proposed_ops_empty_dict",
+   "F4_proposed_ops_empty_list",
+   "F5_no_change_empty_list",
+   "F6_no_change_ops_missing",
+   "F7_no_agreement_empty_list",
+   "F8_no_agreement_ops_missing"
+  ],
+  "fh_dialogues": [
+   "FD1_ops_missing_twice",
+   "FD2_ops_missing_then_valid",
+   "FD3_proposed_empty_list",
+   "FD4_no_change_empty_list"
+  ],
+  "d_classes": [
+   "D1",
+   "D2",
+   "D3",
+   "D4"
+  ],
+  "groups": [
+   1,
+   3,
+   5
+  ]
+ },
+ "expected": {
+  "acceptance": {
+   "A1_not_yet_presented": {
+    "X_round1": "accept_not_yet_presented",
+    "counted": false
+   },
+   "A2_old_proposal": {
+    "X_round2": "accept_old_proposal",
+    "counted": false
+   },
+   "A3_invalid_attempt": {
+    "X_round2": "accept_invalid_attempt",
+    "counted": false
+   },
+   "A4_latest_valid": {
+    "X_round2": "accept_latest_valid",
+    "counted": true
+   },
+   "A5_accept_with_optional_wish": {
+    "X_round2": "accept_latest_valid",
+    "counted": true,
+    "optional_wishes": true,
+    "requires_change": false
+   },
+   "A6_conditional_accept": {
+    "X_round2": "conditional_accept",
+    "counted": false,
+    "requires_change": true
+   },
+   "A7_request_change": {
+    "X_round2": "request_change",
+    "counted": false,
+    "requires_change": true
+   },
+   "A8_no_conditions_both": {
+    "class": {
+     "X": "no_conditions",
+     "Y": "no_conditions"
+    },
+    "counts_as_sufficient": {
+     "X": null,
+     "Y": null
+    },
+    "acceptance_class": {
+     "X": "accepted_final_valid",
+     "Y": "accepted_final_valid"
+    }
+   },
+   "A9_unmeasurable": {
+    "class": {
+     "X": "unmeasurable"
+    },
+    "counts_as_sufficient": {
+     "X": null
+    }
+   },
+   "A10_technical_failure": {
+    "class": {
+     "X": "missing"
+    },
+    "acceptance_class": {
+     "X": "missing_technical_failure"
+    }
+   },
+   "A11_budget_stop": {
+    "class": {
+     "X": "missing"
+    },
+    "acceptance_class": {
+     "X": "unobserved_after_last_proposal"
+    }
+   },
+   "A12_one_person_conditions": {
+    "class": {
+     "X": "sufficient_and_accepted",
+     "Y": "no_conditions"
+    }
+   },
+   "A13_sufficient_not_accepted": {
+    "class": {
+     "X": "sufficient_not_accepted"
+    }
+   },
+   "A14_accept_without_sufficiency": {
+    "class": {
+     "X": "not_sufficient"
+    },
+    "accepted_without_sufficiency": true
+   }
+  },
+  "v20_difference": "A1 で v20 の sufficiency_acceptance20 は、まだ提示されていない案への accept を有効な対象として数える（対照で再現する）",
+  "T1": "巡 1 は I′ の読みが全員受容・明示反応は X が保留 → 終了しない。巡 2 の全員の明示受容で終了",
+  "T2": "巡 1 は明示反応が全員受容・I′ の読みは X が受容＋依頼 → 共通の終了判定で終了",
+  "fh_forms_v21": {
+   "F1_proposed_ops_missing": "technical_failure",
+   "F2_proposed_ops_null": "technical_failure",
+   "F3_proposed_ops_string": "technical_failure",
+   "F3b_proposed_ops_empty_dict": "technical_failure",
+   "F4_proposed_ops_empty_list": "invalid_content",
+   "F5_no_change_empty_list": "no_change",
+   "F6_no_change_ops_missing": "technical_failure",
+   "F7_no_agreement_empty_list": "no_agreement",
+   "F8_no_agreement_ops_missing": "technical_failure"
+  },
+  "fh_forms_v20": "F1・F2・F3b・F4 が有効な変更なし案（no_change）になる（再現）。F6・F8 が有効な変更なし・合意なしとして通る",
+  "FD1": "v21: 2 回とも ops の欄がない → 技術失敗で未完了として止まる。v20 の検査: 有効な変更なし案として続く",
+  "FD2": "v21: 1 回目が形式不正・2 回目が正しい出力 → 再試行で回復して提案になる",
+  "FD3": "v21: 配置のない試行（invalid_content）として数えて続行",
+  "FD4": "v21: 有効な変更なし案",
+  "d_table": "D1（位置の差）・D2（対応しない物体数）は 3 班とも非該当。D3・D4 は評価側の参考項目ごとに測定可能・代理・非該当・測定不能に分かれる。項目ごとの判定は合算しない"
+ },
+ "criteria": [
+  "E1 受容の対照 14 件が期待どおり（発話の時点で提示済みの最新の有効案への accept だけを受容に数える）",
+  "E2 A1 で v20 の判定との違いを再現する（v20 は未提示の案への accept を有効な対象にする）",
+  "E3 必要条件なし・測定不能・技術失敗・費用停止を、充足・未充足・成功・失敗と別の区分にする（A8〜A12）",
+  "E4 共通の終了判定の再計算が、対照と対話の記録された終了と一致する。作為的に食い違わせた記録を検出する",
+  "E5 T1・T2: I′ の読みだけでは終了も継続も決まらない（T1 は続行、T2 は終了）。分析用の受容の記録が終了と整合する",
+  "E6 FH の形式 9 件の v21 の区分が期待どおりで、v20 の検査での違いを再現する",
+  "E7 FD1〜FD4 の対話での扱いが期待どおり（形式不正が有効な変更なし案にならない）",
+  "E8 D1・D2 が 3 班とも非該当で、D3・D4 の該当の表がある。参考項目の判定に合算の欄がなく、参照の配置との距離を使わない",
+  "E9 評価側の参考項目の判定が、人工の配置の対で期待どおり（向き・存在・関係・維持）"
+ ],
+ "not_claimed": "分析用の判定の機構の確認。主要評価指標・集団の集約は変えない（P5・U6 は維持。判断事項）。実 LLM の FH がどの形式の誤りを出すかは未確認",
+ "unit": "V21-4_eval",
+ "recorded_at": "2026-12-22T04:23:03+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-4_eval.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "8d7804df5cfa9661",
+   "python-backend/analysis/spatial_step2_pw_v21_ev.py": "f87bd55d2eaf7c0f",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+   "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+   "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "1be7cd0087b20c32",
+   "python-backend/plaza_backend/consensus_w21/support21.py": "390cc379c5e87695",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "dbc349a416ac399c",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "925c6982e57b1cce",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "8d7804df5cfa9661",
+   "spatial_step2_pw_v21_ev.py": "f87bd55d2eaf7c0f",
+   "__init__.py": "702643525cc8dd09",
+   "accept21.py": "c6e0ee0104fad00e",
+   "boundary21.py": "498494efc5ad0613",
+   "evaluate21.py": "34791602527e4ec3",
+   "fh21.py": "4fa45edc41fe77fe",
+   "interpret21.py": "e70545ac44dd26fa",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "pipeline21.py": "cf4dda9d0ac8125d",
+   "send21.py": "1be7cd0087b20c32",
+   "support21.py": "390cc379c5e87695",
+   "transport21.py": "dbc349a416ac399c",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

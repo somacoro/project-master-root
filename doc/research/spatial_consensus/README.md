@@ -1,6 +1,6 @@
 # 個人別の空間的希望による共有配置形成研究
 
-**2026-12-22　v20 で統合版の実 LLM 自然対話の無送信の実行準備（巡・再開の整合、公開発話から独立評価までの接続、2 場面と候補拡張 CS2、条件案、実物の画像を含む本文の 8 対話の偽通信・見積り）を実施（研究 API 0 回）。実 LLM の自然対話比較は未実施。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v20 結果](step2_v2/pref_weights/v20/results_v20_2026-12-22.md) ｜ [論文管理](../../thesis_draft/README.md)
+**2026-12-22　v21 で、実 LLM 自然対話の予備実験・本比較に向けた局所修正・本人役の資料の設計・無送信の確認と、接続確認・予備実験・本比較の条件案と見積りを作成（研究 API 0 回）。実 LLM の接続確認・自然対話は未実施・未承認。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v21 結果](step2_v2/pref_weights/v21/results_v21_2026-12-22.md) ｜ [v20 結果](step2_v2/pref_weights/v20/results_v20_2026-12-22.md) ｜ [論文管理](../../thesis_draft/README.md)
 
 ## 目的と採用済み条件
 
@@ -12,6 +12,17 @@
 ## 現在地（証拠の強さを分離）
 
 - **既存の比較**　[段階B](step2_v2/stage_b/results_2026-12-08.md) は全履歴 LLM 方式 FH と初期の人物別空間制約方式 RG の主比較。[旧版の R2 と統制診断](experiments.md)で扱った対話、固定履歴の選び直し、人工例は、それぞれ条件・分母が異なる。後続のベイズ更新 B と FH の本比較には数えない。
+
+<a id="resume-pw-v21"></a>
+
+- **v21（12/22、無送信）**　[SC2PW-V21](experiments.md#sc2pw-v21)。
+  - 評価側の詳細を保存の前に分ける別版にし、書き込みの前の検査と走査の違反対照を通した（[結果§2](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-boundary)）。
+  - 本人役の資料を、原資料に近い区分つきの説明・研究用ゾーニング図・必要条件の欄に作り直した。1・3・5 班とも原資料に受容のための必須数量を確認できず、必要条件は置いていない（[§3](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-persona)）。
+  - 数量のない今回限りの依頼の脱落、一時的な優先の有効期間、提示時点つきの受容、FH の形式不正を別版で扱った（[§4](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-records)・[§5](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-eval)）。
+  - 公開環境そのものを CS2 で作り、FH・B・評価で共通にした。評価側に人工条件を置いた台本で重点と改善機会がある有効案の 5 人物・時点を確認。必要条件なしの予定条件での試行別評価は[未確認](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-review)（[§6](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-cs2)・[§7](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-focus)）。
+  - 承認の照合・台帳の帰属・費用停止を、偽の送信口と隔離した模擬台帳で確かめた。実送信口への接続は置いていない（[§8](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-send)）。
+  - 見積り（暫定の単価）は、接続確認が停止上限 0.71、予備実験が 13.91（見込額 5.78）、本比較 8 対話が 55.65（見込額 23.11）米ドル（[§9](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-plan)）。
+  - 規則・本人役の資料・評価の扱いは未採用。正式採用・実行可能の判定はしていない（[材料の整理](step2_v2/pref_weights/v21/results_v21_2026-12-22.md#v21-judge)）。
 
 <a id="resume-pw-v20"></a>
 
@@ -50,8 +61,9 @@
 <a id="resume-next"></a>
 ## 次の再開点
 
-1. **執筆を並行**　[提出用原稿の現在地と研究側の分担](../../thesis_draft/README.md#v20-thesis-note)に沿い、12/25・12/26 は既存成果で進める。
-2. **[v20 後の次案](research_plan.md#after-v20)**　[判断事項](decisions_and_open_questions.md#pw-v20-20261222)を開発案と区別し、本人役・評価と比較実行処理を別版で無送信確認する案。実接続、予備実験、本比較はいずれも未承認。v17 の承認は使用済み。
+1. **執筆を並行**　[提出用原稿の現在地と研究側の分担](../../thesis_draft/README.md#v20-thesis-note)に沿い、12/25 の一次提出（7〜8 割の草稿）は既存成果で進める。
+2. **[v21 後の実施判断](research_plan.md#after-v21)**　既存成果での教授相談と無送信の準備を並行する案。接続確認・予備実験の要否・本比較は別々に判断する。[条件案](decisions_and_open_questions.md#pw-v21-20261222)は未採用、実送信は未承認。v17 の承認は使用済み。
+3. **v20 後の次案の記録**　[v20 後の次案](research_plan.md#after-v20)の 1 は v21 で[実施](research_plan.md#pw-v21-done)した。
 
 ## 正本と読む順序
 

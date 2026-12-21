@@ -1,0 +1,79 @@
+{
+ "request": "【7】（条件を変えた場合の不適切な応答再利用）。PH21-7",
+ "purpose": "V21-7 の U1・U2 は本人役の指示文・モデルだけを変えた。結果を見直すと、適用済みの提案の記録（runner20 の applied の行）の再利用の鍵は対話の条件の名前・環境・履歴・基準案だけで、FH・I′ のモデルや指示文を含まない。同じ試行の記録の上で FH のモデルを変えてやり直すと、FH を呼ばずに保存済みの提案を使う可能性がある（V21-7 の基準と判定は変えない）。再現し、実行条件の署名を対話の条件の名前に入れる修正（旧版のコードは変えない）で止まることを確かめる",
+ "fix": "run_group21 が、全ての役割のモデル・出力上限・指示文・研究用の図・環境・上限（conditions_of）と実際に送る図のハッシュから署名を作り、対話の条件の名前に入れる。runner20 の apply_key と応答の再利用の鍵（meta.condition）の両方に入る。条件が一つでも変わると、保存済みの応答・提案はどれも再利用しない",
+ "cases": {
+  "R0": "V21-7 の設定（署名なし）。FH だけの対話 → 状態を消して、FH のモデルを変えてやり直す",
+  "R1": "署名あり。R0 と同じ手順",
+  "R2": "署名あり。方式 B（代用の支援処理）→ 状態を消して、I′ のモデルを変えてやり直す",
+  "R3": "署名あり。FH・B → 状態を消して、条件を変えずにやり直す",
+  "R4": "署名あり。B の適用の後・状態の保存の前で中断 → 再開"
+ },
+ "criteria": [
+  "B1 R0（再現）: V21-7 の設定では、FH のモデルを変えたやり直しで FH の呼び出しが送られず（予約 0）、保存済みの提案が使われる",
+  "B2 R1: 署名ありでは、FH の呼び出しが新しく送られ、適用済みの提案の再利用が拒否される（apply_reuse_rejected）",
+  "B3 R2: 署名ありでは、I′ のモデルを変えたやり直しで I′ の呼び出しが新しく送られ、B の適用済みの提案の再利用が拒否される",
+  "B4 R3: 条件を変えないやり直しでは、新しい送信がなく（受け取りの数が増えない）、再利用の拒否もない",
+  "B5 R4: 署名ありでも、中断と再開の戻り値が [19, 0] で、提案ごとの適用の行が 1 つ、提案の配置の鍵が中断なし（R3 の 1 回目）と同じ"
+ ],
+ "not_claimed": "模擬の応答はモデルによらず同じなので、再利用した時の内容の違いは見ていない（送信の有無と記録だけ）",
+ "unit": "V21-7b_apply_reuse",
+ "recorded_at": "2026-12-22T04:57:58+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-7b_apply_reuse.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "eccda131328aa581",
+   "python-backend/analysis/spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "python-backend/analysis/spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "python-backend/analysis/spatial_step2_pw_v21_send.py": "c6712786474593ae",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+   "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+   "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "b6c5e89186da2271",
+   "python-backend/plaza_backend/consensus_w21/support21.py": "133c01a34e9b80ed",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "ef7ca8567fab34c0",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "eccda131328aa581",
+   "spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+   "spatial_step2_pw_v21_send.py": "c6712786474593ae",
+   "__init__.py": "702643525cc8dd09",
+   "accept21.py": "c6e0ee0104fad00e",
+   "boundary21.py": "498494efc5ad0613",
+   "evaluate21.py": "34791602527e4ec3",
+   "fh21.py": "4fa45edc41fe77fe",
+   "interpret21.py": "e70545ac44dd26fa",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "pipeline21.py": "cf4dda9d0ac8125d",
+   "send21.py": "b6c5e89186da2271",
+   "support21.py": "133c01a34e9b80ed",
+   "transport21.py": "ef7ca8567fab34c0",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "request": "【6】",
+ "purpose": "重点希望が決まり・その希望を改善できる候補があり・有効案が提示される模擬対話で、公開発話から独立評価までを同じ対話・同じ提案試行で突合する（v20 の V20-3 は 56 人物・時点が全て重点不明、V20-3b の 1 件は候補なしの試行だった）",
+ "materials": {
+  "env": "env21 の CS2（公開環境そのものを CS2 の定義から作る。FH と B で同じ場面・権限・幾何）",
+  "path": "台本の本人役・模擬の I′・模擬の FH（空いている置き場にベンチを足す提案）・runner20・support21（pipeline21・CS2・方式 B）・提示用の画像（render18）",
+  "evaluator": "evaluate21.focus_public21（公開の発話と試行の記録だけ）・evaluate19 の改善機会と結果・accept21 の受容と終了の照合。人工の必要条件は protocol/evaluator_only/mock_eval_conditions_v21.json（v20 の模擬の条件と同じ項目・しきい値）",
+  "reference_set": "独立評価の参照の候補集合＝同じ公開環境（CS2）で、その試行の基準案から、支援の記録の名指しの ID で列挙した候補。B では支援が使った集合と同じ（数とハッシュを照合）。FH では FH の探索の記録ではなく、共通の参照"
+ },
+ "dialogues": [
+  {
+   "name": "F1_persistent_B",
+   "script": "F1",
+   "method": "B"
+  },
+  {
+   "name": "F1_persistent_FH",
+   "script": "F1",
+   "method": "FH"
+  },
+  {
+   "name": "F2_this_turn_B",
+   "script": "F2",
+   "method": "B"
+  }
+ ],
+ "scripts": {
+  "F1": "初発で両者が継続の優先を述べる（X: 中央の芝生より屋根の下の席、Y: 新しい木より席）。巡 1 は変更要求、巡 2 で受容",
+  "F2": "巡 1 で X が今回限りの優先（中央の芝生より屋根の下の席）を述べる。巡 2 で受容"
+ },
+ "pre_check": "方式の選択の前に、F1 の巡 0（基準案 P000）で、候補の列挙と評価側の測定だけから、X・Y の重点が決まり、改善できる候補が CS2 にあることを確かめる（選択の結果は使わない）",
+ "chain_checks": [
+  "c1 巡 k の発話の ID・巡・その時点の基準案（about）が、試行 k の基準案と同じ",
+  "c2 I′ の記録が本文のある発話の全てにあり、基準案が同じ（B。FH は I′ の記録なし）",
+  "c3 支援の記録の巡の計画の基準案が同じで、解釈した発話が巡 k までの本文のある発話と同じ集合（B）",
+  "c4 人物別記録の根拠の発話が、巡 k までの発話だけ（後の巡の発話を含まない）（B）",
+  "c5 重み・選択の時点の達成条件の記録がある（B）",
+  "c6 支援の記録の候補集合（名前・基準案）と、評価側の参照の候補集合の数・ハッシュが同じ（B）",
+  "c7 選んだ候補が参照の候補集合にあり、適用後の配置の鍵が候補の配置の鍵・提示した案の鍵と同じ（B）。FH は提案の操作が検証を通り、配置の鍵が提示した案の鍵と同じ",
+  "c8 提示用の画像の記録の配置の鍵・環境の鍵が提示した案と同じで、公開の数量が同じ配置から測った値と同じ",
+  "c9 次の巡の本人役に届いた最新の有効案（delivery）が、その時点の最新の有効案と同じ。反応の対象が提示済みの案",
+  "c10 終了の再計算（公開の明示反応だけ）が記録と同じ",
+  "c11 評価（重点・機会・結果）が同じ基準案・同じ次案の ID に付いている"
+ ],
+ "cause_classes": [
+  "取得失敗",
+  "未対応",
+  "候補不足",
+  "打ち切り",
+  "尺度の頭打ち",
+  "未達数",
+  "人物別効用",
+  "人物間集約",
+  "編集の罰",
+  "同点規則",
+  "失効",
+  "撤回",
+  "原因不明"
+ ],
+ "cause_rule": "重点が決まり・参照の候補集合に改善の候補があり・有効案が出たのに本人の重点が改善しなかった人物・時点について、B は採点表（方式 B の候補ごとの幾何・未達数・総合値・編集数・人物別効用）で、最上位の改善候補と選ばれた候補を比べて区分する。幾何違反だけ → 候補不足、未達数が多い → 未達数、本人の効用が選ばれた候補以下 → 人物別効用（重点の項目の満足度が上限なら尺度の頭打ち）、本人の効用は高いが総合値が悪い → 人物間集約（編集数が多く差が編集の罰の範囲なら編集の罰）、総合値が同じ → 同点規則。FH は採点表がないので原因不明（FH の提案の理由は見ない）。選ばれなかった理由を他者への配慮とは読まない",
+ "criteria": [
+  "F1 事前の確認: F1 の巡 0 で X・Y の重点が決まり、CS2 の候補に改善の候補がある（選択の前）",
+  "F2 3 対話が技術失敗・状態不一致なしに終了し、重点が決まり・改善機会があり・有効案が提示された人物・時点が 1 以上ある",
+  "F3 B の 2 対話の全ての試行で、段のつながりの検査 c1〜c11 を全て満たす",
+  "F4 FH の対話の全ての試行で、FH に当てはまる検査（c1・c7・c8・c9・c10・c11）を満たし、I′ の記録・支援の記録・重みがない",
+  "F5 人物・時点ごとの記録（重点・有効期間・機会・選択の結果・他者の既充足・受容）が全ての試行・人物にあり、重点不明・配置のない試行も残す",
+  "F6 改善機会があって改善しなかった人物・時点の全てに原因の区分がある（改善・選択差の発生は基準にしない）",
+  "F7 F2 の今回限りの優先が、述べた巡の試行で支援側の重みと評価側の重点の両方に現れ、次の有効案の後は両方とも消える",
+  "F8 同じ縮尺の配置図（基準案と各提案）が各対話にあり、公開の数量と対応する"
+ ],
+ "not_claimed": "人工的に固定した抽出と台本の反応による統合確認。改善の有無・方式の差は主張しない。実 LLM の発話・抽出・FH の提案での挙動は未確認",
+ "unit": "V21-6_focus",
+ "recorded_at": "2026-12-22T04:41:22+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v21/protocol/conditions/V21-6_focus.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v21.py": "5b02dc7f5bc6f8b7",
+   "python-backend/analysis/spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "python-backend/analysis/spatial_step2_pw_v21_focus.py": "54d2b9bab25e1a92",
+   "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+   "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+   "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+   "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+   "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+   "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+   "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+   "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+   "python-backend/plaza_backend/consensus_w21/send21.py": "1be7cd0087b20c32",
+   "python-backend/plaza_backend/consensus_w21/support21.py": "133c01a34e9b80ed",
+   "python-backend/plaza_backend/consensus_w21/transport21.py": "dbc349a416ac399c",
+   "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "caa53e5067dda467",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v21.py": "5b02dc7f5bc6f8b7",
+   "spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+   "spatial_step2_pw_v21_focus.py": "54d2b9bab25e1a92",
+   "__init__.py": "702643525cc8dd09",
+   "accept21.py": "c6e0ee0104fad00e",
+   "boundary21.py": "498494efc5ad0613",
+   "evaluate21.py": "34791602527e4ec3",
+   "fh21.py": "4fa45edc41fe77fe",
+   "interpret21.py": "e70545ac44dd26fa",
+   "persona21.py": "acae4d41b2f8a4e1",
+   "pipeline21.py": "cf4dda9d0ac8125d",
+   "send21.py": "1be7cd0087b20c32",
+   "support21.py": "133c01a34e9b80ed",
+   "transport21.py": "dbc349a416ac399c",
+   "zoning21.py": "267b984770bae02e"
+  },
+  "prereg": "3f5b36047c5684e5"
+ }
+}
