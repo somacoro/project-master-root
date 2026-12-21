@@ -1,0 +1,168 @@
+{
+ "request": "【2】（RES-06・04、IMP-04）",
+ "purpose": "(1) 既存木を対象とする参考項目を、新植を含まない測定量に対応させる別版を作り、既存木のみ・新植のみの配置で確かめる。(2) V21-3 の S4（言い直しの後の支援側と評価側の不一致）について、明示的な訂正・撤回と単なる逆向きの比較を分けて照合する",
+ "measure_review": "rest_seats（scene_w: 最も近い木から 3.5 m 以内。木の由来を問わない）、seats_near_existing（measures13: 初期配置の木から 3.5 m 以内。移植したものを含む）、seats_near_planted（新植の木から 3.5 m 以内）。範囲はどれもベンチの中心の位置（東＝敷地の東西の中線より東）で判定し、木の位置では判定しない。この環境では既存木の移動・撤去は許されていないので、移植は起きない",
+ "layouts": {
+  "names": [
+   "base",
+   "existing_only_east",
+   "planted_only_east",
+   "both_east",
+   "existing_only_west",
+   "east_far_from_any_tree"
+  ],
+  "expected (rest@東, existing@東, planted@東)": {
+   "base": [
+    0,
+    0,
+    0
+   ],
+   "existing_only_east": [
+    3,
+    3,
+    0
+   ],
+   "planted_only_east": [
+    3,
+    0,
+    3
+   ],
+   "both_east": [
+    3,
+    3,
+    3
+   ],
+   "existing_only_west": [
+    0,
+    0,
+    0
+   ],
+   "east_far_from_any_tree": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "reference_change": "1 班の第 5 項目だけを seats_near_existing・東に替える。ほかの項目（木の由来を限らない 3 班・5 班の休憩の席、新植を対象とする 1 班の第 4 項目など）は変えない。v21 の参考項目と保存値は変えない",
+ "reversal_cases": {
+  "V1_correction_marked": {
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "やっぱり今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "marker_in_mock": true,
+   "expected": [
+    "favours:lawn_area",
+    "explicit_correction",
+    "lawn_area",
+    true
+   ]
+  },
+  "V2_correction_marker_missing": {
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "やっぱり今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "marker_in_mock": false,
+   "expected": [
+    "neutral",
+    "explicit_correction",
+    "lawn_area",
+    false
+   ]
+  },
+  "V3_unmarked_reversal": {
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "marker_in_mock": false,
+   "expected": [
+    "neutral",
+    "unmarked_reversal",
+    "lawn_area",
+    false
+   ]
+  },
+  "V4_priority_withdrawn": {
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "さっきの、屋根の下の席を優先という話は取り消します。",
+   "marker_in_mock": true,
+   "expected": "期待を置かない（扱いを記録する）"
+  },
+  "V5_persistent_then_this_turn": {
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "marker_in_mock": false,
+   "expected": "期待を置かない（扱いを記録する）"
+  },
+  "V6_persistent_corrected": {
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "やっぱり今後は屋根の下の席より中央の芝生を優先してほしいです。",
+   "marker_in_mock": true,
+   "expected": [
+    "favours:lawn_area",
+    "explicit_correction",
+    "lawn_area",
+    true
+   ]
+  }
+ },
+ "reversal_path": "台本の本人役・模擬の I′（変更の印は I′ v16 の指示文の規則『やっぱり・考えが変わってなどの時だけ true』に合わせる。V2 は印を落とした模擬）・runner22・support21（CS0・方式 B）。巡 1 の試行は候補なし（配置のない試行。V5・V6 は通常の試行）。巡 2 の試行で比べる",
+ "criteria": [
+  "F1 6 つの配置で、3 つの測定量が期待の値になる（既存木のみ・新植のみが区別される）",
+  "F2 参考項目の別版で、新植のみの配置の第 5 項目が present にならず、既存木のみの配置では present になる。v21 の版では新植のみでも present になる",
+  "F3 v21 の参考項目のファイルが変わっていない。別版の変更は 1 項目だけ",
+  "F4 V1・V2・V3・V6 の支援側の状態・評価側の種類と重点・一致が期待どおり（V2 が V21-3 の S4 の再現）",
+  "F5 V4・V5 の支援側と評価側の扱いを記録し、不一致を保存した",
+  "F6 V21-3 の S4 の模擬の抽出に変更の印がなかったことを、保存した条件の時点のソースで確かめた"
+ ],
+ "not_claimed": "実 LLM の I′ が変更の印を正しく付けるかは未確認。逆向きの比較の扱い（打ち消すか、最後の表明を採るか）は研究判断で、どちらにも合わせていない",
+ "unit": "V22-5_evalref",
+ "recorded_at": "2026-12-22T07:24:56+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-5_evalref.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_ref.py": "eba12291d489dc63",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_ref.py": "eba12291d489dc63",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

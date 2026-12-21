@@ -1,0 +1,198 @@
+{
+ "request": "【3】②",
+ "purpose": "状態を残したまま実行条件を変えて再開した時、対話の状態・応答・適用済みの提案を読む前に照合して止まり、何も書き換えず送らない。同じ条件では送り直し・二重の適用なしに再開する",
+ "old_path": "v21 は、状態の読み込みの前に条件を照合しない。条件の署名は図を集合として入れ、人物との対応・本人役の本文を区別しない。同じ置き場で本人役の X と Y の資料を入れ替えて再開すると、旧い状態と適用済みの提案を引き継いで続くことを再現する",
+ "stop_point": "FH の終了の後、B の巡 1 の X の発話の保存の後で中断（戻り値 17）。その状態を写して、条件ごとに再開する",
+ "changes": {
+  "C1_persona_text": {
+   "opts": {},
+   "edited": true,
+   "expected_key": "dialogues"
+  },
+  "C2_figures_swapped": {
+   "opts": {},
+   "edited": true,
+   "expected_key": "dialogues"
+  },
+  "C3_persons_swapped": {
+   "opts": {},
+   "edited": true,
+   "expected_key": "dialogues"
+  },
+  "C4_model_P": {
+   "opts": {
+    "model_over": {
+     "P": {
+      "model": "another-model"
+     }
+    }
+   },
+   "edited": false,
+   "expected_key": "model_cfg.P"
+  },
+  "C5_model_I": {
+   "opts": {
+    "model_over": {
+     "I": {
+      "model": "another-model"
+     }
+    }
+   },
+   "edited": false,
+   "expected_key": "model_cfg.I"
+  },
+  "C6_model_FH": {
+   "opts": {
+    "model_over": {
+     "FH": {
+      "model": "another-model"
+     }
+    }
+   },
+   "edited": false,
+   "expected_key": "model_cfg.FH"
+  },
+  "C7_max_tokens_P": {
+   "opts": {
+    "model_over": {
+     "P": {
+      "max_completion_tokens": 900
+     }
+    }
+   },
+   "edited": false,
+   "expected_key": "model_cfg.P"
+  },
+  "C8_prompt_P": {
+   "opts": {
+    "prompt_suffix": {
+     "P": "\n（変えた指示文）"
+    }
+   },
+   "edited": false,
+   "expected_key": "system_sha.P"
+  },
+  "C9_prompt_I": {
+   "opts": {
+    "prompt_suffix": {
+     "I": "\n（変えた指示文）"
+    }
+   },
+   "edited": false,
+   "expected_key": "system_sha.I"
+  },
+  "C10_prompt_FH": {
+   "opts": {
+    "prompt_suffix": {
+     "FH": "\n（変えた指示文）"
+    }
+   },
+   "edited": false,
+   "expected_key": "system_sha.FH"
+  },
+  "C11_environment": {
+   "opts": {
+    "cs": "CS0"
+   },
+   "edited": false,
+   "expected_key": "environment.env_key"
+  },
+  "C12_max_proposals": {
+   "opts": {
+    "max_proposals": 8
+   },
+   "edited": false,
+   "expected_key": "rules.max_proposals"
+  },
+  "C13_budget_cap": {
+   "opts": {
+    "cap_usd": 20.0
+   },
+   "edited": false,
+   "expected_key": "budget.caps"
+  },
+  "C14_image_detail": {
+   "opts": {
+    "model_over": {
+     "P": {
+      "image_detail": "low"
+     }
+    }
+   },
+   "edited": false,
+   "expected_key": "model_cfg.P"
+  },
+  "C15_budget_rule": {
+   "opts": {
+    "budget_rule": "B"
+   },
+   "edited": false,
+   "expected_key": "budget.rule"
+  }
+ },
+ "moved_states": {
+  "M1": "条件の記録（run_conditions.json）を消し、状態・試行の記録だけがある",
+  "M2": "条件の記録は合うが、対話の状態だけを別の条件の実行から写した",
+  "M3": "状態に条件の署名がない（v21 の形）"
+ },
+ "criteria": [
+  "B1 旧い経路の再現: v21 の処理では、X と Y の資料を入れ替えた再開で、旧い状態（発話・提案）を引き継いで送信が続く",
+  "B2 変えた条件 15 種の全てで、condition_mismatch で止まり、期待の鍵の名前が示される。送信 0、状態・試行の記録・模擬台帳・応答は 1 バイトも変わらない",
+  "B3 M1〜M3 が全て止まる（M2 は対話の状態の照合で止まり、停止を保存する）",
+  "B4 条件の不一致で止めた後、元の条件で再開すると続きから終わり、提案の配置の鍵・終了・試行の数が中断なしと同じ。重複の送信・適用・台帳の行がない",
+  "B5 適用の後・状態の保存の前（19）、応答の精算の後・状態の保存の前（18）の中断も、同じ条件の再開で中断なしと同じ"
+ ],
+ "not_claimed": "機構の確認。条件に入れた欄の外の変更（例: 端末・ライブラリの版）は照合の対象外（コードのハッシュは入れた）",
+ "unit": "V22-2_resume",
+ "recorded_at": "2026-12-22T07:24:56+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-2_resume.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

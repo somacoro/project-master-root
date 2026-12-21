@@ -1,0 +1,152 @@
+{
+ "request": "【1】・【2】（RES-04・06・07、IMP-05）",
+ "purpose": "必要条件を置かない実施予定条件（v21 の本人役の資料・PERSONA_PROMPT21・研究用ゾーニング図・CS2・終了の規則）で、FH・B の代表的な模擬対話を、発話 → 希望・優先・適用期間 → I′・人物別記録・重み・達成条件（B）→ 評価側の重点 → 改善候補・選択・適用・提示 → 本人と他者の物理量・関係の変化 → 提示後の反応 → 終了と独立評価まで、同じ対話・試行・基準案で追跡する",
+ "difference_from_v21_6": "V21-6 の評価側の人工 4 条件は使わない（条件の一覧は空）。本人役は v21 の資料（1 班・3 班・5 班の区分つきの説明と研究用ゾーニング図）。改善機会の参照候補集合の名指しは、支援の記録ではなく公開発話から作る",
+ "runs": [
+  {
+   "name": "T1_1x3_persist",
+   "dialogue": "N1x3_T1",
+   "script": "persist",
+   "methods": [
+    "FH",
+    "B"
+   ],
+   "fh_plan": null
+  },
+  {
+   "name": "T2_1x3_adjust",
+   "dialogue": "N1x3_T2",
+   "script": "adjust",
+   "methods": [
+    "FH",
+    "B"
+   ],
+   "fh_plan": null
+  },
+  {
+   "name": "T3_1x5_persist",
+   "dialogue": "N1x5_T3",
+   "script": "persist",
+   "methods": [
+    "FH",
+    "B"
+   ],
+   "fh_plan": null
+  },
+  {
+   "name": "T4_1x3_nolayout_FH",
+   "dialogue": "N1x3_T4",
+   "script": "nolayout",
+   "methods": [
+    "FH"
+   ],
+   "fh_plan": {
+    "2": "invalid"
+   }
+  }
+ ],
+ "scripts": {
+  "persist": "V21-6 の F1（両者が初発で継続の優先を述べる。巡 1 は変更要求、巡 2 で受容）",
+  "adjust": "初発で Y が数量つきの条件（少なくとも3席）を述べる。巡 1 で X が今回限りの優先、Y が X の希望への言及と代替。巡 2 で X が訂正、Y が再要求。巡 3 で X が任意の改善を添えて受容、Y が受容",
+  "nolayout": "X が今回限りの優先を述べた試行が FH の無効な編集になる（配置のない試行をまたぐ有効期間と、無効提案の区分の対照）"
+ },
+ "fh_mock": "公開の入力だけを読む模擬の FH: 公開の操作の仕様にある空いた置き場から、検証を通る最初のベンチの追加を選ぶ（試行ごとに置き場をずらす）。提案の良し悪しの確認には使わない",
+ "reference_set": "参照候補集合＝同じ公開環境（CS2）・同じ編集権限で、その試行の基準案から列挙した候補。名指しは、今の基準案に向けた公開発話の中の物体の呼び名（evaluate22.named_public22）。両方式に同じ規則を当てる。B が実際に調べた集合（支援の記録）とは別の欄にし、対応を照合する。改善の候補は物理配置で数える",
+ "classes": {
+  "focus_unknown": "重点不明（公開発話から唯一の重点が決まらない）",
+  "no_public_wish": "評価対象なし（本人の公開の希望がまだない）",
+  "unmeasurable": "測定不能（重点の量を基準案で測れない）",
+  "maintain_type": "保つ希望・既に満たした水準（改善の余地を見ない）",
+  "no_improving_candidate": "改善候補なし（共通の参照候補集合に改善がない）",
+  "search_truncated": "探索打切り（参照候補の列挙が打ち切られ、改善候補が見つかっていない）",
+  "no_valid_proposal": "無効提案・配置のない試行",
+  "technical_failure": "技術失敗で提案なし",
+  "improved": "本人の重点が改善",
+  "unchanged": "未改善（変化なし）",
+  "worsened": "未改善（悪化）",
+  "unmeasurable_next": "測定不能（提示された案で測れない）",
+  "improved_outside_reference": "参照候補集合の外の改善（機会の分母に入れない）"
+ },
+ "denominators": "全人物・時点 → 重点判明 → 測定可能 → 改善の余地を見る重点 → 改善候補あり → 有効案提示 → 改善。他者の公開の希望への影響と、公開で明示された既充足条件の維持は別の分母。必要条件は『対象なし』",
+ "stages": [
+  "取得・解釈",
+  "記録",
+  "有効期間・打ち消し",
+  "候補不足",
+  "未達数",
+  "満足度の幅と重み",
+  "人物間の集約",
+  "編集数の罰",
+  "同点規則",
+  "原因不明"
+ ],
+ "stage_rule": "B の未改善（改善候補があり有効案が出たのに本人の重点が改善しない）を、I′ の抽出 → 人物別記録 → 重みへの適用 → 改善候補の有無 → 未達数 → 本人の効用（満足度の幅と重み） → 人物間の集約・編集数の罰 → 同点 の順に見て、最初に当てはまる段に置く。満足度の幅と重みでは、重点の重みがいくつなら本人の効用が並ぶか（w*）を出す。集約式・ベイズ更新・尺度・編集数の上限は変えない。FH は内部がないので原因不明",
+ "named_control": "既存のベンチがある基準案で、名指しあり・なしの列挙を比べ、候補の行数・物理配置の数・改善の候補の数・改善機会の有無の違いを見る",
+ "unit_controls": "人工の配置と値で、区分 13 種・既充足の条件の維持・喪失・測定不能・対象なし・他者への言及の除外を確かめる",
+ "criteria": [
+  "G1 全ての対話が、実施用の処理（承認・台帳の照合つき）で技術失敗・状態不一致・停止なしに終了し、終了の再計算が記録と同じ",
+  "G2 B の全ての試行で段のつながり 11 項目（V21-6 の c1〜c11）を満たし、FH の全ての試行で当てはまる項目を満たす。FH の状態・入力に I′ の解釈・人物別記録・重み・候補・採点がない",
+  "G3 全ての人物・時点に区分が 1 つ付き、分母の連鎖の件数が区分と合う。必要条件は全て対象なしで、既充足の明示条件が 0 件の時は維持・悪化に数えない",
+  "G4 参照候補集合が、同じ基準案なら FH と B で同じ（集合のハッシュ）。名指しの有無で候補の行数は変わっても、物理配置の数・改善の候補の数・改善機会の有無は変わらない",
+  "G5 B の未改善の全てに段が付く。FH は原因不明とする（改善・方式の差の発生は基準にしない）",
+  "G6 今回限りの優先と訂正: T2 の巡 1・2 で、支援側の重みと評価側の重点が同じ項目になり、巡 2 は訂正した側になる。次の有効案の後は両方とも消える（続く表明がない時）",
+  "G7 T4 で、無効な提案の試行は no_valid_proposal になり、今回限りの優先が次の試行まで続く",
+  "G8 調整過程の候補（K1〜K7）が巡 1 以降の全ての発話に付き、T2 の言及・代替・訂正・再要求・任意の改善つきの受容が候補に出る。語の規則の結果で、人手の符号化ではない",
+  "G9 人工の対照が全て期待どおり"
+ ],
+ "not_claimed": "人工的に固定した抽出と台本の反応、模擬の FH による統合確認。方式の優劣・改善の頻度・実 LLM の挙動は主張しない",
+ "unit": "V22-6_trace",
+ "recorded_at": "2026-12-22T07:26:45+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-6_trace.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_ref.py": "eba12291d489dc63",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/analysis/spatial_step2_pw_v22_trace.py": "85b29da20f2e4173",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_ref.py": "eba12291d489dc63",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "spatial_step2_pw_v22_trace.py": "85b29da20f2e4173",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

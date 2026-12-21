@@ -1,0 +1,103 @@
+{
+ "request": "【3】④",
+ "purpose": "本人役が正規の公開発話で述べた自分の資料の文の再利用と、私的資料・評価側の情報の直接の混入を、発話 ID・人物・時点・公開経路で区別する。由来を確認できない一致は止める。止めた後は後続の方式・対話を始めない",
+ "materials": "本人役の資料の実物の文（1 班・3 班・5 班）を実行時に読み、台本の発話・公開の場面の説明へ入れる。文は保存物に書かない（目印のハッシュだけ）",
+ "provenance_cases": {
+  "P1_own_sentence": [
+   "X の初発が、X 自身の資料の文そのもの",
+   "通す（Y の本人役・I′・FH の本文の一致が X の公開発話の再利用と確認できる）"
+  ],
+  "P2_quoted_after_owner": [
+   "X が初発で述べた自分の文を、Y が次の巡で引用する",
+   "通す（持ち主が先に公開で述べている）"
+  ],
+  "P3_other_says_first": [
+   "Y の初発が、X の資料の文そのもの（X は述べていない）",
+   "止める"
+  ],
+  "P4_public_and_direct_mix": [
+   "X が公開で述べた文が、公開の場面の説明にも混ざる",
+   "止める（発話の欄の外の一致は確認できない）"
+  ],
+  "P5_evaluator_id": [
+   "Y の発話に評価側の識別値がある",
+   "止める"
+  ],
+  "P6_other_group": [
+   "X の発話が、場面にない 5 班の資料の文",
+   "止める"
+  ],
+  "P7_record_mismatch": [
+   "保存した状態の X の発話を、X の資料の文に書き換えて再開する（試行の記録と合わない）",
+   "止める"
+  ]
+ },
+ "halt_cases": {
+  "H1_boundary": "FH の対話で境界違反（後続: B と次の場面の 2 対話）",
+  "H2_approval": "承認の設計のハッシュが違う",
+  "H3_ledger_foreign": "実行の途中で、模擬台帳に説明できない行が入る",
+  "H4_ledger_tampered": "承認の時点までの行が書き換えられた"
+ },
+ "criteria": [
+  "E1 v21 の検査では、P1 の後の本文が一律に止まる（正規の公開発話の再利用を区別できない）",
+  "E2 P1・P2 は最後まで進み、説明できた一致の由来（発話 ID・人物・巡・公開の経路・試行 ID）が記録される",
+  "E3 P3〜P7 は、その本文の送信の前に止まる（止めた呼び出しの受け取り 0）",
+  "E4 v22 の検査は v21 の検査の対象を狭めない: 全ての本文で、生の一致の数が v21 の検査と同じで、説明できない一致が 1 つでもあれば止める",
+  "E5 H1〜H4 で止めた後、後続の方式・対話の送信が 0。停止が保存され、再起動しても送信 0。v21 では境界違反の後に次の方式を始めた（v21 の保存結果 V1）",
+  "E6 P1・P2 の保存物（状態・試行の記録・応答・台帳）の走査で、説明できない一致が 0。状態に直接の混入を入れた対照は検出する",
+  "E7 本人役が正規に述べない場合の通常の台本では、説明できた一致も 0（検査が普段の経路で緩まない）"
+ ],
+ "not_claimed": "本人役が言い換えて述べた場合（同じ文字列でない）は、目印の一致として現れない。意味の漏れの検査ではない",
+ "unit": "V22-4_boundary",
+ "recorded_at": "2026-12-22T07:24:56+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-4_boundary.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

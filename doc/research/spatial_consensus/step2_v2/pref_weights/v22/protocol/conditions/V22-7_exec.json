@@ -1,0 +1,1252 @@
+{
+ "request": "【4】（IMP-05・RES-08）",
+ "purpose": "実施用の処理（runner22・transport22・campaign22・control22・boundary22）を、実施予定の本人役・I′・FH の最終の要求本文から、送信の直前まで実際に通し、HTTP の関数だけを偽にする。模擬の承認と隔離した模擬台帳で、予約・応答・検証・精算・保存・再開・停止を確かめる",
+ "switch_point": "既存の実送信口（llm_io.ApprovalGatedChatTransport）の send をそのまま使い、http_fn だけを偽にする。偽の HTTP は最終の要求本文を復号して応答を作り、Chat Completions の形（choices・usage・finish_reason）で返す。認証の欄は渡さない",
+ "support": "事例は代用の支援処理（選択の中身は見ない）。実際の支援処理の通しは V22-6 の 4 つの置き場と、下の R1（適用の後の中断と再開）",
+ "cases": {
+  "N1_full8": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "R0_reference": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "C_after_reserve": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "crash": {
+     "point": "after_reserve",
+     "role": "P",
+     "nth": 5
+    }
+   },
+   "returncode": 21,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "C_after_send_begin": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "crash": {
+     "point": "after_send_begin",
+     "role": "P",
+     "nth": 5
+    }
+   },
+   "returncode": 22,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "C_after_http_before_save": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "crash": {
+     "point": "after_http_before_save",
+     "role": "I",
+     "nth": 9
+    }
+   },
+   "returncode": 23,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "C_after_response_saved": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "crash": {
+     "point": "after_response_saved",
+     "role": "FH",
+     "nth": 3
+    }
+   },
+   "returncode": 24,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "C_after_settle_before_ledger": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "crash": {
+     "point": "after_settle_before_ledger",
+     "role": "P",
+     "nth": 5
+    }
+   },
+   "returncode": 25,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "C_after_ledger_before_outcome": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "crash": {
+     "point": "after_ledger_before_outcome",
+     "role": "I",
+     "nth": 9
+    }
+   },
+   "returncode": 26,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "C_after_outcome": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "crash": {
+     "point": "after_outcome",
+     "role": "P",
+     "nth": 6
+    }
+   },
+   "returncode": 27,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "T_timeout": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "P",
+      "n": 3,
+      "kind": "timeout"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "T_http_500": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "FH",
+      "n": 1,
+      "kind": "http_500"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "T_http_429": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "I",
+      "n": 1,
+      "kind": "http_429"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "T_connection": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "P",
+      "n": 4,
+      "kind": "connection"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "T_http_400": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "P",
+      "n": 1,
+      "kind": "http_400"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "U_two_unknown": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "P",
+      "n": 3,
+      "kind": "timeout"
+     },
+     {
+      "role": "I",
+      "n": 3,
+      "kind": "timeout"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "U_usage_missing_once": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "P",
+      "n": 3,
+      "kind": "usage_missing"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "U_usage_missing_twice": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "P",
+      "n": 3,
+      "kind": "usage_missing"
+     },
+     {
+      "role": "P",
+      "n": 5,
+      "kind": "usage_missing"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "L_attempt_cap": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "max_attempts": 12
+   },
+   "returncode": 0,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "max_attempts": 12
+   }
+  },
+  "L_budget_A": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "cap_usd": 0.35,
+    "budget_rule": "A"
+   },
+   "returncode": 0,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "cap_usd": 0.35,
+    "budget_rule": "A"
+   }
+  },
+  "L_budget_B": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x3_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r2",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "cap_usd": 0.35,
+    "budget_rule": "B"
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "L_bound_exceeded": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "faults": [
+     {
+      "role": "I",
+      "n": 2,
+      "kind": "bound_exceeded"
+     }
+    ]
+   },
+   "returncode": 0,
+   "second": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ]
+   }
+  },
+  "A_no_approval": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "no_approval": true
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_real_approval_in_fake_run": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "mock": false
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_other_run_id": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "run_id": "fake-nd-other"
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_design_run_id": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "design_run_id": "fake-nd-other"
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_design_changed": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "design_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_ledger_rows": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "ledger_rows_at_approval": 2
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_ledger_usd": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "ledger_at_approval_usd": 9.9
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_cap_differs": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "approved_usd": 10.0
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_attempts_differ": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "max_attempts": 9
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_rule_differs": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "approval_over": {
+     "budget_rule": "B"
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_run_cap_not_approved": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "budget_cap_usd": 40.0
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_run_id_prefix": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "run_id": "nd-v22"
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_model_not_in_design": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "design_over": {
+     "model_cfg.P": {
+      "model": "approved-model",
+      "max_completion_tokens": 1000,
+      "reasoning_effort": "low",
+      "n_images": 2,
+      "image_detail": "high"
+     }
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_prompt_not_in_design": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "design_over": {
+     "system_sha.P": "0000000000000000"
+    }
+   },
+   "returncode": 0,
+   "second": null
+  },
+  "A_persons_not_in_design": {
+   "first": {
+    "plan": [
+     [
+      "N1x3_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ],
+     [
+      "N1x5_r1",
+      [
+       "FH",
+       "B"
+      ]
+     ]
+    ],
+    "swap_design_persons": true
+   },
+   "returncode": 0,
+   "second": null
+  }
+ },
+ "in_process": {
+  "R1_real_support_resume": "実際の支援処理（CS2・B）で、適用の後・状態の保存の前に中断 → 再開。中断なしと比べる",
+  "X1": "実送信の照合（mode=real）・実の HTTP の関数・実台帳のパス・実台帳と同じ名前のファイル・二重起動"
+ },
+ "budget_rule_A": "精算額＋課金不明の留保額＋未精算の予約額＋次の試行の最大費用 ≤ 停止上限。全ての予約の時点で、試行の記録から計算し直す",
+ "budget_rule_B": "予約額の累計＋次の試行の最大費用 ≤ 停止上限（比較のため残す）",
+ "criteria": [
+  "H1 8 対話の通算で、予約・送信・受け取り・保存した応答・精算・模擬台帳の行が試行ごとに 1 対 1 で、要求本文のハッシュと金額が一致する。逐次に実行され、初発は共有される",
+  "H2 中断 7 点: 予約だけ（未送信）は解放して送り直し、応答の保存の後は保存した応答から続け、どれも最後まで中断なしと同じ結果で重複がない。送信の途中・保存の前の中断は課金不明として留保し、送り直さず、その対話を未完了にする",
+  "H3 タイムアウト・5xx・429・接続断は留保して送り直さない。その対話だけが未完了になり、後続は続く。4xx は留保して以後を止める",
+  "H4 課金不明 2 件（通信の失敗・使用量のない応答のどちらも）で以後の対話を始めず、再起動しても送信 0",
+  "H5 試行の上限・入力トークンの上界の超過で止まり、再起動しても送信 0",
+  "H6 費用停止: 規則 A は全ての予約の時点で不変条件を満たし、停止上限を超えない。規則 B は A 以下の試行数で止まる。再起動しても送信 0",
+  "H7 承認・設計・実行 ID・台帳の起点・上限・本文の不一致の対照 15 件が、全て送信 0 で止まり、後続を始めない",
+  "H8 R1: 実際の支援処理の適用の後の中断から再開して、配置の鍵・終了・試行の数が中断なしと同じ。適用の行は提案ごとに 1 つ",
+  "H9 X1: 実送信は、模擬の承認でも実の形の承認でも無効のまま。実の HTTP の関数・実台帳のパス・同名のファイルを受け付けない。同じ置き場の二重起動は始まらない",
+  "H10 実際の API 台帳が開始時と同じ。保存物に本人役の資料の文・評価側の識別値がない"
+ ],
+ "not_verified_without_sending": [
+  "認証・組織の設定、実サービスが要求本文（画像 2 枚・JSON の出力指定）を受理するか",
+  "画像の実際のトークン数・実際の入力トークンと上界の関係・キャッシュの扱い・実費用",
+  "実際の応答時間・失敗の形・429 の課金の有無・finish_reason の実際の値",
+  "モデル名・推論の設定・最大出力の実際の挙動",
+  "実の承認記録・実台帳での帰属の照合"
+ ],
+ "not_claimed": "無送信の確認。実送信が可能であることの判定ではない",
+ "unit": "V22-7_exec",
+ "recorded_at": "2026-12-22T07:26:45+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-7_exec.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_exec.py": "c6ea5fc809b521fc",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_exec.py": "c6ea5fc809b521fc",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

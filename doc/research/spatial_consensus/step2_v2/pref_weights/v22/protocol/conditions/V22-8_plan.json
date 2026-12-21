@@ -1,0 +1,142 @@
+{
+ "request": "【5】（RES-08・09）",
+ "purpose": "変更後の最終の要求本文（v22 の処理・CONTRACT22・研究用ゾーニング図・CS2）から、接続確認・予備実験・本比較の呼び出し数・見込額・停止上限・時間・停止条件を更新する。どれも実行しない",
+ "inputs": "受容しない台本（max）で 10 提案試行の FH・B を、2 場面で 1 回ずつ偽の HTTP で通した全ての本文の大きさ。支援処理の時間は、V22-6 の調整の台本の 3 つの基準案（候補 2.7 万・4.1 万・6.1 万）で測り直す。過去の実送信の使用量・応答時間は既存の台帳の実績（読むだけ）",
+ "levels": {
+  "stop_cap": "停止上限の案＝全ての論理呼び出しが 2 試行・入力は役割の最大の上界・出力は上限いっぱい・保守的な単価",
+  "expected": "見込額＝1 試行・入力は上界の平均・出力は上限いっぱい・保守的な単価（事前確認の 30 米ドルはこの額に当てる。v21 と同じ定義）",
+  "reference_measured": "参考（実績からの換算）＝1 試行・入力は過去の実送信の回帰（実トークン＝a×上界＋b）・出力は過去の平均・保守的な単価。FH は本文の大きさが過去と違うので外挿"
+ },
+ "price": {
+  "values": {
+   "conservative": {
+    "in": 2.5e-06,
+    "out": 1e-05
+   },
+   "provisional_official": {
+    "in": 2e-06,
+    "cached_in": 1e-07,
+    "out": 1e-05,
+    "regional_uplift": 0.1
+   }
+  },
+  "note": "v17 の 2026-12-21 の確認記録の暫定値。今回は外部照会をしていない（最新の単価・地域の加算・キャッシュの扱いは未確認）"
+ },
+ "model_cfg": {
+  "P": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1000,
+   "reasoning_effort": "low",
+   "n_images": 2,
+   "image_detail": "high"
+  },
+  "I": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1200,
+   "reasoning_effort": "low",
+   "n_images": 0
+  },
+  "FH": {
+   "model": "gpt-6.2-sol",
+   "max_completion_tokens": 1500,
+   "reasoning_effort": "low",
+   "n_images": 0
+  }
+ },
+ "units": {
+  "connectivity": {
+   "title": "接続確認",
+   "scene": "境南 1 班×3 班の初発 1 件（本人役 X）、その発話の解釈 1 件、FH の 1 回目の提案 1 件",
+   "dialogues": 0,
+   "calls": {
+    "P": 1,
+    "I": 1,
+    "FH": 1
+   }
+  },
+  "pilot": {
+   "title": "独立した予備実験（必要な場合だけ）",
+   "scene": "境南 1 班×3 班。同じ公開の初発を共有した FH・B 各 1 対話",
+   "dialogues": 2,
+   "calls": {
+    "P": 42,
+    "I": 22,
+    "FH": 10
+   }
+  },
+  "main": {
+   "title": "本比較",
+   "scene": "境南 1 班×3 班・1 班×5 班、各 2 反復、FH・B（8 対話）",
+   "dialogues": 8,
+   "calls": {
+    "P": 168,
+    "I": 88,
+    "FH": 40
+   }
+  }
+ },
+ "criteria": [
+  "J1 10 提案試行の FH・B が両方の場面で終わり、全ての本文の境界の検査が正常",
+  "J2 役割別の上界と、過去の実送信からの換算の根拠（件数・係数・残差・画像の枚数）を出す",
+  "J2b 支援処理の時間を、採点表の記録なしで 3 つの基準案について測り、V22-6 と同じ案になる",
+  "J3 3 つの実施単位の見込額・停止上限・参考の額・試行の上限・時間を分けて出す。30 米ドルの事前確認の要否と承認額 0 米ドルを明記する",
+  "J4 過去の実送信の打ち切り・失敗の件数から、I′ の技術失敗で対話が止まる見込みを出す",
+  "J5 予備実験でしか確かめられない事項と、接続確認・無送信で足りる事項を分け、実施・省略の判断材料を示す",
+  "J6 未確認の情報と、実施判断の前に確かめる事項を残す"
+ ],
+ "not_claimed": "見積り。承認・実行可能の判定を兼ねない",
+ "unit": "V22-8_plan",
+ "recorded_at": "2026-12-22T07:43:29+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-8_plan.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_exec.py": "c6ea5fc809b521fc",
+   "python-backend/analysis/spatial_step2_pw_v22_plan.py": "f28cbdc56ec83999",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_exec.py": "c6ea5fc809b521fc",
+   "spatial_step2_pw_v22_plan.py": "f28cbdc56ec83999",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

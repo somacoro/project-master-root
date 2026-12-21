@@ -1,0 +1,79 @@
+{
+ "request": "【3】③",
+ "purpose": "FH の最終送信予定本文が、検証（fhops13.parse_ops・fh21）の要求する形を明示すること、下位の欄の型不正を形式不正として処理すること、検証中の例外で応答・試行・精算の記録を失わないことを確かめる",
+ "correspondence": [
+  "検証の表 fhops13.OP_KEYS の操作ごとの必須欄と op が、指示文と operations.op_format の両方にある",
+  "指示文の status と ops の関係が parse_output22 の判定と同じ",
+  "指示文に、環境の置き場 ID・形の名前・種類の名前（bench など）が一つも出ない（具体的な配置の手掛かりを足していない）",
+  "指示文の形どおりに公開の入力の値を入れた 4 操作が、形式の検査を通る"
+ ],
+ "forms": "出力の形 34 種（正しい形 2・形式不正 22・内容上無効 8・変更なし・合意案なし）を、v21（parse_output21・make_fh21）と v22 で区分する",
+ "dialogues": {
+  "X1": "op が一覧の応答 1 回 → 2 試行目で回復",
+  "X2": "op が一覧の応答 2 回 → 技術失敗で止まり、生の応答 2・精算 2・台帳 2 が残る",
+  "X3": "適用の処理が例外を出す（注入）→ 技術失敗。応答・精算は残る",
+  "X4": "打ち切り（finish_reason=length）2 回 → 技術失敗",
+  "X0": "旧い経路の再現: v21 の送信処理で X1 と同じ応答を返す"
+ },
+ "criteria": [
+  "D1 v21 の最終の FH の本文に op の必須の説明がない（op_format に op の欄がなく、指示文にも書いていない）。v22 の本文は対応の 4 点を満たす",
+  "D2 v22 は 34 種の全てが期待の区分になり、例外が 0。v21 は下位の欄の型不正の一部で例外になる（件数を示す）",
+  "D3 X0: v21 では検証中の例外で、応答を受けた試行の精算・応答の記録が残らない（予約だけが残る）",
+  "D4 X1: 不正な応答を記録して 2 試行目で回復し、対話が続く",
+  "D5 X2〜X4: 技術失敗で未完了になり、送信した全ての試行の生の応答・精算・台帳の行が残る",
+  "D6 形式不正・内容上無効・明示的な変更なし・合意案なしが、対話の試行の区分でも分かれる（technical_failure・invalid_content・no_change・no_agreement）"
+ ],
+ "not_claimed": "実 LLM がこの形を守るかは接続確認でしか分からない",
+ "unit": "V22-3_fhform",
+ "recorded_at": "2026-12-22T07:24:56+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-3_fhform.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

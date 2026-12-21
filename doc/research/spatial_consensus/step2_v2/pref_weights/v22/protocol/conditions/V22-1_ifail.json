@@ -1,0 +1,196 @@
+{
+ "request": "【3】①",
+ "purpose": "I′ が 2 試行とも技術失敗した時に、終了判定・提案へ進まず、その対話を未完了で止めることを、実施用の処理で確かめる。再開しても 3 回目を送らない",
+ "old_path": "runner20 は、I′ の技術失敗を記録した後に終了判定と提案へ進む（v21 結果書 §9.3 の実施案と食い違う。v21-review）。v21 の処理で、巡 1 の失敗の後に提案が作られること、受容の巡の失敗で全員受容の終了になることを再現する",
+ "cases": {
+  "IF1_no_output_twice_round1": {
+   "faults": [
+    {
+     "role": "I",
+     "n": 3,
+     "kind": "empty"
+    },
+    {
+     "role": "I",
+     "n": 4,
+     "kind": "empty"
+    }
+   ],
+   "expected": {
+    "reason": "technical_failure",
+    "role": "I",
+    "person": "X",
+    "round": "round1",
+    "failure_kind": "communication_failure",
+    "n_proposals": 1
+   }
+  },
+  "IF2_invalid_twice_round1": {
+   "faults": [
+    {
+     "role": "I",
+     "n": 3,
+     "kind": "not_json"
+    },
+    {
+     "role": "I",
+     "n": 4,
+     "kind": "not_json"
+    }
+   ],
+   "expected": {
+    "reason": "technical_failure",
+    "role": "I",
+    "person": "X",
+    "round": "round1",
+    "failure_kind": "invalid_output",
+    "n_proposals": 1
+   }
+  },
+  "IF3_mixed_second_person": {
+   "faults": [
+    {
+     "role": "I",
+     "n": 4,
+     "kind": "empty"
+    },
+    {
+     "role": "I",
+     "n": 5,
+     "kind": "length"
+    }
+   ],
+   "expected": {
+    "reason": "technical_failure",
+    "role": "I",
+    "person": "Y",
+    "round": "round1",
+    "failure_kind": "mixed",
+    "n_proposals": 1
+   }
+  },
+  "IF4_first_attempt_only": {
+   "faults": [
+    {
+     "role": "I",
+     "n": 3,
+     "kind": "empty"
+    }
+   ],
+   "expected": {
+    "reason": "all_explicit_accept"
+   }
+  },
+  "IF5_opening": {
+   "faults": [
+    {
+     "role": "I",
+     "n": 1,
+     "kind": "empty"
+    },
+    {
+     "role": "I",
+     "n": 2,
+     "kind": "empty"
+    }
+   ],
+   "expected": {
+    "reason": "technical_failure",
+    "role": "I",
+    "person": "X",
+    "round": "round0",
+    "n_proposals": 0
+   }
+  },
+  "IF6_accept_round": {
+   "faults": [
+    {
+     "role": "I",
+     "n": 5,
+     "kind": "empty"
+    },
+    {
+     "role": "I",
+     "n": 6,
+     "kind": "empty"
+    }
+   ],
+   "expected": {
+    "reason": "technical_failure",
+    "role": "I",
+    "person": "X",
+    "round": "round2",
+    "n_proposals": 2
+   }
+  }
+ },
+ "normal_classes": {
+  "N1_silent": "発話なし（null）→ I′ を呼ばず続ける（no_utterance）",
+  "N2_empty_evidence": "正常な空の抽出 → 続ける（normal_empty）",
+  "N3_reaction_only": "反応欄だけ → I′ を呼ばず続ける",
+  "N4_persona_invalid": "本人役の形式不正 2 回 → 本人役の技術失敗で止まる",
+  "N5_no_layout": "FH の無効な編集 1 回 → 配置のない試行として続ける"
+ },
+ "criteria": [
+  "A1 旧い経路の再現: v21 の処理では、巡 1 の I′ の技術失敗の後に提案が作られ、対話が続く。受容の巡の失敗では全員受容で終了する",
+  "A2 IF1〜IF3・IF5・IF6: 期待の区分・役割・人物・巡・失敗の内訳で止まり、その後の提案・終了判定・I′ の送信がない",
+  "A3 IF4: 1 回目だけの失敗は 2 試行目で回復し、失敗のない対話と同じ配置の鍵・終了になる",
+  "A4 IF5: 初発の解釈の失敗で B だけが未完了になり、共有の初発を使う FH は終了している（停止は保存しない＝後続を止める種類ではない）",
+  "A5 1 回目の失敗の記録の後に中断して再開すると、2 試行目だけを送って止まる（通算 2 試行）。止まった対話を再起動しても送信 0・状態の終了は同じ",
+  "A6 正常な区分 5 種が、それぞれの区分で記録され、I′ の技術失敗と混ざらない",
+  "A7 どの事例でも、予約・送信・精算・模擬台帳の行が試行ごとに 1 対 1"
+ ],
+ "not_claimed": "模擬の失敗での機構の確認。実サービスの失敗の形・頻度は未確認",
+ "unit": "V22-1_ifail",
+ "recorded_at": "2026-12-22T07:24:56+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v22/protocol/conditions/V22-1_ifail.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "python-backend/analysis/spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+   "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+   "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+   "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+   "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+   "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+   "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+   "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+   "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+   "spatial_step2_pw_v22_fix.py": "12040576060f1c7b",
+   "spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+   "__init__.py": "dafeb41cdcbc0589",
+   "boundary22.py": "c34f95ba9c47fd01",
+   "campaign22.py": "dc56e6d021c6b496",
+   "control22.py": "2f090c2acd4082e0",
+   "evaluate22.py": "5f565350978f7e4d",
+   "fh22.py": "a05dfeb9ef9e1386",
+   "runner22.py": "19efd3e41b73e4aa",
+   "send22.py": "f59c64e6fd1c5374",
+   "transport22.py": "abcb98ea5122e6d3"
+  },
+  "prereg": "9770b9c5db17c277",
+  "impl22": "a58d3bad795c10d8"
+ }
+}

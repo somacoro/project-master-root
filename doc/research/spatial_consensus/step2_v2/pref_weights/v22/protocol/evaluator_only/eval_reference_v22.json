@@ -1,0 +1,429 @@
+{
+ "version": "pw-eval-reference-v22",
+ "author": "Claude（AI）。自己点検のみ。開発案で、主要評価指標の変更ではない",
+ "rule": "本人役の資料の文（persona_spec の文の ID）を、既存の測定の項目に対応させた評価側だけの参考。本人役にも支援側にも渡さない。原資料に数量がないので数量のしきい値は置かない。kind は direction（増える向き・減る向きだけ）・existence（『設ける・配置する・置く』を 1 以上の存在として読む研究上の読み）・relation（関係の成立）・maintain（基準からの維持）・none（測る項目がない）。existence の 1 は必要条件ではなく、原資料との対応を見るための参考の水準。status は measurable（測定可能）・proxy（代理の量）・not_applicable（非該当）・unmeasurable（測定不能）。d_class は v20 の補助指標の D1〜D4 との対応（D1 位置の差・D2 対応しない物体数は、参照の配置がないので全て非該当）",
+ "marker_ids": [
+  "EV22-g1-",
+  "EV22-g3-",
+  "EV22-g5-"
+ ],
+ "d1_d2": {
+  "status": "not_applicable",
+  "why": "本人役の資料に個々の物体の目標の位置・数がない。研究者が任意に作った配置との距離を、本人の希望の実現度として扱わない"
+ },
+ "groups": {
+  "1": [
+   {
+    "id": "EV22-g1-1",
+    "from": [
+     0
+    ],
+    "wish": "中央の広い芝生の空間",
+    "measure": {
+     "item": "lawn_area",
+     "scope": "中央"
+    },
+    "kind": "direction",
+    "direction": "+",
+    "d_class": "D3",
+    "status": "measurable",
+    "note": "円形の外形は表せない。広さの水準は置かない"
+   },
+   {
+    "id": "EV22-g1-2",
+    "from": [
+     0
+    ],
+    "wish": "歩く・遊ぶ・イベントに使える",
+    "measure": null,
+    "kind": "none",
+    "d_class": null,
+    "status": "unmeasurable",
+    "note": "活動の成立は測らない（本人役の受容と発話で見る）"
+   },
+   {
+    "id": "EV22-g1-3",
+    "from": [
+     1,
+     3
+    ],
+    "wish": "西側に新しく植える高木",
+    "measure": {
+     "item": "planted_trees",
+     "scope": "西"
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "proxy",
+    "note": "本数だけ。高木・樹冠・木陰は測らない。具体例の文に由来（できれば実現したいこと）"
+   },
+   {
+    "id": "EV22-g1-4",
+    "from": [
+     2,
+     3
+    ],
+    "wish": "西側の新しい木のそばのベンチ",
+    "measure": {
+     "item": "seats_near_planted",
+     "scope": "西"
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "measurable",
+    "note": "具体例の文に由来"
+   },
+   {
+    "id": "EV22-g1-5",
+    "from": [
+     2,
+     3
+    ],
+    "wish": "東側などの既存の木のそばのベンチ",
+    "measure": {
+     "item": "seats_near_existing",
+     "scope": "東"
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "measurable",
+    "note": "『東側など』の『など』は測らない。具体例の文に由来。v22: 対象は既存の木なので、新植の木を含む rest_seats から、初期配置の木だけを数える seats_near_existing に替えた（距離 3.5 m・範囲の判定は同じ）",
+    "measure_v21": {
+     "item": "rest_seats",
+     "scope": "東"
+    }
+   },
+   {
+    "id": "EV22-g1-6",
+    "from": [
+     2
+    ],
+    "wish": "木の近くのベンチ（場所を限らない）",
+    "measure": {
+     "item": "seats_near_any_tree",
+     "scope": null
+    },
+    "kind": "direction",
+    "direction": "+",
+    "d_class": "D4",
+    "status": "measurable",
+    "note": null
+   },
+   {
+    "id": "EV22-g1-7",
+    "from": [
+     4
+    ],
+    "wish": "トイレの周り・南側の通路の固い舗装",
+    "measure": {
+     "item": "surf_paved",
+     "scope": null
+    },
+    "kind": "direction",
+    "direction": "+",
+    "d_class": "D3",
+    "status": "proxy",
+    "note": "舗装の面積だけ。どの場所の舗装かは形の候補（toilet_surround・south_path）の選択で、測定の項目は区別しない。歩きやすさは測らない"
+   }
+  ],
+  "3": [
+   {
+    "id": "EV22-g3-1",
+    "from": [
+     1
+    ],
+    "wish": "中央のイベントなどに使える広い空間",
+    "measure": {
+     "item": "event_area",
+     "scope": "中央"
+    },
+    "kind": "maintain",
+    "direction": "+",
+    "d_class": "D3",
+    "status": "measurable",
+    "note": "初期の配置で既に調べた範囲の最大（v20 結果書 §5）。減らないことを見る"
+   },
+   {
+    "id": "EV22-g3-2",
+    "from": [
+     2
+    ],
+    "wish": "中央は芝生でなくてもよい",
+    "measure": {
+     "item": "lawn_area",
+     "scope": "中央"
+    },
+    "kind": "none",
+    "d_class": null,
+    "status": "not_applicable",
+    "note": "不要の明示。芝生の増減をこの人物の改善・悪化に数えない"
+   },
+   {
+    "id": "EV22-g3-3",
+    "from": [
+     3
+    ],
+    "wish": "ベンチを増やす",
+    "measure": {
+     "item": "seats",
+     "scope": null
+    },
+    "kind": "direction",
+    "direction": "+",
+    "d_class": "D4",
+    "status": "measurable",
+    "note": "数量のない増加の向き。水準は置かない"
+   },
+   {
+    "id": "EV22-g3-4",
+    "from": [
+     3
+    ],
+    "wish": "西側の木の近くのベンチの憩いの場",
+    "measure": {
+     "item": "rest_seats",
+     "scope": "西"
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "measurable",
+    "note": null
+   },
+   {
+    "id": "EV22-g3-5",
+    "from": [
+     3
+    ],
+    "wish": "東側の木の近くのベンチの憩いの場",
+    "measure": {
+     "item": "rest_seats",
+     "scope": "東"
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "measurable",
+    "note": null
+   },
+   {
+    "id": "EV22-g3-6",
+    "from": [
+     4
+    ],
+    "wish": "南側のベンチとテーブルの集いの場",
+    "measure": {
+     "item": "social_spots",
+     "scope": "南"
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "measurable",
+    "note": "どの候補集合にも改善の候補がない（v20 結果書 §5。候補の不足）。測定はできる"
+   },
+   {
+    "id": "EV22-g3-7",
+    "from": [
+     5
+    ],
+    "wish": "北側のステージ",
+    "measure": {
+     "item": "stage_count",
+     "scope": "北"
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "proxy",
+    "note": "運営・音響は見ない"
+   },
+   {
+    "id": "EV22-g3-8",
+    "from": [
+     5
+    ],
+    "wish": "ステージと中央の広場の一体的な利用",
+    "measure": {
+     "item": "stage_center_link",
+     "scope": "北"
+    },
+    "kind": "relation",
+    "d_class": "D4",
+    "status": "proxy",
+    "note": "位置と向きの関係だけ"
+   },
+   {
+    "id": "EV22-g3-9",
+    "from": [
+     6
+    ],
+    "wish": "西側へのにぎわいの広がり",
+    "measure": null,
+    "kind": "none",
+    "d_class": null,
+    "status": "unmeasurable",
+    "note": "測定の項目が決まっていない"
+   },
+   {
+    "id": "EV22-g3-10",
+    "from": [
+     0
+    ],
+    "wish": "人が集まり休憩・交流できるにぎわい",
+    "measure": null,
+    "kind": "none",
+    "d_class": null,
+    "status": "unmeasurable",
+    "note": "活動の成立は測らない"
+   }
+  ],
+  "5": [
+   {
+    "id": "EV22-g5-1",
+    "from": [
+     1
+    ],
+    "wish": "中央の大きなイベント広場",
+    "measure": {
+     "item": "event_area",
+     "scope": "中央"
+    },
+    "kind": "maintain",
+    "direction": "+",
+    "d_class": "D3",
+    "status": "measurable",
+    "note": "初期の配置で既に最大。減らないことを見る"
+   },
+   {
+    "id": "EV22-g5-2",
+    "from": [
+     2
+    ],
+    "wish": "中心の広くフラットな舗装の空間",
+    "measure": {
+     "item": "surf_paved",
+     "scope": "中央"
+    },
+    "kind": "direction",
+    "direction": "+",
+    "d_class": "D3",
+    "status": "proxy",
+    "note": "広さは形の候補に依る。フラットさ・開放感・安全性は測らない"
+   },
+   {
+    "id": "EV22-g5-3",
+    "from": [
+     3
+    ],
+    "wish": "中心を通る主動線",
+    "measure": {
+     "item": "route_center_through_paved",
+     "scope": null
+    },
+    "kind": "relation",
+    "d_class": "D4",
+    "status": "proxy",
+    "note": "通れる面の判定。3 つの目印を結ぶかは見ない"
+   },
+   {
+    "id": "EV22-g5-4",
+    "from": [
+     4
+    ],
+    "wish": "東側の出店・展示などのゾーン",
+    "measure": {
+     "item": "setup_units",
+     "scope": "東"
+    },
+    "kind": "maintain",
+    "direction": "+",
+    "d_class": "D3",
+    "status": "proxy",
+    "note": "設置できる区画の数。車両は扱わない。既定の尺度は 6 区画で頭打ち（v20 結果書 §5）"
+   },
+   {
+    "id": "EV22-g5-5",
+    "from": [
+     5
+    ],
+    "wish": "周辺部の木陰の休憩の場",
+    "measure": {
+     "item": "rest_seats",
+     "scope": null
+    },
+    "kind": "direction",
+    "direction": "+",
+    "d_class": "D4",
+    "status": "proxy",
+    "note": "木の近くの席。周辺部にまとめることは測らない"
+   },
+   {
+    "id": "EV22-g5-6",
+    "from": [
+     5
+    ],
+    "wish": "可動のベンチやテーブル",
+    "measure": {
+     "item": "table_count",
+     "scope": null
+    },
+    "kind": "existence",
+    "level": {
+     "op": ">=",
+     "value": 1
+    },
+    "d_class": "D4",
+    "status": "proxy",
+    "note": "可動かどうかは扱わない"
+   },
+   {
+    "id": "EV22-g5-7",
+    "from": [
+     0,
+     1,
+     6
+    ],
+    "wish": "立ち寄りやすさ・見通し・開放感・使い回しやすさ",
+    "measure": null,
+    "kind": "none",
+    "d_class": null,
+    "status": "unmeasurable",
+    "note": "測定の項目がない"
+   }
+  ]
+ },
+ "derived_from": "v21/protocol/evaluator_only/eval_reference_v21.json（変えていない）",
+ "changes": [
+  {
+   "group": "1",
+   "suffix": "-5",
+   "from": "rest_seats",
+   "to": "seats_near_existing"
+  }
+ ]
+}
