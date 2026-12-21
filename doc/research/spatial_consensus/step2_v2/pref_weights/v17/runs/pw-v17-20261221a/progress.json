@@ -1,0 +1,820 @@
+{
+ "run_id": "pw-v17-20261221a",
+ "prereg_sha256": "6277464ab6aab54d55d52b19829057165ace2d3a2df39ae5cea25ea2e2980e46",
+ "units": {
+  "V17-0_start": {
+   "history": [
+    {
+     "at": "2026-12-21T14:21:45+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "開始状態・依頼の写し・事前登録・進捗",
+   "depends_on": [],
+   "command": "（リポジトリの直下で）python doc/research/spatial_consensus/step2_v2/pref_weights/v17/protocol/v17_protocol.py; 同 write_prereg_v17.py",
+   "conditions": "protocol/prereg_v17.json units.V17-0_start",
+   "updated_at": "2026-12-21T14:21:45+09:00",
+   "outputs": [
+    "protocol/request_pw_v17_2026-12-21.md",
+    "protocol/start_state_pw_v17.json",
+    "protocol/uncommitted_at_start.patch",
+    "protocol/prereg_v17.json",
+    "protocol/prereg_v17.sha256"
+   ],
+   "changed_files": [
+    "doc/research/spatial_consensus/step2_v2/pref_weights/v17/protocol/v17_protocol.py",
+    "doc/research/spatial_consensus/step2_v2/pref_weights/v17/protocol/write_prereg_v17.py"
+   ],
+   "findings": [
+    "開始時の HEAD は 716bc83（v16 はコミット済み。依頼文の「v16 未コミット」と違うことを開始状態に記録）",
+    "v16 の manifest 415 行: 同じ 408・終了後の訂正で説明できる 7・説明できない 0",
+    "台帳 8,819 行・USD 68.2246355・pw-i16- の実行 ID なし"
+   ]
+  },
+  "V17-1_spec": {
+   "history": [
+    {
+     "at": "2026-12-21T14:21:46+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T14:23:30+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "期待・指示文・採点の最終点検（重点 10 発話）・別版の修正・変換の文脈",
+   "depends_on": [
+    "V17-0_start"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py v1 --procs 6",
+   "conditions": "protocol/prereg_v17.json units.V17-1_spec",
+   "updated_at": "2026-12-21T14:23:30+09:00",
+   "running": null,
+   "version_key": {
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "deps": {
+     "consensus_w14": "ae2649fe2bfd4ade",
+     "consensus_w13": "e0000f0f49c6af0d",
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v17.py": "dacb3922142c873d",
+     "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a"
+    },
+    "prereg": "6277464ab6aab54d"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py v1 --procs 6"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17.py",
+    "python-backend/analysis/spatial_step2_pw_v17_diag.py",
+    "python-backend/plaza_backend/consensus_w17/score17.py"
+   ],
+   "implemented": "score17（範囲の場所の組・範囲の文の正規表現・確定しない推論・代理の項目・L2 の対象の案・1 件の例外で止めない）・diag17（v16 の期待の写しと 11 件の変更・L3 の対照 1 件）・変換の文脈（公開の案の履歴）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v17-20261221a/v1/v1_spec.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/evaluator_only/v1/v1_spec_detail.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 103.9,
+   "criteria": {
+    "n": 14,
+    "n_ok": 14,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "変更 11 件（8 発話）＋変換の文脈 C17-8",
+    "変種 57 件（v17 の見込みどおり 57）",
+    "正解のイベントが文脈で変わる発話 ['D15-48', 'D15-55']",
+    "L2 正解の経路: 必要 42/42・禁止だけ 18/18",
+    "L3 正解の経路 30/30",
+    "L3 の対照: L3C16-1=OK, L3C16-2=OK, L3C16-3=OK, L3C16-4=OK, L3C17-5=OK"
+   ],
+   "unverified": [
+    "実LLM の構造化出力（未送信）",
+    "期待の独立した人による注釈・作成者の確認（なし）"
+   ],
+   "handoff": []
+  },
+  "V17-4_send": {
+   "history": [
+    {
+     "at": "2026-12-21T15:26:11+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:26:18+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T15:26:21+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "送信・精算・停止・再開（偽の送信口・模擬台帳・模擬の承認）と実送信の入口からの通しの経路",
+   "depends_on": [
+    "V17-1_spec"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17_send.py design; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17_send.py fake",
+   "conditions": "protocol/prereg_v17.json units.V17-4_send",
+   "updated_at": "2026-12-21T15:26:21+09:00",
+   "outputs": [
+    {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v17/runs/pw-v17-20261221a/v4/v4_send_fake.rerun1.json"
+    }
+   ],
+   "api_calls": 0,
+   "error": null,
+   "running": null,
+   "criteria": {
+    "n": 35,
+    "n_ok": 35,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17_send.py",
+    "python-backend/plaza_backend/consensus_w17/send17.py"
+   ],
+   "resume": {
+    "position": "完了。作り直す時はコマンドを実行する（出力は上書きせず *.rerunN.json、偽の送信の場面は *.rerunN のディレクトリ）",
+    "command": "PLAZA_API_DISABLED=1 python analysis/spatial_step2_pw_v17_send.py fake"
+   }
+  },
+  "V17-2a_mock": {
+   "history": [
+    {
+     "at": "2026-12-21T15:26:38+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:26:39+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "模擬の保存応答 M3（M2 と別の構成）と一部の応答を変えた M3x",
+   "depends_on": [
+    "V17-4_send"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py mock",
+   "conditions": "protocol/prereg_v17.json units.V17-2a_mock",
+   "updated_at": "2026-12-21T15:26:39+09:00",
+   "running": null,
+   "version_key": {
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "deps": {
+     "consensus_w14": "ae2649fe2bfd4ade",
+     "consensus_w13": "e0000f0f49c6af0d",
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v17.py": "799fc735a3fbcb26",
+     "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+     "spatial_step2_pw_v17_b.py": "0c11d39af536d361"
+    },
+    "prereg": "6277464ab6aab54d"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py mock"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17_b.py"
+   ],
+   "implemented": "評価側の模擬の応答（期待から作る。実LLM の応答ではない）を、実送信と同じ設計（design17.json）・Runner17・偽の送信口・模擬台帳で保存し、封をする",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v17-20261221a/v2/v2a_mock.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 0.4,
+   "criteria": {
+    "n": 5,
+    "n_ok": 5,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "構成 {'gold': 22, 'empty': 4, 'alt': 6, 'sub_scope_str': 1, 'sub_quantity_list': 1, 'wrong': 6, 'held': 2, 'sub_item_list': 1, 'http_5xx_then_ok': 1, 'format_invalid_then_ok': 1, 'partial': 1, 'format_invalid_twice': 1, 'no_response_twice': 1, 'variant': 8, 'usage_missing': 1, 'not_executed_tail': 3}",
+    "M3x の変更 ['D15-16', 'D15-25', 'D15-30', 'D15-39', 'D15-47']"
+   ],
+   "unverified": [],
+   "handoff": []
+  },
+  "V17-2_batch": {
+   "history": [
+    {
+     "at": "2026-12-21T15:26:39+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:32:11+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "指定した run からの L1〜L4・対・集計の一括採点・拒否と頑健さの確認",
+   "depends_on": [
+    "V17-2a_mock"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py v2 --procs 6",
+   "conditions": "protocol/prereg_v17.json units.V17-2_batch",
+   "updated_at": "2026-12-21T15:32:11+09:00",
+   "running": null,
+   "version_key": {
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "deps": {
+     "consensus_w14": "ae2649fe2bfd4ade",
+     "consensus_w13": "e0000f0f49c6af0d",
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v17.py": "799fc735a3fbcb26",
+     "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+     "spatial_step2_pw_v17_b.py": "0c11d39af536d361"
+    },
+    "prereg": "6277464ab6aab54d"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py v2 --procs 6"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17.py",
+    "python-backend/analysis/spatial_step2_pw_v17_b.py"
+   ],
+   "implemented": "batch_score（指定した run の L1〜L4・対・集計・分母・除外の理由・拒否）を M3・M3x に適用し、入力の変化の伝わり方・拒否と除外・型の頑健さを確かめる",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v17-20261221a/score/M3/score_summary.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/evaluator_only/score/M3/score_detail.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/score/M3x/score_summary.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/evaluator_only/score/M3x/score_detail.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/v2/v2_batch.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 332.0,
+   "criteria": {
+    "n": 15,
+    "n_ok": 15,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "M3: 分類 {'structured': 43, 'not_executed': 3, 'subfield_type_invalid': 3, 'record_corrupt': 1, 'normal_empty': 5, 'held': 2, 'format_invalid': 1, 'partial_missing': 1, 'no_response': 1}・L1 35/54",
+    "M3→M3x の変化: 発話 ['D15-16', 'D15-25', 'D15-30', 'D15-39', 'D15-47']・対 ['P5', 'P7']・L4 ['D15-30']・L3 の対照 []"
+   ],
+   "unverified": [],
+   "handoff": []
+  },
+  "V17-3_followup": {
+   "history": [
+    {
+     "at": "2026-12-21T14:37:28+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T14:38:22+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T14:38:47+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T14:39:42+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "v16 の L1 許容・L2 不合格の 5 変種の切り分けと D15-30 の候補の芝生の広さ（事後の補足）",
+   "depends_on": [
+    "V17-1_spec"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py v3",
+   "conditions": "protocol/prereg_v17.json units.V17-3_followup",
+   "updated_at": "2026-12-21T14:39:42+09:00",
+   "running": null,
+   "version_key": {
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "deps": {
+     "consensus_w14": "ae2649fe2bfd4ade",
+     "consensus_w13": "e0000f0f49c6af0d",
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v17.py": "dacb3922142c873d",
+     "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+     "spatial_step2_pw_v17_b.py": "ffa0ea3e40b966f1"
+    },
+    "prereg": "6277464ab6aab54d"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py v3"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17_b.py"
+   ],
+   "implemented": "v16 の L1 許容・L2 不合格の 5 変種を、意味の欠落・変換の形式・適用・採点の条件に切り分け、D15-30 の CS0 の候補の芝生の広さを数える（事後の補足。開始条件ではない）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v17-20261221a/v3/v3_followup.rerun1.json",
+     "how": "saved_as_rerun"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/evaluator_only/v3/v3_followup_detail.rerun1.json",
+     "how": "saved_as_rerun"
+    }
+   ],
+   "elapsed_sec": 55.0,
+   "criteria": {
+    "n": 4,
+    "n_ok": 4,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "5 変種の区分 {'conversion_format': 4, 'applicability_and_scoring_condition': 1}",
+    "D15-30: 候補 4649・727.5 超 0・最大 727.5・選択 P002_03898（727.5）"
+   ],
+   "unverified": [],
+   "handoff": []
+  },
+  "V17-5_fix": {
+   "history": [
+    {
+     "at": "2026-12-21T15:33:47+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:33:50+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T15:33:56+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:34:29+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:34:36+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:34:38+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T15:34:39+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:34:41+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "最終条件の固定・U10 の最終走査・見積り・承認記録",
+   "depends_on": [
+    "V17-2_batch",
+    "V17-4_send"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py u10; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17_send.py estimate; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17_send.py approve",
+   "conditions": "protocol/prereg_v17.json units.V17-5_fix",
+   "updated_at": "2026-12-21T15:34:41+09:00",
+   "running": null,
+   "version_key": {
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "deps": {
+     "consensus_w14": "ae2649fe2bfd4ade",
+     "consensus_w13": "e0000f0f49c6af0d",
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v17.py": "799fc735a3fbcb26",
+     "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+     "spatial_step2_pw_v17_b.py": "7781e3260101ef70"
+    },
+    "prereg": "6277464ab6aab54d"
+   },
+   "resume": {
+    "position": "完了。作り直す時はこの単位のコマンドを実行する（確定した出力は上書きせず、内容が変われば *.rerunN.json）",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py u10; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17_send.py estimate; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17_send.py approve"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17_b.py"
+   ],
+   "implemented": "U10 の最終走査（v17 の run・条件書・送信本文 60 件・コード・区分ごとの負例と正常例）と、書いた後の再走査",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v17-20261221a/verification/u10_raw_scan.rerun2.json",
+     "how": "saved_as_rerun"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/verification/u10_adjudication.rerun2.json",
+     "how": "saved_as_rerun"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/evaluator_only/u10/u10_v17_detail.json",
+     "how": "same_as_saved"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/verification/u10_rescan_after_write.rerun2.json",
+     "how": "saved_as_rerun"
+    }
+   ],
+   "elapsed_sec": 2.4,
+   "criteria": {
+    "n": 12,
+    "n_ok": 12,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "走査: v17_dev_run 304 ファイル・検出 0・v17_protocol_and_results 15 ファイル・検出 0",
+    "判断: go（U10 の条件は満たす。実送信は承認記録・最終条件とあわせて判断）"
+   ],
+   "unverified": [],
+   "handoff": [],
+   "api_calls": 0,
+   "final_conditions": {
+    "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v17/protocol/final_conditions_v17.json",
+    "how": "new",
+    "all_preconditions_met": true
+   }
+  },
+  "V17-6_real": {
+   "history": [
+    {
+     "at": "2026-12-21T15:39:15+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "承認の範囲での実抽出（60 発話・各 1 回）と封",
+   "depends_on": [
+    "V17-5_fix"
+   ],
+   "command": "PLAZA_STEP2_REAL_API=<run_id> /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17_send.py real --run-id <run_id> --approval <承認記録>（PLAZA_API_DISABLED を外す）",
+   "conditions": "protocol/prereg_v17.json units.V17-6_real",
+   "updated_at": "2026-12-21T15:39:15+09:00",
+   "running": null,
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-i16-20261221a/outputs.jsonl"
+    },
+    {
+     "path": "runs/pw-i16-20261221a/responses.jsonl"
+    },
+    {
+     "path": "runs/pw-i16-20261221a/journal.jsonl"
+    },
+    {
+     "path": "runs/pw-i16-20261221a/budget.json"
+    },
+    {
+     "path": "runs/pw-i16-20261221a/run_manifest.json"
+    },
+    {
+     "path": "runs/pw-i16-20261221a/reconcile.jsonl"
+    },
+    {
+     "path": "runs/pw-i16-20261221a/entry_checks.jsonl"
+    },
+    {
+     "path": "runs/pw-i16-20261221a/run_seal.json"
+    }
+   ],
+   "findings": [
+    "実送信 1 回の起動で完了（停止なし）: 試行 60・予算の精算 0.8468975 USD・出力 9951 トークン",
+    "入口の照合 1 回・問題 [[]]",
+    "封（run_seal.json）を保存"
+   ],
+   "resume": {
+    "position": "完了（封をした）。再実行しない（追加の実抽出はしない）",
+    "command": "（なし）"
+   },
+   "changed_files": [
+    "doc/research/spatial_consensus/step2_v2/pref_weights/v17/runs/pw-i16-20261221a/"
+   ]
+  },
+  "V17-7_analysis": {
+   "history": [
+    {
+     "at": "2026-12-21T15:39:21+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:42:39+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "実応答の採点（事前に固定した版）と分析",
+   "depends_on": [
+    "V17-6_real"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py score --run <run_dir> --source real_llm --design doc/.../v17/protocol/send/design17.json --label real",
+   "conditions": "protocol/prereg_v17.json units.V17-7_analysis",
+   "updated_at": "2026-12-21T15:46:17+09:00",
+   "running": null,
+   "version_key": {
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "deps": {
+     "consensus_w14": "ae2649fe2bfd4ade",
+     "consensus_w13": "e0000f0f49c6af0d",
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v17.py": "252f875e27905134",
+     "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+     "spatial_step2_pw_v17_b.py": "4836fc040f0eca07"
+    },
+    "prereg": "6277464ab6aab54d"
+   },
+   "resume": {
+    "position": "完了（採点・分析・事後の切り分け）",
+    "command": "PLAZA_API_DISABLED=1 python analysis/spatial_step2_pw_v17.py analysis --procs 6; PLAZA_API_DISABLED=1 python analysis/spatial_step2_pw_v17.py posthoc"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17_b.py"
+   ],
+   "implemented": "実応答の一括採点（事前に固定した採点・期待・設計・変換の文脈）と、送信の事実・台帳・代表例の連鎖の整理",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v17-20261221a/score/real/score_summary.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/evaluator_only/score/real/score_detail.json",
+     "how": "new"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/v7/v7_real_analysis.json",
+     "how": "new"
+    }
+   ],
+   "elapsed_sec": 197.8,
+   "criteria": {
+    "n": 5,
+    "n_ok": 5,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "分類 {'structured': 59, 'held': 1}",
+    "L1 50/60（計画 60 では 50/60）",
+    "費用 0.8468975 USD・試行 60・停止 None"
+   ],
+   "unverified": [],
+   "handoff": [],
+   "posthoc": {
+    "output": "runs/pw-v17-20261221a/v7/v7_posthoc_failures.json",
+    "how": "new",
+    "posthoc_id": "PH17-3",
+    "counts": {
+     "B": 3,
+     "D": 1,
+     "A": 5,
+     "C": 1
+    }
+   }
+  },
+  "V17-8_docs": {
+   "history": [
+    {
+     "at": "2026-12-21T15:53:06+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T15:54:33+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "結果書・修論・正本の更新",
+   "depends_on": [
+    "V17-7_analysis"
+   ],
+   "command": "（文書の編集）",
+   "conditions": "protocol/prereg_v17.json units.V17-8_docs",
+   "updated_at": "2026-12-21T15:54:33+09:00",
+   "outputs": [
+    {
+     "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v17/results_v17_2026-12-21.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/README.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/research_plan.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/decisions_and_open_questions.md"
+    },
+    {
+     "path": "doc/research/spatial_consensus/experiments.md"
+    },
+    {
+     "path": "doc/thesis_draft/README.md"
+    },
+    {
+     "path": "doc/thesis_draft/sc_ch4_method_boundary.md"
+    },
+    {
+     "path": "doc/thesis_draft/sc_ch5_evaluation_method.md"
+    },
+    {
+     "path": "doc/thesis_draft/sc_ch6_discussion.md"
+    }
+   ],
+   "running": null,
+   "error": null,
+   "resume": {
+    "position": "完了（文書の編集）。直す時は文書を編集し、endcheck と manifest をやり直す",
+    "command": "（文書の編集）"
+   },
+   "changed_files": [
+    "doc/research/spatial_consensus/step2_v2/pref_weights/v17/results_v17_2026-12-21.md",
+    "doc/research/spatial_consensus/README.md",
+    "doc/research/spatial_consensus/research_plan.md",
+    "doc/research/spatial_consensus/decisions_and_open_questions.md",
+    "doc/research/spatial_consensus/experiments.md",
+    "doc/thesis_draft/README.md",
+    "doc/thesis_draft/sc_ch4_method_boundary.md",
+    "doc/thesis_draft/sc_ch5_evaluation_method.md",
+    "doc/thesis_draft/sc_ch6_discussion.md"
+   ]
+  },
+  "V17-8_verify": {
+   "history": [
+    {
+     "at": "2026-12-21T15:53:06+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:54:09+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T15:54:33+09:00",
+     "status": "running"
+    },
+    {
+     "at": "2026-12-21T15:55:35+09:00",
+     "status": "done"
+    },
+    {
+     "at": "2026-12-21T15:55:43+09:00",
+     "status": "done"
+    }
+   ],
+   "status": "done",
+   "title": "終了時の照合・最終の manifest",
+   "depends_on": [
+    "V17-8_docs"
+   ],
+   "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py endcheck; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py manifest（最後に 1 回）",
+   "conditions": "protocol/prereg_v17.json units.V17-8_verify",
+   "updated_at": "2026-12-21T15:55:43+09:00",
+   "running": null,
+   "version_key": {
+    "impl17": "7f69cde81072109f",
+    "impl16": "c60919cdbbfe84c0",
+    "impl15": "a80e0cdc9c0c20a1",
+    "deps": {
+     "consensus_w14": "ae2649fe2bfd4ade",
+     "consensus_w13": "e0000f0f49c6af0d",
+     "consensus_w12": "b6bf3ce2cae746a0",
+     "consensus_w10": "02a079a1c5903b6c",
+     "consensus_w5": "a338a6da6d6ab136",
+     "consensus_pub": "be798c592ebe4448"
+    },
+    "analysis": {
+     "spatial_step2_pw_v17.py": "0f21d9696d1412c4",
+     "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+     "spatial_step2_pw_v17_b.py": "1cb13f7f4ef2fa54"
+    },
+    "prereg": "6277464ab6aab54d"
+   },
+   "resume": {
+    "position": "完了（最後の書き込みは manifest と、その後の U10 の再走査の記録）。作り直す時は endcheck → manifest の順",
+    "command": "PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py endcheck; PLAZA_API_DISABLED=1 /opt/miniconda3/envs/master-moc/bin/python analysis/spatial_step2_pw_v17.py manifest（最後に 1 回）"
+   },
+   "changed_files": [
+    "python-backend/analysis/spatial_step2_pw_v17_b.py"
+   ],
+   "implemented": "終了時の照合（開始時のコード・入力・台帳の正当な追記・v16 の manifest・リンク・回帰・U10 の最終走査・git の除外）",
+   "error": null,
+   "outputs": [
+    {
+     "path": "runs/pw-v17-20261221a/verification/endcheck_v17.rerun1.json",
+     "how": "saved_as_rerun"
+    },
+    {
+     "path": "runs/pw-v17-20261221a/verification/u10_rescan_after_endcheck.rerun1.json",
+     "how": "saved_as_rerun"
+    }
+   ],
+   "elapsed_sec": 62.5,
+   "criteria": {
+    "n": 9,
+    "n_ok": 9,
+    "not_met": []
+   },
+   "all_criteria_met": true,
+   "findings": [
+    "コードの変更 0・入力の変更 0・台帳の追記 60（この run だけ True）・壊れたリンク 0・テスト 241 件（全て通過 True）・U10 True・git の除外 0"
+   ],
+   "unverified": [],
+   "handoff": [],
+   "manifest": {
+    "path": "runs/pw-v17-20261221a/manifest.json（同じ内容なら上書きしない・違えば *.rerunN.json）",
+    "written_after": [
+     "runs/pw-v17-20261221a/verification/u10_after_manifest.json"
+    ],
+    "rule": "manifest は進捗・再開の手引き・結果書の確定の後に作る。manifest 自身と、その後の U10 の再走査の記録は含めない"
+   }
+  }
+ },
+ "order": [
+  "V17-0_start",
+  "V17-1_spec",
+  "V17-4_send",
+  "V17-2a_mock",
+  "V17-2_batch",
+  "V17-3_followup",
+  "V17-5_fix",
+  "V17-6_real",
+  "V17-7_analysis",
+  "V17-8_docs",
+  "V17-8_verify"
+ ],
+ "note": "status は todo・running・done・failed・held。findings・unverified・handoff は件数・状態・安全な識別子だけ（評価側の詳細は evaluator_only/）。done でも版の鍵が今と違えば出力を再利用しない。resume＝再開位置とコマンド、changed_files＝この単位で作った・変えたファイル"
+}

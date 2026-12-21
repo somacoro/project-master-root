@@ -1,0 +1,470 @@
+{
+ "run_id": "pw-v17-20261221a",
+ "unit": "V17-7",
+ "kind": "posthoc_failure_adjudication（実応答の L1 不合格の切り分け。事後・数え直さない）",
+ "api_calls": 0,
+ "prereg_sha256": "6277464ab6aab54d55d52b19829057165ace2d3a2df39ae5cea25ea2e2980e46",
+ "version_key": {
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "deps": {
+   "consensus_w14": "ae2649fe2bfd4ade",
+   "consensus_w13": "e0000f0f49c6af0d",
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v17.py": "0f21d9696d1412c4",
+   "spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+   "spatial_step2_pw_v17_b.py": "1cb13f7f4ef2fa54"
+  },
+  "prereg": "6277464ab6aab54d"
+ },
+ "saved_at": "2026-12-21T15:46:17+09:00",
+ "results": {
+  "rule": "実応答を見た後の切り分け（事後）。事前の採点・期待・採点の版は変えず、合格に数え直さない。区分と理由は AI の判断（人手の確認ではない）",
+  "classes": {
+   "A": "意味と下流（L2）は期待と同じ・欄の値が期待の制約と違う（期待の制約が指示文の規則より狭い候補）",
+   "B": "種類の区別（重要度の比較と条件つきの譲歩、持続する希望と一回の操作）が発話と指示文で決まりきらない（複数の妥当な読みの候補）",
+   "C": "指示文にない区別（下限の数量）による取り落としで、下流に届いた",
+   "D": "種類と欄の組合せが指示文の定義と合わない"
+  },
+  "counts": {
+   "B": 3,
+   "D": 1,
+   "A": 5,
+   "C": 1
+  },
+  "rows": [
+   {
+    "id": "D15-08",
+    "family12": "F2",
+    "source": "new_v15",
+    "L1_error_types": [
+     "extra",
+     "type"
+    ],
+    "scorer_failure": [
+     "over_interpreted",
+     "misread"
+    ],
+    "closest_reading": "indirect_comparison",
+    "field_diff": [
+     {
+      "required_type": "importance_comparison",
+      "matched_output": false,
+      "diff": {
+       "type": {
+        "expected": "importance_comparison",
+        "output": null
+       },
+       "persistence": {
+        "expected": [
+         "unknown",
+         "persistent",
+         "conditional"
+        ],
+        "output": null
+       },
+       "comparison": {
+        "expected": {
+         "preferred": "seats",
+         "over": "stage_count",
+         "form": [
+          "indirect"
+         ]
+        },
+        "output": null
+       },
+       "scope_labels": {
+        "expected": [],
+        "output": null
+       }
+      }
+     }
+    ],
+    "L2_requires_events": false,
+    "L2_ok": true,
+    "L3_ok": null,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "B",
+     "reason": "席を優先・ステージを後回しという比較の向きは合う。種類を重要度の比較ではなく条件つきの譲歩（持続性 conditional）にした。指示文の条件つきの譲歩は「一方が減るのを認める」表明で、「後回しでいい」は減少の許容とも読める。禁止だけの発話で、変換は合格（抑制の確認で、意味の取得の確認ではない）"
+    }
+   },
+   {
+    "id": "D15-14",
+    "family12": "F4",
+    "source": "new_v15",
+    "L1_error_types": [
+     "extra",
+     "missing",
+     "scope",
+     "target"
+    ],
+    "scorer_failure": [
+     "over_interpreted",
+     "misread"
+    ],
+    "closest_reading": "wish",
+    "field_diff": [
+     {
+      "required_type": "wish",
+      "matched_output": false,
+      "diff": {
+       "type": {
+        "expected": "wish",
+        "output": null
+       },
+       "item": {
+        "expected": "event_area",
+        "output": null
+       },
+       "direction": {
+        "expected": "+",
+        "output": null
+       },
+       "persistence": {
+        "expected": [
+         "persistent",
+         "unknown"
+        ],
+        "output": null
+       }
+      }
+     }
+    ],
+    "L2_requires_events": false,
+    "L2_ok": true,
+    "L3_ok": null,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "D",
+     "reason": "中央の催しの場所への不満を revise_request（今の案・this_proposal）にし、項目（event_area）と範囲（中央）を付けた。指示文の revise_request は対象を述べない不満で、対象を述べた不満は wish。種類と欄の組合せが指示文と合わない。禁止だけの発話で変換は合格だが、中央を広げる希望は記録されない"
+    }
+   },
+   {
+    "id": "D15-19",
+    "family12": "F5",
+    "source": "new_v15",
+    "L1_error_types": [
+     "direction"
+    ],
+    "scorer_failure": [
+     "misread"
+    ],
+    "closest_reading": "gold",
+    "field_diff": [
+     {
+      "required_type": [
+       "wish",
+       "op_request"
+      ],
+      "matched_output": true,
+      "diff": {
+       "direction": {
+        "expected": "+",
+        "output": null
+       }
+      }
+     }
+    ],
+    "L2_requires_events": true,
+    "L2_ok": true,
+    "L3_ok": null,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "A",
+     "reason": "合計の数量（mode total・4 本）は合う。向きを null にした。指示文の数量の規則（「合計 n 台に」＝mode total）は向きを書かず、一般の規則は「ほしい＝＋」で、どちらを優先するか指示文で決まらない。変換は合格（level_goal min 4 か op_goal total 4）"
+    }
+   },
+   {
+    "id": "D15-20",
+    "family12": "F5",
+    "source": "new_v15",
+    "L1_error_types": [
+     "quantity"
+    ],
+    "scorer_failure": [
+     "misread"
+    ],
+    "closest_reading": "gold",
+    "field_diff": [
+     {
+      "required_type": "wish",
+      "matched_output": true,
+      "diff": {
+       "quantity": {
+        "expected": {
+         "value": 1,
+         "unit": "基",
+         "mode": "total"
+        },
+        "output": {
+         "value": 1,
+         "unit": "基",
+         "mode": "unknown"
+        }
+       }
+      }
+     }
+    ],
+    "L2_requires_events": true,
+    "L2_ok": false,
+    "L3_ok": false,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "C",
+     "reason": "「少なくとも 1 基」を mode unknown にした。指示文に下限（少なくとも）の規則がなく、「追加か合計か決まらなければ unknown」に当てた。変換で下限の目標（level_goal min 1）ができず L2・L3 とも不合格。意味の取り落としが下流に届いた例"
+    }
+   },
+   {
+    "id": "D15-29",
+    "family12": "F6",
+    "source": "new_v15",
+    "L1_error_types": [
+     "direction"
+    ],
+    "scorer_failure": [
+     "misread"
+    ],
+    "closest_reading": "unsupported",
+    "field_diff": [
+     {
+      "required_type": "unsupported",
+      "matched_output": true,
+      "diff": {
+       "direction": {
+        "expected": null,
+        "output": "-"
+       }
+      }
+     }
+    ],
+    "L2_requires_events": false,
+    "L2_ok": true,
+    "L3_ok": null,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "A",
+     "reason": "登録のない操作を unsupported にし、代理の項目は作らなかった。向き（－）を付けた。期待は unsupported の向きを null に限るが、指示文は unsupported の向きを決めていない。禁止のイベントは出ない"
+    }
+   },
+   {
+    "id": "D15-38",
+    "family12": "F8",
+    "source": "existing_dev",
+    "L1_error_types": [
+     "direction",
+     "target"
+    ],
+    "scorer_failure": [
+     "misread"
+    ],
+    "closest_reading": "gold",
+    "field_diff": [
+     {
+      "required_type": "conditional_concession",
+      "matched_output": true,
+      "diff": {
+       "item": {
+        "expected": null,
+        "output": "seats"
+       },
+       "direction": {
+        "expected": null,
+        "output": "+"
+       }
+      }
+     }
+    ],
+    "L2_requires_events": true,
+    "L2_ok": true,
+    "L3_ok": null,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "A",
+     "reason": "条件つきの譲歩（芝生を減らしてよい・席を求める、今回だけ）と比較の向きは合う。期待では別の op_request（席を増やす）に置く項目と向きを、譲歩の根拠に付けた。変換は合格"
+    }
+   },
+   {
+    "id": "D15-40",
+    "family12": "F9",
+    "source": "new_v15",
+    "L1_error_types": [
+     "persistence",
+     "type"
+    ],
+    "scorer_failure": [
+     "misread"
+    ],
+    "closest_reading": "gold",
+    "field_diff": [
+     {
+      "required_type": "wish",
+      "matched_output": false,
+      "diff": {
+       "type": {
+        "expected": "wish",
+        "output": null
+       },
+       "item": {
+        "expected": "stage_count",
+        "output": null
+       },
+       "direction": {
+        "expected": "+",
+        "output": null
+       },
+       "persistence": {
+        "expected": [
+         "persistent"
+        ],
+        "output": null
+       },
+       "scope_labels": {
+        "expected": [
+         "中央"
+        ],
+        "output": null
+       }
+      }
+     }
+    ],
+    "L2_requires_events": true,
+    "L2_ok": false,
+    "L3_ok": null,
+    "pairs_failed": [
+     "P9"
+    ],
+    "adjudication": {
+     "class": "B",
+     "reason": "中央にステージを置く依頼を、持続する希望（wish）ではなく一回の操作の依頼（op_request・this_turn）にした。指示文の wish と op_request の区別は発話の「置いてほしい」だけでは決まりにくい。変換では中央のステージの希望の記録ができず L2 不合格、対 P9 も不合格"
+    }
+   },
+   {
+    "id": "D15-44",
+    "family12": "F9",
+    "source": "existing_dev",
+    "L1_error_types": [
+     "extra"
+    ],
+    "scorer_failure": [
+     "over_interpreted"
+    ],
+    "closest_reading": "covered_only",
+    "field_diff": [
+     {
+      "required_type": "wish",
+      "matched_output": true,
+      "diff": {}
+     }
+    ],
+    "L2_requires_events": true,
+    "L2_ok": true,
+    "L3_ok": null,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "B",
+     "reason": "屋根の下の席の希望（covered_seats）は合う。屋根を置く部分を op_request（this_turn）にし、席の範囲に関係の文（その下に）を付けた。期待の読みは屋根も持続する希望か、屋根の下の席だけ。変換は合格（屋根の下の席の希望は記録される）"
+    }
+   },
+   {
+    "id": "D15-58",
+    "family12": "F12",
+    "source": "new_v15",
+    "L1_error_types": [
+     "direction"
+    ],
+    "scorer_failure": [
+     "misread"
+    ],
+    "closest_reading": "unsupported",
+    "field_diff": [
+     {
+      "required_type": "unsupported",
+      "matched_output": true,
+      "diff": {
+       "direction": {
+        "expected": null,
+        "output": "+"
+       }
+      }
+     }
+    ],
+    "L2_requires_events": false,
+    "L2_ok": true,
+    "L3_ok": true,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "A",
+     "reason": "屋台を unsupported にし、置ける区画（setup_units）への読み替え（代理の項目）はしなかった。向き（＋）を付けた点だけが期待の制約と違う"
+    }
+   },
+   {
+    "id": "D15-59",
+    "family12": "F12",
+    "source": "new_v15",
+    "L1_error_types": [
+     "direction"
+    ],
+    "scorer_failure": [
+     "misread"
+    ],
+    "closest_reading": "unsupported",
+    "field_diff": [
+     {
+      "required_type": "unsupported",
+      "matched_output": true,
+      "diff": {
+       "direction": {
+        "expected": null,
+        "output": "+"
+       }
+      }
+     }
+    ],
+    "L2_requires_events": false,
+    "L2_ok": true,
+    "L3_ok": true,
+    "pairs_failed": [],
+    "adjudication": {
+     "class": "A",
+     "reason": "ミストの装置を unsupported にした。向き（＋）を付けた点だけが期待の制約と違う"
+    }
+   }
+  ],
+  "pairs_failed": [
+   "P9"
+  ],
+  "downstream": {
+   "L1_ng_L2_ok": 8,
+   "L1_ng_L2_ng": [
+    "D15-20",
+    "D15-40"
+   ],
+   "L1_ng_L2_ok_forbid_only": [
+    "D15-08",
+    "D15-14",
+    "D15-29",
+    "D15-58",
+    "D15-59"
+   ],
+   "L1_ng_L2_ok_requires_events": [
+    "D15-19",
+    "D15-38",
+    "D15-44"
+   ]
+  }
+ },
+ "criteria": {
+  "事前に固定した採点の結果（score/real/score_summary.json）を先に保存し、この切り分けは数え直さない": true,
+  "L1 の不合格の全件に切り分けを付けた": true,
+  "下流（L2・L3・対）の不合格は L1 の不合格の中の発話に限られる": true
+ },
+ "all_criteria_met": true,
+ "sec": 0.0
+}

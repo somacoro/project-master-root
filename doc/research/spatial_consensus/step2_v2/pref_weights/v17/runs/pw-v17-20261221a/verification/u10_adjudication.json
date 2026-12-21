@@ -1,0 +1,85 @@
+{
+ "run_id": "pw-v17-20261221a",
+ "kind": "u10_adjudication（生の走査に対する判断。件数・位置・安全な識別子だけ）",
+ "saved_at": "2026-12-21T15:33:49+09:00",
+ "raw_scan": "doc/research/spatial_consensus/step2_v2/pref_weights/v17/runs/pw-v17-20261221a/verification/u10_raw_scan.json",
+ "negative_selftest": {
+  "ok": true,
+  "n_forms": 10
+ },
+ "category_selftest": {
+  "ok": true,
+  "per_category": {
+   "send_body": {
+    "normal_detected": false,
+    "negative_detected": true
+   },
+   "input_source": {
+    "normal_detected": false,
+    "negative_detected": true
+   },
+   "saved_response": {
+    "normal_detected": false,
+    "negative_detected": true
+   },
+   "progress": {
+    "normal_detected": false,
+    "negative_detected": true
+   },
+   "exception": {
+    "normal_detected": false,
+    "negative_detected": true
+   },
+   "resume_record": {
+    "normal_detected": false,
+    "negative_detected": true
+   },
+   "check_record": {
+    "normal_detected": false,
+    "negative_detected": true
+   }
+  }
+ },
+ "scans": {
+  "v17_dev_run": {
+   "known": 0,
+   "unknown": []
+  },
+  "v17_protocol_and_results": {
+   "known": 0,
+   "unknown": []
+  }
+ },
+ "code": {
+  "known": [],
+  "unknown": [],
+  "network_imports": {
+   "spatial_step2_pw_v17.py": [
+    "plaza_backend:llm_client"
+   ],
+   "spatial_step2_pw_v17_b.py": [
+    "plaza_backend:llm_client"
+   ],
+   "spatial_step2_pw_v17_send.py": [
+    "plaza_backend:llm_client"
+   ]
+  },
+  "reads_env_or_dotenv": [],
+  "real_transport_outside_send_script": [],
+  "send_script_imports_old_analysis": []
+ },
+ "criteria": {
+  "負例で走査が止まる（u10_15 の形式を全て検出・目印のない対照は検出しない）": true,
+  "区分ごとの負例は検出し、正常例は検出しない（送信本文・入力の材料・保存した応答・進捗・例外・再開の記録・検査記録）": true,
+  "v17 の開発版の run（出力・進捗・再開の記述・検査記録・偽の送信の記録。評価側の保存先を除く）に目印がない（未知の一致 0）": true,
+  "v17 の条件書（設計・送信本文・公開の入力の参照）・結果の保存先（評価側を除く）に目印がない": true,
+  "最終の送信本文（60 件）に目印・評価側の語がない": true,
+  "v17 のコードに秘密情報・本人の資料の語の文字列がない（既知の一致の登録なし）": true,
+  "v17 のコードは dotenv のファイル・鍵の環境変数を読まない": true,
+  "LLM・通信のモジュールを読み込むのは v17 の送信の経路と、模擬台帳・偽の送信口だけを使う v17 の評価側のスクリプト": true,
+  "実際の送信口（承認つきの送信口・OpenAI の客体・llm_client の送信の関数）を作るのは v17 の送信のスクリプトだけ": true,
+  "v17 の送信のスクリプトは旧版の分析スクリプトを読み込まない": true,
+  "API の台帳が開始時と同じ（研究 API 0 回）": true
+ },
+ "go_no_go": "go（U10 の条件は満たす。実送信は承認記録・最終条件とあわせて判断）"
+}

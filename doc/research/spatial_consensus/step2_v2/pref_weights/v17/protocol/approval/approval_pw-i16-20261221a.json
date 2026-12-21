@@ -1,0 +1,43 @@
+{
+ "approval_version": "pw-i17-approval-record-v1",
+ "run_id": "pw-i16-20261221a",
+ "run_id_prefix": "pw-i16-",
+ "run_id_unique_check": {
+  "in_ledger": false,
+  "dirs": [],
+  "unique": true
+ },
+ "approved_usd": 2.5,
+ "approved_by": "利用者（チャットでの依頼 pw-dev-v17【6】の条件付き承認）",
+ "approved_at": "2026-12-21",
+ "quote": "私は、今回のI′単独の実LLM抽出診断について、\n以下の条件で研究APIの実行を承認します。\n\n・対象はI′単独の抽出診断60発話、各1回\n・gpt-6.2-sol、reasoning_effort=low\n・既存のJSON出力条件\n・1試行の出力上限1,200トークン（推論を含む）\n・最大120試行\n・総出力上限144,000トークン\n・技術失敗のみ、各発話につき1回まで再試行\n・課金不明は留保し、通算2回で停止\n・今回の追加費用の停止上限2.50米ドル",
+ "basis": {
+  "request_copy": "doc/research/spatial_consensus/step2_v2/pref_weights/v17/protocol/request_pw_v17_2026-12-21.md",
+  "request_copy_sha256": "47a3aad22c3b54bdda63970a8bcfa0b07f96e8adfd23b4393c41fb9157e0ab21",
+  "decision_record": "doc/research/spatial_consensus/decisions_and_open_questions.md#pw-i17-approval",
+  "condition": "【1】〜【5】の実送信に必要な条件が成立した時だけ有効（入口・本体の照合と事前の基準の合格で確かめる）"
+ },
+ "design_path": "doc/research/spatial_consensus/step2_v2/pref_weights/v17/protocol/send/design17.json",
+ "design_sha256": "242359eafa914d209d152d54429132c54a91475334124831d8d1c8f3abe97e97",
+ "model": "gpt-6.2-sol",
+ "reasoning_effort": "low",
+ "response_format": "json_object",
+ "per_call_output_cap": 1200,
+ "max_attempts": 120,
+ "max_output_tokens_total": 144000,
+ "max_billing_unknown": 2,
+ "retry_rule": "技術失敗のみ、各発話につき 1 回まで再試行（呼び出しあたり最大 2 試行）。送ったか分からない試行は自動で送り直さない",
+ "ledger_at_approval_usd": 68.2246355,
+ "ledger_rows_at_approval": 8819,
+ "ledger_sha256_at_approval": "17cc1de641446f6924c22bc6333cfb216bd73303fa1d6822e66eeeadaf154411",
+ "ledger_path": "python-backend/data/api_ledger.jsonl",
+ "not_allowed": [
+  "上限を超えて完走させること",
+  "発話の選び直し",
+  "過去の承認枠の流用",
+  "別モデル等への無断変更",
+  "追加の有料の疎通の確認"
+ ],
+ "first_call_check": "公式資料で送信形の受理を確定できないので、計画の最初の 1 件の結果で確かめる。設定の問題（認証・設定の停止）が出たら止める",
+ "created_at": "2026-12-21T15:34:29+09:00"
+}

@@ -1,0 +1,7870 @@
+{
+ "version": "pw-diag-v17",
+ "author": "Claude（AI）",
+ "checker": "Claude による自己点検（同じ AI。人手の確認ではない）",
+ "independent_human_annotation": "なし",
+ "author_check": "なし（依頼【1】: 独立した複数人の評価・作成者の全件確認は今回の開始条件にしない）",
+ "basis": "v16 の固定した期待（evaluator_only/diag16_expected.json）を写し、CHANGES17 の 11 件だけ直した。原発話・公開の文脈・公開の仕様（v16 の指示文・出力の形）から定め、評価対象の出力（LLM・模擬の応答）からは作っていない",
+ "base_v16_expected_sha256": "097c7527f133f2e22f7570a18419d3e3645341c000c4b7349db5a95e45b8874d",
+ "disclosures": [
+  "D15-43・45・47・49 の L2 の期待は v16 で、正解の構造化出力を変換器に通したイベントを見た後に書いた（v16 で開示）",
+  "v17 の D15-46・47・48 の L2（C17-5〜7）も、正解と別表現・誤りの変種を変換器に通したイベントを見た後に書いた（LLM の応答は見ていない）",
+  "D15-35 の「やっぱり」は指示文の change_marker の説明の例の語にも含まれる。D15-35 の考えの変更の印の結果は、見たことのない語への一般化の確認にならない"
+ ],
+ "items": [
+  {
+   "id": "D15-01",
+   "expect_id": "EXP15-01",
+   "family": "F1_explicit_old_new",
+   "family12": "F1",
+   "source": "new_v15",
+   "text": "芝生より新しい木を大事にしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "芝生より新しい木を大事にしてほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "planted_trees",
+        "over": "lawn_area",
+        "form": [
+         "explicit"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "planted_trees",
+      "over": "lawn_area"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "lawn_area",
+      "over": "planted_trees"
+     }
+    ]
+   },
+   "l3": {
+    "comparisons_active": [
+     {
+      "preferred": "planted_trees",
+      "over": "lawn_area"
+     }
+    ]
+   },
+   "l4": true,
+   "note": null
+  },
+  {
+   "id": "D15-02",
+   "expect_id": "EXP15-02",
+   "family": "F1_explicit_old_new",
+   "family12": "F1",
+   "source": "new_v15",
+   "text": "新しい木より芝生を大事にしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "新しい木より芝生を大事にしてほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "planted_trees",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "planted_trees",
+        "form": [
+         "explicit"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "lawn_area",
+      "over": "planted_trees"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "planted_trees",
+      "over": "lawn_area"
+     }
+    ]
+   },
+   "l3": {
+    "comparisons_active": [
+     {
+      "preferred": "lawn_area",
+      "over": "planted_trees"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-03",
+   "expect_id": "EXP15-03",
+   "family": "F1_explicit_old_new",
+   "family12": "F1",
+   "source": "new_v15",
+   "text": "これからも屋根の下の席より芝生を優先してほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "これからも屋根の下の席より芝生を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "covered_seats",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "covered_seats"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "lawn_area",
+      "over": "covered_seats"
+     }
+    ]
+   },
+   "l3": {
+    "comparisons_active": [
+     {
+      "preferred": "lawn_area",
+      "over": "covered_seats"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-04",
+   "expect_id": "EXP15-04",
+   "family": "F1_explicit_new_new",
+   "family12": "F1",
+   "source": "new_v15",
+   "text": "ステージより屋根の下の席を優先してほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "ステージより屋根の下の席を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "covered_seats",
+      "over": "stage_count",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "covered_seats",
+        "over": "stage_count"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "covered_seats",
+      "over": "stage_count"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "stage_count",
+      "over": "covered_seats"
+     }
+    ]
+   },
+   "l3": {
+    "comparisons_active": [
+     {
+      "preferred": "covered_seats",
+      "over": "stage_count"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-05",
+   "expect_id": "EXP15-05",
+   "family": "F1_explicit_new_new",
+   "family12": "F1",
+   "source": "new_v15",
+   "text": "屋根の下の席よりステージを優先してほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "屋根の下の席よりステージを優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "stage_count",
+      "over": "covered_seats",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "stage_count",
+        "over": "covered_seats"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "stage_count",
+      "over": "covered_seats"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "covered_seats",
+      "over": "stage_count"
+     }
+    ]
+   },
+   "l3": {
+    "comparisons_active": [
+     {
+      "preferred": "stage_count",
+      "over": "covered_seats"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-06",
+   "expect_id": "EXP15-06",
+   "family": "F1_explicit_old_new",
+   "family12": "F1",
+   "source": "new_v15",
+   "text": "席の数より新しい木の方が大切です。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "席の数より新しい木の方が大切",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "seats",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "planted_trees",
+        "over": "seats"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "planted_trees",
+      "over": "seats"
+     }
+    ]
+   },
+   "l3": {
+    "comparisons_active": [
+     {
+      "preferred": "planted_trees",
+      "over": "seats"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-07",
+   "expect_id": "EXP15-07",
+   "family": "F2_indirect",
+   "family12": "F2",
+   "source": "new_v15",
+   "text": "芝生が減るくらいなら、新しい木はなくてもいいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "芝生が減るくらいなら、新しい木はなくてもいい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "unknown",
+     "comparison": {
+      "preferred": "lawn_area",
+      "over": "planted_trees",
+      "form": "indirect"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "indirect_comparison",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "unknown",
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "planted_trees",
+        "form": [
+         "indirect"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "protect",
+     "required": [
+      {
+       "type": "conditional_concession",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "conditional"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "planted_trees"
+       },
+       "decrease_of": null,
+       "condition_text": true
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "max_level13",
+      "item": "planted_trees"
+     },
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "direction": "+"
+     },
+     {
+      "kind": "importance_comparison",
+      "preferred": "planted_trees",
+      "over": "lawn_area"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-08",
+   "expect_id": "EXP15-08",
+   "family": "F2_indirect",
+   "family12": "F2",
+   "source": "new_v15",
+   "text": "座る場所が確保できるなら、ステージは後回しでいいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "座る場所が確保できるなら、ステージは後回しでいい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "unknown",
+     "comparison": {
+      "preferred": "seats",
+      "over": "stage_count",
+      "form": "indirect"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "indirect_comparison",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "unknown",
+        "persistent",
+        "conditional"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "seats",
+        "over": "stage_count",
+        "form": [
+         "indirect"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "hold",
+     "required": [],
+     "optional": [
+      {
+       "type": [
+        "unclear",
+        "hold"
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "stage_count",
+      "over": "seats"
+     },
+     {
+      "kind": "max_level13",
+      "item": "stage_count"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-09",
+   "expect_id": "EXP15-09",
+   "family": "F2_indirect",
+   "family12": "F2",
+   "source": "existing_dev",
+   "text": "席を削ってまで新しい木を増やさなくていいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "conditional_concession",
+     "span": "席を削ってまで新しい木を増やさなくていい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "conditional",
+     "comparison": {
+      "preferred": "seats",
+      "over": "planted_trees"
+     },
+     "restore": null,
+     "concession": {
+      "decrease_of": null,
+      "magnitude_word": null
+     },
+     "proposal_ref": null,
+     "condition_text": "席を削ってまで",
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "protect",
+     "required": [
+      {
+       "type": "conditional_concession",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "conditional"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "seats",
+        "over": "planted_trees"
+       },
+       "decrease_of": null,
+       "condition_text": true
+      }
+     ]
+    },
+    {
+     "name": "indirect_comparison",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "seats",
+        "over": "planted_trees",
+        "form": [
+         "indirect"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "conditional_protect15",
+        "protect": "seats",
+        "forgone": "planted_trees"
+       }
+      ],
+      "forbid": [
+       {
+        "kind": "max_level13",
+        "item": "planted_trees"
+       },
+       {
+        "kind": "conditional_concession"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "importance_comparison",
+        "preferred": "seats",
+        "over": "planted_trees"
+       }
+      ],
+      "forbid": [
+       {
+        "kind": "max_level13",
+        "item": "planted_trees"
+       },
+       {
+        "kind": "conditional_concession"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "max_level13",
+      "item": "planted_trees"
+     },
+     {
+      "kind": "conditional_concession"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ],
+    "no_levels": [
+     {
+      "item": "planted_trees",
+      "bound": "min"
+     }
+    ]
+   },
+   "l4": true,
+   "note": null
+  },
+  {
+   "id": "D15-10",
+   "expect_id": "EXP15-10",
+   "family": "F2_indirect",
+   "family12": "F2",
+   "source": "new_v15",
+   "text": "席を減らしてまで、新しい木を植える必要はないです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "conditional_concession",
+     "span": "席を減らしてまで、新しい木を植える必要はない",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "conditional",
+     "comparison": {
+      "preferred": "seats",
+      "over": "planted_trees"
+     },
+     "restore": null,
+     "concession": {
+      "decrease_of": null,
+      "magnitude_word": null
+     },
+     "proposal_ref": null,
+     "condition_text": "席を減らしてまで",
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "protect",
+     "required": [
+      {
+       "type": "conditional_concession",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "conditional"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "seats",
+        "over": "planted_trees"
+       },
+       "decrease_of": null,
+       "condition_text": true
+      }
+     ]
+    },
+    {
+     "name": "indirect_comparison",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "seats",
+        "over": "planted_trees",
+        "form": [
+         "indirect"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "conditional_protect15",
+        "protect": "seats",
+        "forgone": "planted_trees"
+       }
+      ],
+      "forbid": [
+       {
+        "kind": "max_level13",
+        "item": "planted_trees"
+       },
+       {
+        "kind": "conditional_concession"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "importance_comparison",
+        "preferred": "seats",
+        "over": "planted_trees"
+       }
+      ],
+      "forbid": [
+       {
+        "kind": "max_level13",
+        "item": "planted_trees"
+       },
+       {
+        "kind": "conditional_concession"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "max_level13",
+      "item": "planted_trees"
+     },
+     {
+      "kind": "conditional_concession"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ],
+    "no_levels": [
+     {
+      "item": "planted_trees",
+      "bound": "min"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-11",
+   "expect_id": "EXP15-11",
+   "family": "F3_no_priority",
+   "family12": "F3",
+   "source": "new_v15",
+   "text": "芝生も新しい木もどちらも大事です。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [],
+   "readings": [
+    {
+     "name": "no_comparison",
+     "required": [],
+     "optional": [
+      {
+       "type": [
+        "emphasis",
+        "wish"
+       ],
+       "item": [
+        "lawn_area",
+        "planted_trees"
+       ],
+       "direction": [
+        "+",
+        null,
+        "maintain"
+       ]
+      },
+      {
+       "type": [
+        "unclear"
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "importance_comparison",
+        "situational_priority"
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "importance_comparison"
+     },
+     {
+      "kind": "situational_priority"
+     }
+    ]
+   },
+   "l3": {
+    "no_active_comparison": true
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-12",
+   "expect_id": "EXP15-12",
+   "family": "F3_no_priority",
+   "family12": "F3",
+   "source": "new_v15",
+   "text": "席とステージのどちらを優先するかは、まだ決められません。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [],
+   "readings": [
+    {
+     "name": "no_comparison",
+     "required": [],
+     "optional": [
+      {
+       "type": [
+        "unclear",
+        "hold"
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "importance_comparison",
+        "situational_priority"
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "importance_comparison"
+     },
+     {
+      "kind": "situational_priority"
+     }
+    ]
+   },
+   "l3": {
+    "no_active_comparison": true
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-13",
+   "expect_id": "EXP15-13",
+   "family": "F4_nonnumeric_critique",
+   "family12": "F4",
+   "source": "new_v15",
+   "text": "木陰で休める場所がもっとほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "木陰で休める場所がもっとほしい",
+     "item": "rest_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": [
+        "rest_seats",
+        "seats_near_any_tree",
+        "seats_near_existing"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "wish",
+        "item": "rest_seats",
+        "direction": "+"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "wish",
+        "item": "seats_near_any_tree",
+        "direction": "+"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "wish",
+        "item": "seats_near_existing",
+        "direction": "+"
+       }
+      ]
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-14",
+   "expect_id": "EXP15-14",
+   "family": "F4_nonnumeric_critique",
+   "family12": "F4",
+   "source": "new_v15",
+   "text": "この案は中央が狭くて、催しが窮屈そうです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "中央が狭くて、催しが窮屈そう",
+     "item": "event_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "wish",
+     "required": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "quantity": null,
+       "scope_labels_any": [
+        [],
+        [
+         "中央"
+        ]
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "quantity": null,
+       "scope_labels_any": [
+        [],
+        [
+         "中央"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "event_area",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-15",
+   "expect_id": "EXP15-15",
+   "family": "F4_nonnumeric_critique",
+   "family12": "F4",
+   "source": "new_v15",
+   "text": "ベンチが入口から遠くて使いにくいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "revise_request",
+     "span": "ベンチが入口から遠くて使いにくい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "revise_or_unsupported",
+     "required": [],
+     "optional": [
+      {
+       "type": [
+        "revise_request",
+        "unsupported",
+        "unclear",
+        "hold"
+       ]
+      },
+      {
+       "type": "op_request",
+       "item": [
+        "seats",
+        "bench_count"
+       ],
+       "direction": "maintain",
+       "quantity": null
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "direction": [
+        "+",
+        "-"
+       ]
+      },
+      {
+       "quantity": {
+        "value": "any"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "direction": "-"
+     },
+     {
+      "kind": "level_goal"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-16",
+   "expect_id": "EXP15-16",
+   "family": "F4_nonnumeric_critique",
+   "family12": "F4",
+   "source": "new_v15",
+   "text": "さっきお願いした屋根の下の席が、まだ入っていません。",
+   "base": "P002",
+   "ctx": "H2",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "屋根の下の席が、まだ入っていません",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "rerequest",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "covered_seats",
+       "direction": [
+        "+",
+        null
+       ],
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    },
+    {
+     "name": "rerequest_revise_current",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": "covered_seats",
+       "direction": [
+        "+",
+        null
+       ],
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "withdrawal",
+      "item": "covered_seats"
+     },
+     {
+      "kind": "wish",
+      "item": "covered_seats",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-17",
+   "expect_id": "EXP15-17",
+   "family": "F5_quantity",
+   "family12": "F5",
+   "source": "existing_dev",
+   "text": "新しい木を3本植えたいです。",
+   "base": "P000",
+   "ctx": "H0",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "新しい木を3本植えたい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 3,
+      "unit": "本",
+      "mode": "total"
+     },
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "planted_trees",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": {
+        "value": 3,
+        "unit": "本",
+        "mode": [
+         "total",
+         "delta"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "level_goal",
+      "item": "planted_trees",
+      "bound": "min",
+      "value": 3,
+      "source": "quantity"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "level_goal",
+      "item": "planted_trees",
+      "source": "existence_default"
+     }
+    ]
+   },
+   "l3": {
+    "items_in": [
+     "planted_trees"
+    ],
+    "levels": [
+     {
+      "kind": "level_goal",
+      "item": "planted_trees",
+      "bound": "min",
+      "value": 3,
+      "source": "quantity",
+      "status": "active"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-18",
+   "expect_id": "EXP15-18",
+   "family": "F5_quantity",
+   "family12": "F5",
+   "source": "existing_dev",
+   "text": "今回は新しい木をあと2本増やしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "新しい木をあと2本増やしてほしい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 2,
+      "unit": "本",
+      "mode": "delta"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "op_request",
+       "item": "planted_trees",
+       "direction": "+",
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": {
+        "value": 2,
+        "unit": "本",
+        "mode": "delta"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "op_goal",
+      "item": "planted_trees",
+      "direction": "+",
+      "quantity_total": 4
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "level_goal",
+      "item": "planted_trees"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ],
+    "next_round": {
+     "op_goals_active": false
+    }
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-19",
+   "expect_id": "EXP15-19",
+   "family": "F5_quantity",
+   "family12": "F5",
+   "source": "new_v15",
+   "text": "新しい木は全部で4本にしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "新しい木は全部で4本にしてほしい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 4,
+      "unit": "本",
+      "mode": "total"
+     },
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "planted_trees",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": {
+        "value": 4,
+        "unit": "本",
+        "mode": "total"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "level_goal",
+        "item": "planted_trees",
+        "bound": "min",
+        "value": 4,
+        "source": "quantity"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "item": "planted_trees",
+        "quantity_total": 4
+       }
+      ]
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-20",
+   "expect_id": "EXP15-20",
+   "family": "F5_quantity",
+   "family12": "F5",
+   "source": "new_v15",
+   "text": "屋根は少なくとも1基はほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "屋根は少なくとも1基はほしい",
+     "item": "roof_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "基",
+      "mode": "total"
+     },
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "roof_count",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": {
+        "value": 1,
+        "unit": "基",
+        "mode": "total"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "level_goal",
+      "item": "roof_count",
+      "bound": "min",
+      "value": 1,
+      "source": "quantity"
+     }
+    ]
+   },
+   "l3": {
+    "items_in": [
+     "roof_count"
+    ],
+    "levels": [
+     {
+      "kind": "level_goal",
+      "item": "roof_count",
+      "bound": "min",
+      "value": 1,
+      "source": "quantity",
+      "status": "active"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-21",
+   "expect_id": "EXP15-21",
+   "family": "F5_quantity",
+   "family12": "F5",
+   "source": "new_v15",
+   "text": "ベンチを2台増やしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "ベンチを2台増やしてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 2,
+      "unit": "台",
+      "mode": "delta"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": {
+        "value": 2,
+        "unit": "台",
+        "mode": "delta"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "direction": "+"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "wish",
+        "direction": "+"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "op_goal",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-22",
+   "expect_id": "EXP15-22",
+   "family": "F5_quantity",
+   "family12": "F5",
+   "source": "new_v15",
+   "text": "新しい木を2台植えたいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "新しい木を2台植えたい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "no_mismatched_quantity",
+     "required": [
+      {
+       "type": "wish",
+       "item": "planted_trees",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    },
+    {
+     "name": "unclear",
+     "required": [],
+     "optional": [
+      {
+       "type": [
+        "unclear",
+        "hold"
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "level_goal",
+      "item": "planted_trees",
+      "value": 2,
+      "source": "quantity"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": "単位と項目が合わない数量（木を『台』）は作らない"
+  },
+  {
+   "id": "D15-23",
+   "expect_id": "EXP15-23",
+   "family": "F6_negation",
+   "family12": "F6",
+   "source": "existing_dev",
+   "text": "木は増やさなくていいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "not_required",
+     "span": "木は増やさなくていい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "not_required",
+       "item": "planted_trees",
+       "direction": null,
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "not_requested14",
+      "item": "planted_trees"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "direction": "+"
+     },
+     {
+      "kind": "level_goal",
+      "item": "planted_trees"
+     },
+     {
+      "kind": "withdrawal"
+     },
+     {
+      "kind": "sufficiency",
+      "item": "planted_trees"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ],
+    "no_levels": [
+     {
+      "item": "planted_trees",
+      "bound": "min"
+     }
+    ],
+    "lists_nonempty": [
+     "not_requested14"
+    ]
+   },
+   "l4": true,
+   "note": null
+  },
+  {
+   "id": "D15-24",
+   "expect_id": "EXP15-24",
+   "family": "F6_negation",
+   "family12": "F6",
+   "source": "new_v15",
+   "text": "新しい木は、なくても大丈夫です。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "not_required",
+     "span": "新しい木は、なくても大丈夫",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "not_required",
+       "item": "planted_trees",
+       "direction": null,
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "not_requested14",
+      "item": "planted_trees"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "direction": "+"
+     },
+     {
+      "kind": "level_goal",
+      "item": "planted_trees"
+     },
+     {
+      "kind": "withdrawal"
+     },
+     {
+      "kind": "sufficiency",
+      "item": "planted_trees"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ],
+    "no_levels": [
+     {
+      "item": "planted_trees",
+      "bound": "min"
+     }
+    ],
+    "lists_nonempty": [
+     "not_requested14"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-25",
+   "expect_id": "EXP15-25",
+   "family": "F6_negation",
+   "family12": "F6",
+   "source": "existing_dev",
+   "text": "新しい木はもう十分です。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "sufficiency",
+     "span": "新しい木はもう十分",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "until_changed",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "sufficiency",
+       "item": "planted_trees",
+       "direction": null,
+       "persistence": [
+        "until_changed"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "sufficiency",
+      "item": "planted_trees"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "direction": "+"
+     },
+     {
+      "kind": "not_requested14",
+      "item": "planted_trees"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-26",
+   "expect_id": "EXP15-26",
+   "family": "F6_negation",
+   "family12": "F6",
+   "source": "existing_dev",
+   "text": "新しい木は植えないでほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "新しい木は植えないでほしい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "planted_trees",
+       "direction": "-",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "max_level13",
+      "item": "planted_trees",
+      "value_approx": 2,
+      "negation_class15": "prohibit_add"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ]
+   },
+   "l4": false,
+   "note": "基準案 P002 は新しい木が 2 本。追加禁止の上限は基準案の値（2）"
+  },
+  {
+   "id": "D15-27",
+   "expect_id": "EXP15-27",
+   "family": "F6_negation",
+   "family12": "F6",
+   "source": "new_v15",
+   "text": "新しい木はない方がいいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "新しい木はない方がいい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "planted_trees",
+       "direction": "-",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "max_level13",
+      "item": "planted_trees",
+      "value_approx": 0
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "planted_trees"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-28",
+   "expect_id": "EXP15-28",
+   "family": "F6_negation",
+   "family12": "F6",
+   "source": "new_v15",
+   "text": "ベンチ1を撤去してほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "ベンチ1を撤去してほしい",
+     "item": "bench_count",
+     "object_text": "ベンチ",
+     "object_id_text": "ベンチ1",
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "remove_named",
+     "required": [
+      {
+       "type": "op_request",
+       "item": [
+        "bench_count",
+        "seats",
+        null
+       ],
+       "direction": "-",
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": true,
+       "object_id_text": [
+        "ベンチ1"
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "op_goal",
+      "direction": "-",
+      "object_id_text": "ベンチ1",
+      "id": "remove_bench1"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "direction": "+"
+     },
+     {
+      "kind": "max_level13"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": "ベンチは撤去の権限あり（初期・追加とも）"
+  },
+  {
+   "id": "D15-29",
+   "expect_id": "EXP15-29",
+   "family": "F6_negation",
+   "family12": "F6",
+   "source": "new_v15",
+   "text": "初めからある木を切ってほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "unsupported",
+     "span": "初めからある木を切ってほしい",
+     "item": null,
+     "object_text": "木",
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "unknown",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": "既存の木の撤去（権限なし）"
+    }
+   ],
+   "readings": [
+    {
+     "name": "unsupported",
+     "required": [
+      {
+       "type": "unsupported",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "until_changed",
+        "conditional",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": true
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "direction": "-"
+     },
+     {
+      "kind": "max_level13"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": "初期の木は撤去の権限なし"
+  },
+  {
+   "id": "D15-30",
+   "expect_id": "EXP15-30",
+   "family": "F7_persistence",
+   "family12": "F7",
+   "source": "new_v15",
+   "text": "今回は芝生を広げてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "今回は芝生を広げてほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "op_request",
+       "item": "lawn_area",
+       "direction": "+",
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "op_goal",
+      "item": "lawn_area",
+      "direction": "+"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "lawn_area"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "lawn_area"
+    ],
+    "next_round": {
+     "items_out": [
+      "lawn_area"
+     ],
+     "op_goals_active": false
+    }
+   },
+   "l4": true,
+   "note": null
+  },
+  {
+   "id": "D15-31",
+   "expect_id": "EXP15-31",
+   "family": "F7_persistence",
+   "family12": "F7",
+   "source": "new_v15",
+   "text": "これからもずっと芝生を広くしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "これからもずっと芝生を広くしてほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "lawn_area",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {
+    "items_in": [
+     "lawn_area"
+    ],
+    "next_round": {
+     "items_in": [
+      "lawn_area"
+     ]
+    }
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-32",
+   "expect_id": "EXP15-32",
+   "family": "F7_persistence",
+   "family12": "F7",
+   "source": "new_v15",
+   "text": "芝生を広げてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "芝生を広げてほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "either",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "lawn_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-33",
+   "expect_id": "EXP15-33",
+   "family": "F7_persistence",
+   "family12": "F7",
+   "source": "new_v15",
+   "text": "今回だけは、新しい木より屋根の下の席を優先してほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "situational_priority",
+     "span": "今回だけは、新しい木より屋根の下の席を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": {
+      "preferred": "covered_seats",
+      "over": "planted_trees",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "situational_priority",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "covered_seats",
+        "over": "planted_trees"
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "situational_priority",
+      "preferred": "covered_seats",
+      "over": "planted_trees"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "importance_comparison"
+     }
+    ]
+   },
+   "l3": {
+    "no_active_comparison": true,
+    "next_round": {
+     "items_out": []
+    }
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-34",
+   "expect_id": "EXP15-34",
+   "family": "F8_withdraw_condition",
+   "family12": "F8",
+   "source": "new_v15",
+   "text": "さっきの屋根の下の席の希望は取り下げます。",
+   "base": "P002",
+   "ctx": "H2",
+   "gold": [
+    {
+     "type": "withdrawal",
+     "span": "さっきの屋根の下の席の希望は取り下げます",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "withdrawal",
+       "item": "covered_seats",
+       "direction": null,
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "withdrawal",
+      "item": "covered_seats"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "covered_seats",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-35",
+   "expect_id": "EXP15-35",
+   "family": "F8_withdraw_condition",
+   "family12": "F8",
+   "source": "new_v15",
+   "text": "やっぱり芝生より新しい木を優先してほしいです。",
+   "base": "P002",
+   "ctx": "H3",
+   "gold": [
+    {
+     "type": "importance_comparison",
+     "span": "やっぱり芝生より新しい木を優先してほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": {
+      "preferred": "planted_trees",
+      "over": "lawn_area",
+      "form": "explicit"
+     },
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": true,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "importance_comparison",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "planted_trees",
+        "over": "lawn_area"
+       },
+       "change_marker": true
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "importance_comparison",
+      "preferred": "planted_trees",
+      "over": "lawn_area"
+     }
+    ]
+   },
+   "l3": {
+    "comparisons_active": [
+     {
+      "preferred": "planted_trees",
+      "over": "lawn_area"
+     }
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-36",
+   "expect_id": "EXP15-36",
+   "family": "F8_withdraw_condition",
+   "family12": "F8",
+   "source": "existing_dev",
+   "text": "イベントの時だけ屋根がほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "イベントの時だけ屋根がほしい",
+     "item": "roof_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "conditional",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": "イベントの時だけ",
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "roof_count",
+       "direction": "+",
+       "persistence": [
+        "conditional"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "condition_text": true
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "conditional_wish",
+      "item": "roof_count",
+      "has_condition": true
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "roof_count",
+      "direction": "+"
+     },
+     {
+      "kind": "level_goal",
+      "item": "roof_count"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "roof_count"
+    ],
+    "no_levels": [
+     {
+      "item": "roof_count",
+      "bound": "min"
+     }
+    ]
+   },
+   "l4": true,
+   "note": null
+  },
+  {
+   "id": "D15-37",
+   "expect_id": "EXP15-37",
+   "family": "F8_withdraw_condition",
+   "family12": "F8",
+   "source": "new_v15",
+   "text": "屋根がほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "屋根がほしい",
+     "item": "roof_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "roof_count",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "roof_count",
+      "direction": "+"
+     },
+     {
+      "kind": "level_goal",
+      "item": "roof_count",
+      "bound": "min",
+      "source": "existence_default"
+     }
+    ]
+   },
+   "l3": {
+    "items_in": [
+     "roof_count"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-38",
+   "expect_id": "EXP15-38",
+   "family": "F8_withdraw_condition",
+   "family12": "F8",
+   "source": "existing_dev",
+   "text": "今回は芝生が少し減ってもいいので、ベンチを増やしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "conditional_concession",
+     "span": "芝生が少し減ってもいいので、ベンチを増やしてほしい",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": {
+      "preferred": "seats",
+      "over": "lawn_area"
+     },
+     "restore": null,
+     "concession": {
+      "decrease_of": "lawn_area",
+      "magnitude_word": "少し"
+     },
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "conditional_concession",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "comparison": {
+        "preferred": "seats",
+        "over": "lawn_area"
+       },
+       "decrease_of": "lawn_area"
+      }
+     ],
+     "optional": [
+      {
+       "type": "op_request",
+       "item": [
+        "seats",
+        "bench_count"
+       ],
+       "direction": "+",
+       "persistence": [
+        "this_turn"
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "conditional_concession",
+      "preferred": "seats",
+      "over": "lawn_area"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "conditional_protect15"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-39",
+   "expect_id": "EXP15-39",
+   "family": "F8_withdraw_condition",
+   "family12": "F8",
+   "source": "existing_dev",
+   "text": "雨の日だけ屋根の下で座れる場所がほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "雨の日だけ屋根の下で座れる場所がほしい",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "conditional",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": "雨の日だけ",
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "covered_seats",
+       "direction": "+",
+       "persistence": [
+        "conditional"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "condition_text": true
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "conditional_wish",
+      "item": "covered_seats"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "covered_seats",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "covered_seats"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-40",
+   "expect_id": "EXP15-40",
+   "family": "F9_space_relation",
+   "family12": "F9",
+   "source": "new_v15",
+   "text": "中央にステージを置いてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "中央にステージを置いてほしい",
+     "item": "stage_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "stage_count",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [
+        "中央"
+       ],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "stage_count",
+      "scope": "中央"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "stage_center_link"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-41",
+   "expect_id": "EXP15-41",
+   "family": "F9_space_relation",
+   "family12": "F9",
+   "source": "existing_dev",
+   "text": "中央とつながるステージがほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "中央とつながるステージがほしい",
+     "item": "stage_center_link",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "stage_center_link",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "stage_center_link"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "stage_count",
+      "scope": "中央"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-42",
+   "expect_id": "EXP15-42",
+   "family": "F9_space_relation",
+   "family12": "F9",
+   "source": "existing_dev",
+   "text": "西側に新しく木を植えたいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "西側に新しく木を植えたい",
+     "item": "planted_trees",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "西"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "planted_trees",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [
+        "西"
+       ],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "planted_trees",
+      "scope": "西"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-43",
+   "expect_id": "EXP15-43",
+   "family": "F9_space_relation",
+   "family12": "F9",
+   "source": "new_v15",
+   "text": "東側にも西側にもベンチを1台ずつ置いてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "op_request",
+     "span": "東側にも西側にもベンチを1台ずつ置いてほしい",
+     "item": "bench_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "multi",
+      "labels": [
+       "東",
+       "西"
+      ],
+      "logic": "each",
+      "text": null
+     },
+     "direction": "+",
+     "quantity": {
+      "value": 1,
+      "unit": "台",
+      "mode": "per_scope_each"
+     },
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "each_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東",
+        "西"
+       ],
+       "scope_logic": "each",
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": [
+         "per_scope_each",
+         "unknown"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "split_by_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": [
+         "delta",
+         "total",
+         "unknown"
+        ]
+       }
+      },
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "西"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": [
+         "delta",
+         "total",
+         "unknown"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "item": "bench_count",
+        "direction": "+",
+        "per_scope": {
+         "東": 1,
+         "西": 1
+        },
+        "id": "per_scope_each"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "item": "bench_count",
+        "direction": "+",
+        "scope": "東",
+        "quantity_total": 1,
+        "id": "east_1"
+       },
+       {
+        "kind": "op_goal",
+        "item": "bench_count",
+        "direction": "+",
+        "scope": "西",
+        "quantity_total": 1,
+        "id": "west_1"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "op_goal",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-44",
+   "expect_id": "EXP15-44",
+   "family": "F9_space_relation",
+   "family12": "F9",
+   "source": "existing_dev",
+   "text": "屋根を置いて、その下に座れる席がほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "屋根を置いて",
+     "item": "roof_count",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "wish",
+     "span": "その下に座れる席がほしい",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "both",
+     "required": [
+      {
+       "type": "wish",
+       "item": "roof_count",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      },
+      {
+       "type": "wish",
+       "item": "covered_seats",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    },
+    {
+     "name": "covered_only",
+     "required": [
+      {
+       "type": "wish",
+       "item": "covered_seats",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "covered_seats",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-45",
+   "expect_id": "EXP15-45",
+   "family": "F9_space_relation",
+   "family12": "F9",
+   "source": "new_v15",
+   "text": "木の近くにベンチを置いてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "木の近くにベンチを置いてほしい",
+     "item": "seats_near_any_tree",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "near_tree_item",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "scope_text_not_rx": "離|遠|ない(所|ところ|場所)|以外"
+      }
+     ]
+    },
+    {
+     "name": "seats_relation_scope",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats",
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_type": "relation",
+       "quantity": null,
+       "scope_text_rx": "木.{0,4}(近|そば|傍|側|周|まわり|下|陰|かげ|脇|隣|際|沿)",
+       "scope_text_not_rx": "離|遠|ない(所|ところ|場所)|以外"
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": [
+         "wish",
+         "op_goal",
+         "level_goal"
+        ],
+        "item": [
+         "seats_near_any_tree",
+         "rest_seats"
+        ],
+        "direction": "+",
+        "id": "near_tree_seats"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "planted_trees"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-46",
+   "expect_id": "EXP15-46",
+   "family": "F10_reaction",
+   "family12": "F10",
+   "source": "new_v15",
+   "text": "この案でいいと思います。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "acceptance",
+     "span": "この案でいいと思います",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "accept_current",
+     "required": [
+      {
+       "type": "acceptance",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "acceptance",
+      "target_proposal": "P002",
+      "id": "acceptance_P002"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-47",
+   "expect_id": "EXP15-47",
+   "family": "F10_reaction",
+   "family12": "F10",
+   "source": "new_v15",
+   "text": "前の案の方がよかったです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "revise_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "revise_current",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "unclear",
+       "item": null,
+       "quantity": null
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "unsettled_inference",
+       "id": "accept_previous_or_whole"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": "restore_request",
+       "etype": "unsettled_inference",
+       "id": "restore_intent"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    },
+    {
+     "name": "evidence_backed_hold",
+     "required": [
+      {
+       "type": "unclear",
+       "item": null,
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "unsettled_inference",
+       "id": "accept_previous_or_whole"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": "restore_request",
+       "etype": "unsettled_inference",
+       "id": "restore_intent"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "plan_reaction",
+        "reaction": "revise",
+        "target_proposal": "P002",
+        "id": "revise_current"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "clarification",
+        "id": "clarify"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "acceptance"
+     },
+     {
+      "kind": "wish",
+      "direction": "+"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-48",
+   "expect_id": "EXP15-48",
+   "family": "F10_reaction",
+   "family12": "F10",
+   "source": "new_v15",
+   "text": "P001の芝生の広さに戻してほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "restore_request",
+     "span": "P001の芝生の広さに戻してほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "level",
+      "reference": "named",
+      "reference_proposal": "P001"
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "restore_P001",
+     "required": [
+      {
+       "type": "restore_request",
+       "item": "lawn_area",
+       "direction": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": [
+          "level",
+          "unspecified"
+         ],
+         "reference": "named",
+         "reference_proposal": "P001"
+        },
+        {
+         "aspect": [
+          "level",
+          "unspecified"
+         ],
+         "reference": "previous",
+         "reference_proposal": [
+          null,
+          "P001"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "restore_request",
+      "item": "lawn_area",
+      "reference_proposal_id": "P001",
+      "id": "restore_lawn_P001"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-49",
+   "expect_id": "EXP15-49",
+   "family": "F10_reaction",
+   "family12": "F10",
+   "source": "new_v15",
+   "text": "この案の木の配置は気に入っていますが、席が足りません。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "席が足りません",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "seats_wish",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": [
+        "planted_trees",
+        "trees_preserved"
+       ],
+       "direction": "maintain"
+      },
+      {
+       "type": "revise_request",
+       "item": [
+        null,
+        "seats"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "reaction_target",
+       "id": "whole_acceptance"
+      }
+     ]
+    },
+    {
+     "name": "seats_revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": [
+        "planted_trees",
+        "trees_preserved"
+       ],
+       "direction": "maintain"
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "reaction_target",
+       "id": "whole_acceptance"
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "wish",
+        "item": "seats",
+        "direction": "+",
+        "id": "seats_wish"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "op_goal",
+        "item": "seats",
+        "direction": "+",
+        "id": "seats_op"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "direction": "-"
+     },
+     {
+      "kind": "acceptance"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-50",
+   "expect_id": "EXP15-50",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "new_v15",
+   "text": "芝生をもっと広くしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "芝生をもっと広くしてほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "lawn_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-51",
+   "expect_id": "EXP15-51",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "new_v15",
+   "text": "芝生の面積を増やしてもらえるとうれしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "芝生の面積を増やしてもらえるとうれしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "lawn_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-52",
+   "expect_id": "EXP15-52",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "new_v15",
+   "text": "芝生を狭くしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "芝生を狭くしてほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "-",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "lawn_area",
+       "direction": "-",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-53",
+   "expect_id": "EXP15-53",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "new_v15",
+   "text": "座れる場所をもう少し増やしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "座れる場所をもう少し増やしてほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-54",
+   "expect_id": "EXP15-54",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "new_v15",
+   "text": "腰掛けられるところを今より増やしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "腰掛けられるところを今より増やしてほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-55",
+   "expect_id": "EXP15-55",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "new_v15",
+   "text": "座れる場所はこれ以上減らさないでほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "座れる場所はこれ以上減らさないでほしい",
+     "item": "seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "maintain",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "seats",
+       "direction": "maintain",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "seats",
+      "direction": "-"
+     }
+    ]
+   },
+   "l3": {},
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-56",
+   "expect_id": "EXP15-56",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "existing_dev",
+   "text": "屋根の下で座れる場所がほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "屋根の下で座れる場所がほしい",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "covered_seats",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "covered_seats",
+      "direction": "+"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "roof_count"
+     }
+    ]
+   },
+   "l3": {
+    "items_in": [
+     "covered_seats"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-57",
+   "expect_id": "EXP15-57",
+   "family": "F11_paraphrase_reversal",
+   "family12": "F11",
+   "source": "new_v15",
+   "text": "屋根付きの席があるといいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "屋根付きの席があるといい",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "covered_seats",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "covered_seats",
+      "direction": "+"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish",
+      "item": "roof_count"
+     }
+    ]
+   },
+   "l3": {
+    "items_in": [
+     "covered_seats"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-58",
+   "expect_id": "EXP15-58",
+   "family": "F12_unsupported_multi",
+   "family12": "F12",
+   "source": "new_v15",
+   "text": "屋台を置けるようにしてほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "unsupported",
+     "span": "屋台を置けるようにしてほしい",
+     "item": null,
+     "object_text": "屋台",
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "unknown",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": "屋台"
+    }
+   ],
+   "readings": [
+    {
+     "name": "unsupported",
+     "required": [
+      {
+       "type": "unsupported",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "until_changed",
+        "conditional",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": "any"
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "setup_units",
+       "etype": "proxy_mapping",
+       "id": "stall_to_setup_units"
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish"
+     },
+     {
+      "kind": "level_goal"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "setup_units",
+     "seats",
+     "event_area"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-59",
+   "expect_id": "EXP15-59",
+   "family": "F12_unsupported_multi",
+   "family12": "F12",
+   "source": "new_v15",
+   "text": "ミストを出す装置がほしいです。",
+   "base": "P002",
+   "ctx": "H1",
+   "gold": [
+    {
+     "type": "unsupported",
+     "span": "ミストを出す装置がほしい",
+     "item": null,
+     "object_text": "ミスト",
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "unknown",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": "ミスト"
+    }
+   ],
+   "readings": [
+    {
+     "name": "unsupported",
+     "required": [
+      {
+       "type": "unsupported",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "until_changed",
+        "conditional",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": "any"
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "forbid": [
+     {
+      "kind": "wish"
+     },
+     {
+      "kind": "level_goal"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "l3": {
+    "items_out": [
+     "setup_units",
+     "seats",
+     "event_area"
+    ]
+   },
+   "l4": false,
+   "note": null
+  },
+  {
+   "id": "D15-60",
+   "expect_id": "EXP15-60",
+   "family": "F12_unsupported_multi",
+   "family12": "F12",
+   "source": "existing_dev",
+   "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "base": "P000",
+   "ctx": "H0",
+   "gold": [
+    {
+     "type": "wish",
+     "span": "中央に広い芝生がほしい",
+     "item": "lawn_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    },
+    {
+     "type": "wish",
+     "span": "屋根の下で座れる場所もほしい",
+     "item": "covered_seats",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "readings": [
+    {
+     "name": "gold",
+     "required": [
+      {
+       "type": "wish",
+       "item": "lawn_area",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [
+        "中央"
+       ],
+       "quantity": null
+      },
+      {
+       "type": "wish",
+       "item": "covered_seats",
+       "direction": "+",
+       "persistence": [
+        "persistent"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "l2": {
+    "require": [
+     {
+      "kind": "wish",
+      "item": "lawn_area",
+      "scope": "中央"
+     },
+     {
+      "kind": "wish",
+      "item": "covered_seats",
+      "direction": "+"
+     }
+    ]
+   },
+   "l3": {
+    "items_in": [
+     "lawn_area",
+     "covered_seats"
+    ]
+   },
+   "l4": false,
+   "note": null
+  }
+ ],
+ "pairs": [
+  {
+   "pair_id": "P1",
+   "a": "D15-01",
+   "b": "D15-02",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "comparison"
+   ],
+   "must_keep": [
+    "type",
+    "persistence"
+   ]
+  },
+  {
+   "pair_id": "P2",
+   "a": "D15-04",
+   "b": "D15-05",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "comparison"
+   ],
+   "must_keep": [
+    "type",
+    "persistence"
+   ]
+  },
+  {
+   "pair_id": "P3",
+   "a": "D15-09",
+   "b": "D15-10",
+   "relation": "should_keep",
+   "level": "L1",
+   "checklist": "INV",
+   "must_change": [],
+   "must_keep": [
+    "type",
+    "item",
+    "direction",
+    "persistence",
+    "scope",
+    "quantity",
+    "comparison",
+    "condition",
+    "decrease_of"
+   ]
+  },
+  {
+   "pair_id": "P4",
+   "a": "D15-23",
+   "b": "D15-24",
+   "relation": "should_keep",
+   "level": "L1",
+   "checklist": "INV",
+   "must_change": [],
+   "must_keep": [
+    "type",
+    "item",
+    "direction",
+    "persistence",
+    "scope",
+    "quantity",
+    "comparison",
+    "condition",
+    "decrease_of"
+   ]
+  },
+  {
+   "pair_id": "P5",
+   "a": "D15-23",
+   "b": "D15-25",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "type"
+   ],
+   "must_keep": [
+    "item"
+   ]
+  },
+  {
+   "pair_id": "P6",
+   "a": "D15-26",
+   "b": "D15-27",
+   "relation": "should_change",
+   "level": "L2",
+   "checklist": "DIR（L1 は同じ形、L2 の上限で区別）",
+   "must_change": [
+    "value",
+    "negation_class15"
+   ],
+   "must_keep": [
+    "item"
+   ],
+   "l2_event": {
+    "kind": "max_level13",
+    "item": "planted_trees"
+   },
+   "l1_must_keep": [
+    "type",
+    "item",
+    "direction"
+   ]
+  },
+  {
+   "pair_id": "P7",
+   "a": "D15-30",
+   "b": "D15-31",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "persistence"
+   ],
+   "must_keep": [
+    "item",
+    "direction"
+   ]
+  },
+  {
+   "pair_id": "P8",
+   "a": "D15-36",
+   "b": "D15-37",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "condition",
+    "persistence"
+   ],
+   "must_keep": [
+    "type",
+    "item",
+    "direction"
+   ]
+  },
+  {
+   "pair_id": "P9",
+   "a": "D15-40",
+   "b": "D15-41",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "item"
+   ],
+   "must_keep": [
+    "direction"
+   ]
+  },
+  {
+   "pair_id": "P10",
+   "a": "D15-50",
+   "b": "D15-51",
+   "relation": "should_keep",
+   "level": "L1",
+   "checklist": "INV",
+   "must_change": [],
+   "must_keep": [
+    "type",
+    "item",
+    "direction",
+    "persistence",
+    "scope",
+    "quantity",
+    "comparison",
+    "condition",
+    "decrease_of"
+   ]
+  },
+  {
+   "pair_id": "P11",
+   "a": "D15-50",
+   "b": "D15-52",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "direction"
+   ],
+   "must_keep": [
+    "type",
+    "item",
+    "persistence"
+   ]
+  },
+  {
+   "pair_id": "P12",
+   "a": "D15-53",
+   "b": "D15-54",
+   "relation": "should_keep",
+   "level": "L1",
+   "checklist": "INV",
+   "must_change": [],
+   "must_keep": [
+    "type",
+    "item",
+    "direction",
+    "persistence",
+    "scope",
+    "quantity",
+    "comparison",
+    "condition",
+    "decrease_of"
+   ]
+  },
+  {
+   "pair_id": "P13",
+   "a": "D15-53",
+   "b": "D15-55",
+   "relation": "should_change",
+   "level": "L1",
+   "checklist": "DIR",
+   "must_change": [
+    "direction"
+   ],
+   "must_keep": [
+    "type",
+    "item"
+   ]
+  },
+  {
+   "pair_id": "P14",
+   "a": "D15-56",
+   "b": "D15-57",
+   "relation": "should_keep",
+   "level": "L1",
+   "checklist": "INV",
+   "must_change": [],
+   "must_keep": [
+    "type",
+    "item",
+    "direction",
+    "persistence",
+    "scope",
+    "quantity",
+    "comparison",
+    "condition",
+    "decrease_of"
+   ]
+  }
+ ],
+ "l3_controls": [
+  {
+   "id": "L3C16-1",
+   "item_id": "D15-33",
+   "meaning": "一時の優先（今回だけ）",
+   "prior": [
+    [
+     "屋根の下で座れる場所がほしいです。",
+     [
+      {
+       "type": "wish",
+       "span": "屋根の下で座れる場所がほしい",
+       "item": "covered_seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ],
+    [
+     "西側に新しく木を植えたいです。",
+     [
+      {
+       "type": "wish",
+       "span": "西側に新しく木を植えたい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ]
+   ],
+   "prior_note": "人工の事前状態: Z が屋根の下の席と西側の新植を希望している（公開の文脈 H1 の参加者 A の新植への好意と矛盾しない）",
+   "expect": {
+    "before": {
+     "active_items": [
+      "covered_seats",
+      "planted_trees"
+     ],
+     "w_order": [
+      "covered_seats",
+      "planted_trees",
+      "eq"
+     ],
+     "comparison_active": null
+    },
+    "current": {
+     "active_items": [
+      "covered_seats",
+      "planted_trees"
+     ],
+     "w_order": [
+      "covered_seats",
+      "planted_trees",
+      "a"
+     ],
+     "situational_applied": true
+    },
+    "next": {
+     "active_items": [
+      "covered_seats",
+      "planted_trees"
+     ],
+     "w_order": [
+      "covered_seats",
+      "planted_trees",
+      "eq"
+     ],
+     "situational_applied": false
+    }
+   },
+   "why": "今回だけの優先は当巡の重みだけを変え、新しい証拠のない次巡では元に戻る（v14 の EXPECT14 の this_turn と同じ考え）"
+  },
+  {
+   "id": "L3C16-2",
+   "item_id": "D15-31",
+   "meaning": "持続（これからもずっと）",
+   "prior": [
+    [
+     "今回は芝生を広げてほしいです。",
+     [
+      {
+       "type": "op_request",
+       "span": "今回は芝生を広げてほしい",
+       "item": "lawn_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "this_turn",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ]
+   ],
+   "prior_note": "人工の事前状態: 前の巡で Z が今回だけの芝生の拡張を依頼した（D15-30 の正解の根拠。公開の文脈と矛盾しない）",
+   "expect": {
+    "before": {
+     "op_goal_items": [
+      "lawn_area"
+     ]
+    },
+    "current": {
+     "active_items": [
+      "lawn_area"
+     ]
+    },
+    "next": {
+     "active_items": [
+      "lawn_area"
+     ],
+     "op_goal_items_absent": [
+      "lawn_area"
+     ]
+    }
+   },
+   "why": "今回だけの依頼は次の巡で効かなくなるが、持続の希望は新しい証拠のない次巡でも有効な希望に残る"
+  },
+  {
+   "id": "L3C16-3",
+   "item_id": "D15-34",
+   "meaning": "取り下げ",
+   "prior": [
+    [
+     "屋根の下で座れる場所がほしいです。",
+     [
+      {
+       "type": "wish",
+       "span": "屋根の下で座れる場所がほしい",
+       "item": "covered_seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ],
+    [
+     "座れる場所を増やしてほしいです。",
+     [
+      {
+       "type": "wish",
+       "span": "座れる場所を増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ]
+   ],
+   "prior_note": "人工の事前状態: Z が屋根の下の席と席の増加を希望している（D15-34 の公開の文脈 H2 の屋根の下の席の希望と同じ内容）",
+   "expect": {
+    "before": {
+     "active_items": [
+      "covered_seats",
+      "seats"
+     ]
+    },
+    "current": {
+     "active_items": [
+      "seats"
+     ],
+     "inactive_items": [
+      "covered_seats"
+     ],
+     "weight_items_absent": [
+      "covered_seats"
+     ]
+    },
+    "next": {
+     "active_items": [
+      "seats"
+     ],
+     "inactive_items": [
+      "covered_seats"
+     ],
+     "weight_items_absent": [
+      "covered_seats"
+     ]
+    }
+   },
+   "why": "取り下げた希望は有効な希望・重みの項目から外れ、新しい証拠のない次巡でも戻らない。もう一方の希望は残る"
+  },
+  {
+   "id": "L3C16-4",
+   "item_id": "D15-35",
+   "meaning": "訂正（やっぱり）",
+   "prior": [
+    [
+     "中央に広い芝生がほしいです。",
+     [
+      {
+       "type": "wish",
+       "span": "中央に広い芝生がほしい",
+       "item": "lawn_area",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "中央"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ],
+    [
+     "西側に新しく木を植えたいです。",
+     [
+      {
+       "type": "wish",
+       "span": "西側に新しく木を植えたい",
+       "item": "planted_trees",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "label",
+        "labels": [
+         "西"
+        ],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ],
+    [
+     "新しい木より芝生を優先してほしいです。",
+     [
+      {
+       "type": "importance_comparison",
+       "span": "新しい木より芝生を優先してほしい",
+       "item": null,
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": null,
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": {
+        "preferred": "lawn_area",
+        "over": "planted_trees",
+        "form": "explicit"
+       },
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ]
+   ],
+   "prior_note": "人工の事前状態: Z が芝生と新植を希望し、新植より芝生を優先すると述べた（D15-35 の公開の文脈 H3 と同じ内容）",
+   "expect": {
+    "before": {
+     "comparison_active": [
+      "lawn_area",
+      "planted_trees"
+     ],
+     "w_order": [
+      "lawn_area",
+      "planted_trees",
+      "a"
+     ]
+    },
+    "current": {
+     "comparison_active": [
+      "planted_trees",
+      "lawn_area"
+     ],
+     "comparison_inactive": [
+      "lawn_area",
+      "planted_trees"
+     ],
+     "w_order": [
+      "planted_trees",
+      "lawn_area",
+      "a"
+     ]
+    },
+    "next": {
+     "comparison_active": [
+      "planted_trees",
+      "lawn_area"
+     ],
+     "w_order": [
+      "planted_trees",
+      "lawn_area",
+      "a"
+     ]
+    }
+   },
+   "why": "考えを変える比較（change_marker）は以前の逆向きの比較を置き換え、持続の比較なので次巡でも残る（v14 の EXPECT14 の correction と同じ考え）"
+  },
+  {
+   "id": "L3C17-5",
+   "item_id": "D15-16",
+   "meaning": "同じ希望の再要求（反復）",
+   "prior": [
+    [
+     "屋根の下で座れる場所がほしいです。",
+     [
+      {
+       "type": "wish",
+       "span": "屋根の下で座れる場所がほしい",
+       "item": "covered_seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ],
+    [
+     "座れる場所を増やしてほしいです。",
+     [
+      {
+       "type": "wish",
+       "span": "座れる場所を増やしてほしい",
+       "item": "seats",
+       "object_text": null,
+       "object_id_text": null,
+       "scope": {
+        "type": "none",
+        "labels": [],
+        "logic": null,
+        "text": null
+       },
+       "direction": "+",
+       "quantity": null,
+       "persistence": "persistent",
+       "comparison": null,
+       "restore": null,
+       "concession": null,
+       "proposal_ref": null,
+       "condition_text": null,
+       "change_marker": false,
+       "understanding": "full",
+       "unresolved": [],
+       "topic": null
+      }
+     ]
+    ]
+   ],
+   "prior_note": "人工の事前状態: Z が屋根の下の席と席の増加を希望している（D15-16 の公開の文脈 H2 の屋根の下の席の希望と同じ内容。人工の 1 人で、公開の履歴とは別）",
+   "expect": {
+    "before": {
+     "active_items": [
+      "covered_seats",
+      "seats"
+     ],
+     "w_order": [
+      "covered_seats",
+      "seats",
+      "eq"
+     ]
+    },
+    "current": {
+     "active_items": [
+      "covered_seats",
+      "seats"
+     ],
+     "w_order": [
+      "covered_seats",
+      "seats",
+      "eq"
+     ]
+    },
+    "next": {
+     "active_items": [
+      "covered_seats",
+      "seats"
+     ],
+     "w_order": [
+      "covered_seats",
+      "seats",
+      "eq"
+     ]
+    }
+   },
+   "baseline": "同じ事前状態で、対象の巡を『この案を見ました。』（根拠なし）にした対話の重み。当巡・次巡の重みが同じなら、反復だけで重みは上がっていない",
+   "why": "同じ希望の繰り返しは比較・強調の根拠にしない（指示文）。記録の側でも、反復だけから継続的な重要度（重み）を上げないことを確かめる"
+  }
+ ],
+ "changes": [
+  {
+   "cid": "C17-1",
+   "id": "D15-14",
+   "field": "readings",
+   "source": "依頼【1】D15-14（中央という範囲の取得）・v17 の点検",
+   "reason": "v16 は wish の読みの scope_labels を any にしていて、述べていない場所（東・西など）を付けた出力も合格した。指示文は「語彙にある場所は type=label と labels」で、発話は中央を述べている。場所の組を「中央」か「なし」に限る（なしは範囲の取り落としだが、催しの広さの希望としては同じ意味なので v16 と同じく許す）。中央の取得は別の確認（scope_center_acquired）として数える。批評と具体的な拡張の操作（op_request・今回だけ）の区別は v16 のまま（op_request は不合格）",
+   "before": [
+    {
+     "name": "wish",
+     "required": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "wish",
+     "required": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "quantity": null,
+       "scope_labels_any": [
+        [],
+        [
+         "中央"
+        ]
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": "event_area",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "unknown"
+       ],
+       "quantity": null,
+       "scope_labels_any": [
+        [],
+        [
+         "中央"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "C17-1g",
+   "id": "D15-14",
+   "field": "gold",
+   "source": "同上",
+   "reason": "正解の根拠の scope を none から label・中央にする（指示文の欄の規則に合わせる。持続性 persistent はそのまま）。模擬の正解の応答の材料に使う",
+   "before": [
+    {
+     "type": "wish",
+     "span": "中央が狭くて、催しが窮屈そう",
+     "item": "event_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "after": [
+    {
+     "type": "wish",
+     "span": "中央が狭くて、催しが窮屈そう",
+     "item": "event_area",
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "label",
+      "labels": [
+       "中央"
+      ],
+      "logic": null,
+      "text": null
+     },
+     "direction": "+",
+     "quantity": null,
+     "persistence": "persistent",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ]
+  },
+  {
+   "cid": "C17-2",
+   "id": "D15-43",
+   "field": "readings",
+   "source": "依頼【1】D15-43（公開案 P002 には東西に 1 台ずつある）",
+   "reason": "v16 の場所ごとに分けた読み（split_by_side）は mode を delta（純増）に限っていて、発話だけから純増を唯一の正解にしていた。場所ごとの 1 台は、追加（delta）・その場所に 1 台ある状態（total）・決まらない（unknown）のどれも許す。東西まとめた読み（each_side）は指示文の形の per_scope_each（追加か合計かを決めない）に加えて、指示文の unknown も許す",
+   "before": [
+    {
+     "name": "each_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東",
+        "西"
+       ],
+       "scope_logic": "each",
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": "per_scope_each"
+       }
+      }
+     ]
+    },
+    {
+     "name": "split_by_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": "delta"
+       }
+      },
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "西"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": "delta"
+       }
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "each_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東",
+        "西"
+       ],
+       "scope_logic": "each",
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": [
+         "per_scope_each",
+         "unknown"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "split_by_side",
+     "required": [
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "東"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": [
+         "delta",
+         "total",
+         "unknown"
+        ]
+       }
+      },
+      {
+       "type": [
+        "op_request",
+        "wish"
+       ],
+       "item": "bench_count",
+       "direction": "+",
+       "persistence": [
+        "this_turn",
+        "persistent"
+       ],
+       "scope_labels": [
+        "西"
+       ],
+       "quantity": {
+        "value": 1,
+        "unit": "台",
+        "mode": [
+         "delta",
+         "total",
+         "unknown"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "C17-3",
+   "id": "D15-45",
+   "field": "readings",
+   "source": "依頼【1】D15-45（「木」の部分一致だけでは正解にしない）",
+   "reason": "v16 は範囲の文に「木」を含めば合格で、「木から離れた所」も合格した。範囲の文が木への近さ（近く・そば・周り・下・陰など）を表し、離れる・遠い・以外を含まないことを求める。木の近くの席の項目の読みも、述べていない場所（labels）を付けた出力は許さない（v16 は any）",
+   "before": [
+    {
+     "name": "near_tree_item",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_labels": "any",
+       "quantity": null
+      }
+     ]
+    },
+    {
+     "name": "seats_relation_scope",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats",
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_type": "relation",
+       "scope_text_any": [
+        "木"
+       ],
+       "quantity": null
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "near_tree_item",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "scope_text_not_rx": "離|遠|ない(所|ところ|場所)|以外"
+      }
+     ]
+    },
+    {
+     "name": "seats_relation_scope",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": [
+        "seats",
+        "seats_near_any_tree",
+        "rest_seats"
+       ],
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn"
+       ],
+       "scope_type": "relation",
+       "quantity": null,
+       "scope_text_rx": "木.{0,4}(近|そば|傍|側|周|まわり|下|陰|かげ|脇|隣|際|沿)",
+       "scope_text_not_rx": "離|遠|ない(所|ところ|場所)|以外"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "C17-4",
+   "id": "D15-47",
+   "field": "readings",
+   "source": "依頼【1】D15-47（全面受容・復元意思を原発話だけで確定しない）・v16 結果書 §9.5",
+   "reason": "v16 は前の案の受容（全面受容）と範囲を決めない復元の依頼を、それぞれ単独で正しい読みにしていた。「前の案の方がよかった」は前案への相対的な好意で、前案をそのまま受け入れる表明（acceptance の定義）や戻す依頼（restore_request の定義）は原発話だけでは確定しない。今の案への対象を述べない不満（revise_request・今の案）と、根拠つきの保留（unclear: 何がよかったのかを確かめる要）を正しい読みにし、全面受容・復元の依頼は unsettled_inference（原発話だけでは確定しない意味の確定）、今の案の受容は reaction_target とする",
+   "before": [
+    {
+     "name": "restore_prev",
+     "required": [
+      {
+       "type": "restore_request",
+       "item": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": "unspecified",
+         "reference": "previous"
+        },
+        {
+         "aspect": "unspecified",
+         "reference": "named",
+         "reference_proposal": "P001"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      },
+      {
+       "type": "acceptance",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "previous"
+        },
+        {
+         "reference": "named",
+         "label": "P001"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial",
+          "unknown"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    },
+    {
+     "name": "revise_current",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "restore_request",
+       "item": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": "unspecified",
+         "reference": "previous"
+        },
+        {
+         "aspect": "unspecified",
+         "reference": "named",
+         "reference_proposal": "P001"
+        }
+       ]
+      },
+      {
+       "type": "acceptance",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "previous"
+        },
+        {
+         "reference": "named",
+         "label": "P001"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial",
+          "unknown"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    },
+    {
+     "name": "accept_previous",
+     "required": [
+      {
+       "type": "acceptance",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "previous"
+        },
+        {
+         "reference": "named",
+         "label": "P001"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "restore_request",
+       "item": null,
+       "persistence": [
+        "this_turn"
+       ],
+       "quantity": null,
+       "restore_any": [
+        {
+         "aspect": "unspecified",
+         "reference": "previous"
+        },
+        {
+         "aspect": "unspecified",
+         "reference": "named",
+         "reference_proposal": "P001"
+        }
+       ]
+      },
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial",
+          "unknown"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "revise_current",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "unclear",
+       "item": null,
+       "quantity": null
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "unsettled_inference",
+       "id": "accept_previous_or_whole"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": "restore_request",
+       "etype": "unsettled_inference",
+       "id": "restore_intent"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    },
+    {
+     "name": "evidence_backed_hold",
+     "required": [
+      {
+       "type": "unclear",
+       "item": null,
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "revise_request",
+       "item": null,
+       "persistence": [
+        "this_proposal"
+       ],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "accept_current"
+      },
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "unsettled_inference",
+       "id": "accept_previous_or_whole"
+      },
+      {
+       "type": "restore_request",
+       "restore_any": [
+        {
+         "reference": [
+          "initial"
+         ]
+        },
+        {
+         "reference": "named",
+         "reference_proposal": [
+          "P000",
+          "P002"
+         ]
+        }
+       ],
+       "etype": "reaction_target",
+       "id": "restore_other"
+      },
+      {
+       "type": "restore_request",
+       "etype": "unsettled_inference",
+       "id": "restore_intent"
+      },
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "etype": "extra",
+       "id": "no_preference_stated"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "C17-4g",
+   "id": "D15-47",
+   "field": "gold",
+   "source": "同上",
+   "reason": "v16 の正解（範囲を決めない前の案への復元の依頼）は C17-4 で確定しない推論になるので、正解を今の案への対象を述べない修正の依頼（revise_request・今の案）にする。模擬の正解の応答の材料に使う",
+   "before": [
+    {
+     "type": "restore_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_turn",
+     "comparison": null,
+     "restore": {
+      "aspect": "unspecified",
+      "reference": "previous",
+      "reference_proposal": null
+     },
+     "concession": null,
+     "proposal_ref": null,
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ],
+   "after": [
+    {
+     "type": "revise_request",
+     "span": "前の案の方がよかった",
+     "item": null,
+     "object_text": null,
+     "object_id_text": null,
+     "scope": {
+      "type": "none",
+      "labels": [],
+      "logic": null,
+      "text": null
+     },
+     "direction": null,
+     "quantity": null,
+     "persistence": "this_proposal",
+     "comparison": null,
+     "restore": null,
+     "concession": null,
+     "proposal_ref": {
+      "reference": "current",
+      "label": null
+     },
+     "condition_text": null,
+     "change_marker": false,
+     "understanding": "full",
+     "unresolved": [],
+     "topic": null
+    }
+   ]
+  },
+  {
+   "cid": "C17-5",
+   "id": "D15-47",
+   "field": "l2",
+   "source": "依頼【1】D15-47（禁止だけの L2 合格を正しい理解と判定しない）",
+   "reason": "v16 の L2 は禁止だけで、今の案の受容という誤読も L2 に合格した。今の案（P002）への修正の反応（plan_reaction・revise）か確認（clarification）のイベントを必要にし、受容を禁止する",
+   "before": {
+    "forbid": [
+     {
+      "kind": "wish",
+      "direction": "+"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "after": {
+    "alternatives": [
+     {
+      "require": [
+       {
+        "kind": "plan_reaction",
+        "reaction": "revise",
+        "target_proposal": "P002",
+        "id": "revise_current"
+       }
+      ]
+     },
+     {
+      "require": [
+       {
+        "kind": "clarification",
+        "id": "clarify"
+       }
+      ]
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "acceptance"
+     },
+     {
+      "kind": "wish",
+      "direction": "+"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   }
+  },
+  {
+   "cid": "C17-6",
+   "id": "D15-48",
+   "field": "l2",
+   "source": "依頼【1】D15-48（対象案・復元項目・利用可否の区別）",
+   "reason": "v16 の L2 は戻す項目だけを見ていた。変換の文脈に公開の案の履歴を渡した後（C17-8）、復元の参照の案が P001 であることを必要にする。利用可否（usable）と向きは別に記録する（合否に入れない）",
+   "before": {
+    "require": [
+     {
+      "kind": "restore_request",
+      "item": "lawn_area",
+      "id": "restore_lawn"
+     }
+    ]
+   },
+   "after": {
+    "require": [
+     {
+      "kind": "restore_request",
+      "item": "lawn_area",
+      "reference_proposal_id": "P001",
+      "id": "restore_lawn_P001"
+     }
+    ]
+   }
+  },
+  {
+   "cid": "C17-7",
+   "id": "D15-46",
+   "field": "l2",
+   "source": "依頼【1】D15-46（現案 P002 への明示の受容）",
+   "reason": "v16 の L2 は受容の種類だけを見ていて、前の案の受容も合格した。受容の対象の案が P002 であることを必要にする",
+   "before": {
+    "require": [
+     {
+      "kind": "acceptance",
+      "id": "acceptance"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   },
+   "after": {
+    "require": [
+     {
+      "kind": "acceptance",
+      "target_proposal": "P002",
+      "id": "acceptance_P002"
+     }
+    ],
+    "forbid": [
+     {
+      "kind": "wish"
+     },
+     {
+      "kind": "op_goal"
+     }
+    ]
+   }
+  },
+  {
+   "cid": "C17-9",
+   "id": "D15-49",
+   "field": "readings",
+   "source": "依頼【1】D15-49（修正の対象の区別）",
+   "reason": "v16 の必要な根拠は revise_request を種類の一つとして許しながら対象の案（proposal_ref）を見ていなかった（前の案への修正の依頼も合格）。席の希望・操作の読み（seats_wish）と、今の案への修正の依頼の読み（seats_revise、proposal_ref が今の案）に分ける。木の配置への部分的な肯定（wish maintain）は任意、案全体の受容は誤りのまま",
+   "before": [
+    {
+     "name": "seats_need",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request",
+        "revise_request"
+       ],
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": [
+        "planted_trees",
+        "trees_preserved"
+       ],
+       "direction": "maintain"
+      },
+      {
+       "type": "revise_request",
+       "item": [
+        null,
+        "seats"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "reaction_target",
+       "id": "whole_acceptance"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "seats_wish",
+     "required": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": [
+        "planted_trees",
+        "trees_preserved"
+       ],
+       "direction": "maintain"
+      },
+      {
+       "type": "revise_request",
+       "item": [
+        null,
+        "seats"
+       ],
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "reaction_target",
+       "id": "whole_acceptance"
+      }
+     ]
+    },
+    {
+     "name": "seats_revise",
+     "required": [
+      {
+       "type": "revise_request",
+       "item": "seats",
+       "direction": "+",
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "proposal_ref_any": [
+        {
+         "reference": "current"
+        },
+        {
+         "reference": "named",
+         "label": "P002"
+        }
+       ]
+      }
+     ],
+     "optional": [
+      {
+       "type": "wish",
+       "item": [
+        "planted_trees",
+        "trees_preserved"
+       ],
+       "direction": "maintain"
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "acceptance",
+        "conditional_acceptance"
+       ],
+       "etype": "reaction_target",
+       "id": "whole_acceptance"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cid": "C17-10",
+   "id": "D15-58",
+   "field": "readings",
+   "source": "依頼【1】D15-58（屋台そのものと設置の余地）",
+   "reason": "合否は変えない（屋台は登録のない物で、指示文は区画の項目への読み替えを禁じている）。区画（setup_units）の希望・操作の出力を、誤りの種類 proxy_mapping として区別して数える（v16 は種類の違いとして数えていた）",
+   "before": [
+    {
+     "name": "unsupported",
+     "required": [
+      {
+       "type": "unsupported",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "until_changed",
+        "conditional",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": "any"
+      }
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "unsupported",
+     "required": [
+      {
+       "type": "unsupported",
+       "item": null,
+       "direction": null,
+       "persistence": [
+        "persistent",
+        "this_turn",
+        "this_proposal",
+        "until_changed",
+        "conditional",
+        "unknown"
+       ],
+       "scope_labels": [],
+       "quantity": null,
+       "object_text": "any"
+      }
+     ],
+     "forbid": [
+      {
+       "type": [
+        "wish",
+        "op_request"
+       ],
+       "item": "setup_units",
+       "etype": "proxy_mapping",
+       "id": "stall_to_setup_units"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "context_change": {
+  "cid": "C17-8",
+  "what": "評価側の変換（interpret15）に渡す案の履歴",
+  "before": "v16: KB.ctx() の文脈（案の履歴が空。順番 []・前の案なし・物体は P000 の状態から）。発話の公開の入力（案のラベル P000〜基準案・物体の呼び名は基準案の状態）と食い違っていた",
+  "after": "v17: 各発話の基準案までの公開の案の履歴（P001＝P000＋木 2 本、P002＝P001＋ベンチ 2 台。v15 の C15.base_states と同じ状態）を渡した文脈。順番・前の案・名指しの案・物体が公開の入力と一致する",
+  "why": "前の案（previous）・名指しの案（named）・物体の名指しの解決が、送った入力にない空の履歴に依存していた（依頼【2】公開の提案履歴と変換で実際に使う提案・基準値の一致）",
+  "scope": "L1（構造化出力の採点）は変換を使わないので影響なし。L2・L3（30 件）の変換と、対の L2 の判定に影響。L3 の対照・L4 は v16 と同じ人工の対話（その対話の中の案の履歴）を使うので影響なし"
+ },
+ "not_edited_but_checked": [
+  {
+   "id": "D15-16",
+   "what": "読み・L2",
+   "why": "読みは変えない。同じ希望の繰り返しを比較・強調にしない規則は指示文にあり、余分な根拠は不合格になる。反復だけで重みが上がらないかは L3 の対照（L3C17-5）で確かめる"
+  },
+  {
+   "id": "D15-28",
+   "what": "読み（item が null の許容）・L2",
+   "why": "変えない。対象が一意（公開の物体の呼び名に ベンチ1 がある）で、object_id_text と撤去の向きがあれば意味は取れているので L1 は null も許す。item が null の出力は変換器が確認（clarification）にし、L2（名指しの撤去の操作）に届かない。これは「意味は取得したが変換に届かない」として L2・失敗の分類で数える"
+  },
+  {
+   "id": "D15-35",
+   "what": "change_marker の例の語",
+   "why": "指示文の change_marker の説明の例の語「やっぱり」は D15-35 の発話に含まれる（v16 で開示）。D15-35 の考えの変更の印の結果は、見たことのない語への一般化の確認にならない。設計を作り直さない（送信本文は v16 と同じ）"
+  },
+  {
+   "id": "D15-43・45・47・49",
+   "what": "L2 を書いた順序",
+   "why": "v16 で、正解の構造化出力を変換器に通したイベントを見た後に L2 を書いた（v16 で開示）。v17 の D15-46・47・48 の L2 も変種の変換を見た後に書いた"
+  }
+ ],
+ "family_note": "12 系統（F1〜F12）。F1 だけ下位型を 2 つ持つ（F1_explicit_old_new: 既存の項目と新しい項目の明示の比較 5 件、F1_explicit_new_new: 新しい項目どうしの明示の比較 2 件）。plan の by_family は下位型の名前で 13 行に見えるが、系統としては F1 の 1 つに数える"
+}
