@@ -1,0 +1,123 @@
+{
+ "request": "【3】",
+ "purpose": "実接続前に解消すると指定された 5 点（停止の維持・使用量の欠落・照合の順番・同文の繰り返しの由来・中断と再開の組合せ）を、v22 で再現し v23 で確かめる",
+ "materials": "台本の本人役（early・max）、模擬の I′・FH、代用の支援処理、模擬の承認、隔離した模擬台帳。由来の対照だけ、本人役の資料の文を実行時に読んで発話に入れる（保存物・文書・ログには目印のハッシュだけ）",
+ "cases": {
+  "halt": {
+   "faults": [
+    {
+     "role": "I",
+     "n": 2,
+     "kind": "bound_exceeded"
+    }
+   ],
+   "crash_points": [
+    "after_http_before_save",
+    "after_response_saved",
+    "after_account_row_before_halt",
+    "after_settle_before_ledger",
+    "after_ledger_before_outcome",
+    "after_outcome"
+   ],
+   "also": "停止の行の後・停止の保存の前の中断（試行の上限・境界違反）"
+  },
+  "usage": [
+   "usage_missing",
+   "usage_no_completion",
+   "usage_null_completion",
+   "usage_no_prompt",
+   "usage_total_mismatch",
+   "bound_exceeded_no_completion",
+   "completion_over"
+  ],
+  "preflight": "応答の保存の後に中断した置き場の写しへ、1 点ずつ不一致を入れて再開する",
+  "provenance": "X が同じ文を 3 つの巡で述べる・Y が後の巡で引用する・巡の違い・多すぎる一致・直接の混入",
+  "combinations": "中断 7 点の再開、形式不正 2 回と中断、使用量の欠落と中断、課金不明 2 件が再開をまたぐ、試行・費用の上限と中断",
+  "http": [
+   "timeout",
+   "connection",
+   "http_500",
+   "http_429",
+   "bad_body",
+   "http_400",
+   "redirect"
+  ],
+  "port": "実の送信口が、環境・承認・送信先のどれかを欠くと作れない"
+ },
+ "criteria": [
+  "G1 停止の維持: 入力の上界の超過と、応答の保存から結果の記録までの 5 点の中断が重なっても、再開後の送信は 0 で、停止の理由は bound_exceeded のまま、会計（精算・台帳の行）は復元される。応答を保存できなかった 1 点は課金不明として留保し送り直さない。v22 では精算の後の中断で停止が失われ、送信が続く（再現）",
+  "G2 停止の行の後・停止の保存の前に中断しても、再開で停止が立て直される（試行の上限・境界違反）",
+  "G3 使用量の全部・一部の欠落・不整合の 5 種と、上界超過と出力の使用量の欠落の重なりは、0 や一部で精算せず、予約額以上を留保する。出力の上界の超過は停止する。v22 では出力の使用量の欠落が 0 で精算される（再現）",
+  "G4 照合の順番: 実行 ID・実施単位・条件・承認・台帳の起点・説明できない台帳の行・台帳の行の金額・試行の記録・保存応答（実行 ID・要求のハッシュ・重複・予約なし）・状態・停止の帰属・読めない行の不一致は、どれも置き場の全ファイルが変わらないまま（鎖錠のファイルを除く）、送信 0 で止まる。直した条件での再開は最後まで進む。v22 は承認の不一致より前に、試行の記録と台帳へ書く（再現）",
+  "G5 別の実行の応答（接続確認の応答を予備実験の置き場へ写した場合に当たる）は再利用されない",
+  "G6 同文の繰り返し: 全ての一致が、正しい発話 ID・人物・巡・公開された巡に結ばれる。v22 は全て最初の巡に結ぶ（再現）。引用は、持ち主が先に述べた時だけ通る。巡・並びの食い違い、記録より多い一致、発話の欄の外の一致、持ち主が述べる前の引用は止まる",
+  "G7 組合せ: 中断 7 点の再開が中断なしと同じか、課金不明の留保（送り直しなし）。形式不正の再試行の回数・課金不明の通算・上限が再開で戻らない。どの置き場でも送信の重複・台帳の行の重複が 0。費用の規則 A の不変条件を全ての予約の時点で満たす",
+  "G8 実際と同じ HTTP の処理（127.0.0.1 の受け手）: 失敗 7 種が留保または停止になり、送り直さない。転送を追わない。応答の誤りの文・認証の欄の値を保存しない",
+  "G9 実の送信口・実台帳は既定で使えない: 環境の指定・送信の無効・送信先・承認の種類・単位の上限・モデル設定のどれか 1 つが違えば作れない・照合に通らない。確認の間に認証情報を読んでいない",
+  "G10 書込みの後の走査: 由来を入れた置き場の状態・試行の記録・応答は、説明できない一致 0（正規の発話だけ）。それ以外の全ての置き場は、目印の一致 0。直接の混入を入れた対照は検出する。実台帳は開始時と同じ"
+ ],
+ "not_claimed": "模擬の失敗での機構の確認。実サービスの失敗の形・課金の扱いは未確認。言い換えによる意味の漏れは検査の対象外",
+ "unit": "V23-3_safety",
+ "recorded_at": "2026-12-22T09:01:45+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v23/protocol/conditions/V23-3_safety.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v23.py": "914e975e3d69d328",
+   "python-backend/analysis/spatial_step2_pw_v23_safety.py": "f9a92d28482850bf",
+   "python-backend/analysis/spatial_step2_pw_v23_sim.py": "96078f657c34feff",
+   "python-backend/plaza_backend/consensus_w23/__init__.py": "ae85f2e16294e27a",
+   "python-backend/plaza_backend/consensus_w23/boundary23.py": "e541a2f755e13ccc",
+   "python-backend/plaza_backend/consensus_w23/campaign23.py": "79ccea3813a66150",
+   "python-backend/plaza_backend/consensus_w23/control23.py": "1cf78d7f738a8bed",
+   "python-backend/plaza_backend/consensus_w23/evaluate23.py": "c7e4048307509269",
+   "python-backend/plaza_backend/consensus_w23/interpret23.py": "7a69ed621d4ede96",
+   "python-backend/plaza_backend/consensus_w23/link23.py": "f846ddce47decbdd",
+   "python-backend/plaza_backend/consensus_w23/pipeline23.py": "770dac5a36dbe85d",
+   "python-backend/plaza_backend/consensus_w23/realport23.py": "315a642516a35968",
+   "python-backend/plaza_backend/consensus_w23/records23.py": "4ecfa3a3b12e9228",
+   "python-backend/plaza_backend/consensus_w23/runner23.py": "d754e5822c0eb743",
+   "python-backend/plaza_backend/consensus_w23/send23.py": "b1754af0fec7a941",
+   "python-backend/plaza_backend/consensus_w23/support23.py": "ad24332425863e6e",
+   "python-backend/plaza_backend/consensus_w23/transport23.py": "db5dd572126c5e27"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v23.py": "914e975e3d69d328",
+   "spatial_step2_pw_v23_safety.py": "f9a92d28482850bf",
+   "spatial_step2_pw_v23_sim.py": "96078f657c34feff",
+   "__init__.py": "ae85f2e16294e27a",
+   "boundary23.py": "e541a2f755e13ccc",
+   "campaign23.py": "79ccea3813a66150",
+   "control23.py": "1cf78d7f738a8bed",
+   "evaluate23.py": "c7e4048307509269",
+   "interpret23.py": "7a69ed621d4ede96",
+   "link23.py": "f846ddce47decbdd",
+   "pipeline23.py": "770dac5a36dbe85d",
+   "realport23.py": "315a642516a35968",
+   "records23.py": "4ecfa3a3b12e9228",
+   "runner23.py": "d754e5822c0eb743",
+   "send23.py": "b1754af0fec7a941",
+   "support23.py": "ad24332425863e6e",
+   "transport23.py": "db5dd572126c5e27"
+  },
+  "prereg": "92a2cb8967d44127",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "720fde02c87436a1"
+ }
+}

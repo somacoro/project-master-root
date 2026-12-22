@@ -1,0 +1,60 @@
+{
+ "kind": "official_docs_check_v24",
+ "checked_on": "2026-12-22（この依頼の開始後）",
+ "how": "公開の公式資料のページを読んだ（全て HTTP 200）。研究の情報は送っていない。トークンを数える API は使っていない（送信に当たるため）",
+ "pages": [
+  "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+  "https://developers.openai.com/api/docs/pricing",
+  "https://developers.openai.com/api/docs/guides/images-vision",
+  "https://developers.openai.com/api/docs/guides/prompt-caching",
+  "https://developers.openai.com/api/docs/guides/reasoning",
+  "https://developers.openai.com/api/docs/guides/fast-mode",
+  "https://developers.openai.com/api/docs/guides/priority-processing",
+  "https://developers.openai.com/api/docs/guides/flex-processing",
+  "https://developers.openai.com/api/docs/guides/structured-outputs",
+  "https://developers.openai.com/api/docs/guides/token-counting",
+  "https://developers.openai.com/api/docs/guides/rate-limits",
+  "https://developers.openai.com/api/reference（Chat Completions の作成）"
+ ],
+ "model": {
+  "listed": true,
+  "status": "Latest",
+  "deprecation_notice": false,
+  "chat_completions": true,
+  "input": "文・画像",
+  "output": "文",
+  "context": 1050000,
+  "max_input": 922000,
+  "max_output": 128000,
+  "reasoning": "対応。effort の none は受け付けない"
+ },
+ "json_output": "Chat Completions の JSON mode（response_format=json_object）は資料に載っている。本文に JSON で返す指示が要る（今回の 3 役割の指示文に入っている）。モデルのページは structured_outputs の対応を挙げ、JSON mode には触れていない → 接続確認で確かめる",
+ "price_per_1M_usd_standard_short_context": {
+  "input": 2.0,
+  "cached_read": 0.1,
+  "cache_write_30m": 2.5,
+  "cache_write_12h": 5.0,
+  "output": 10.0,
+  "applies_up_to_input_tokens": 272000
+ },
+ "price_over_272K": "入力・キャッシュは 2 倍、出力は 1.5 倍（要求の全体）。今回の上界は 272K より小さく、超える要求は送らない",
+ "processing_tiers": {
+  "parameter": "service_tier（既定は auto＝プロジェクトの設定しだい）",
+  "standard": "default を明示すると標準の処理・標準の料金",
+  "fast": "2 倍（応答には priority と出る）",
+  "ultrafast": "3 倍（2027-03-01 から 6 倍）",
+  "batch": "0.5 倍（別の経路）",
+  "flex": "このモデルの料金表にない",
+  "response": "指定すると、実際に使われた区分が応答に入る（指定と違うことがある）"
+ },
+ "this_run": "要求に service_tier=default を明示し、応答の区分を保存する。default でない・入っていない時は設定の異常として止め、3 倍までの最大額を留保する",
+ "regional_uplift": "2026-03-05 以後の公開モデルは、地域の処理先・FedRAMP で 10% 加算。このアカウントに当たるかは資料では分からない → 予約・精算の単価に 10% を入れる",
+ "prompt_caching": "既定で有効（1,024 トークン以上・保持 30 分）。12 時間の保持は明示した時だけ（今回は指定しない）。読出しは安いが、予約・精算では全ての入力を 30 分の書込みの単価で数える",
+ "reasoning_tokens": "出力として課金され、出力上限（max_completion_tokens）に含まれる",
+ "images": "detail=high・819×819 を 2 枚。gpt-6.2-sol は、画像の換算表（パッチの倍率・タイル）のどちらにも載っていない。そこで、資料にある全ての換算規則をこの大きさに当てた最大（gpt-4o-mini のタイル式 25,501）を上回る 26,000 を 1 枚の上界にする。v23 の 6,000 は試算値だったので使わない",
+ "not_stated": [
+  "gpt-6.2-sol の画像の換算の式そのもの（上界は全規則の最大で代える。実際の使用量が上界を超えたら停止）",
+  "reasoning_effort=low がこのモデルで使えるという明記（none は不可とだけある。過去の実行では受理）",
+  "打切り・429・タイムアウトの時の課金（課金不明として留保する）"
+ ]
+}

@@ -1,6 +1,6 @@
 # 個人別の空間的希望による共有配置形成研究
 
-**2026-12-22　v22 で、実 LLM 自然対話に向けた局所修正（失敗時の停止・条件を変えた再開・FH の操作形式・情報境界）、必要条件なしの条件での追跡、実施用の処理の無送信の確認、条件案と見積りの更新を実施（研究 API 0 回）。実送信は無効のまま。接続確認・自然対話は未実施・未承認。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v22 結果](step2_v2/pref_weights/v22/results_v22_2026-12-22.md) ｜ [v21 結果](step2_v2/pref_weights/v21/results_v21_2026-12-22.md) ｜ [論文管理](../../thesis_draft/README.md)
+**2026-12-22　v24 で、実送信の接続確認が成立し、予備実験を 1 回行った。FH の対話は 10 案まで進み、合意なしで終わった。方式 B は、解釈器 I′ の出力の打切りで、案を出す前に技術的な未完了で止まった。方式の比較はできていない。I′ の出力上限と、やり直しの形は利用者の判断待ち。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v24 結果](step2_v2/pref_weights/v24/results_v24_2026-12-22.md)
 
 ## 目的と採用済み条件
 
@@ -12,6 +12,22 @@
 ## 現在地（証拠の強さを分離）
 
 - **既存の比較**　[段階B](step2_v2/stage_b/results_2026-12-08.md) は全履歴 LLM 方式 FH と初期の人物別空間制約方式 RG の主比較。[旧版の R2 と統制診断](experiments.md)で扱った対話、固定履歴の選び直し、人工例は、それぞれ条件・分母が異なる。後続のベイズ更新 B と FH の本比較には数えない。
+
+<a id="resume-pw-v24"></a>
+
+- **v24（12/22、実送信 37 試行・1.3576 米ドル）**　[SC2PW-V24](experiments.md#sc2pw-v24)。
+  - 優先だけの撤回、評価と実適用の照合、承認・内部例外・境界を別版で直し、対照と通しで確かめた（[結果§2](step2_v2/pref_weights/v24/results_v24_2026-12-22.md#v24-prefs)〜[§5](step2_v2/pref_weights/v24/results_v24_2026-12-22.md#v24-exec)）。
+  - 接続確認は 3 役とも有効で成立した（[§7](step2_v2/pref_weights/v24/results_v24_2026-12-22.md#v24-connect)）。
+  - 予備実験は FH だけ対話になった。公開の希望が配置に届き、反応が返る経路を 1 対話で追えた。CS2 の選択肢では両立しない舗装の希望が残り、合意なしで終わった。B は案 0 件（[§8](step2_v2/pref_weights/v24/results_v24_2026-12-22.md#v24-pilot)）。
+  - FH 20 人時点の全てで評価規則が重点を特定できず、重点改善の評価対象は 0。[終了後の再照合](step2_v2/pref_weights/v24/results_v24_2026-12-22.md#v24-review)で打切り・舗装の提示先・希望の対応・Q6 の説明を訂正した。開発設定は未採用。
+
+<a id="resume-pw-v23"></a>
+
+- **v23（12/22、送信 0）**　[SC2PW-V23](experiments.md#sc2pw-v23)。
+  - v22 の再照合で残った点（反応と次の案の対応、数量条件の根拠、解釈の文脈、優先だけの取り消し、停止の維持、使用量の欠落、照合の順番、同じ文の由来）を別版で直し、対照で確かめた（[結果§2](step2_v2/pref_weights/v23/results_v23_2026-12-22.md#v23-link)〜[§4](step2_v2/pref_weights/v23/results_v23_2026-12-22.md#v23-safety)）。
+  - HTTP・認証・承認記録・実台帳を接続し、既定で無効にした。実際の支援処理での模擬対話を、本文の作成から独立評価・再開まで通した（[§5](step2_v2/pref_weights/v23/results_v23_2026-12-22.md#v23-exec)）。
+  - 接続確認は最初の送信の直前に停止し、不成立。予備実験は未実施。実 LLM の動作・自然対話について言えることはない（[§7](step2_v2/pref_weights/v23/results_v23_2026-12-22.md#v23-connect)）。
+  - 停止の原因を直し、同じ停止が起きないことを無送信で確かめた（[§8](step2_v2/pref_weights/v23/results_v23_2026-12-22.md#v23-envfix)）。残る問題と判断事項は [§9](step2_v2/pref_weights/v23/results_v23_2026-12-22.md#v23-remaining)と[終了後の再照合](step2_v2/pref_weights/v23/results_v23_2026-12-22.md#v23-review)。開発設定は未採用。
 
 <a id="resume-pw-v22"></a>
 
@@ -72,7 +88,9 @@
 ## 次の再開点
 
 1. **執筆を並行**　[提出用原稿の現在地と研究側の分担](../../thesis_draft/README.md#submission-20261221)に沿い、12/25 の一次提出（7〜8 割の草稿）は既存成果で進める。
-2. **[v22 後の実施判断](research_plan.md#after-v22)**　既存成果での教授相談と並行して、別版で追跡と実施経路の無送信確認を優先する案。接続確認・予備実験は[委任条件](decisions_and_open_questions.md#pw-api-delegation)に沿って別々に判断する。v22 は実送信無効。v17 の承認は使用済み。本比較は別判断。
+2. **[v24 後の実施判断](research_plan.md#after-v24)**　I′ の出力上限と、予備実験のやり直しの形は利用者の判断待ち（[結果§9.1](step2_v2/pref_weights/v24/results_v24_2026-12-22.md#v24-remaining)）。v17・v23・v24 の承認は使用済み。本比較は別判断。
+   - [v23 後の進め方案](research_plan.md#after-v23)の 2 と、3 の接続確認は v24 で[実施](research_plan.md#pw-v24-done)した。3 の予備 2 対話は FH だけ完了。
+   - [v22 後の進め方案](research_plan.md#after-v22)の 2・3 は v23 で[実施](research_plan.md#pw-v23-done)した。4 は接続確認の停止で未完了。
 3. **v21 後の進め方案の記録**　[進め方案](research_plan.md#after-v21)の 2（無送信確認）は v22 で[実施](research_plan.md#pw-v22-done)した。
 4. **v20 後の次案の記録**　[v20 後の次案](research_plan.md#after-v20)の 1 は v21 で[実施](research_plan.md#pw-v21-done)した。
 

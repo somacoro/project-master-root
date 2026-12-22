@@ -1,0 +1,86 @@
+{
+ "request": "【5】・【7】（無送信で完了できる作業）",
+ "purpose": "接続確認が最初の送信の前で止まった原因を直した入口で、許可の判定の後に送信禁止の変数へ触れる処理が、接続確認・予備実験・再開のどの経路にも残っていないことを、送信せずに確かめる",
+ "fix": "配置図の描画の時に遅れて読み込まれる旧スクリプト 2 本を、入口の読み込みの時（許可の判定より前）に読み込む。送信の直前の環境の再確認は残す（実行中に送信禁止になれば、今回と同じく止まる）",
+ "runs": {
+  "before": "直す前の入口での同じ記録（接続確認・予備実験の通し。条件を書く前の一時領域での原因調べ）",
+  "C": "接続確認の通し",
+  "A": "予備実験の通し（FH → B。V23-4 の A と同じ台本・同じ条件）",
+  "F": "FH の対話を巡 1 で中断し、別プロセスで再開"
+ },
+ "criteria": [
+  "N1 直す前の入口では、送信の前に送信禁止の変数へ触れる処理があり、接続確認の 3 送信が全て拒否される状態になる（停止の再現）",
+  "N2 直した入口では、C・A・F の全ての送信の時点で、触れた回数が 0。最後まで 0",
+  "N3 直した入口の A の最終の本文のハッシュと終わり方が、V23-4 の A と同じ（送る内容を変えていない）",
+  "N4 送信の許可がない時は、直した入口も何も書かず送らずに終わる",
+  "N5 実台帳が開始時と同じで、止まった実行の保存物が変わっていない。確認は全て、送信禁止の変数を設定したまま・実送信の許可なし・127.0.0.1 の受け手で行う"
+ ],
+ "not_claimed": "実の受理・使用量・課金。これで実送信の開始条件が満たされたとはしない（新しい実行 ID・開始条件の再確認・新しい承認記録・利用者の確認が要る）",
+ "unit": "V23-6b_envfix",
+ "recorded_at": "2026-12-22T10:03:47+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v23/protocol/conditions/V23-6b_envfix.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v23.py": "d87dad6f8552939a",
+   "python-backend/analysis/spatial_step2_pw_v23_envcheck.py": "f08547f8b87e846b",
+   "python-backend/analysis/spatial_step2_pw_v23_real.py": "fae252bc6d95a008",
+   "python-backend/analysis/spatial_step2_pw_v23_sim.py": "49d718dc83b8a040",
+   "python-backend/plaza_backend/consensus_w23/__init__.py": "ae85f2e16294e27a",
+   "python-backend/plaza_backend/consensus_w23/boundary23.py": "e541a2f755e13ccc",
+   "python-backend/plaza_backend/consensus_w23/campaign23.py": "79ccea3813a66150",
+   "python-backend/plaza_backend/consensus_w23/connect23.py": "7d0097b331b8817e",
+   "python-backend/plaza_backend/consensus_w23/control23.py": "1cf78d7f738a8bed",
+   "python-backend/plaza_backend/consensus_w23/evaluate23.py": "c7e4048307509269",
+   "python-backend/plaza_backend/consensus_w23/interpret23.py": "aa5c784df1b62da5",
+   "python-backend/plaza_backend/consensus_w23/link23.py": "f846ddce47decbdd",
+   "python-backend/plaza_backend/consensus_w23/pipeline23.py": "770dac5a36dbe85d",
+   "python-backend/plaza_backend/consensus_w23/realport23.py": "315a642516a35968",
+   "python-backend/plaza_backend/consensus_w23/records23.py": "4ecfa3a3b12e9228",
+   "python-backend/plaza_backend/consensus_w23/runner23.py": "d754e5822c0eb743",
+   "python-backend/plaza_backend/consensus_w23/send23.py": "b1754af0fec7a941",
+   "python-backend/plaza_backend/consensus_w23/support23.py": "ad24332425863e6e",
+   "python-backend/plaza_backend/consensus_w23/transport23.py": "804fbc2e7a9eb00b"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v23.py": "d87dad6f8552939a",
+   "spatial_step2_pw_v23_envcheck.py": "f08547f8b87e846b",
+   "spatial_step2_pw_v23_real.py": "fae252bc6d95a008",
+   "spatial_step2_pw_v23_sim.py": "49d718dc83b8a040",
+   "__init__.py": "ae85f2e16294e27a",
+   "boundary23.py": "e541a2f755e13ccc",
+   "campaign23.py": "79ccea3813a66150",
+   "connect23.py": "7d0097b331b8817e",
+   "control23.py": "1cf78d7f738a8bed",
+   "evaluate23.py": "c7e4048307509269",
+   "interpret23.py": "aa5c784df1b62da5",
+   "link23.py": "f846ddce47decbdd",
+   "pipeline23.py": "770dac5a36dbe85d",
+   "realport23.py": "315a642516a35968",
+   "records23.py": "4ecfa3a3b12e9228",
+   "runner23.py": "d754e5822c0eb743",
+   "send23.py": "b1754af0fec7a941",
+   "support23.py": "ad24332425863e6e",
+   "transport23.py": "804fbc2e7a9eb00b"
+  },
+  "prereg": "92a2cb8967d44127",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d"
+ }
+}

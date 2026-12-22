@@ -1,0 +1,101 @@
+{
+ "request": "【1】",
+ "purpose": "発話の時点の案への反応と、次の有効案への反応を分ける。配置の変化（K5）は次の有効案だけに結ぶ。公開の数量条件の最初の根拠・再言及・変更・期限を分け、配置のない試行でも基準案での既充足を残す。v22 の 7 対話の保存記録で、旧結果との差を全件示す",
+ "source": "v23/supplement_v22_trace（v22 の状態の写し）、v22 の v6_trace.json（区分・分母・重点は写して照合し、再計算しない）",
+ "rules": {
+  "at_utterance": "発話に付いた反応は、発話の時点で見ていた案への反応",
+  "next_valid": "発話の後に最初に提示された有効案（変更なしの有効案を含む）。配置のない試行は gap_attempts に残す",
+  "reaction_to_next": "その有効案が最新だった間の、対象が一致する最初の反応。本人と他者を別に持つ",
+  "unique": "同じ反応へ複数の発話が結ばれる時は、固有の鍵で 1 件と数える",
+  "K5": "その発話で述べた希望の量を、次の有効案の基準案とその有効案で測る",
+  "conditions": "条件の ID は最初の根拠の発話から作る。再言及では変えない。適用対象は基準案で満たしていた条件",
+  "no_layout": "条件の存在を残し『次案なしのため判定不能』。適用対象なしとは分ける"
+ },
+ "expected_T4_round1_Y": {
+  "at_utterance": [
+   "P001",
+   "request_change"
+  ],
+  "gap": [
+   "P002"
+  ],
+  "next_valid": "P003",
+  "own_reaction_to_next": [
+   "round3-Y",
+   "accept"
+  ],
+  "other_reaction_to_next": [
+   "round3-X",
+   "accept"
+  ],
+  "K5": {
+   "attempt": "P003",
+   "item": "seats",
+   "result": "toward"
+  }
+ },
+ "controls": [
+  "C1 変更なしの有効案（配置は同じでも、反応の対象になる）",
+  "C2 配置のない試行の後の再要求（二つの発話が同じ次の有効案・同じ反応へ結ばれ、固有の反応は 1 件）",
+  "C3 全員の受容で終了した発話は次の案なし",
+  "C4 配置のない試行が続いて終了（次の案なし・反応なし）",
+  "C5 有効案の後、反応の前に技術失敗（反応未取得と技術失敗を分ける）",
+  "C6 古い案への反応は、最新の案への反応に数えない",
+  "C7 発話なし・反応の欄なしを分ける",
+  "C8 条件: 最初の根拠と再言及の区別・数量の変更・取り下げ・今回限りの期限・下限と上限の併存",
+  "C9 条件: 配置のない試行で『次案なしのため判定不能』、適用対象なしとの区別、維持・喪失・測定不能",
+  "C10 条件: 後の発話が同じ項目を別の範囲で述べても、元の範囲の条件を失わない"
+ ],
+ "criteria": [
+  "L1 T4 の round1-Y で、期待の 4 段（P001 への変更要求・P002 の配置なし・P003・P003 への反応）と K5 が区別される",
+  "L2 7 対話の全発話で、発話の記録（見た案）と提示の履歴が一致する",
+  "L3 K5 は全て次の有効案だけに結ばれ、配置のない試行の行が入らない。次の有効案がある巡 1 以降の発話に K5 の区分が付く",
+  "L4 発話時の反応と次の有効案への反応が別の欄にあり、本人と他者を分けて持つ。固有の反応の件数が、反応つきの発話の件数を超えない",
+  "L5 T2 の数量条件の根拠が最初の発話（round0-Y）になり、再言及は別の欄にある",
+  "L6 配置のない試行（T4 の P002）で、条件の存在と『次案なしのため判定不能』を区別できる（T4 に条件がない時は『条件の表明なし』）",
+  "L7 区分・重点・分母の件数が v22 と同じ（対応付けの訂正で評価の区分を変えない）",
+  "L8 旧結果との差が、定めた理由のどれかで全件説明できる（理由のない差が 0）",
+  "L9 対照 C1〜C10 が期待どおり",
+  "L10 B の未改善の代表例で、全改善候補の件数が v22 の補足と同じで、重なる理由と最初に順位が分かれる段を別々に出せる"
+ ],
+ "not_claimed": "対応付けの訂正であり、改善の件数・方式の比較は変えない。人工的に固定した抽出と台本の反応の記録である",
+ "unit": "V23-1_link",
+ "recorded_at": "2026-12-22T08:47:27+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v23/protocol/conditions/V23-1_link.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v23.py": "914e975e3d69d328",
+   "python-backend/analysis/spatial_step2_pw_v23_link.py": "b7c1801034666fa1",
+   "python-backend/plaza_backend/consensus_w23/__init__.py": "ae85f2e16294e27a",
+   "python-backend/plaza_backend/consensus_w23/evaluate23.py": "c7e4048307509269",
+   "python-backend/plaza_backend/consensus_w23/link23.py": "f846ddce47decbdd"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v23.py": "914e975e3d69d328",
+   "spatial_step2_pw_v23_link.py": "b7c1801034666fa1",
+   "__init__.py": "ae85f2e16294e27a",
+   "evaluate23.py": "c7e4048307509269",
+   "link23.py": "f846ddce47decbdd"
+  },
+  "prereg": "92a2cb8967d44127",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "4a489bc55e3fa7a2"
+ }
+}

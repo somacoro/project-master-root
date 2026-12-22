@@ -1,0 +1,168 @@
+{
+ "request": "【6】",
+ "purpose": "実送信の前の確認を、1 つの記録にまとめる。1 つでも満たさなければ承認記録を作らず、送信しない",
+ "start_conditions": {
+  "S1": "作業単位 V23-1〜V23-4 が全ての基準を満たして終わっている",
+  "S2": "V23-3・V23-4 の記録の実装（consensus_w23）が今の実装と同じ",
+  "S3": "単体テスト（v23 と、読み込む旧版）が全て通る",
+  "S4": "公式資料の確認が今日の日付であり、今の単価・モデルの設定が条件と合う",
+  "S5": "両単位の上限・論理呼び出し・試行・モデル・出力上限・予算の規則が、依頼【6】の範囲と同じ",
+  "S6": "見込額が 30 米ドル未満で、各単位の停止上限以下。接続確認は 6 試行の全てを予約しても上限以下",
+  "S7": "実台帳の行数・額・ハッシュが開始時と同じ",
+  "S8": "実行 ID が実台帳・保存先と重ならない",
+  "S9": "2 回組み立てた設計のハッシュが同じで、接続確認と予備実験の共通の条件が、上限・台帳・識別の欄を除いて同じ",
+  "S10": "予備実験の条件: 1 班×3 班・FH と B・初発共有・CS2・最大 10 試行・配置なし 2 回・必要条件なし・研究用の図・画像 2 枚",
+  "S11": "U10: v23 の保存物・コード・追加した行に、評価側の識別値・私的資料の一致がない",
+  "S12": "実の承認記録がまだなく、模擬・旧承認を使わない"
+ },
+ "official_docs": {
+  "kind": "official_docs_check_v23",
+  "checked_on": "2026-12-22（この依頼の開始後）",
+  "how": "公開の公式資料のページを読んだ（全て HTTP 200）。研究の情報は送っていない",
+  "pages": [
+   "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+   "https://developers.openai.com/api/docs/pricing",
+   "https://developers.openai.com/api/docs/guides/images-vision",
+   "https://developers.openai.com/api/docs/guides/prompt-caching",
+   "https://developers.openai.com/api/docs/guides/reasoning"
+  ],
+  "model": {
+   "listed": true,
+   "deprecation_notice": false,
+   "chat_completions": true,
+   "input": "文・画像",
+   "context": 1050000,
+   "max_input": 922000,
+   "max_output": 128000
+  },
+  "price_per_1M_usd_short_context": {
+   "input": 2.0,
+   "cached_read": 0.1,
+   "cache_write_30m": 2.5,
+   "cache_write_12h": 5.0,
+   "output": 10.0,
+   "applies_up_to_input_tokens": 272000
+  },
+  "price_over_272K": {
+   "input": 4.0,
+   "cached_read": 0.2,
+   "cache_write_30m": 5.0,
+   "cache_write_12h": 10.0,
+   "output": 15.0
+  },
+  "regional_uplift": "2026-03-05 以後の公開モデルは、地域の処理先で 10% 加算。このアカウントに当たるかは未確認 → 予約・精算に 10% を入れる",
+  "prompt_caching": "既定で有効（1,024 トークン以上）。書込みは入力より高い単価 → 予約・精算では全ての入力を書込みの単価で数える",
+  "reasoning_tokens": "出力として課金",
+  "images": "gpt-6.2-sol の換算表は公式資料にない。同じ系列のモデルの detail=high の最大は 1 枚 3,000（819×819 は 812）。保証値ではないので予約は 1 枚 6,000。実際の使用量が上界を超えたら停止",
+  "not_stated": [
+   "JSON 出力の指定（json_object）の対応は、モデルのページに書かれていない（過去の実行では受理されている。接続確認で確かめる）",
+   "reasoning_effort=low はこのモデルの一覧に明記がない（none は受け付けない。一般の一覧には low がある。過去の実行では受理されている）",
+   "打切りの時の finish_reason・429・タイムアウトの課金"
+  ]
+ },
+ "estimate_rule": {
+  "reserve": "実際の本文ごと: （文の UTF-8 バイト数＋固定分＋画像 6,000/枚）× 2.75 米ドル/100 万＋出力の上限 × 11 米ドル/100 万",
+  "size_case": "10 提案試行まで続く対話（P 42・I′ 22・FH 10 の本文）を代用の支援処理で作り、本文ごとの予約を合計する",
+  "expected": "同じ本文の上界 × 過去の実応答の比、出力は過去の平均の 3 倍（参考の見込み。保証ではない）",
+  "observed": {
+   "P": {
+    "ratio": 0.28,
+    "out": 101
+   },
+   "I": {
+    "ratio": 0.25,
+    "out": 166
+   },
+   "FH": {
+    "ratio": 0.28,
+    "out": 114
+   }
+  }
+ },
+ "criteria": [
+  "S1 作業単位 V23-1〜V23-4 が全ての基準を満たして終わっている",
+  "S2 V23-3・V23-4 の記録の実装（consensus_w23）が今の実装と同じ",
+  "S3 単体テスト（v23 と、読み込む旧版）が全て通る",
+  "S4 公式資料の確認が今日の日付であり、今の単価・モデルの設定が条件と合う",
+  "S5 両単位の上限・論理呼び出し・試行・モデル・出力上限・予算の規則が、依頼【6】の範囲と同じ",
+  "S6 見込額が 30 米ドル未満で、各単位の停止上限以下。接続確認は 6 試行の全てを予約しても上限以下",
+  "S7 実台帳の行数・額・ハッシュが開始時と同じ",
+  "S8 実行 ID が実台帳・保存先と重ならない",
+  "S9 2 回組み立てた設計のハッシュが同じで、接続確認と予備実験の共通の条件が、上限・台帳・識別の欄を除いて同じ",
+  "S10 予備実験の条件: 1 班×3 班・FH と B・初発共有・CS2・最大 10 試行・配置なし 2 回・必要条件なし・研究用の図・画像 2 枚",
+  "S11 U10: v23 の保存物・コード・追加した行に、評価側の識別値・私的資料の一致がない",
+  "S12 実の承認記録がまだなく、模擬・旧承認を使わない"
+ ],
+ "not_claimed": "停止上限の中で全ての試行が終わることは保証しない。JSON 出力・推論の設定・画像 2 枚の受理は接続確認で初めて分かる",
+ "unit": "V23-5_ready",
+ "recorded_at": "2026-12-22T09:52:18+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v23/protocol/conditions/V23-5_ready.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v23.py": "914e975e3d69d328",
+   "python-backend/analysis/spatial_step2_pw_v23_end.py": "011c8423848140b6",
+   "python-backend/analysis/spatial_step2_pw_v23_evalpilot.py": "e94d1b453d25d504",
+   "python-backend/analysis/spatial_step2_pw_v23_ready.py": "752d165e73195278",
+   "python-backend/analysis/spatial_step2_pw_v23_real.py": "77de36935c889953",
+   "python-backend/analysis/spatial_step2_pw_v23_sim.py": "49d718dc83b8a040",
+   "python-backend/plaza_backend/consensus_w23/__init__.py": "ae85f2e16294e27a",
+   "python-backend/plaza_backend/consensus_w23/boundary23.py": "e541a2f755e13ccc",
+   "python-backend/plaza_backend/consensus_w23/campaign23.py": "79ccea3813a66150",
+   "python-backend/plaza_backend/consensus_w23/connect23.py": "7d0097b331b8817e",
+   "python-backend/plaza_backend/consensus_w23/control23.py": "1cf78d7f738a8bed",
+   "python-backend/plaza_backend/consensus_w23/evaluate23.py": "c7e4048307509269",
+   "python-backend/plaza_backend/consensus_w23/interpret23.py": "aa5c784df1b62da5",
+   "python-backend/plaza_backend/consensus_w23/link23.py": "f846ddce47decbdd",
+   "python-backend/plaza_backend/consensus_w23/pipeline23.py": "770dac5a36dbe85d",
+   "python-backend/plaza_backend/consensus_w23/realport23.py": "315a642516a35968",
+   "python-backend/plaza_backend/consensus_w23/records23.py": "4ecfa3a3b12e9228",
+   "python-backend/plaza_backend/consensus_w23/runner23.py": "d754e5822c0eb743",
+   "python-backend/plaza_backend/consensus_w23/send23.py": "b1754af0fec7a941",
+   "python-backend/plaza_backend/consensus_w23/support23.py": "ad24332425863e6e",
+   "python-backend/plaza_backend/consensus_w23/transport23.py": "804fbc2e7a9eb00b"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v23.py": "914e975e3d69d328",
+   "spatial_step2_pw_v23_end.py": "011c8423848140b6",
+   "spatial_step2_pw_v23_evalpilot.py": "e94d1b453d25d504",
+   "spatial_step2_pw_v23_ready.py": "752d165e73195278",
+   "spatial_step2_pw_v23_real.py": "77de36935c889953",
+   "spatial_step2_pw_v23_sim.py": "49d718dc83b8a040",
+   "__init__.py": "ae85f2e16294e27a",
+   "boundary23.py": "e541a2f755e13ccc",
+   "campaign23.py": "79ccea3813a66150",
+   "connect23.py": "7d0097b331b8817e",
+   "control23.py": "1cf78d7f738a8bed",
+   "evaluate23.py": "c7e4048307509269",
+   "interpret23.py": "aa5c784df1b62da5",
+   "link23.py": "f846ddce47decbdd",
+   "pipeline23.py": "770dac5a36dbe85d",
+   "realport23.py": "315a642516a35968",
+   "records23.py": "4ecfa3a3b12e9228",
+   "runner23.py": "d754e5822c0eb743",
+   "send23.py": "b1754af0fec7a941",
+   "support23.py": "ad24332425863e6e",
+   "transport23.py": "804fbc2e7a9eb00b"
+  },
+  "prereg": "92a2cb8967d44127",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d"
+ }
+}

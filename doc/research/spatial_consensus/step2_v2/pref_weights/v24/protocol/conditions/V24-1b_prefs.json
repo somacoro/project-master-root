@@ -1,0 +1,426 @@
+{
+ "request": "【2】①",
+ "purpose": "優先だけを取り消した時に、公開発話の中で対象と確認できる比較だけを外し、希望・数量の条件・同じ項目の別の比較を残す。対象・有効期間が決まらない時は、どれも消さず未確定として残す",
+ "problem_in_v23": "取り消しの事象が優先する側の項目だけを持ち、その項目を優先する比較を全て無効にしていた（支援側・評価側とも）",
+ "cases": {
+  "V1_correction_marked": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "やっぱり今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "iprime_mock_types": [
+    "situational_priority"
+   ],
+   "expected_support": null
+  },
+  "V2_correction_marker_missing": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "やっぱり今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "iprime_mock_types": [
+    "situational_priority"
+   ],
+   "expected_support": null
+  },
+  "V3_unmarked_reversal": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "iprime_mock_types": [
+    "situational_priority"
+   ],
+   "expected_support": null
+  },
+  "V4_priority_withdrawn": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "さっきの、屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "V5_persistent_then_this_turn": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "今回は屋根の下の席より中央の芝生を優先してほしいです。",
+   "iprime_mock_types": [
+    "situational_priority"
+   ],
+   "expected_support": null
+  },
+  "V6_persistent_corrected": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "やっぱり今後は屋根の下の席より中央の芝生を優先してほしいです。",
+   "iprime_mock_types": [
+    "importance_comparison"
+   ],
+   "expected_support": null
+  },
+  "W1_persistent_priority_withdrawn": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "さっきの、屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "W2_priority_withdrawn_minimum_kept": {
+   "opening": "中央に広い芝生がほしいです。屋根の下の席は少なくとも4席ほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "さっきの、屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "W3_wish_withdrawn": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "屋根の下の席の希望は取り下げます。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "W4_wish_with_minimum_withdrawn": {
+   "opening": "中央に広い芝生がほしいです。屋根の下の席は少なくとも4席ほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "屋根の下の席の希望は取り下げます。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "W5_no_active_priority": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "もう少し見たいです。",
+   "round2": "さっきの、屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "W6_comparison_from_withdrawn_clause": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "中央の芝生より屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "importance_comparison"
+   ],
+   "expected_support": null
+  },
+  "W7_other_item_withdrawn": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "中央の芝生を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "W8_withdrawn_then_new_wish": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "さっきの、屋根の下の席を優先という話は取り消します。西側にも座れる場所がほしいです。",
+   "iprime_mock_types": [
+    "withdrawal",
+    "wish"
+   ],
+   "expected_support": null
+  },
+  "N1_two_pairs_one_named": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今後も新しい木より屋根の下の席を優先してほしいです。",
+   "round2": "中央の芝生より屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "applied",
+    [
+     [
+      "covered_seats",
+      "planted_trees"
+     ]
+    ],
+    null
+   ]
+  },
+  "N2_two_pairs_item_only": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今後も新しい木より屋根の下の席を優先してほしいです。",
+   "round2": "屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "target_unresolved",
+    [
+     [
+      "covered_seats",
+      "lawn_area"
+     ],
+     [
+      "covered_seats",
+      "planted_trees"
+     ]
+    ],
+    null
+   ]
+  },
+  "N3_two_pairs_all": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今後も新しい木より屋根の下の席を優先してほしいです。",
+   "round2": "屋根の下の席を優先という話は全部取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "applied",
+    [],
+    null
+   ]
+  },
+  "N4_two_pairs_both_events_from_one_clause": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今後も新しい木より屋根の下の席を優先してほしいです。",
+   "round2": "中央の芝生より屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal",
+    "importance_comparison"
+   ],
+   "expected_support": [
+    "applied",
+    [
+     [
+      "covered_seats",
+      "planted_trees"
+     ]
+    ],
+    null
+   ]
+  },
+  "N5_two_pairs_minimum_kept": {
+   "opening": "中央に広い芝生がほしいです。屋根の下の席は少なくとも4席ほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今後も新しい木より屋根の下の席を優先してほしいです。",
+   "round2": "中央の芝生より屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "importance_comparison"
+   ],
+   "expected_support": [
+    "applied",
+    [
+     [
+      "covered_seats",
+      "planted_trees"
+     ]
+    ],
+    null
+   ]
+  },
+  "N6_standing_and_temporary_no_period": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今回は必ず中央の芝生より屋根の下の席を優先してください。",
+   "round2": "屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "period_unresolved",
+    [
+     [
+      "covered_seats",
+      "lawn_area"
+     ]
+    ],
+    1
+   ]
+  },
+  "N7_standing_and_temporary_temporary_named": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今回は必ず中央の芝生より屋根の下の席を優先してください。",
+   "round2": "今回だけの屋根の下の席の優先は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "applied",
+    [
+     [
+      "covered_seats",
+      "lawn_area"
+     ]
+    ],
+    0
+   ]
+  },
+  "N8_standing_and_temporary_standing_named": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今回は必ず中央の芝生より屋根の下の席を優先してください。",
+   "round2": "今後も屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "applied",
+    [],
+    1
+   ]
+  },
+  "N9_one_pair_withdraw_this_time_only": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "今回だけは、屋根の下の席の優先を取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "period_unresolved",
+    [
+     [
+      "covered_seats",
+      "lawn_area"
+     ]
+    ],
+    null
+   ]
+  },
+  "N10_two_pairs_wish_withdrawn": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今後も新しい木より屋根の下の席を優先してほしいです。",
+   "round2": "屋根の下の席の希望は取り下げます。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": null
+  },
+  "N11_pair_not_stated_before": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "新しい木より屋根の下の席を優先という話は取り消します。",
+   "iprime_mock_types": [
+    "withdrawal"
+   ],
+   "expected_support": [
+    "pair_not_active",
+    [
+     [
+      "covered_seats",
+      "lawn_area"
+     ]
+    ],
+    null
+   ]
+  },
+  "N0a_two_pairs_no_withdrawal": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今後も新しい木より屋根の下の席を優先してほしいです。",
+   "round2": "もう少し見たいです。",
+   "iprime_mock_types": [],
+   "expected_support": null
+  },
+  "N0b_standing_and_temporary_no_withdrawal": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。今回は必ず中央の芝生より屋根の下の席を優先してください。",
+   "round2": "もう少し見たいです。",
+   "iprime_mock_types": [],
+   "expected_support": null
+  },
+  "N0c_one_pair_no_withdrawal": {
+   "opening": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+   "round1": "今後も中央の芝生より屋根の下の席を優先してほしいです。",
+   "round2": "もう少し見たいです。",
+   "iprime_mock_types": [],
+   "expected_support": null
+  }
+ },
+ "path": "台本の本人役・模擬の I′・支援処理（CS0・方式 B。v22・v23 の対照と同じ条件）・評価側。N の例は同じ台本を v23 と v24 の両方で動かし、V・W の例は v23 の保存した結果と比べる。巡 2 の処理で見る",
+ "not_changed": "I′ の指示文・出力の形・検査（v16）、interpret21、重みの更新（ベイズ更新）・集約・候補の選択、評価の尺度と分母、旧版の保存結果。V2・V3・V5 の読みの区別と、支援側と評価側の不一致は、一致させる方向に変えない",
+ "criteria": [
+  "P1 v23 の消しすぎの再現: 同じ項目の比較が二つある時、一つだけを名指しした取り消し（N1）でも、項目だけの取り消し（N2）でも、v23 の支援側は両方を消す",
+  "P2 v24 の支援側: N1・N4・N5 は名指しした比較だけを外し、もう一つを残す。N3（全部）は両方を外す。状態・残る比較が期待どおり（N1〜N9・N11）",
+  "P3 v24 の支援側: 対象・期間が決まらない N2・N6・N9 は、比較を 1 つも変えず、重みも取り消しを述べなかった対照（N0a〜N0c）と同じで、未確定（確認が要る）として、候補の一覧と理由を記録する",
+  "P4 どの優先だけの取り消し（V4・W1・W2・W5〜W8・N1〜N9・N11）でも、支援側の希望・数量の水準は減らない。N5 の数量の水準も残る。希望の取り下げ（W3・W4・N10）は v23 と同じ",
+  "P5 V1〜V6・W1〜W8 は、支援側の希望・水準・重みと評価側の重点が v23 と同じ（変える必要のない経路が変わっていない）。V2・V3・V5 の、支援側と評価側の読みの違いも同じ",
+  "P6b v24 の評価側（P6 の訂正版）: N1・N4・N5 は、名指しした比較だけが外れ、新しい木との比較の記録が残る。新しい木は本人の希望の項目ではなく、屋根の下の席と芝生の優劣を示す表明がなくなるので、重点は不明になり、支援側の重みも均等になる。N2・N6・N9 では未確定の印が付いて、優先の表明を消さない。N3・N7・N8 は該当する表明だけを外す。希望は全ての場合に残る（取り下げた N10 を除く）",
+  "P7 一つの節から取り消しと比較の両方が抽出された時（N4）、二つ目の取り消しとして数えず、残す比較を消さない"
+ ],
+ "not_claimed": "実 LLM の I′ が、取り消しをどの種類・範囲で返すか。語の規則が自然な言い方を網羅すること。未確定の時に、利用者へ確認する対話の仕組みは作っていない（記録だけ）",
+ "amends": {
+  "of": "V24-1_prefs",
+  "changed": "P6 だけ",
+  "when": "開発時の試行の結果と、判定の途中で止まった 1 回目の実行の後（結果を見た後の訂正）",
+  "why": "元の P6 は『残る比較による重点が続く』としたが、残るのは本人の希望にない項目との比較で、希望どうしの優劣の根拠はなくなる。重点を続けると、撤回された優先を推測で残すことになる。実装は変えず、期待を直した",
+  "original_result": "元の P6 は不合格として出力に残し、合格に数え直さない"
+ },
+ "unit": "V24-1b_prefs",
+ "recorded_at": "2026-12-22T14:35:00+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v24/protocol/conditions/V24-1b_prefs.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v24.py": "1be328411beeae79",
+   "python-backend/analysis/spatial_step2_pw_v24_prefs.py": "20c09f9379e8c6e0",
+   "python-backend/analysis/spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+   "python-backend/plaza_backend/consensus_w24/__init__.py": "1f2ff08407389c0c",
+   "python-backend/plaza_backend/consensus_w24/campaign24.py": "663c2cd6bf8c0dc3",
+   "python-backend/plaza_backend/consensus_w24/connect24.py": "3556b786aac750fc",
+   "python-backend/plaza_backend/consensus_w24/control24.py": "8cf4e0273f8bf6d9",
+   "python-backend/plaza_backend/consensus_w24/evaluate24.py": "49c9893299c8d040",
+   "python-backend/plaza_backend/consensus_w24/faults24.py": "d6ccf2e9a83b666e",
+   "python-backend/plaza_backend/consensus_w24/interpret24.py": "b556b0cbe6ead756",
+   "python-backend/plaza_backend/consensus_w24/match24.py": "cbe13237b767de57",
+   "python-backend/plaza_backend/consensus_w24/pipeline24.py": "a7ded82ec76ff410",
+   "python-backend/plaza_backend/consensus_w24/realport24.py": "67302ae9ebc435fd",
+   "python-backend/plaza_backend/consensus_w24/records24.py": "2a5b6bb2f7393071",
+   "python-backend/plaza_backend/consensus_w24/runner24.py": "41f1755352172aa4",
+   "python-backend/plaza_backend/consensus_w24/savedscan24.py": "404937c4c06d365e",
+   "python-backend/plaza_backend/consensus_w24/send24.py": "5b4d97818218c139",
+   "python-backend/plaza_backend/consensus_w24/support24.py": "39635dd8439ac04d",
+   "python-backend/plaza_backend/consensus_w24/transport24.py": "bbea2e204c63f155"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v24.py": "1be328411beeae79",
+   "spatial_step2_pw_v24_prefs.py": "20c09f9379e8c6e0",
+   "spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+   "__init__.py": "1f2ff08407389c0c",
+   "campaign24.py": "663c2cd6bf8c0dc3",
+   "connect24.py": "3556b786aac750fc",
+   "control24.py": "8cf4e0273f8bf6d9",
+   "evaluate24.py": "49c9893299c8d040",
+   "faults24.py": "d6ccf2e9a83b666e",
+   "interpret24.py": "b556b0cbe6ead756",
+   "match24.py": "cbe13237b767de57",
+   "pipeline24.py": "a7ded82ec76ff410",
+   "realport24.py": "67302ae9ebc435fd",
+   "records24.py": "2a5b6bb2f7393071",
+   "runner24.py": "41f1755352172aa4",
+   "savedscan24.py": "404937c4c06d365e",
+   "send24.py": "5b4d97818218c139",
+   "support24.py": "39635dd8439ac04d",
+   "transport24.py": "bbea2e204c63f155"
+  },
+  "prereg": "8447da4ef7f6aecb",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "9d1af8b2bf204099"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "request": "【2】②",
+ "purpose": "候補 ID だけに頼らず、基準案・名指しの ID・物理配置・候補別の採点・実際の適用結果を、独立に求めた値と照合する。照合不能・探索打切り・候補なしを区別する",
+ "problem_in_v23": "候補 ID は『次の案の番号_順番』。配置のない試行の後は、参照（基準案の番号＋1）と実際（試行の番号）で番号がずれ、同じ候補でも候補不足・対応なしと判定された",
+ "runs": {
+  "R1_none_first": "方式 B（実際の支援処理・CS2）。試行 1・3 を候補なしにし、試行 2・4 が配置を出す（ID のずれ）",
+  "R2_fh_invalid": "FH。試行 1・3 が存在しない置き場の編集（無効）、試行 2・4 が有効な追加"
+ },
+ "tampered": {
+  "T1_saved_layout_changed": "保存した案の配置の物体を 1 つ動かす（配置の鍵も書き換え、案の欄どうしは一致させる）",
+  "T2_scoring_rows_shifted": "採点表の行の中身を 1 つずつずらす（物理配置の一覧・選ばれた ID はそのまま）",
+  "T3_base_of_attempt_changed": "試行の記録の基準案を別の ID にする",
+  "T4_candidate_dropped": "採点表から候補を 1 つ落とす",
+  "T5_named_changed": "支援処理が使った名指しの集合を、公開発話にない物体に替える",
+  "T6_other_choice_copied": "採点表の選ばれた候補を 2 位の候補に替え、案の欄の候補 ID も同じ値に写す",
+  "T7_applied_ops_changed": "選ばれた候補の操作の記録を、別の操作に替える（配置・候補 ID・順位はそのまま）"
+ },
+ "unknown": {
+  "U1_reference_truncated": "参照の列挙が打ち切られた",
+  "U2_table_missing": "採点表がない",
+  "U3_no_candidates": "支援側に候補がない試行",
+  "U4_ops_missing": "選ばれた候補の操作の記録がない"
+ },
+ "scoring_check": "採点表の重みが付いた全項目で、満足度が、参照側で測った同じ項目の物理量の関数になっているか（同じ物理量に違う満足度が付けば取り違え）。測る項目と場所は、公開発話からの読みで決める。測った範囲のどれか一つ、または範囲の組で成り立てばよく、測れない項目があれば照合不能にする。効用＝重み×満足度の和、選ばれた候補＝記録した順位の先頭も確かめる",
+ "criteria": [
+  "Q1 ID のずれの再現: R1 の配置を出した試行で、参照と実際の候補 ID が違い、v23 の突き合わせは調べた候補（c6）・適用（c7）を不合格にする。v24 は基準案・名指し・候補の集合・採点・適用の全てで一致する",
+  "Q2 v23 が候補不足（または改善候補 0 件）と読んだ人物・時点を、v24 は物理配置で対応づけて、実際の採点表の改善候補の件数で説明する。改善候補の件数は、参照候補集合の側の件数（同じ物理配置を 1 つに数える前の候補の数）と一致する",
+  "Q3 FH（R2）: 基準案と、公開の操作を適用し直した配置が、保存した案の配置と一致する。配置のない試行は『当てはまらない』",
+  "Q4 書き換えた 7 種の全てで不一致を検出する。T1・T6 のように、案の欄を同じ値に写しても見つかる",
+  "Q5 照合不能・探索打切り・候補なしを、それぞれ別の状態で返し、一致にも不一致にもしない",
+  "Q6 評価の区分・分母は、同じ実行を v23 の評価で動かした時と同じ（照合の変更は、未改善の理由の結び付けと段の検査だけに効く）"
+ ],
+ "not_claimed": "支援側の採点の式そのものの正しさ（効用の和と順位の整合だけを見る）",
+ "unit": "V24-2_match",
+ "recorded_at": "2026-12-22T15:08:06+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v24/protocol/conditions/V24-2_match.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v24.py": "1be328411beeae79",
+   "python-backend/analysis/spatial_step2_pw_v24_evalpilot.py": "c28482ecfbd00c2e",
+   "python-backend/analysis/spatial_step2_pw_v24_match.py": "f9252a8d73a294c8",
+   "python-backend/analysis/spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+   "python-backend/plaza_backend/consensus_w24/__init__.py": "1f2ff08407389c0c",
+   "python-backend/plaza_backend/consensus_w24/campaign24.py": "663c2cd6bf8c0dc3",
+   "python-backend/plaza_backend/consensus_w24/connect24.py": "3556b786aac750fc",
+   "python-backend/plaza_backend/consensus_w24/control24.py": "8cf4e0273f8bf6d9",
+   "python-backend/plaza_backend/consensus_w24/evaluate24.py": "49c9893299c8d040",
+   "python-backend/plaza_backend/consensus_w24/faults24.py": "d6ccf2e9a83b666e",
+   "python-backend/plaza_backend/consensus_w24/interpret24.py": "b556b0cbe6ead756",
+   "python-backend/plaza_backend/consensus_w24/match24.py": "8619d76a2886241a",
+   "python-backend/plaza_backend/consensus_w24/pipeline24.py": "a7ded82ec76ff410",
+   "python-backend/plaza_backend/consensus_w24/realport24.py": "67302ae9ebc435fd",
+   "python-backend/plaza_backend/consensus_w24/records24.py": "2a5b6bb2f7393071",
+   "python-backend/plaza_backend/consensus_w24/runner24.py": "41f1755352172aa4",
+   "python-backend/plaza_backend/consensus_w24/savedscan24.py": "143c8e8a373ba14b",
+   "python-backend/plaza_backend/consensus_w24/send24.py": "5b4d97818218c139",
+   "python-backend/plaza_backend/consensus_w24/support24.py": "39635dd8439ac04d",
+   "python-backend/plaza_backend/consensus_w24/transport24.py": "bbea2e204c63f155"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v24.py": "1be328411beeae79",
+   "spatial_step2_pw_v24_evalpilot.py": "c28482ecfbd00c2e",
+   "spatial_step2_pw_v24_match.py": "f9252a8d73a294c8",
+   "spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+   "__init__.py": "1f2ff08407389c0c",
+   "campaign24.py": "663c2cd6bf8c0dc3",
+   "connect24.py": "3556b786aac750fc",
+   "control24.py": "8cf4e0273f8bf6d9",
+   "evaluate24.py": "49c9893299c8d040",
+   "faults24.py": "d6ccf2e9a83b666e",
+   "interpret24.py": "b556b0cbe6ead756",
+   "match24.py": "8619d76a2886241a",
+   "pipeline24.py": "a7ded82ec76ff410",
+   "realport24.py": "67302ae9ebc435fd",
+   "records24.py": "2a5b6bb2f7393071",
+   "runner24.py": "41f1755352172aa4",
+   "savedscan24.py": "143c8e8a373ba14b",
+   "send24.py": "5b4d97818218c139",
+   "support24.py": "39635dd8439ac04d",
+   "transport24.py": "bbea2e204c63f155"
+  },
+  "prereg": "8447da4ef7f6aecb",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e"
+ }
+}

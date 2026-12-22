@@ -1,0 +1,108 @@
+{
+ "request": "【5】・【6】・【7】",
+ "purpose": "本比較から独立した予備実験。実 LLM の自然対話で、発話から配置・反応までの経路が動くか、どのような調整過程が観測されるかを記録する",
+ "dialogues": "境南 1 班×3 班、FH・B 各 1 対話。初発の公開発話を共有（FH の対話で作り、B で再利用）",
+ "limits": {
+  "approved_usd": 13.97,
+  "max_attempts": 148,
+  "logical_calls": {
+   "P": 42,
+   "I": 22,
+   "FH": 10
+  }
+ },
+ "max_attempts_per_call": 2,
+ "service_tier": "default",
+ "fixed": {
+  "persona": "PERSONA_PROMPT21・区分つきの説明・研究用のゾーニング図。受容の必要条件は置かない",
+  "images": "自分の班の研究用の図と、現在の公開配置図",
+  "environment": "CS2・1 案 2 操作まで・共通の終了判定",
+  "max_proposals": 10,
+  "stop": "配置のない試行が 2 回連続、最新の有効な同じ案への全員の明示の受容、10 提案試行の後の最後の反応",
+  "iprime": "I′（v16 の指示文・形）の解釈は B だけが使う。解釈の文脈は、発話者が参照できた履歴。次の案には両者の公開発話を使う。FH には解釈・人物別記録・重み・採点・未公開の理由を渡さない"
+ },
+ "start": "接続確認の全項目と r1〜r9 が合格し、設計が開始条件の確認の時と同じ時だけ、更新後の台帳起点で別の承認記録を作って始める",
+ "no_replacement": "早期終了・優先の表明なし・合意なし・技術的な未完了をそのまま記録する。意味上の成功を目的にやり直さない。条件変更後の差し替え・本比較への混入をしない",
+ "after_each_dialogue": "対話が終わるたびに保存物を走査し、説明できない一致・生の応答の混入があれば次の方式を始めない",
+ "criteria": [
+  "承認記録・条件書・実行版・実台帳の照合が全て合った状態で始まった",
+  "送信した試行・生の応答・参照・実台帳の行が 1 対 1",
+  "予算の規則 A を破った送信がない",
+  "終わり方（合意・上限・配置なし・技術的な未完了・停止）を記録した"
+ ],
+ "not_claimed": "各方式 1 対話。方式の優劣・頻度・一般化は主張しない",
+ "unit": "V24-7_pilot",
+ "recorded_at": "2026-12-22T15:34:43+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v24/protocol/conditions/V24-7_pilot.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v24.py": "1be328411beeae79",
+   "python-backend/analysis/spatial_step2_pw_v24_end.py": "9ce2cd4ec625f3b7",
+   "python-backend/analysis/spatial_step2_pw_v24_evalpilot.py": "c28482ecfbd00c2e",
+   "python-backend/analysis/spatial_step2_pw_v24_ready.py": "65a6d851a33aa496",
+   "python-backend/analysis/spatial_step2_pw_v24_real.py": "60b50f9eba222505",
+   "python-backend/analysis/spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+   "python-backend/plaza_backend/consensus_w24/__init__.py": "1f2ff08407389c0c",
+   "python-backend/plaza_backend/consensus_w24/campaign24.py": "663c2cd6bf8c0dc3",
+   "python-backend/plaza_backend/consensus_w24/connect24.py": "3556b786aac750fc",
+   "python-backend/plaza_backend/consensus_w24/control24.py": "8cf4e0273f8bf6d9",
+   "python-backend/plaza_backend/consensus_w24/evaluate24.py": "49c9893299c8d040",
+   "python-backend/plaza_backend/consensus_w24/faults24.py": "d6ccf2e9a83b666e",
+   "python-backend/plaza_backend/consensus_w24/interpret24.py": "b556b0cbe6ead756",
+   "python-backend/plaza_backend/consensus_w24/match24.py": "8619d76a2886241a",
+   "python-backend/plaza_backend/consensus_w24/pipeline24.py": "a7ded82ec76ff410",
+   "python-backend/plaza_backend/consensus_w24/realport24.py": "67302ae9ebc435fd",
+   "python-backend/plaza_backend/consensus_w24/records24.py": "2a5b6bb2f7393071",
+   "python-backend/plaza_backend/consensus_w24/runner24.py": "41f1755352172aa4",
+   "python-backend/plaza_backend/consensus_w24/savedscan24.py": "143c8e8a373ba14b",
+   "python-backend/plaza_backend/consensus_w24/send24.py": "5b4d97818218c139",
+   "python-backend/plaza_backend/consensus_w24/support24.py": "39635dd8439ac04d",
+   "python-backend/plaza_backend/consensus_w24/transport24.py": "bbea2e204c63f155"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v24.py": "1be328411beeae79",
+   "spatial_step2_pw_v24_end.py": "9ce2cd4ec625f3b7",
+   "spatial_step2_pw_v24_evalpilot.py": "c28482ecfbd00c2e",
+   "spatial_step2_pw_v24_ready.py": "65a6d851a33aa496",
+   "spatial_step2_pw_v24_real.py": "60b50f9eba222505",
+   "spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+   "__init__.py": "1f2ff08407389c0c",
+   "campaign24.py": "663c2cd6bf8c0dc3",
+   "connect24.py": "3556b786aac750fc",
+   "control24.py": "8cf4e0273f8bf6d9",
+   "evaluate24.py": "49c9893299c8d040",
+   "faults24.py": "d6ccf2e9a83b666e",
+   "interpret24.py": "b556b0cbe6ead756",
+   "match24.py": "8619d76a2886241a",
+   "pipeline24.py": "a7ded82ec76ff410",
+   "realport24.py": "67302ae9ebc435fd",
+   "records24.py": "2a5b6bb2f7393071",
+   "runner24.py": "41f1755352172aa4",
+   "savedscan24.py": "143c8e8a373ba14b",
+   "send24.py": "5b4d97818218c139",
+   "support24.py": "39635dd8439ac04d",
+   "transport24.py": "bbea2e204c63f155"
+  },
+  "prereg": "8447da4ef7f6aecb",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e"
+ }
+}

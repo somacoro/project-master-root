@@ -1,0 +1,45 @@
+{
+ "kind": "official_docs_check_v23",
+ "checked_on": "2026-12-22（この依頼の開始後）",
+ "how": "公開の公式資料のページを読んだ（全て HTTP 200）。研究の情報は送っていない",
+ "pages": [
+  "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+  "https://developers.openai.com/api/docs/pricing",
+  "https://developers.openai.com/api/docs/guides/images-vision",
+  "https://developers.openai.com/api/docs/guides/prompt-caching",
+  "https://developers.openai.com/api/docs/guides/reasoning"
+ ],
+ "model": {
+  "listed": true,
+  "deprecation_notice": false,
+  "chat_completions": true,
+  "input": "文・画像",
+  "context": 1050000,
+  "max_input": 922000,
+  "max_output": 128000
+ },
+ "price_per_1M_usd_short_context": {
+  "input": 2.0,
+  "cached_read": 0.1,
+  "cache_write_30m": 2.5,
+  "cache_write_12h": 5.0,
+  "output": 10.0,
+  "applies_up_to_input_tokens": 272000
+ },
+ "price_over_272K": {
+  "input": 4.0,
+  "cached_read": 0.2,
+  "cache_write_30m": 5.0,
+  "cache_write_12h": 10.0,
+  "output": 15.0
+ },
+ "regional_uplift": "2026-03-05 以後の公開モデルは、地域の処理先で 10% 加算。このアカウントに当たるかは未確認 → 予約・精算に 10% を入れる",
+ "prompt_caching": "既定で有効（1,024 トークン以上）。書込みは入力より高い単価 → 予約・精算では全ての入力を書込みの単価で数える",
+ "reasoning_tokens": "出力として課金",
+ "images": "gpt-6.2-sol の換算表は公式資料にない。同じ系列のモデルの detail=high の最大は 1 枚 3,000（819×819 は 812）。保証値ではないので予約は 1 枚 6,000。実際の使用量が上界を超えたら停止",
+ "not_stated": [
+  "JSON 出力の指定（json_object）の対応は、モデルのページに書かれていない（過去の実行では受理されている。接続確認で確かめる）",
+  "reasoning_effort=low はこのモデルの一覧に明記がない（none は受け付けない。一般の一覧には low がある。過去の実行では受理されている）",
+  "打切りの時の finish_reason・429・タイムアウトの課金"
+ ]
+}
