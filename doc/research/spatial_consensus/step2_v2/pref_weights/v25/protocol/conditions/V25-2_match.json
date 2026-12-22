@@ -1,0 +1,163 @@
+{
+ "request": "【3】",
+ "purpose": "同じ配置＋名指しの参照候補集合の使い回しと、基準案の ID・提示した案の ID・反応の対象の ID を分けて確かめ、変更なしの有効案が続いても正しく照合できること、配置が同じでも誤った ID を見つけることを確かめる",
+ "materials": "v24 の予備実験の FH 対話の保存状態・本人役の送信本文（案の ID・一覧・配置図のハッシュだけを読む）・評価の保存結果。違反の対照は保存状態の写しに作る。採点表の保存先は、模擬の B の対話 2 件（実際の支援処理）",
+ "violations": {
+  "attempt_base_id_same_layout": {
+   "attempt": "P007",
+   "expected_not_matched": [
+    "base_id"
+   ]
+  },
+  "proposal_base_id_same_layout": {
+   "attempt": "P008",
+   "expected_not_matched": [
+    "base_id"
+   ]
+  },
+  "utterance_about_older_same_layout": {
+   "attempt": "P007",
+   "expected_not_matched": [
+    "base_id"
+   ]
+  },
+  "reaction_to_older_same_layout": {
+   "attempt": "P006",
+   "expected_not_matched": [
+    "reaction"
+   ]
+  },
+  "reaction_to_unknown_id": {
+   "attempt": "P006",
+   "expected_not_matched": [
+    "reaction"
+   ]
+  },
+  "body_shows_older_proposal": {
+   "attempt": "P006",
+   "expected_not_matched": [
+    "presented"
+   ]
+  },
+  "body_shows_older_figure": {
+   "attempt": "P006",
+   "expected_not_matched": [
+    "presented"
+   ]
+  },
+  "body_list_incomplete": {
+   "attempt": "P006",
+   "expected_not_matched": [
+    "presented"
+   ]
+  },
+  "delivery_older_proposal": {
+   "attempt": "P006",
+   "expected_not_matched": [
+    "presented"
+   ]
+  },
+  "reference_named_differs": {
+   "attempt": "P004",
+   "expected_not_matched": [
+    "reference_set"
+   ]
+  },
+  "reference_layout_differs": {
+   "attempt": "P004",
+   "expected_not_matched": [
+    "reference_set"
+   ]
+  },
+  "saved_layout_moved": {
+   "attempt": "P003",
+   "expected_not_matched": [
+    "applied"
+   ]
+  },
+  "no_change_but_layout_moved": {
+   "attempt": "P006",
+   "expected_not_matched": [
+    "applied"
+   ]
+  },
+  "ops_differ": {
+   "attempt": "P003",
+   "expected_not_matched": [
+    "applied"
+   ]
+  }
+ },
+ "denominators": "提案試行 10・違反 14・B の対話 2",
+ "criteria": [
+  "M1 v24 の照合を同じ入力で動かすと、P006〜P010 だけが参照の基準案の ID で不一致になる（保存済みの Q6 の不合格の再現）。列挙し直した集合のハッシュ・件数は v24 の保存値と同じ",
+  "M2 v25 の照合では、P001〜P010 の全てが一致する。P006〜P010 の集合は使い回しと記録され、基準案の ID は P005〜P009 と別に確かめられる",
+  "M3 提示の照合は、10 試行とも本人役の送信本文（現在の案・一覧・配置図のハッシュ）から確かめられる",
+  "M4 違反の対照の全てが、期待した欄だけで不一致になる（配置が同じで ID だけが違う例を含む）",
+  "M5 v24 の保存方法では、二つの B の対話の採点表が同じ保存先で上書きされる。v25 では対話ごとに残り、読んだ表の対話・方式・試行が保存先と合う。別の対話の表を写すと読まない",
+  "M6 B の最初の試行で、採点表を使う照合（基準案の ID・集合・適用・提示・反応）が一致し、採点表の基準案の ID・次の案の ID を変えると不一致になる",
+  "M7 v24 の保存物（評価の結果・状態）は変わっていない"
+ ],
+ "not_covered": "項目ごとの採点の値の照合は v24 と同じ関数で、今回は測り直さない（B の scoring は照合不能と記録される）。支援処理が候補を作る過程の正しさ",
+ "unit": "V25-2_match",
+ "recorded_at": "2026-12-22T20:20:12+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v25/protocol/conditions/V25-2_match.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "python-backend/analysis/spatial_step2_pw_v25_match.py": "ed50ff0d5708414c",
+   "python-backend/analysis/spatial_step2_pw_v25_refs.py": "4facfaedfc3464fb",
+   "python-backend/analysis/spatial_step2_pw_v25_sim.py": "58461f432bf7bc1f",
+   "python-backend/plaza_backend/consensus_w25/__init__.py": "46b7b9a8f29e8633",
+   "python-backend/plaza_backend/consensus_w25/control25.py": "3903bbc2101945ee",
+   "python-backend/plaza_backend/consensus_w25/downstream25.py": "ef6c1a69f1790042",
+   "python-backend/plaza_backend/consensus_w25/evaluate25.py": "4ed0e1878a11991b",
+   "python-backend/plaza_backend/consensus_w25/failure25.py": "6157ed534917a9c4",
+   "python-backend/plaza_backend/consensus_w25/iprime_diag25.py": "5d46b84c7e188f95",
+   "python-backend/plaza_backend/consensus_w25/match25.py": "b4b8af1e3dac8d5a",
+   "python-backend/plaza_backend/consensus_w25/runner25.py": "1bf6fd66877ace41",
+   "python-backend/plaza_backend/consensus_w25/savedscan25.py": "5095dd854d1bc96a",
+   "python-backend/plaza_backend/consensus_w25/source25.py": "c7d6a2cf083479b0",
+   "python-backend/plaza_backend/consensus_w25/transport25.py": "4459d90283405cbb"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "spatial_step2_pw_v25_match.py": "ed50ff0d5708414c",
+   "spatial_step2_pw_v25_refs.py": "4facfaedfc3464fb",
+   "spatial_step2_pw_v25_sim.py": "58461f432bf7bc1f",
+   "__init__.py": "46b7b9a8f29e8633",
+   "control25.py": "3903bbc2101945ee",
+   "downstream25.py": "ef6c1a69f1790042",
+   "evaluate25.py": "4ed0e1878a11991b",
+   "failure25.py": "6157ed534917a9c4",
+   "iprime_diag25.py": "5d46b84c7e188f95",
+   "match25.py": "b4b8af1e3dac8d5a",
+   "runner25.py": "1bf6fd66877ace41",
+   "savedscan25.py": "5095dd854d1bc96a",
+   "source25.py": "c7d6a2cf083479b0",
+   "transport25.py": "4459d90283405cbb"
+  },
+  "prereg": "a0fa86c79096d3f8",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "75b318777af03e35"
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "request": "【6】・【7】",
+ "purpose": "v24 で打ち切られた複合的な自然発話を、出力上限 4,000 で処理できるか、取得した情報が下流のどこまで届くかを、開発診断として確認する",
+ "targets": [
+  "round0-X",
+  "round0-Y",
+  "round1-X",
+  "round3-Y",
+  "round7-X"
+ ],
+ "run_id": "nd25-iprime-diag-20261222a",
+ "limits": {
+  "approved_usd": 1.2,
+  "max_attempts": 10,
+  "logical_calls": {
+   "I": 5
+  }
+ },
+ "settings": {
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "max_completion_tokens": 4000,
+  "service_tier": "default"
+ },
+ "order": "round0-X を先に送る。正常な構造化応答の保存と、使用量・精算・台帳の一致、形式、下流への入力可能性を確かめた後だけ、残る 4 件へ進む。round0-X が 2 試行とも技術失敗なら、残りを送らない",
+ "retry": "打切り・空の本文・形式不正だけ、同じ論理呼び出しの中で 1 回。正常な空・意味の誤り・取得漏れは結果として保存し、送り直さない",
+ "stop": "通信・課金不明・429 は留保して送り直さず、通算 2 件で残りを停止。入力上界の超過、費用・試行の上限、情報境界の違反、承認・版・台帳の不一致、認証・設定の異常、予期しない内部例外で停止",
+ "not_claimed": "旧い FH の公開履歴から作った診断用の入力。B が進めた対話ではなく、精度・方式の優劣・4,000 の一般的な十分性を示さない",
+ "unit": "V25-7_diag",
+ "recorded_at": "2026-12-22T20:51:06+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v25/protocol/conditions/V25-7_diag.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "python-backend/analysis/spatial_step2_pw_v25_diageval.py": "128351ddc0da65a0",
+   "python-backend/analysis/spatial_step2_pw_v25_end.py": "45ecd77bf8bdeccc",
+   "python-backend/analysis/spatial_step2_pw_v25_expect.py": "e6b94d779a1fbf02",
+   "python-backend/analysis/spatial_step2_pw_v25_ready.py": "65c650ad0b65544e",
+   "python-backend/analysis/spatial_step2_pw_v25_real.py": "d7dc967d9646a14c",
+   "python-backend/analysis/spatial_step2_pw_v25_sim.py": "c1e94be71fc9c80b",
+   "python-backend/plaza_backend/consensus_w25/__init__.py": "46b7b9a8f29e8633",
+   "python-backend/plaza_backend/consensus_w25/control25.py": "3903bbc2101945ee",
+   "python-backend/plaza_backend/consensus_w25/downstream25.py": "ef6c1a69f1790042",
+   "python-backend/plaza_backend/consensus_w25/evaluate25.py": "495d81890504c8e0",
+   "python-backend/plaza_backend/consensus_w25/failure25.py": "6157ed534917a9c4",
+   "python-backend/plaza_backend/consensus_w25/inputcheck25.py": "7d3c53e4f3f501fa",
+   "python-backend/plaza_backend/consensus_w25/iprime_diag25.py": "dbdfd8c8f224e041",
+   "python-backend/plaza_backend/consensus_w25/match25.py": "b4b8af1e3dac8d5a",
+   "python-backend/plaza_backend/consensus_w25/quantities25.py": "851e033c3bff6731",
+   "python-backend/plaza_backend/consensus_w25/runner25.py": "1bf6fd66877ace41",
+   "python-backend/plaza_backend/consensus_w25/savedscan25.py": "5095dd854d1bc96a",
+   "python-backend/plaza_backend/consensus_w25/source25.py": "c7d6a2cf083479b0",
+   "python-backend/plaza_backend/consensus_w25/transport25.py": "4459d90283405cbb"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "spatial_step2_pw_v25_diageval.py": "128351ddc0da65a0",
+   "spatial_step2_pw_v25_end.py": "45ecd77bf8bdeccc",
+   "spatial_step2_pw_v25_expect.py": "e6b94d779a1fbf02",
+   "spatial_step2_pw_v25_ready.py": "65c650ad0b65544e",
+   "spatial_step2_pw_v25_real.py": "d7dc967d9646a14c",
+   "spatial_step2_pw_v25_sim.py": "c1e94be71fc9c80b",
+   "__init__.py": "46b7b9a8f29e8633",
+   "control25.py": "3903bbc2101945ee",
+   "downstream25.py": "ef6c1a69f1790042",
+   "evaluate25.py": "495d81890504c8e0",
+   "failure25.py": "6157ed534917a9c4",
+   "inputcheck25.py": "7d3c53e4f3f501fa",
+   "iprime_diag25.py": "dbdfd8c8f224e041",
+   "match25.py": "b4b8af1e3dac8d5a",
+   "quantities25.py": "851e033c3bff6731",
+   "runner25.py": "1bf6fd66877ace41",
+   "savedscan25.py": "5095dd854d1bc96a",
+   "source25.py": "c7d6a2cf083479b0",
+   "transport25.py": "4459d90283405cbb"
+  },
+  "prereg": "a0fa86c79096d3f8",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c"
+ }
+}

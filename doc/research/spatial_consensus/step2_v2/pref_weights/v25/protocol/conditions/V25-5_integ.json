@@ -1,0 +1,231 @@
+{
+ "request": "【5】",
+ "purpose": "変更した部品（失敗分類・照合・採点表の保存・希望の読み直し・下流への入力）をつなぎ、代表例で、取得から独立評価までの対応を確かめる",
+ "examples": {
+  "connect": "v24 の接続確認の有効な I′ の応答（本物の応答の保存値）を、その発話と一緒に、解釈・人物別記録・重みまで入れる",
+  "dialogue": "台本の B の対話 1 件（比較を含む。実際の支援処理・提案 1 件・模擬の送信）を、発話から照合・評価まで通す",
+  "no_improvement": "v24 の P004 の配置で、南側の舗装の維持とトイレの周りの追加だけを述べた時の、実際の候補の列挙と選択"
+ },
+ "cases": {
+  "C0_two_wishes": {
+   "round": 0,
+   "text": "席を増やしたいし、新しい木も植えたいです。",
+   "types": [
+    "wish",
+    "wish"
+   ]
+  },
+  "C1_comparison_persistent": {
+   "round": 0,
+   "text": "席を増やしたいし、新しい木も植えたいです。木より席を優先したいです。",
+   "types": [
+    "wish",
+    "wish",
+    "importance_comparison"
+   ]
+  },
+  "C2_comparison_unknown_period": {
+   "round": 3,
+   "text": "席を増やしたいし、新しい木も植えたいです。この案は木より席を優先した方がよさそうです。",
+   "types": [
+    "wish",
+    "wish",
+    "importance_comparison"
+   ]
+  },
+  "C2b_emphasis_without_other": {
+   "round": 0,
+   "text": "席を増やしたいし、新しい木も植えたいです。席は大事です。",
+   "types": [
+    "wish",
+    "wish",
+    "emphasis"
+   ]
+  },
+  "C3_move_named": {
+   "round": 3,
+   "text": "bench#1 を南側へ動かしてほしいです。",
+   "types": [
+    "op_request"
+   ]
+  },
+  "C3b_add_bench": {
+   "round": 3,
+   "text": "南側にベンチを増やしてほしいです。",
+   "types": [
+    "wish"
+   ]
+  },
+  "C4_keep_and_add_same_item": {
+   "round": 3,
+   "text": "東側の席はそのまま残して、西側に席を増やしてほしいです。",
+   "types": [
+    "wish",
+    "wish"
+   ]
+  },
+  "C4b_paving_keep_and_add": {
+   "round": 4,
+   "text": "南側の通路の舗装はそのままに、トイレの周りにも舗装を加えてほしいです。",
+   "types": [
+    "wish",
+    "wish"
+   ]
+  },
+  "C5_accept_with_wish": {
+   "round": 3,
+   "text": "この案で賛成です。屋根の下の席も増えるとうれしいです。",
+   "types": [
+    "acceptance",
+    "wish"
+   ]
+  },
+  "Q1_total": {
+   "round": 3,
+   "text": "座席は合計12席にしてほしいです。",
+   "types": [
+    "wish"
+   ]
+  },
+  "Q2_delta": {
+   "round": 3,
+   "text": "座席をあと3席増やしてほしいです。",
+   "types": [
+    "wish"
+   ]
+  },
+  "Q3_minimum": {
+   "round": 3,
+   "text": "座席は少なくとも12席ほしいです。",
+   "types": [
+    "wish"
+   ]
+  },
+  "Q4_about": {
+   "round": 3,
+   "text": "座席は12席くらいほしいです。",
+   "types": [
+    "wish"
+   ]
+  },
+  "Q5_each_side": {
+   "round": 3,
+   "text": "東西に座席を3席ずつ増やしてほしいです。",
+   "types": [
+    "wish"
+   ]
+  },
+  "Q6_row": {
+   "round": 3,
+   "text": "ベンチを3台、一列に並べてほしいです。",
+   "types": [
+    "wish",
+    "unsupported"
+   ]
+  },
+  "Q7_no_number": {
+   "round": 3,
+   "text": "座席をいくつか増やしてほしいです。",
+   "types": [
+    "wish"
+   ]
+  },
+  "Q8_table_delta": {
+   "round": 3,
+   "text": "机をあと1台置いてほしいです。",
+   "types": [
+    "wish"
+   ]
+  }
+ },
+ "u10": {
+  "same_round_other": "同じ巡の相手の発話を履歴に足す",
+  "future_utterance": "後の巡の発話を履歴に足す",
+  "future_label": "まだ示されていない案のラベルを足す",
+  "unknown_text": "どの記録にもない文を履歴に足す",
+  "wrong_speaker": "履歴の話者を入れ替える",
+  "edited_text": "公開発話の文を 1 か所変える",
+  "evaluator_mark": "評価側の識別値を履歴に足す",
+  "persona_private": "本人役だけの資料の文を履歴に足す",
+  "source_file_changed": "由来の表のハッシュが、今のファイルと違う"
+ },
+ "reused": "失敗分類・承認・保存と再開・課金不明・例外停止の対照は V25-1 の結果を使い、同じ事例をもう一度は動かさない",
+ "criteria": [
+  "I1 接続確認の本物の応答が、退けられずに人物別記録まで入り、項目・範囲・行為が記録に残る",
+  "I2 有効な比較は継続の重みを変える（C1）。期間が決まらない比較（C2）は継続の重みを変えず、その提案だけに使われ、未確定として残る。相手のない重視（C2b）はどちらも変えず、記録には残る",
+  "I3 名指しの移動は移動の要求として残り、席を増やす希望にならない。増設は希望になる",
+  "I4 同じ項目の維持（下回らない水準）と追加が、範囲ごとに別の記録として残る（C4）。舗装（C4b）は、支援側では場所を分けた希望にならず、維持の水準が 0 ㎡になることを、そのまま記録する（直さない）",
+  "I5 受容と一緒に述べた希望は、受容の後も残る",
+  "I6 改善候補がない時も技術失敗にならず、有効な提案（変更なしを含む）として終わる。評価側では未達のまま残る",
+  "I7 数量: 支援側では、最低水準の席数と机の増分が水準になる。各側・一列・ベンチの台数は保留・未対応として残り、水準にも希望にもならない（達成とは数えない）。支援側で数の水準にならない言い方（合計・増分の席数・概数・ベンチの台数）を一覧に残す。評価側では、数え方が決まる数量だけを判定し、概数・単位の違い・一列は実現と数えない",
+  "I8 代表の対話で、送信・応答・台帳・人物別記録・比較・重み・採点表・適用・提示・反応・評価の記録が ID でつながり、v25 の照合が全て一致する",
+  "I9 入力の違反 9 種は、混ぜた時点が開始の前なら送信 0、最初の送信の後なら混ぜた本文を送る前に止まり、後の発話も送らない。違反のない入力は 5 件とも進む。U10 だけでは、目印を含む 2 種を止め、目印のない公開文の 6 種は止めないことを確かめる",
+  "I10 送信は模擬だけで、実台帳のハッシュは変わらない"
+ ],
+ "not_claimed": "模擬の応答・台本での機構の確認。実 LLM の抽出、B の実対話の効果は示さない",
+ "unit": "V25-5_integ",
+ "recorded_at": "2026-12-22T20:37:13+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v25/protocol/conditions/V25-5_integ.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "python-backend/analysis/spatial_step2_pw_v25_integ.py": "4e9072b8f243bfae",
+   "python-backend/analysis/spatial_step2_pw_v25_refs.py": "4facfaedfc3464fb",
+   "python-backend/analysis/spatial_step2_pw_v25_sim.py": "3d7f167800e169dd",
+   "python-backend/plaza_backend/consensus_w25/__init__.py": "46b7b9a8f29e8633",
+   "python-backend/plaza_backend/consensus_w25/control25.py": "3903bbc2101945ee",
+   "python-backend/plaza_backend/consensus_w25/downstream25.py": "ef6c1a69f1790042",
+   "python-backend/plaza_backend/consensus_w25/evaluate25.py": "8a73140bf5685bf3",
+   "python-backend/plaza_backend/consensus_w25/failure25.py": "6157ed534917a9c4",
+   "python-backend/plaza_backend/consensus_w25/inputcheck25.py": "7d3c53e4f3f501fa",
+   "python-backend/plaza_backend/consensus_w25/iprime_diag25.py": "dbdfd8c8f224e041",
+   "python-backend/plaza_backend/consensus_w25/match25.py": "b4b8af1e3dac8d5a",
+   "python-backend/plaza_backend/consensus_w25/quantities25.py": "851e033c3bff6731",
+   "python-backend/plaza_backend/consensus_w25/runner25.py": "1bf6fd66877ace41",
+   "python-backend/plaza_backend/consensus_w25/savedscan25.py": "5095dd854d1bc96a",
+   "python-backend/plaza_backend/consensus_w25/source25.py": "c7d6a2cf083479b0",
+   "python-backend/plaza_backend/consensus_w25/transport25.py": "4459d90283405cbb"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "spatial_step2_pw_v25_integ.py": "4e9072b8f243bfae",
+   "spatial_step2_pw_v25_refs.py": "4facfaedfc3464fb",
+   "spatial_step2_pw_v25_sim.py": "3d7f167800e169dd",
+   "__init__.py": "46b7b9a8f29e8633",
+   "control25.py": "3903bbc2101945ee",
+   "downstream25.py": "ef6c1a69f1790042",
+   "evaluate25.py": "8a73140bf5685bf3",
+   "failure25.py": "6157ed534917a9c4",
+   "inputcheck25.py": "7d3c53e4f3f501fa",
+   "iprime_diag25.py": "dbdfd8c8f224e041",
+   "match25.py": "b4b8af1e3dac8d5a",
+   "quantities25.py": "851e033c3bff6731",
+   "runner25.py": "1bf6fd66877ace41",
+   "savedscan25.py": "5095dd854d1bc96a",
+   "source25.py": "c7d6a2cf083479b0",
+   "transport25.py": "4459d90283405cbb"
+  },
+  "prereg": "a0fa86c79096d3f8",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "0bd1f8c23a54bcb9"
+ }
+}

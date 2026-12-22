@@ -1,0 +1,982 @@
+{
+ "run_id": "nd25-iprime-diag-20261222a",
+ "unit": "V25-6_ready",
+ "kind": "start_conditions",
+ "api_calls": 0,
+ "prereg_sha256": "a0fa86c79096d3f85d049252b99978af4c836a0bda7b728ed7cf78b4c8b45496",
+ "version_key": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "spatial_step2_pw_v25_ready.py": "65c650ad0b65544e",
+   "spatial_step2_pw_v25_sim.py": "c1e94be71fc9c80b",
+   "spatial_step2_pw_v25_real.py": "d7dc967d9646a14c",
+   "spatial_step2_pw_v25_diageval.py": "128351ddc0da65a0",
+   "spatial_step2_pw_v25_expect.py": "e6b94d779a1fbf02"
+  },
+  "prereg": "a0fa86c79096d3f8",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c"
+ },
+ "saved_at": "2026-12-22T20:51:11+09:00",
+ "criteria": {
+  "S1 V25-1・V25-2・V25-5 の最新の結果が、全ての基準を満たしている（途中の不合格の結果は残している）": true,
+  "S2 その最新の結果の実装（consensus_w25）が今の実装と同じ": true,
+  "S3 v25 と、部品を使う旧版（v24・v23・v22・v21・v16・v15）の単体テストが全て通る": true,
+  "S4 当日の公式資料で、モデルの掲載・料金・処理区分・キャッシュ・地域加算・入出力の上限を確認し、予約の単価が、キャッシュ書込みと 10% の加算を含む公表の単価以上": true,
+  "S5 モデル・推論の設定・出力上限 4,000・処理区分 default・JSON 出力・画像なし・規則 A・5 論理呼び出し・最大 10 試行・各 2 試行・上限 1.20 米ドルが、依頼【7】と同じ": true,
+  "S6 5 件の実際の送信本文で見積り直し、全ての発話の 1 回目の最大額の合計と、全 10 試行の最大額の合計が、どちらも 1.20 米ドル以下": true,
+  "S7 実台帳の行数・額・ハッシュが開始時と同じ": true,
+  "S8 実行 ID が実台帳・保存先・旧い実行と重ならず、承認記録がまだない": true,
+  "S9 2 回組み立てた設計のハッシュが同じ": true,
+  "S10 round0-X の要求本文は、v24 が実際に送った本文と、出力上限のほかは同じ。I′ の指示文・出力の形・入力の作り方は v24 と同じ": true,
+  "S11 U10 の走査（v25 の保存物・コード・足した行）に一致がない": true,
+  "S12 5 件の入力が、公開記録との突き合わせの検査に合格する。同じ巡の相手の発話・後の巡・未提示の案を含まない": true,
+  "S13 実送信と同じ組み立ての練習（127.0.0.1 の受け手・隔離した台帳・模擬承認）が、停止なしに 5 件とも終わる": true,
+  "S14 許可の環境変数がない時・送信禁止が設定されている時、実行の命令は何も書かず送らずに終わる": true,
+  "S15 実行の経路で後から読み込まれるモジュールに、送信禁止の値を書くものがない": true,
+  "S16 期待・評価基準・V25-7 と V25-8 の条件が、送信の前に固定されている": true
+ },
+ "official_docs": "doc/research/spatial_consensus/step2_v2/pref_weights/v25/protocol/official_docs_check_v25.json",
+ "tests": {
+  "w25": {
+   "ran": 16,
+   "ok": true
+  },
+  "w24": {
+   "ran": 18,
+   "ok": true
+  },
+  "w23": {
+   "ran": 16,
+   "ok": true
+  },
+  "w22": {
+   "ran": 21,
+   "ok": true
+  },
+  "w21": {
+   "ran": 19,
+   "ok": true
+  },
+  "w16": {
+   "ran": 15,
+   "ok": true
+  },
+  "w15": {
+   "ran": 14,
+   "ok": true
+  }
+ },
+ "late_imports": {
+  "n_loaded": 285,
+  "n_doors": 17,
+  "drawing_modules_loaded_first": [
+   "spatial_step2_pw_report",
+   "spatial_step2_pw_v3_report"
+  ],
+  "writers_reachable_in_run": {},
+  "excluded_commands": [
+   "spatial_step2_pw_v13_h2b.cmd_h5_fh",
+   "spatial_step2_pw_v17.batch_score",
+   "spatial_step2_pw_v17.main",
+   "spatial_step2_pw_v18_cs.cmd_env",
+   "spatial_step2_pw_v24_late.scan"
+  ],
+  "ok": true
+ },
+ "rehearsal": {
+  "run_id": "fake-nd25-diag",
+  "sec": 1.4,
+  "halted": null,
+  "terminated": {
+   "reason": "completed",
+   "n_results": 5
+  },
+  "first_check": {
+   "utterance_id": "round0-X",
+   "checks": {
+    "f1_structured_response": true,
+    "f2_usage_settled": true,
+    "f3_ledger_rows": true,
+    "f4_downstream": true,
+    "f5_not_halted": true
+   },
+   "ok": true
+  },
+  "problems": null,
+  "results": {
+   "round0-X": {
+    "status": "ok",
+    "evidence_class": "normal_empty",
+    "n_evidence": 0,
+    "downstream": {
+     "ok": true,
+     "n_events": 4,
+     "n_rejected": 0,
+     "added": 0,
+     "converted": 0
+    },
+    "failure": null,
+    "attempts": [
+     {
+      "attempt": 1,
+      "failure_class": "ok",
+      "received": true,
+      "finish_reason": "stop",
+      "prompt_tokens": 6005,
+      "completion_tokens": 5,
+      "reasoning_tokens": 0,
+      "accounting": "settled",
+      "settled_usd": 0.01656875,
+      "held_usd": null,
+      "outcome": "ok",
+      "error": null
+     }
+    ]
+   },
+   "round0-Y": {
+    "status": "ok",
+    "evidence_class": "normal_empty",
+    "n_evidence": 0,
+    "downstream": {
+     "ok": true,
+     "n_events": 0,
+     "n_rejected": 0,
+     "added": 0,
+     "converted": 0
+    },
+    "failure": null,
+    "attempts": [
+     {
+      "attempt": 1,
+      "failure_class": "ok",
+      "received": true,
+      "finish_reason": "stop",
+      "prompt_tokens": 6013,
+      "completion_tokens": 5,
+      "reasoning_tokens": 0,
+      "accounting": "settled",
+      "settled_usd": 0.01659075,
+      "held_usd": null,
+      "outcome": "ok",
+      "error": null
+     }
+    ]
+   },
+   "round1-X": {
+    "status": "ok",
+    "evidence_class": "normal_empty",
+    "n_evidence": 0,
+    "downstream": {
+     "ok": true,
+     "n_events": 2,
+     "n_rejected": 0,
+     "added": 0,
+     "converted": 0
+    },
+    "failure": null,
+    "attempts": [
+     {
+      "attempt": 1,
+      "failure_class": "ok",
+      "received": true,
+      "finish_reason": "stop",
+      "prompt_tokens": 6295,
+      "completion_tokens": 5,
+      "reasoning_tokens": 0,
+      "accounting": "settled",
+      "settled_usd": 0.01736625,
+      "held_usd": null,
+      "outcome": "ok",
+      "error": null
+     }
+    ]
+   },
+   "round3-Y": {
+    "status": "ok",
+    "evidence_class": "normal_empty",
+    "n_evidence": 0,
+    "downstream": {
+     "ok": true,
+     "n_events": 0,
+     "n_rejected": 0,
+     "added": 0,
+     "converted": 0
+    },
+    "failure": null,
+    "attempts": [
+     {
+      "attempt": 1,
+      "failure_class": "ok",
+      "received": true,
+      "finish_reason": "stop",
+      "prompt_tokens": 6782,
+      "completion_tokens": 5,
+      "reasoning_tokens": 0,
+      "accounting": "settled",
+      "settled_usd": 0.0187055,
+      "held_usd": null,
+      "outcome": "ok",
+      "error": null
+     }
+    ]
+   },
+   "round7-X": {
+    "status": "ok",
+    "evidence_class": "normal_empty",
+    "n_evidence": 0,
+    "downstream": {
+     "ok": true,
+     "n_events": 0,
+     "n_rejected": 0,
+     "added": 0,
+     "converted": 0
+    },
+    "failure": null,
+    "attempts": [
+     {
+      "attempt": 1,
+      "failure_class": "ok",
+      "received": true,
+      "finish_reason": "stop",
+      "prompt_tokens": 7638,
+      "completion_tokens": 5,
+      "reasoning_tokens": 0,
+      "accounting": "settled",
+      "settled_usd": 0.0210595,
+      "held_usd": null,
+      "outcome": "ok",
+      "error": null
+     }
+    ]
+   }
+  },
+  "disabled_kept": "1",
+  "scan": {
+   "version": "pw-savedscan-v25",
+   "n_files": 18,
+   "n_restricted_files": 1,
+   "n_explained": 0,
+   "unexplained": [],
+   "eval_mark_hits": [],
+   "auth_hits": [],
+   "unreadable": [],
+   "raw_text_in_normal": [],
+   "public_part_problems": [],
+   "private_figures_in_normal": [],
+   "n_unexplained": 0,
+   "ok": true
+  }
+ },
+ "refused_without_permission": [
+  {
+   "rc": 1,
+   "message": "実送信は無効（PLAZA_STEP2_REAL_API が実行 ID と一致し、PLAZA_API_DISABLED が未設定の時だけ動く）。何も書かず、送っていない"
+  },
+  {
+   "rc": 1,
+   "message": "実送信は無効（PLAZA_STEP2_REAL_API が実行 ID と一致し、PLAZA_API_DISABLED が未設定の時だけ動く）。何も書かず、送っていない"
+  }
+ ],
+ "units": {
+  "V25-1_fail": {
+   "all_ok": true,
+   "impl25": "efb02c3117b1001c",
+   "saved_at": "2026-12-22T20:49:20+09:00"
+  },
+  "V25-2_match": {
+   "all_ok": true,
+   "impl25": "efb02c3117b1001c",
+   "saved_at": "2026-12-22T20:50:52+09:00"
+  },
+  "V25-5_integ": {
+   "all_ok": true,
+   "impl25": "efb02c3117b1001c",
+   "saved_at": "2026-12-22T20:50:51+09:00"
+  }
+ },
+ "impl25_now": "efb02c3117b1001c",
+ "estimate": {
+  "per_utterance": {
+   "round0-X": {
+    "final_sha": "7fda8c34f027f9b4c8e1079080a069095b83f8c232de6242a1fe9122f5e5748b",
+    "request_bytes": 20185,
+    "input_tokens_bound": 20114,
+    "max_usd_per_attempt": 0.0993135,
+    "expected_input_tokens": 5287,
+    "expected_usd_conservative": [
+     0.027739,
+     0.058539
+    ],
+    "expected_usd_standard": [
+     0.022574,
+     0.050574
+    ],
+    "table_same": true
+   },
+   "round0-Y": {
+    "final_sha": "95908d326f2d7111bac013675224d1959b0768655ff999db5bb29722ebb6881f",
+    "request_bytes": 20212,
+    "input_tokens_bound": 20141,
+    "max_usd_per_attempt": 0.09938775,
+    "expected_input_tokens": 5294,
+    "expected_usd_conservative": [
+     0.027758,
+     0.058558
+    ],
+    "expected_usd_standard": [
+     0.022588,
+     0.050588
+    ],
+    "table_same": true
+   },
+   "round1-X": {
+    "final_sha": "aa2de74138d794e7f8381857cdbd218e5ecacf62f9ba9ca2b37827ae504ac87a",
+    "request_bytes": 21153,
+    "input_tokens_bound": 21082,
+    "max_usd_per_attempt": 0.1019755,
+    "expected_input_tokens": 5541,
+    "expected_usd_conservative": [
+     0.028438,
+     0.059238
+    ],
+    "expected_usd_standard": [
+     0.023082,
+     0.051082
+    ],
+    "table_same": true
+   },
+   "round3-Y": {
+    "final_sha": "1ea7e250589b9acaea524aa504ab576d42574527d5552921e38a78b9f48607c1",
+    "request_bytes": 22776,
+    "input_tokens_bound": 22705,
+    "max_usd_per_attempt": 0.10643875,
+    "expected_input_tokens": 5968,
+    "expected_usd_conservative": [
+     0.029612,
+     0.060412
+    ],
+    "expected_usd_standard": [
+     0.023936,
+     0.051936
+    ],
+    "table_same": true
+   },
+   "round7-X": {
+    "final_sha": "69d5d44ef220add7f889313cfb473360ab943ed758c0c0b12221acf6b5619b76",
+    "request_bytes": 25627,
+    "input_tokens_bound": 25556,
+    "max_usd_per_attempt": 0.114279,
+    "expected_input_tokens": 6717,
+    "expected_usd_conservative": [
+     0.031672,
+     0.062472
+    ],
+    "expected_usd_standard": [
+     0.025434,
+     0.053434
+    ],
+    "table_same": true
+   }
+  },
+  "first_attempts_max_usd": 0.521394,
+  "ten_attempts_max_usd": 1.042788,
+  "expected_first_attempts_usd_conservative": [
+   0.145219,
+   0.299219
+  ],
+  "expected_first_attempts_usd_standard": [
+   0.117614,
+   0.257614
+  ],
+  "input_ratio_from_v24": 0.2629,
+  "time": {
+   "ms_per_output_token_v24": [
+    12.17,
+    12.19
+   ],
+   "five_calls_sec": [
+    73,
+    244
+   ],
+   "ten_calls_max_sec": 487
+  }
+ },
+ "body_vs_v24": {
+  "differs": [
+   "max_completion_tokens"
+  ],
+  "old_cap": 1200,
+  "new_cap": 4000,
+  "messages_same": true,
+  "system_same_as_v24": true
+ },
+ "design_sha256": "2dec1ef0f04620c5eb823d8239f4d0844e373b711caea258b857558991ebea9c",
+ "conditions_sha256": "2ab16154e4ee86543cb2f7ad10d51ec495d454e5000977b9c239caea3d92304e",
+ "implementation_version": "d1ffc40b471e5acfe2cb7bbb575ffdeff90d70450ff3c3ce27a08b1213ec191d",
+ "identity": {
+  "run_id": "nd25-iprime-diag-20261222a",
+  "unit": "iprime_diag",
+  "request_path": "doc/research/spatial_consensus/step2_v2/pref_weights/v25/protocol/request_pw_v25_2026-12-22.md",
+  "request_sha256": "c0207f09b82b18cab3dd3eff61dc0b3c370e31a1588d528b2cec4518fad689bb",
+  "implementation_version": "d1ffc40b471e5acfe2cb7bbb575ffdeff90d70450ff3c3ce27a08b1213ec191d",
+  "inputs_sha256": "f3dde86c796cea2a728dcfdc4c7681d0977a26893e0bb4d9116a490175c0a43f",
+  "criteria_sha256": "cc4173473d9606cce7cd11bec70ab1515cdf218083a4f52ed8a8d6b6881b9c63",
+  "source_run_id": "nd24-pilot-20261222a"
+ },
+ "caps": {
+  "approved_usd": 1.2,
+  "max_attempts": 10,
+  "max_billing_unknown": 2,
+  "max_transport_attempts_per_call": 2,
+  "logical_calls": {
+   "I": 5
+  }
+ },
+ "model_cfg": {
+  "I": {
+   "model": "gpt-6.2-sol",
+   "reasoning_effort": "low",
+   "max_completion_tokens": 4000,
+   "service_tier": "default"
+  }
+ },
+ "ledger": {
+  "rows": 8916,
+  "usd": 70.429109,
+  "sha256": "72d9e480a884703c8777146efa02a86e23355e59e460a860e749e17c1222af6d",
+  "total_rows": 8916
+ },
+ "input_check": {
+  "round0-X": [],
+  "round0-Y": [],
+  "round1-X": [],
+  "round3-Y": [],
+  "round7-X": []
+ },
+ "inputs": {
+  "round0-X": {
+   "round": 0,
+   "person": "X",
+   "base": "P000",
+   "labels": [
+    "P000"
+   ],
+   "context_ids": [],
+   "context_truncated": 0,
+   "excluded_same_round": [
+    "round0-Y"
+   ],
+   "excluded_later": [
+    "round1-X",
+    "round1-Y",
+    "round2-X",
+    "round2-Y",
+    "round3-X",
+    "round3-Y",
+    "round4-X",
+    "round4-Y",
+    "round5-X",
+    "round5-Y",
+    "round6-X",
+    "round6-Y",
+    "round7-X",
+    "round7-Y",
+    "round8-X",
+    "round8-Y",
+    "round9-X",
+    "round9-Y",
+    "round10-X",
+    "round10-Y"
+   ]
+  },
+  "round0-Y": {
+   "round": 0,
+   "person": "Y",
+   "base": "P000",
+   "labels": [
+    "P000"
+   ],
+   "context_ids": [],
+   "context_truncated": 0,
+   "excluded_same_round": [
+    "round0-X"
+   ],
+   "excluded_later": [
+    "round1-X",
+    "round1-Y",
+    "round2-X",
+    "round2-Y",
+    "round3-X",
+    "round3-Y",
+    "round4-X",
+    "round4-Y",
+    "round5-X",
+    "round5-Y",
+    "round6-X",
+    "round6-Y",
+    "round7-X",
+    "round7-Y",
+    "round8-X",
+    "round8-Y",
+    "round9-X",
+    "round9-Y",
+    "round10-X",
+    "round10-Y"
+   ]
+  },
+  "round1-X": {
+   "round": 1,
+   "person": "X",
+   "base": "P001",
+   "labels": [
+    "P000",
+    "P001"
+   ],
+   "context_ids": [
+    "round0-X",
+    "round0-Y"
+   ],
+   "context_truncated": 0,
+   "excluded_same_round": [
+    "round1-Y"
+   ],
+   "excluded_later": [
+    "round2-X",
+    "round2-Y",
+    "round3-X",
+    "round3-Y",
+    "round4-X",
+    "round4-Y",
+    "round5-X",
+    "round5-Y",
+    "round6-X",
+    "round6-Y",
+    "round7-X",
+    "round7-Y",
+    "round8-X",
+    "round8-Y",
+    "round9-X",
+    "round9-Y",
+    "round10-X",
+    "round10-Y"
+   ]
+  },
+  "round3-Y": {
+   "round": 3,
+   "person": "Y",
+   "base": "P003",
+   "labels": [
+    "P000",
+    "P001",
+    "P002",
+    "P003"
+   ],
+   "context_ids": [
+    "round0-X",
+    "round0-Y",
+    "round1-X",
+    "round1-Y",
+    "round2-X",
+    "round2-Y"
+   ],
+   "context_truncated": 0,
+   "excluded_same_round": [
+    "round3-X"
+   ],
+   "excluded_later": [
+    "round4-X",
+    "round4-Y",
+    "round5-X",
+    "round5-Y",
+    "round6-X",
+    "round6-Y",
+    "round7-X",
+    "round7-Y",
+    "round8-X",
+    "round8-Y",
+    "round9-X",
+    "round9-Y",
+    "round10-X",
+    "round10-Y"
+   ]
+  },
+  "round7-X": {
+   "round": 7,
+   "person": "X",
+   "base": "P007",
+   "labels": [
+    "P000",
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007"
+   ],
+   "context_ids": [
+    "round0-X",
+    "round0-Y",
+    "round1-X",
+    "round1-Y",
+    "round2-X",
+    "round2-Y",
+    "round3-X",
+    "round3-Y",
+    "round4-X",
+    "round4-Y",
+    "round5-X",
+    "round5-Y",
+    "round6-X",
+    "round6-Y"
+   ],
+   "context_truncated": 0,
+   "excluded_same_round": [
+    "round7-Y"
+   ],
+   "excluded_later": [
+    "round8-X",
+    "round8-Y",
+    "round9-X",
+    "round9-Y",
+    "round10-X",
+    "round10-Y"
+   ]
+  }
+ },
+ "expectations": {
+  "path": "doc/research/spatial_consensus/step2_v2/pref_weights/v25/protocol/diag_expectations_v25.json",
+  "sha256": "cc4173473d9606cce7cd11bec70ab1515cdf218083a4f52ed8a8d6b6881b9c63",
+  "main_expected": 24
+ },
+ "u10": {
+  "n_markers": 144,
+  "v25_out": {
+   "n_files_scanned": 51,
+   "n_hits": 0,
+   "n_compressed_members": 0,
+   "compressed_scanned": 0,
+   "n_compressed_hits": 0
+  },
+  "v25_code": {
+   "n_files": 29,
+   "n_hits": 0,
+   "files": []
+  },
+  "diff_added_lines": {
+   "bytes": 0,
+   "n_hits": 0,
+   "marker_indexes": []
+  },
+  "n_unknown": 0,
+  "ok": true
+ },
+ "start_conditions_all_ok": true,
+ "sec": 4.5,
+ "loaded_versions": {
+  "python-backend/analysis/spatial_step2_pw_v25.py": "7ec441be88b9f769",
+  "python-backend/plaza_backend/__init__.py": "a041b47d1eb7fd87",
+  "python-backend/plaza_backend/config.py": "531909b1d642067d",
+  "python-backend/plaza_backend/consensus/__init__.py": "74c6f6c79ef7539f",
+  "python-backend/plaza_backend/consensus/parse_ja.py": "4edcb4d3bd72bf6e",
+  "python-backend/plaza_backend/consensus/relations2.py": "39e725809026a8a1",
+  "python-backend/plaza_backend/consensus_pub/__init__.py": "37aa186340263491",
+  "python-backend/plaza_backend/consensus_pub/boundary.py": "fd038d1f9cd712f0",
+  "python-backend/plaza_backend/consensus_pub/llm_io.py": "42f94d69cd54e3da",
+  "python-backend/plaza_backend/consensus_pub/schema.py": "d18e525f1965f08b",
+  "python-backend/plaza_backend/consensus_w/__init__.py": "9eb3fa0a1093236c",
+  "python-backend/plaza_backend/consensus_w/candidates.py": "8f9ce795aa7a6197",
+  "python-backend/plaza_backend/consensus_w/evaluate_w.py": "4e5b545ccae4e90d",
+  "python-backend/plaza_backend/consensus_w/evidence.py": "d6ab2478f0a8fb90",
+  "python-backend/plaza_backend/consensus_w/scene_w.py": "02184b8c5d3bbdfc",
+  "python-backend/plaza_backend/consensus_w/scenes_pw.py": "8d265032773d730f",
+  "python-backend/plaza_backend/consensus_w/select.py": "b7c44e83dab8439a",
+  "python-backend/plaza_backend/consensus_w/weights.py": "fd2b7afad2853f16",
+  "python-backend/plaza_backend/consensus_w/wishset.py": "b137a5df5d06b623",
+  "python-backend/plaza_backend/consensus_w1/__init__.py": "3911a4dcbe14970c",
+  "python-backend/plaza_backend/consensus_w1/llm_extract.py": "504617c81fea9067",
+  "python-backend/plaza_backend/consensus_w1/r1_score.py": "4807de6651531698",
+  "python-backend/plaza_backend/consensus_w1/sufficiency.py": "f0e48572bb94437a",
+  "python-backend/plaza_backend/consensus_w10/__init__.py": "8b37605adafc60e7",
+  "python-backend/plaza_backend/consensus_w10/conditions10.py": "c95e8676945cc326",
+  "python-backend/plaza_backend/consensus_w10/fulltext10.py": "84c1fd99111c6f86",
+  "python-backend/plaza_backend/consensus_w10/interpret10.py": "ce375c78a6d1128d",
+  "python-backend/plaza_backend/consensus_w10/move10.py": "2f9d0e4d887b6824",
+  "python-backend/plaza_backend/consensus_w10/pipeline10.py": "87837f3d8e921d3b",
+  "python-backend/plaza_backend/consensus_w10/records10.py": "3177fd06de85f53c",
+  "python-backend/plaza_backend/consensus_w10/rules10.py": "5a9bb3843ffada6e",
+  "python-backend/plaza_backend/consensus_w10/select10.py": "0142e373bf1cf4f9",
+  "python-backend/plaza_backend/consensus_w10/surface10.py": "d3abb3f41d75f6b1",
+  "python-backend/plaza_backend/consensus_w11/__init__.py": "a3974a5feae0b874",
+  "python-backend/plaza_backend/consensus_w11/conditions11.py": "bd57ad913a0d7774",
+  "python-backend/plaza_backend/consensus_w11/env11.py": "6e656b5d614f2db3",
+  "python-backend/plaza_backend/consensus_w11/interpret11.py": "f6260d41e2e2af3a",
+  "python-backend/plaza_backend/consensus_w11/paths11.py": "b9c6eae29ce820c3",
+  "python-backend/plaza_backend/consensus_w11/records11.py": "d4de62469dafa623",
+  "python-backend/plaza_backend/consensus_w11/rules11.py": "c0126ae3f8f5eb5d",
+  "python-backend/plaza_backend/consensus_w12/__init__.py": "592eb246d34d3609",
+  "python-backend/plaza_backend/consensus_w12/conditions12.py": "a0c817f65b1ad19b",
+  "python-backend/plaza_backend/consensus_w12/config12.py": "8e7b4b8f092e31f4",
+  "python-backend/plaza_backend/consensus_w12/evaluator12.py": "6e37f1d8795b4145",
+  "python-backend/plaza_backend/consensus_w12/fh12.py": "fed5ec4f441ea9fb",
+  "python-backend/plaza_backend/consensus_w12/interpret12.py": "f60270644ef7ed93",
+  "python-backend/plaza_backend/consensus_w12/objects12.py": "de6b1325a06b08d3",
+  "python-backend/plaza_backend/consensus_w12/permissions12.py": "24502024288577fd",
+  "python-backend/plaza_backend/consensus_w12/records12.py": "7db8ed93d66da594",
+  "python-backend/plaza_backend/consensus_w12/rules12.py": "fbe8544ff84365d5",
+  "python-backend/plaza_backend/consensus_w13/__init__.py": "c94e3a40af4666da",
+  "python-backend/plaza_backend/consensus_w13/conditions13.py": "3c1493bbf2900ea3",
+  "python-backend/plaza_backend/consensus_w13/env13.py": "4dae9dffb6fadb0c",
+  "python-backend/plaza_backend/consensus_w13/evaluate13.py": "5881e219f36f3169",
+  "python-backend/plaza_backend/consensus_w13/fh13.py": "5232f5b93060a18f",
+  "python-backend/plaza_backend/consensus_w13/fhops13.py": "e2d408f94bf6c63f",
+  "python-backend/plaza_backend/consensus_w13/geometry13.py": "f68b7d99c217918f",
+  "python-backend/plaza_backend/consensus_w13/interpret13.py": "ed40f5b97c90c276",
+  "python-backend/plaza_backend/consensus_w13/measures13.py": "8c4d96003ebc6e50",
+  "python-backend/plaza_backend/consensus_w13/permissions13.py": "12a87159712bb446",
+  "python-backend/plaza_backend/consensus_w13/pipeline13.py": "5e5960090c0fc794",
+  "python-backend/plaza_backend/consensus_w13/records13.py": "0764171c870fbf7d",
+  "python-backend/plaza_backend/consensus_w13/registry13.py": "4e95bd657662fa6f",
+  "python-backend/plaza_backend/consensus_w13/roles13.py": "5ac803c84f154cb9",
+  "python-backend/plaza_backend/consensus_w13/weights13.py": "b0c3c0187b8392fd",
+  "python-backend/plaza_backend/consensus_w14/__init__.py": "dbaefd3ba5bdd292",
+  "python-backend/plaza_backend/consensus_w14/apply14.py": "67227c3e23acd918",
+  "python-backend/plaza_backend/consensus_w14/evaluate14.py": "aed0fed62a133d5f",
+  "python-backend/plaza_backend/consensus_w14/interpret14.py": "bbf9d4e6349b279a",
+  "python-backend/plaza_backend/consensus_w14/iprime14.py": "10332475becb8ad6",
+  "python-backend/plaza_backend/consensus_w14/keys14.py": "8d7a61453f541258",
+  "python-backend/plaza_backend/consensus_w14/pipeline14.py": "4b77a45e970edd1e",
+  "python-backend/plaza_backend/consensus_w14/records14.py": "3533a6e243dd5373",
+  "python-backend/plaza_backend/consensus_w14/render14.py": "e08fed6e924ab87e",
+  "python-backend/plaza_backend/consensus_w14/runner14.py": "35e6a7969575a510",
+  "python-backend/plaza_backend/consensus_w15/__init__.py": "34f137ed98c5ae4e",
+  "python-backend/plaza_backend/consensus_w15/interpret15.py": "09e15185d57b9499",
+  "python-backend/plaza_backend/consensus_w15/iprime15.py": "e3bd44e9936d9445",
+  "python-backend/plaza_backend/consensus_w15/pipeline15.py": "b1ac92d314a5cf8c",
+  "python-backend/plaza_backend/consensus_w15/records15.py": "3ac6f7e67c42d265",
+  "python-backend/plaza_backend/consensus_w15/score15.py": "6620ad92d32d7dff",
+  "python-backend/plaza_backend/consensus_w15/support15.py": "0978b97fbcb5f550",
+  "python-backend/plaza_backend/consensus_w15/u10_15.py": "d8dd322640041a98",
+  "python-backend/plaza_backend/consensus_w15/units15.py": "93b05eb407e2e0a7",
+  "python-backend/plaza_backend/consensus_w16/__init__.py": "2b5b39f8edaecb0b",
+  "python-backend/plaza_backend/consensus_w16/iprime16.py": "7028d94bee4db101",
+  "python-backend/plaza_backend/consensus_w16/score16.py": "176e008778911772",
+  "python-backend/plaza_backend/consensus_w16/send16.py": "b1f74be12ca1d4f2",
+  "python-backend/plaza_backend/consensus_w16/u10_16.py": "df7c4c275bd9d670",
+  "python-backend/plaza_backend/consensus_w17/__init__.py": "3a00e6522fa1188d",
+  "python-backend/plaza_backend/consensus_w17/score17.py": "81f09c507cbc99cd",
+  "python-backend/plaza_backend/consensus_w17/send17.py": "71c5d7d1218563bb",
+  "python-backend/plaza_backend/consensus_w18/__init__.py": "f346c75ea8ee5dae",
+  "python-backend/plaza_backend/consensus_w18/evaluate18.py": "33771bc889074ed3",
+  "python-backend/plaza_backend/consensus_w18/interpret18.py": "8a6d41ed03f42913",
+  "python-backend/plaza_backend/consensus_w18/pipeline18.py": "feb9de0dd550f4ab",
+  "python-backend/plaza_backend/consensus_w18/records18.py": "7e830f31c2a1fbfb",
+  "python-backend/plaza_backend/consensus_w18/render18.py": "84b0be069a072457",
+  "python-backend/plaza_backend/consensus_w18/runner18.py": "a10a5620e00ef6db",
+  "python-backend/plaza_backend/consensus_w19/__init__.py": "04650ae1ce4c5124",
+  "python-backend/plaza_backend/consensus_w19/apply19.py": "feb56896b890d9b6",
+  "python-backend/plaza_backend/consensus_w19/config19.py": "530cc5ab07b1c35f",
+  "python-backend/plaza_backend/consensus_w19/evaluate19.py": "13d89afa1213178c",
+  "python-backend/plaza_backend/consensus_w19/interpret19.py": "6f083165b8da09d7",
+  "python-backend/plaza_backend/consensus_w19/pipeline19.py": "a1f26f3d985ee1c5",
+  "python-backend/plaza_backend/consensus_w19/records19.py": "b37719bb7984df68",
+  "python-backend/plaza_backend/consensus_w19/runner19.py": "f18e938a3988dbab",
+  "python-backend/plaza_backend/consensus_w2/__init__.py": "f11324c98d99f905",
+  "python-backend/plaza_backend/consensus_w2/extract2.py": "ddf46354ac2ca6ca",
+  "python-backend/plaza_backend/consensus_w2/geo.py": "1b5ebd787bdd392b",
+  "python-backend/plaza_backend/consensus_w2/sakaiminami.py": "d4871667a5b434ae",
+  "python-backend/plaza_backend/consensus_w2/sakaiminami_private.py": "bb91b52b7176f1c6",
+  "python-backend/plaza_backend/consensus_w2/select2.py": "86ffc873bae9648f",
+  "python-backend/plaza_backend/consensus_w2/slots.py": "8fae844c5840d31b",
+  "python-backend/plaza_backend/consensus_w2/wishset2.py": "bc0696f35ca5f215",
+  "python-backend/plaza_backend/consensus_w20/__init__.py": "081f829da86de5e0",
+  "python-backend/plaza_backend/consensus_w20/evaluate20.py": "3474c39d888a9880",
+  "python-backend/plaza_backend/consensus_w20/persona20.py": "1104f71078b08e13",
+  "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+  "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+  "python-backend/plaza_backend/consensus_w20/send20.py": "5be27dc7629a4af1",
+  "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93",
+  "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+  "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+  "python-backend/plaza_backend/consensus_w21/boundary21.py": "498494efc5ad0613",
+  "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+  "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+  "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+  "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+  "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+  "python-backend/plaza_backend/consensus_w21/send21.py": "b6c5e89186da2271",
+  "python-backend/plaza_backend/consensus_w21/support21.py": "133c01a34e9b80ed",
+  "python-backend/plaza_backend/consensus_w21/transport21.py": "ef7ca8567fab34c0",
+  "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e",
+  "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+  "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+  "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+  "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+  "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+  "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+  "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+  "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+  "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3",
+  "python-backend/plaza_backend/consensus_w23/__init__.py": "ae85f2e16294e27a",
+  "python-backend/plaza_backend/consensus_w23/boundary23.py": "e541a2f755e13ccc",
+  "python-backend/plaza_backend/consensus_w23/campaign23.py": "79ccea3813a66150",
+  "python-backend/plaza_backend/consensus_w23/control23.py": "1cf78d7f738a8bed",
+  "python-backend/plaza_backend/consensus_w23/interpret23.py": "aa5c784df1b62da5",
+  "python-backend/plaza_backend/consensus_w23/pipeline23.py": "770dac5a36dbe85d",
+  "python-backend/plaza_backend/consensus_w23/realport23.py": "315a642516a35968",
+  "python-backend/plaza_backend/consensus_w23/records23.py": "4ecfa3a3b12e9228",
+  "python-backend/plaza_backend/consensus_w23/runner23.py": "d754e5822c0eb743",
+  "python-backend/plaza_backend/consensus_w23/send23.py": "b1754af0fec7a941",
+  "python-backend/plaza_backend/consensus_w23/support23.py": "ad24332425863e6e",
+  "python-backend/plaza_backend/consensus_w23/transport23.py": "804fbc2e7a9eb00b",
+  "python-backend/plaza_backend/consensus_w24/__init__.py": "1f2ff08407389c0c",
+  "python-backend/plaza_backend/consensus_w24/campaign24.py": "663c2cd6bf8c0dc3",
+  "python-backend/plaza_backend/consensus_w24/connect24.py": "3556b786aac750fc",
+  "python-backend/plaza_backend/consensus_w24/control24.py": "8cf4e0273f8bf6d9",
+  "python-backend/plaza_backend/consensus_w24/faults24.py": "d6ccf2e9a83b666e",
+  "python-backend/plaza_backend/consensus_w24/interpret24.py": "b556b0cbe6ead756",
+  "python-backend/plaza_backend/consensus_w24/match24.py": "8619d76a2886241a",
+  "python-backend/plaza_backend/consensus_w24/pipeline24.py": "a7ded82ec76ff410",
+  "python-backend/plaza_backend/consensus_w24/realport24.py": "67302ae9ebc435fd",
+  "python-backend/plaza_backend/consensus_w24/records24.py": "2a5b6bb2f7393071",
+  "python-backend/plaza_backend/consensus_w24/runner24.py": "41f1755352172aa4",
+  "python-backend/plaza_backend/consensus_w24/savedscan24.py": "143c8e8a373ba14b",
+  "python-backend/plaza_backend/consensus_w24/send24.py": "5b4d97818218c139",
+  "python-backend/plaza_backend/consensus_w24/support24.py": "39635dd8439ac04d",
+  "python-backend/plaza_backend/consensus_w24/transport24.py": "bbea2e204c63f155",
+  "python-backend/plaza_backend/consensus_w25/__init__.py": "46b7b9a8f29e8633",
+  "python-backend/plaza_backend/consensus_w25/control25.py": "3903bbc2101945ee",
+  "python-backend/plaza_backend/consensus_w25/downstream25.py": "ef6c1a69f1790042",
+  "python-backend/plaza_backend/consensus_w25/failure25.py": "6157ed534917a9c4",
+  "python-backend/plaza_backend/consensus_w25/inputcheck25.py": "7d3c53e4f3f501fa",
+  "python-backend/plaza_backend/consensus_w25/iprime_diag25.py": "dbdfd8c8f224e041",
+  "python-backend/plaza_backend/consensus_w25/match25.py": "b4b8af1e3dac8d5a",
+  "python-backend/plaza_backend/consensus_w25/runner25.py": "1bf6fd66877ace41",
+  "python-backend/plaza_backend/consensus_w25/savedscan25.py": "5095dd854d1bc96a",
+  "python-backend/plaza_backend/consensus_w25/source25.py": "c7d6a2cf083479b0",
+  "python-backend/plaza_backend/consensus_w25/transport25.py": "4459d90283405cbb",
+  "python-backend/plaza_backend/consensus_w3/__init__.py": "8b791df6ff0d5529",
+  "python-backend/plaza_backend/consensus_w3/boundary.py": "a73061006e783e31",
+  "python-backend/plaza_backend/consensus_w3/candgen3.py": "d65d8438fdf01828",
+  "python-backend/plaza_backend/consensus_w3/env.py": "2ba3d966b8f9b01d",
+  "python-backend/plaza_backend/consensus_w3/envs.py": "1b0282986a0d8dde",
+  "python-backend/plaza_backend/consensus_w3/extract3.py": "8436cb18b1027905",
+  "python-backend/plaza_backend/consensus_w3/pipeline3.py": "4e640653fc2f9c30",
+  "python-backend/plaza_backend/consensus_w3/records3.py": "e76a556db69a82cc",
+  "python-backend/plaza_backend/consensus_w3/select3.py": "06dfb70886c9353c",
+  "python-backend/plaza_backend/consensus_w3/slots3.py": "22d5a74b47a954da",
+  "python-backend/plaza_backend/consensus_w4/__init__.py": "5ed5efe9bb405c40",
+  "python-backend/plaza_backend/consensus_w4/dialogue4.py": "fc0d72f2ccd9a4be",
+  "python-backend/plaza_backend/consensus_w4/eventlog.py": "e027cf730412b0dc",
+  "python-backend/plaza_backend/consensus_w4/extract4.py": "05b9869a37b0d75d",
+  "python-backend/plaza_backend/consensus_w4/iprime2.py": "af9642891a59a8e6",
+  "python-backend/plaza_backend/consensus_w4/pipeline4.py": "a5612fef1ecde170",
+  "python-backend/plaza_backend/consensus_w4/records4.py": "55b251f50584f56a",
+  "python-backend/plaza_backend/consensus_w4/roles.py": "d5b552213a53583d",
+  "python-backend/plaza_backend/consensus_w4/select4.py": "0244080835ca65e8",
+  "python-backend/plaza_backend/consensus_w5/__init__.py": "135b3df5ae6b7da7",
+  "python-backend/plaza_backend/consensus_w5/eventlog5.py": "e0a8f5f6f9092cd8",
+  "python-backend/plaza_backend/consensus_w5/ingest.py": "af3891f89d05c045",
+  "python-backend/plaza_backend/consensus_w5/iprime3.py": "0308674dc772ff2a",
+  "python-backend/plaza_backend/consensus_w5/pipeline5.py": "303762a827525570",
+  "python-backend/plaza_backend/consensus_w5/reactions5.py": "1ff66709a045c5bb",
+  "python-backend/plaza_backend/consensus_w5/records5.py": "7b9f1e28cf7668b9",
+  "python-backend/plaza_backend/consensus_w5/select5.py": "9d38e8c6db54c21d",
+  "python-backend/plaza_backend/consensus_w6/__init__.py": "0907db6c5ed9e211",
+  "python-backend/plaza_backend/consensus_w6/convert6.py": "e9883671a01f8fba",
+  "python-backend/plaza_backend/consensus_w6/dialogue6.py": "679787f31804e0b1",
+  "python-backend/plaza_backend/consensus_w6/persona6.py": "d73e969d688b7cb6",
+  "python-backend/plaza_backend/consensus_w6/pipeline6.py": "e23a3999b6b1426c",
+  "python-backend/plaza_backend/consensus_w6/reactions6.py": "07cec4ea62bbe90b",
+  "python-backend/plaza_backend/consensus_w6/records6.py": "4d43bfee1d6e7963",
+  "python-backend/plaza_backend/consensus_w7/__init__.py": "79ee7a4d4ecaf652",
+  "python-backend/plaza_backend/consensus_w7/context7.py": "74334407272fb18e",
+  "python-backend/plaza_backend/consensus_w7/fast7.py": "304e2dae9b11161b",
+  "python-backend/plaza_backend/consensus_w7/interpret7.py": "b81aee4c0fd1e84b",
+  "python-backend/plaza_backend/consensus_w7/move7.py": "b07c9e8baf6bb996",
+  "python-backend/plaza_backend/consensus_w7/reactions7.py": "214309465184c3a8",
+  "python-backend/plaza_backend/consensus_w7/records7.py": "c5301e0699f89a97",
+  "python-backend/plaza_backend/consensus_w7/select7.py": "37ae59e6437f3101",
+  "python-backend/plaza_backend/consensus_w9/__init__.py": "117586c6be97c608",
+  "python-backend/plaza_backend/consensus_w9/conditions9.py": "b96507aae7812efe",
+  "python-backend/plaza_backend/consensus_w9/interpret9.py": "09165f963c8b92e4",
+  "python-backend/plaza_backend/consensus_w9/meaning9.py": "f99d03306b04ce55",
+  "python-backend/plaza_backend/consensus_w9/move9.py": "0473b951e19fb570",
+  "python-backend/plaza_backend/consensus_w9/pipeline9.py": "fd370f21443065a0",
+  "python-backend/plaza_backend/consensus_w9/records9.py": "69d8d773f08a011d",
+  "python-backend/plaza_backend/consensus_w9/rules9.py": "704a7d6afd36f5ef",
+  "python-backend/plaza_backend/consensus_w9/select9.py": "e5bfac00bc3cbb58",
+  "python-backend/plaza_backend/consensus_w9/surface9.py": "f85ff8b111f8a7da",
+  "python-backend/plaza_backend/llm_client.py": "cf5fb4c3e20e0c0b",
+  "python-backend/plaza_backend/spatial/__init__.py": "da9b53cdb548737f",
+  "python-backend/plaza_backend/spatial/geom.py": "f7f5db1b8a23995c",
+  "python-backend/analysis/spatial_step2_pw.py": "12dccf2c24002f9c",
+  "python-backend/analysis/spatial_step2_pw_followup.py": "35aa2c5ffd3ea8f3",
+  "python-backend/analysis/spatial_step2_pw_r1.py": "70c0aebb848de051",
+  "python-backend/analysis/spatial_step2_pw_report.py": "9608a0526bd83dde",
+  "python-backend/analysis/spatial_step2_pw_v13.py": "b399bb5397bf48bc",
+  "python-backend/analysis/spatial_step2_pw_v13_h2.py": "a88caff6ad588922",
+  "python-backend/analysis/spatial_step2_pw_v13_h2b.py": "8c2da6a241d79bca",
+  "python-backend/analysis/spatial_step2_pw_v14.py": "279c8738f8ca001c",
+  "python-backend/analysis/spatial_step2_pw_v14_b.py": "50cc5e50cd01d37f",
+  "python-backend/analysis/spatial_step2_pw_v14_c.py": "0a985da976b70e28",
+  "python-backend/analysis/spatial_step2_pw_v15.py": "bb46107091a3e666",
+  "python-backend/analysis/spatial_step2_pw_v15_c.py": "7d67bec82a39d238",
+  "python-backend/analysis/spatial_step2_pw_v15_diag.py": "ce221ade299fcf31",
+  "python-backend/analysis/spatial_step2_pw_v16_diag.py": "2401b08a157896a1",
+  "python-backend/analysis/spatial_step2_pw_v17.py": "0f21d9696d1412c4",
+  "python-backend/analysis/spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+  "python-backend/analysis/spatial_step2_pw_v18.py": "1b511ccf14e062ab",
+  "python-backend/analysis/spatial_step2_pw_v18_cs.py": "636554cd6eb16cd5",
+  "python-backend/analysis/spatial_step2_pw_v18_run.py": "470c72475a6ecb86",
+  "python-backend/analysis/spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+  "python-backend/analysis/spatial_step2_pw_v19_cf.py": "50041e8a7aa5d746",
+  "python-backend/analysis/spatial_step2_pw_v19_cs.py": "a146ef98f3512358",
+  "python-backend/analysis/spatial_step2_pw_v19_end.py": "f1585243239e0439",
+  "python-backend/analysis/spatial_step2_pw_v19_run.py": "cb465a1d38a95d56",
+  "python-backend/analysis/spatial_step2_pw_v2.py": "952c0507bdc8c75b",
+  "python-backend/analysis/spatial_step2_pw_v20.py": "6115d1635a7d5a58",
+  "python-backend/analysis/spatial_step2_pw_v20_env.py": "9c2a6fe1ce9db8ad",
+  "python-backend/analysis/spatial_step2_pw_v20_turns.py": "2812c1a474f74984",
+  "python-backend/analysis/spatial_step2_pw_v21.py": "eccda131328aa581",
+  "python-backend/analysis/spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+  "python-backend/analysis/spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+  "python-backend/analysis/spatial_step2_pw_v21_send.py": "c6712786474593ae",
+  "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+  "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+  "python-backend/analysis/spatial_step2_pw_v23.py": "d87dad6f8552939a",
+  "python-backend/analysis/spatial_step2_pw_v23_sim.py": "49d718dc83b8a040",
+  "python-backend/analysis/spatial_step2_pw_v24.py": "1be328411beeae79",
+  "python-backend/analysis/spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+  "python-backend/analysis/spatial_step2_pw_v25_diageval.py": "128351ddc0da65a0",
+  "python-backend/analysis/spatial_step2_pw_v25_end.py": "45ecd77bf8bdeccc",
+  "python-backend/analysis/spatial_step2_pw_v25_expect.py": "e6b94d779a1fbf02",
+  "python-backend/analysis/spatial_step2_pw_v25_ready.py": "65c650ad0b65544e",
+  "python-backend/analysis/spatial_step2_pw_v25_real.py": "d7dc967d9646a14c",
+  "python-backend/analysis/spatial_step2_pw_v25_sim.py": "c1e94be71fc9c80b",
+  "python-backend/analysis/spatial_step2_pw_v3.py": "e16c26d214f549d0",
+  "python-backend/analysis/spatial_step2_pw_v3_report.py": "d0e82decec5f9ad2",
+  "python-backend/analysis/spatial_step2_pw_v4.py": "4483ebdff9aba0c3",
+  "python-backend/analysis/spatial_step2_pw_v5.py": "1662d08395e39921",
+  "python-backend/analysis/spatial_step2_pw_v5_cases.py": "c78c96fad3acb766",
+  "python-backend/analysis/spatial_step2_pw_v6_r2.py": "8f0991847eef83b9"
+ }
+}

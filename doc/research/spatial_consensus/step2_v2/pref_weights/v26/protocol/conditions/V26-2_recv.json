@@ -1,0 +1,619 @@
+{
+ "request": "【3】",
+ "prereg": "prereg_v26.json の units.V26-2_recv・rules26",
+ "rules": [
+  "not_required_surface",
+  "multi_logic_from_text",
+  "near_tree_relation",
+  "paving_places",
+  "maintain_without_increase"
+ ],
+ "targets": {
+  "not_required_surface": [
+   [
+    "round0-Y",
+    1
+   ]
+  ],
+  "multi_logic_from_text": [
+   [
+    "round0-Y",
+    4
+   ],
+   [
+    "round7-X",
+    2
+   ]
+  ],
+  "near_tree_relation": [
+   [
+    "round0-X",
+    5
+   ]
+  ],
+  "paving_places": [
+   [
+    "round0-X",
+    6
+   ],
+   [
+    "round0-X",
+    7
+   ],
+   [
+    "round1-X",
+    5
+   ],
+   [
+    "round7-X",
+    4
+   ]
+  ],
+  "maintain_without_increase": [
+   [
+    "round0-X",
+    3
+   ],
+   [
+    "round1-X",
+    3
+   ],
+   [
+    "round7-X",
+    3
+   ]
+  ]
+ },
+ "forms": [
+  "wish+",
+  "wish-",
+  "maintain",
+  "op_request",
+  "sufficiency",
+  "not_required",
+  "withdrawal",
+  "tolerance",
+  "emphasis"
+ ],
+ "vocab_table": "公開語彙の全ての項目 × 種類 9 × 範囲 2（なし・南）を、同じ中立の文で 1 件ずつ解釈に通す（人工。文は意味を持たない）",
+ "controls": {
+  "both_tozai": {
+   "text": "東西の木のそばに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "rest_seats",
+    "scope": {
+     "type": "multi",
+     "labels": [
+      "東",
+      "西"
+     ],
+     "logic": null,
+     "text": null
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish",
+     "rest_seats",
+     "geo:東"
+    ],
+    [
+     "wish",
+     "rest_seats",
+     "geo:西"
+    ]
+   ]
+  },
+  "both_to": {
+   "text": "東側と西側の木のそばに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "seats_near_any_tree",
+    "scope": {
+     "type": "multi",
+     "labels": [
+      "東",
+      "西"
+     ],
+     "logic": null,
+     "text": null
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish",
+     "seats_near_any_tree",
+     "geo:東"
+    ],
+    [
+     "wish",
+     "seats_near_any_tree",
+     "geo:西"
+    ]
+   ]
+  },
+  "either_ka": {
+   "text": "東か西の木のそばに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "seats_near_any_tree",
+    "scope": {
+     "type": "multi",
+     "labels": [
+      "東",
+      "西"
+     ],
+     "logic": null,
+     "text": null
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "held13",
+     "seats_near_any_tree",
+     "None"
+    ]
+   ]
+  },
+  "either_or": {
+   "text": "東と西のどちらかに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "seats_near_any_tree",
+    "scope": {
+     "type": "multi",
+     "labels": [
+      "東",
+      "西"
+     ],
+     "logic": null,
+     "text": null
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "held13",
+     "seats_near_any_tree",
+     "None"
+    ]
+   ]
+  },
+  "unclear_ya": {
+   "text": "東や西の木のそばに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "seats_near_any_tree",
+    "scope": {
+     "type": "multi",
+     "labels": [
+      "東",
+      "西"
+     ],
+     "logic": null,
+     "text": null
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "held13",
+     "seats_near_any_tree",
+     "None"
+    ]
+   ]
+  },
+  "near_site": {
+   "text": "木のそばに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "rest_seats",
+    "scope": {
+     "type": "relation",
+     "labels": [],
+     "logic": null,
+     "text": "木のそば"
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish",
+     "rest_seats",
+     "site"
+    ]
+   ]
+  },
+  "near_east": {
+   "text": "東側の木の近くに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "rest_seats",
+    "scope": {
+     "type": "relation",
+     "labels": [],
+     "logic": null,
+     "text": "東側の木の近く"
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish",
+     "rest_seats",
+     "geo:東"
+    ]
+   ]
+  },
+  "near_existing_kept": {
+   "text": "今ある木のそばに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "rest_seats",
+    "scope": {
+     "type": "relation",
+     "labels": [],
+     "logic": null,
+     "text": "今ある木のそば"
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish~held",
+     "rest_seats",
+     "site"
+    ]
+   ]
+  },
+  "near_stage_kept": {
+   "text": "ステージのそばに席がほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "rest_seats",
+    "scope": {
+     "type": "relation",
+     "labels": [],
+     "logic": null,
+     "text": "ステージのそば"
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish~held",
+     "rest_seats",
+     "site"
+    ]
+   ]
+  },
+  "pave_toilet": {
+   "text": "トイレの周りを舗装してほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "surf_paved",
+    "scope": {
+     "type": "relation",
+     "labels": [],
+     "logic": null,
+     "text": "トイレの周り"
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish",
+     "surf_paved",
+     "geo:トイレ周辺"
+    ]
+   ]
+  },
+  "pave_two": {
+   "text": "トイレの周りと南側の通路を舗装してほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "surf_paved",
+    "scope": {
+     "type": "relation",
+     "labels": [],
+     "logic": null,
+     "text": "トイレの周りと南側の通路"
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish",
+     "surf_paved",
+     "geo:トイレ周辺"
+    ],
+    [
+     "wish",
+     "surf_paved",
+     "geo:南"
+    ]
+   ]
+  },
+  "pave_unknown": {
+   "text": "西の道路沿いを舗装してほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "surf_paved",
+    "scope": {
+     "type": "undefined_place",
+     "labels": [],
+     "logic": null,
+     "text": "西の道路沿い"
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "held13",
+     "surf_paved",
+     "None"
+    ]
+   ]
+  },
+  "pave_either": {
+   "text": "トイレの周りか南側のどちらかを舗装してほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "surf_paved",
+    "scope": {
+     "type": "multi",
+     "labels": [
+      "トイレ",
+      "南"
+     ],
+     "logic": null,
+     "text": null
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "held13",
+     "surf_paved",
+     "None"
+    ]
+   ]
+  },
+  "pave_site": {
+   "text": "広場を舗装してほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "surf_paved",
+    "scope": {
+     "type": "none",
+     "labels": [],
+     "logic": null,
+     "text": null
+    },
+    "direction": "+"
+   },
+   "expected": [
+    [
+     "wish",
+     "surf_paved",
+     "site"
+    ]
+   ]
+  },
+  "lawn_not_required": {
+   "text": "芝生にはこだわりません。",
+   "evidence": {
+    "type": "not_required",
+    "item": "surf_lawn",
+    "scope": {
+     "type": "none",
+     "labels": [],
+     "logic": null,
+     "text": null
+    },
+    "direction": null
+   },
+   "expected": [
+    [
+     "not_requested14",
+     "surf_lawn",
+     "site"
+    ]
+   ]
+  },
+  "lawn_reduce": {
+   "text": "芝生を減らしてほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "lawn_area",
+    "scope": {
+     "type": "none",
+     "labels": [],
+     "logic": null,
+     "text": null
+    },
+    "direction": "-"
+   },
+   "expected": [
+    [
+     "wish-",
+     "lawn_area",
+     "site"
+    ]
+   ]
+  },
+  "lawn_keep": {
+   "text": "芝生はこのままがいいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "lawn_area",
+    "scope": {
+     "type": "none",
+     "labels": [],
+     "logic": null,
+     "text": null
+    },
+    "direction": "maintain"
+   },
+   "expected": [
+    [
+     "level_goal",
+     "lawn_area",
+     "site"
+    ],
+    [
+     "wish~maintain",
+     "lawn_area",
+     "site"
+    ]
+   ]
+  },
+  "lawn_enough": {
+   "text": "芝生はもう十分です。",
+   "evidence": {
+    "type": "sufficiency",
+    "item": "lawn_area",
+    "scope": {
+     "type": "none",
+     "labels": [],
+     "logic": null,
+     "text": null
+    },
+    "direction": null
+   },
+   "expected": [
+    [
+     "sufficiency",
+     "lawn_area",
+     "site"
+    ]
+   ]
+  },
+  "lawn_withdraw": {
+   "text": "芝生の希望は取り下げます。",
+   "evidence": {
+    "type": "withdrawal",
+    "item": "lawn_area",
+    "scope": {
+     "type": "none",
+     "labels": [],
+     "logic": null,
+     "text": null
+    },
+    "direction": null
+   },
+   "expected": [
+    [
+     "withdrawal",
+     "lawn_area",
+     "site"
+    ]
+   ]
+  },
+  "trees_keep": {
+   "text": "今ある木は残してほしいです。",
+   "evidence": {
+    "type": "wish",
+    "item": "trees_preserved",
+    "scope": {
+     "type": "none",
+     "labels": [],
+     "logic": null,
+     "text": null
+    },
+    "direction": "maintain"
+   },
+   "expected": [
+    [
+     "level_goal",
+     "trees_preserved",
+     "site"
+    ],
+    [
+     "wish~maintain",
+     "trees_preserved",
+     "site"
+    ]
+   ]
+  }
+ },
+ "semantic_controls": [
+  "lawn_not_required",
+  "lawn_reduce",
+  "lawn_keep",
+  "lawn_enough",
+  "lawn_withdraw"
+ ],
+ "maintain_check": "維持だけの根拠 1 件（round7-X の 3 番、round0-X の 3 番）を単独で通し、規則なしで正の重みが付くかを見る。付けば maintain_without_increase を有効の側に入れる（事前登録の条件）",
+ "weights": "規則の前後で、比較の証拠の数が 0 のまま・項目の重みの合計が 1・場所を分けた項目の重みの数が 1 つ",
+ "criteria": [
+  "C1 対応表の全ての組に結果が付き、棄却される組を直すもの・直さないものに分けた",
+  "C2 規則ごとに、変わった根拠が事前の対象と一致",
+  "C3 場所の対照が全て期待どおり（読めない結び方は保留のまま）",
+  "C4 場所を分けても重み・比較・水準が重複しない",
+  "C5 こだわらない・減らす・維持・十分・撤回が別の記録になる",
+  "C6 木の近くの席は木陰・温熱の項目を作らず、既存木・新植・任意の木・方角の区別が残る",
+  "C7 道路沿いの余地は未対応のまま",
+  "C8 修正後の 3 条件の採点で、記録・重み・水準・選択が対応し、範囲が落ちた根拠が 0"
+ ],
+ "unit": "V26-2_recv",
+ "recorded_at": "2026-12-22T23:32:20+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v26/protocol/conditions/V26-2_recv.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v26.py": "bc9b4b1e8e26e6d3",
+   "python-backend/analysis/spatial_step2_pw_v26_lib.py": "14ca375145308c6c",
+   "python-backend/analysis/spatial_step2_pw_v26_recv.py": "2003a301b3f3bab0",
+   "python-backend/analysis/spatial_step2_pw_v26_trace.py": "3eff9d73044bfb42",
+   "python-backend/plaza_backend/consensus_w26/__init__.py": "4353482f37f54263",
+   "python-backend/plaza_backend/consensus_w26/cases26.py": "3418289ed8d3172b",
+   "python-backend/plaza_backend/consensus_w26/downstream26.py": "b13ecb6e22b14c3a",
+   "python-backend/plaza_backend/consensus_w26/interpret26.py": "9cb6e5309d9e5e7d",
+   "python-backend/plaza_backend/consensus_w26/paving26.py": "6d7b70bf78b8e25f",
+   "python-backend/plaza_backend/consensus_w26/pipeline26.py": "36477f2eead3de0c",
+   "python-backend/plaza_backend/consensus_w26/places26.py": "49489429018db809",
+   "python-backend/plaza_backend/consensus_w26/trace26.py": "73a2324315c36984"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v26.py": "bc9b4b1e8e26e6d3",
+   "spatial_step2_pw_v26_lib.py": "14ca375145308c6c",
+   "spatial_step2_pw_v26_recv.py": "2003a301b3f3bab0",
+   "spatial_step2_pw_v26_trace.py": "3eff9d73044bfb42",
+   "__init__.py": "4353482f37f54263",
+   "cases26.py": "3418289ed8d3172b",
+   "downstream26.py": "b13ecb6e22b14c3a",
+   "interpret26.py": "9cb6e5309d9e5e7d",
+   "paving26.py": "6d7b70bf78b8e25f",
+   "pipeline26.py": "36477f2eead3de0c",
+   "places26.py": "49489429018db809",
+   "trace26.py": "73a2324315c36984"
+  },
+  "prereg": "944e9bbf5cef633b",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c",
+  "impl26": "f376087037b182dc"
+ }
+}

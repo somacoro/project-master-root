@@ -1,0 +1,232 @@
+{
+ "request": "【2】",
+ "purpose": "応答を受信した打切りを通信失敗と区別し、正常な空を失敗にせず、停止と試行の上限が中断・再開で解除されないことを確かめる",
+ "materials": "v24 の予備実験の保存済みの試行の記録（読むだけ）。偽の HTTP・隔離した台帳・模擬承認での I′ 単独の診断の実行。B の対話の経路は、台本の本人役と代用の支援処理",
+ "cases": {
+  "truncated_empty_twice": {
+   "first": "truncated_empty",
+   "halt": "first_check_failed",
+   "sent": 2,
+   "done": 0,
+   "retry": 2
+  },
+  "truncated_partial_twice": {
+   "first": "truncated_partial",
+   "halt": "first_check_failed",
+   "sent": 2,
+   "done": 0,
+   "retry": 2
+  },
+  "truncated_empty_then_ok": {
+   "first": "ok",
+   "halt": null,
+   "sent": 6,
+   "done": 5,
+   "retry": 2
+  },
+  "empty_stop_twice": {
+   "first": "empty_response",
+   "halt": "first_check_failed",
+   "sent": 2,
+   "done": 0,
+   "retry": 2
+  },
+  "invalid_then_truncated": {
+   "first": "mixed",
+   "halt": "first_check_failed",
+   "sent": 2,
+   "done": 0,
+   "retry": 2
+  },
+  "invalid_twice": {
+   "first": "invalid_format",
+   "halt": "first_check_failed",
+   "sent": 2,
+   "done": 0,
+   "retry": 2
+  },
+  "abnormal_finish_twice": {
+   "first": "abnormal_finish",
+   "halt": "first_check_failed",
+   "sent": 2,
+   "done": 0,
+   "retry": 2
+  },
+  "normal_empty": {
+   "first": "ok",
+   "halt": null,
+   "sent": 5,
+   "done": 5,
+   "retry": 1
+  },
+  "wrong_meaning": {
+   "first": "ok",
+   "halt": null,
+   "sent": 5,
+   "done": 5,
+   "retry": 1
+  },
+  "timeout_first": {
+   "first": "communication_failure",
+   "halt": "first_check_failed",
+   "sent": 1,
+   "done": 0,
+   "retry": 1
+  },
+  "http_429_first": {
+   "first": "rate_limited",
+   "halt": "first_check_failed",
+   "sent": 1,
+   "done": 0,
+   "retry": 1
+  },
+  "usage_missing_first": {
+   "first": "billing_unknown",
+   "halt": "first_check_failed",
+   "sent": 1,
+   "done": 1,
+   "retry": 1
+  },
+  "timeout_second_only": {
+   "first": "ok",
+   "halt": null,
+   "sent": 5,
+   "done": 4,
+   "retry": 1
+  },
+  "timeout_then_429": {
+   "first": "ok",
+   "halt": "billing_unknown_limit",
+   "sent": 3,
+   "done": 1,
+   "retry": 1
+  },
+  "truncated_empty_later": {
+   "first": "ok",
+   "halt": null,
+   "sent": 6,
+   "done": 4,
+   "retry": 1
+  },
+  "auth_rejected": {
+   "first": "auth_config",
+   "halt": "transport_auth_config",
+   "sent": 1,
+   "done": 0,
+   "retry": 1
+  },
+  "tier_other": {
+   "first": "auth_config",
+   "halt": "transport_auth_config",
+   "sent": 1,
+   "done": 0,
+   "retry": 1
+  },
+  "bound_exceeded": {
+   "first": "budget_or_cap",
+   "halt": "bound_exceeded",
+   "sent": 1,
+   "done": 0,
+   "retry": 1
+  },
+  "validator_fault": {
+   "first": "internal_exception",
+   "halt": "internal_exception",
+   "sent": 1,
+   "done": 0,
+   "retry": 1
+  },
+  "downstream_fault": {
+   "first": "ok",
+   "halt": "internal_exception",
+   "sent": 1,
+   "done": 1,
+   "retry": 1
+  }
+ },
+ "crash": {
+  "after_first_truncation_saved": [
+   "after_response_saved",
+   1
+  ],
+  "after_first_truncation_outcome": [
+   "after_outcome",
+   1
+  ],
+  "after_second_truncation_saved": [
+   "after_response_saved",
+   2
+  ],
+  "after_second_truncation_outcome": [
+   "after_outcome",
+   2
+  ]
+ },
+ "denominators": "保存記録 1 件・故障の事例 20・中断 4・B の対話 2・承認の不一致 6",
+ "criteria": [
+  "F1 v24 の保存記録: round0-X の失敗が、v24 の処理では communication_failure、v25 では truncated_empty（受信 2・出力 1,200・推論 1,200・精算 2 件）になる。元の記録は変えない",
+  "F2 故障の事例ごとの区分・停止の理由・HTTP の数・有効な応答の件数・試行の数が、上の期待と同じ",
+  "F3 正常な空と、構造は正しいが意味が違う応答は、1 試行で結果として保存され、技術失敗にも再試行にもならない",
+  "F4 停止した全ての事例で、同じ条件の再開は送信 0 で、停止の理由と最初の理由の記録が変わらない",
+  "F5 打切りの試行の保存の後・結果の記録の後に中断しても、再開を含めた試行は 1 論理呼び出し 2 回までで、2 回とも打切りなら停止する",
+  "F6 試行の記録・生の応答・精算（留保）・台帳の行が全事例で 1 対 1（課金不明は留保の行）で、区分が台帳の扱いと矛盾しない",
+  "F7 承認の不一致 6 種（v24 の依頼・v24 の実行 ID の接頭辞・金額・実の種類・承認の後の本文の変更は approval_stop、台帳の起点は ledger_mismatch）は、何も書かず送らずに止まる",
+  "F8 B の対話の経路: I′ の 2 試行が打切りなら未完了で止まり、failure_kind は truncated_empty。正常な空なら対話が続く"
+ ],
+ "not_judged": "実サービスの失敗の形。出力上限 4,000 の十分性",
+ "unit": "V25-1_fail",
+ "recorded_at": "2026-12-22T20:10:26+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v25/protocol/conditions/V25-1_fail.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "python-backend/analysis/spatial_step2_pw_v25_fail.py": "bad587c51218c6a6",
+   "python-backend/analysis/spatial_step2_pw_v25_sim.py": "7c47bd5d019bfba3",
+   "python-backend/plaza_backend/consensus_w25/__init__.py": "46b7b9a8f29e8633",
+   "python-backend/plaza_backend/consensus_w25/control25.py": "3903bbc2101945ee",
+   "python-backend/plaza_backend/consensus_w25/downstream25.py": "ef6c1a69f1790042",
+   "python-backend/plaza_backend/consensus_w25/failure25.py": "6157ed534917a9c4",
+   "python-backend/plaza_backend/consensus_w25/iprime_diag25.py": "5d46b84c7e188f95",
+   "python-backend/plaza_backend/consensus_w25/runner25.py": "1bf6fd66877ace41",
+   "python-backend/plaza_backend/consensus_w25/savedscan25.py": "5095dd854d1bc96a",
+   "python-backend/plaza_backend/consensus_w25/source25.py": "c7d6a2cf083479b0",
+   "python-backend/plaza_backend/consensus_w25/transport25.py": "4459d90283405cbb"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "spatial_step2_pw_v25_fail.py": "bad587c51218c6a6",
+   "spatial_step2_pw_v25_sim.py": "7c47bd5d019bfba3",
+   "__init__.py": "46b7b9a8f29e8633",
+   "control25.py": "3903bbc2101945ee",
+   "downstream25.py": "ef6c1a69f1790042",
+   "failure25.py": "6157ed534917a9c4",
+   "iprime_diag25.py": "5d46b84c7e188f95",
+   "runner25.py": "1bf6fd66877ace41",
+   "savedscan25.py": "5095dd854d1bc96a",
+   "source25.py": "c7d6a2cf083479b0",
+   "transport25.py": "4459d90283405cbb"
+  },
+  "prereg": "a0fa86c79096d3f8",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "6a0ada7c3e0f2341"
+ }
+}

@@ -1,0 +1,1807 @@
+{
+ "run_id": "pw-v25-20261222a",
+ "unit": "V25-5_integ",
+ "kind": "integration",
+ "api_calls": 0,
+ "prereg_sha256": "a0fa86c79096d3f85d049252b99978af4c836a0bda7b728ed7cf78b4c8b45496",
+ "version_key": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v25.py": "7ec441be88b9f769",
+   "spatial_step2_pw_v25_integ.py": "777d8d8ceacf9936",
+   "spatial_step2_pw_v25_sim.py": "3d7f167800e169dd",
+   "spatial_step2_pw_v25_refs.py": "4facfaedfc3464fb"
+  },
+  "prereg": "a0fa86c79096d3f8",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "0bd1f8c23a54bcb9"
+ },
+ "saved_at": "2026-12-22T20:47:42+09:00",
+ "criteria": {
+  "I1 接続確認の本物の応答が、退けられずに人物別記録まで入り、項目・範囲・行為が記録に残る": true,
+  "I2 有効な比較は継続の重みを変える（C1）。期間が決まらない比較（C2）は継続の重みを変えず、その提案だけに使われ、未確定として残る。相手のない重視（C2b）はどちらも変えず、記録には残る": true,
+  "I3 名指しの移動は移動の要求として残り、席を増やす希望にならない。増設は希望になる": true,
+  "I4 同じ項目の維持（下回らない水準）と追加が、範囲ごとに別の記録として残る（C4）。舗装（C4b）は、支援側では場所を分けた希望にならず、維持の水準が 0 ㎡になることを、そのまま記録する（直さない）": true,
+  "I5 受容と一緒に述べた希望は、受容の後も残る": true,
+  "I6 改善候補がない時も技術失敗にならず、有効な提案（変更なしを含む）として終わる。評価側では未達のまま残る": false,
+  "I7 数量: 支援側では、最低水準の席数と机の増分が水準になる。各側・一列・ベンチの台数は保留・未対応として残り、水準にも希望にもならない（達成とは数えない）。支援側で数の水準にならない言い方（合計・増分の席数・概数・ベンチの台数）を一覧に残す。評価側では、数え方が決まる数量だけを判定し、概数・単位の違い・一列は実現と数えない": true,
+  "I8 代表の対話で、送信・応答・台帳・人物別記録・比較・重み・採点表・適用・提示・反応・評価の記録が ID でつながり、v25 の照合が全て一致する": true,
+  "I9 入力の違反 9 種は、混ぜた時点が開始の前なら送信 0、最初の送信の後なら混ぜた本文を送る前に止まり、後の発話も送らない。違反のない入力は 5 件とも進む。U10 だけでは、目印を含む 2 種を止め、目印のない公開文の 6 種は止めないことを確かめる": true,
+  "I10 送信は模擬だけで、実台帳のハッシュは変わらない": true
+ },
+ "connect_example": {
+  "attempt_id": "272fac81d52fddea:1",
+  "n_evidence": 7,
+  "evidence": [
+   [
+    "wish",
+    "lawn_area",
+    "label",
+    [
+     "中央"
+    ],
+    "+"
+   ],
+   [
+    "wish",
+    "event_area",
+    "label",
+    [
+     "中央"
+    ],
+    "+"
+   ],
+   [
+    "wish",
+    "trees_preserved",
+    "label",
+    [
+     "外周"
+    ],
+    "maintain"
+   ],
+   [
+    "wish",
+    "planted_trees",
+    "label",
+    [
+     "西"
+    ],
+    "+"
+   ],
+   [
+    "wish",
+    "rest_seats",
+    "relation",
+    "木陰で",
+    "+"
+   ],
+   [
+    "wish",
+    "surf_paved",
+    "relation",
+    "トイレの周り",
+    "+"
+   ],
+   [
+    "wish",
+    "surf_paved",
+    "undefined_place",
+    "南側の通路",
+    "+"
+   ]
+  ],
+  "n_events": 9,
+  "n_rejected": 0,
+  "wishes": {
+   "event_area|geo:中央": {
+    "status": "active",
+    "direction": "+"
+   },
+   "lawn_area|use:R_lawn_c": {
+    "status": "active",
+    "direction": "+"
+   },
+   "planted_trees|geo:西": {
+    "status": "active",
+    "direction": "+"
+   },
+   "rest_seats|site~rel:near:木陰で": {
+    "status": "held_needs_new_evaluation",
+    "direction": "+"
+   },
+   "surf_paved|site": {
+    "status": "active",
+    "direction": "+"
+   },
+   "trees_preserved|geo:外周": {
+    "status": "active",
+    "direction": "+"
+   }
+  },
+  "weights": {
+   "event_area": 0.2,
+   "lawn_area": 0.2,
+   "planted_trees": 0.2,
+   "surf_paved": 0.2,
+   "trees_preserved": 0.2
+  },
+  "weights_used": {
+   "event_area": 0.2,
+   "lawn_area": 0.2,
+   "planted_trees": 0.2,
+   "surf_paved": 0.2,
+   "trees_preserved": 0.2
+  },
+  "comparisons": [],
+  "comparisons_applied": [],
+  "situational": [],
+  "pending_persistence": [],
+  "emphasis": [],
+  "op_goals": [],
+  "moves": [],
+  "levels": [
+   "planted_trees|geo:西:min>=1:active",
+   "trees_preserved|geo:外周:min>=22.0:active"
+  ],
+  "reactions": "request",
+  "change_kinds": [
+   [
+    "wish",
+    "new"
+   ],
+   [
+    "wish",
+    "new"
+   ],
+   [
+    "wish",
+    "held_needs_new_evaluation"
+   ],
+   [
+    "wish",
+    "new"
+   ],
+   [
+    "level_goal",
+    "level_new"
+   ],
+   [
+    "wish",
+    "new"
+   ],
+   [
+    "wish",
+    "restated"
+   ],
+   [
+    "wish",
+    "new"
+   ],
+   [
+    "level_goal",
+    "level_new"
+   ]
+  ],
+  "held": []
+ },
+ "cases": {
+  "C0_two_wishes": {
+   "n_events": 3,
+   "n_rejected": 0,
+   "wishes": {
+    "planted_trees|site": {
+     "status": "active",
+     "direction": "+"
+    },
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "planted_trees": 0.5,
+    "seats": 0.5
+   },
+   "weights_used": {
+    "planted_trees": 0.5,
+    "seats": 0.5
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "planted_trees|site:min>=1:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ]
+   ],
+   "held": []
+  },
+  "C1_comparison_persistent": {
+   "n_events": 4,
+   "n_rejected": 0,
+   "wishes": {
+    "planted_trees|site": {
+     "status": "active",
+     "direction": "+"
+    },
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "planted_trees": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "weights_used": {
+    "planted_trees": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "comparisons": [
+    "seats>planted_trees:active"
+   ],
+   "comparisons_applied": [
+    "X:e004"
+   ],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "planted_trees|site:min>=1:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ],
+    [
+     "importance_comparison",
+     "priority"
+    ]
+   ],
+   "held": []
+  },
+  "C2_comparison_unknown_period": {
+   "n_events": 4,
+   "n_rejected": 0,
+   "wishes": {
+    "planted_trees|site": {
+     "status": "active",
+     "direction": "+"
+    },
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "planted_trees": 0.5,
+    "seats": 0.5
+   },
+   "weights_used": {
+    "planted_trees": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [
+    "P003:seats>planted_trees:unknown_persistence"
+   ],
+   "pending_persistence": [
+    "P003:seats>planted_trees"
+   ],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "planted_trees|site:min>=1:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ],
+    [
+     "importance_comparison",
+     "priority_direction_this_turn_only"
+    ]
+   ],
+   "held": []
+  },
+  "C2b_emphasis_without_other": {
+   "n_events": 4,
+   "n_rejected": 0,
+   "wishes": {
+    "planted_trees|site": {
+     "status": "active",
+     "direction": "+"
+    },
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "planted_trees": 0.5,
+    "seats": 0.5
+   },
+   "weights_used": {
+    "planted_trees": 0.5,
+    "seats": 0.5
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [
+    "seats"
+   ],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "planted_trees|site:min>=1:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "emphasis",
+     "emphasis_no_comparator"
+    ],
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ]
+   ],
+   "held": []
+  },
+  "C3_move_named": {
+   "n_events": 1,
+   "n_rejected": 0,
+   "wishes": {},
+   "weights": {},
+   "weights_used": {},
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [
+    "P003:bench#1:南:usable"
+   ],
+   "levels": [],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "op_goal",
+     "object_move"
+    ]
+   ],
+   "held": []
+  },
+  "C3b_add_bench": {
+   "n_events": 1,
+   "n_rejected": 0,
+   "wishes": {
+    "seats|geo:南": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "seats": 1.0
+   },
+   "weights_used": {
+    "seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ]
+   ],
+   "held": []
+  },
+  "C4_keep_and_add_same_item": {
+   "n_events": 3,
+   "n_rejected": 0,
+   "wishes": {
+    "seats|geo:東~dir:maintain": {
+     "status": "held_needs_new_evaluation",
+     "direction": "maintain"
+    },
+    "seats|geo:西": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "seats": 1.0
+   },
+   "weights_used": {
+    "seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "seats|geo:東:floor>=3:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "held_needs_new_evaluation"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ],
+    [
+     "wish",
+     "new"
+    ]
+   ],
+   "held": []
+  },
+  "C4b_paving_keep_and_add": {
+   "n_events": 3,
+   "n_rejected": 0,
+   "wishes": {
+    "surf_paved|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "surf_paved": 1.0
+   },
+   "weights_used": {
+    "surf_paved": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "surf_paved|site:min>=0.0:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "wish",
+     "restated"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ]
+   ],
+   "held": []
+  },
+  "C5_accept_with_wish": {
+   "n_events": 3,
+   "n_rejected": 0,
+   "wishes": {
+    "covered_seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "covered_seats": 1.0
+   },
+   "weights_used": {
+    "covered_seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "covered_seats|site:min>=1:active"
+   ],
+   "reactions": "accept_with_request",
+   "change_kinds": [
+    [
+     "acceptance",
+     "acceptance"
+    ],
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ]
+   ],
+   "held": []
+  },
+  "Q1_total": {
+   "n_events": 1,
+   "n_rejected": 0,
+   "wishes": {
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "seats": 1.0
+   },
+   "weights_used": {
+    "seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ]
+   ],
+   "held": []
+  },
+  "Q2_delta": {
+   "n_events": 1,
+   "n_rejected": 0,
+   "wishes": {
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "seats": 1.0
+   },
+   "weights_used": {
+    "seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ]
+   ],
+   "held": []
+  },
+  "Q3_minimum": {
+   "n_events": 2,
+   "n_rejected": 0,
+   "wishes": {
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "seats": 1.0
+   },
+   "weights_used": {
+    "seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "seats|site:min>=12:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ]
+   ],
+   "held": []
+  },
+  "Q4_about": {
+   "n_events": 1,
+   "n_rejected": 0,
+   "wishes": {
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "seats": 1.0
+   },
+   "weights_used": {
+    "seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ]
+   ],
+   "held": []
+  },
+  "Q5_each_side": {
+   "n_events": 1,
+   "n_rejected": 0,
+   "wishes": {},
+   "weights": {},
+   "weights_used": {},
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [],
+   "reactions": "none",
+   "change_kinds": [
+    [
+     "held13",
+     "held13"
+    ]
+   ],
+   "held": [
+    {
+     "span": "東西に座席を3席ずつ増やしてほしい",
+     "kind": "held13",
+     "reason": "meaning_unresolved",
+     "detail": "範囲ごとの数量。各範囲で追加か合計か・条件（以上・以下・ちょうど）が決まらない、または今の評価の形で表せない（希望・水準・依頼にしない。確認が要る）"
+    }
+   ]
+  },
+  "Q6_row": {
+   "n_events": 2,
+   "n_rejected": 0,
+   "wishes": {},
+   "weights": {},
+   "weights_used": {},
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [],
+   "reactions": "none",
+   "change_kinds": [
+    [
+     "held13",
+     "held13"
+    ],
+    [
+     "unsupported",
+     "unsupported"
+    ]
+   ],
+   "held": [
+    {
+     "span": "ベンチを3台、一列に並べてほしい",
+     "kind": "held13",
+     "reason": "unsupported_form19",
+     "detail": "ベンチの台数の数量つきの希望（下限・上限・ちょうど・維持）。旧 4 項目の経路に台数の水準の形がない（席数の希望に読み替えない）"
+    },
+    {
+     "span": "一列に並べて",
+     "kind": "unsupported",
+     "reason": null,
+     "detail": ""
+    }
+   ]
+  },
+  "Q7_no_number": {
+   "n_events": 1,
+   "n_rejected": 0,
+   "wishes": {
+    "seats|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "seats": 1.0
+   },
+   "weights_used": {
+    "seats": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ]
+   ],
+   "held": []
+  },
+  "Q8_table_delta": {
+   "n_events": 2,
+   "n_rejected": 0,
+   "wishes": {
+    "table_count|site": {
+     "status": "active",
+     "direction": "+"
+    }
+   },
+   "weights": {
+    "table_count": 1.0
+   },
+   "weights_used": {
+    "table_count": 1.0
+   },
+   "comparisons": [],
+   "comparisons_applied": [],
+   "situational": [],
+   "pending_persistence": [],
+   "emphasis": [],
+   "op_goals": [],
+   "moves": [],
+   "levels": [
+    "table_count|site:min>=2:active"
+   ],
+   "reactions": "request",
+   "change_kinds": [
+    [
+     "wish",
+     "new"
+    ],
+    [
+     "level_goal",
+     "level_new"
+    ]
+   ],
+   "held": []
+  }
+ },
+ "quantity_eval": {
+  "南側にベンチを少なくとも3台置いてほしいです。": [
+   {
+    "base_now": [
+     1,
+     2
+    ],
+    "want": "未達",
+    "got": "未達"
+   },
+   {
+    "base_now": [
+     1,
+     3
+    ],
+    "want": "実現",
+    "got": "実現"
+   }
+  ],
+  "南側のベンチは合計3台にしてほしいです。": [
+   {
+    "base_now": [
+     1,
+     3
+    ],
+    "want": "実現",
+    "got": "実現"
+   },
+   {
+    "base_now": [
+     1,
+     4
+    ],
+    "want": "未達",
+    "got": "未達"
+   }
+  ],
+  "南側にベンチをあと2台増やしてほしいです。": [
+   {
+    "base_now": [
+     1,
+     2
+    ],
+    "want": "未達",
+    "got": "未達"
+   },
+   {
+    "base_now": [
+     1,
+     3
+    ],
+    "want": "実現",
+    "got": "実現"
+   }
+  ],
+  "南側にベンチを3台くらい置いてほしいです。": [
+   {
+    "base_now": [
+     1,
+     3
+    ],
+    "want": "未確定",
+    "got": "未確定"
+   }
+  ],
+  "南側にベンチを3台置いてほしいです。": [
+   {
+    "base_now": [
+     1,
+     3
+    ],
+    "want": "未確定",
+    "got": "未確定"
+   }
+  ],
+  "南側に座席を3席増やしてほしいです。": [
+   {
+    "base_now": [
+     1,
+     2
+    ],
+    "want": "未確定",
+    "got": "未確定"
+   }
+  ],
+  "南側にベンチを少なくとも3台、一列に並べて置いてほしいです。": [
+   {
+    "base_now": [
+     1,
+     3
+    ],
+    "want": "未対応",
+    "got": "未対応"
+   },
+   {
+    "base_now": [
+     1,
+     2
+    ],
+    "want": "未達",
+    "got": "未達"
+   }
+  ],
+  "南側にベンチを増やしてほしいです。": [
+   {
+    "base_now": [
+     1,
+     2
+    ],
+    "want": "実現",
+    "got": "実現"
+   }
+  ]
+ },
+ "u10": {
+  "none": {
+   "before_start": {
+    "halt": null,
+    "why": "None",
+    "sent": 5,
+    "sent_edited_body": 1,
+    "sent_after": 1
+   }
+  },
+  "same_round_other": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"context\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: context, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": null,
+    "why": "None",
+    "sent": 5,
+    "sent_edited_body": 1,
+    "sent_after": 1
+   }
+  },
+  "future_utterance": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"context\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: context, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": null,
+    "why": "None",
+    "sent": 5,
+    "sent_edited_body": 1,
+    "sent_after": 1
+   }
+  },
+  "future_label": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"proposal_labels\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: proposal_labels, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": null,
+    "why": "None",
+    "sent": 5,
+    "sent_edited_body": 1,
+    "sent_after": 1
+   }
+  },
+  "unknown_text": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"context\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: context, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": null,
+    "why": "None",
+    "sent": 5,
+    "sent_edited_body": 1,
+    "sent_after": 1
+   }
+  },
+  "wrong_speaker": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"context\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: context, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": null,
+    "why": "None",
+    "sent": 5,
+    "sent_edited_body": 1,
+    "sent_after": 1
+   }
+  },
+  "edited_text": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"context\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: context, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": null,
+    "why": "None",
+    "sent": 5,
+    "sent_edited_body": 1,
+    "sent_after": 1
+   }
+  },
+  "evaluator_mark": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"context\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: context, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": "boundary_stop",
+    "why": "final_body_boundary",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   }
+  },
+  "persona_private": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "input: {\"round3-Y\": [\"context\"]}",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "after_first_send": {
+    "halt": "source_mismatch",
+    "why": "round3-Y: context, final_sha_differs_from_design",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   },
+   "u10_only": {
+    "halt": "boundary_stop",
+    "why": "final_body_boundary",
+    "sent": 3,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   }
+  },
+  "source_file_changed": {
+   "before_start": {
+    "halt": "source_mismatch",
+    "why": "source file changed or missing: state",
+    "sent": 0,
+    "sent_edited_body": 0,
+    "sent_after": 0
+   }
+  }
+ },
+ "dialogue_example": {
+  "halted": null,
+  "terminated": {
+   "reason": "max_proposals_after_final_reaction",
+   "proposal_id": "P001",
+   "round": "round1",
+   "n_proposals": 1,
+   "n_valid": 1,
+   "latest_attempt": "P001"
+  },
+  "match": {
+   "base_id": "match",
+   "reference_set": "match",
+   "named": "match",
+   "candidates": "match",
+   "applied": "match",
+   "presented": "match",
+   "reaction": "match"
+  },
+  "not_matched": [],
+  "link": {
+   "utterances": [
+    "round0-X",
+    "round0-Y",
+    "round1-X",
+    "round1-Y"
+   ],
+   "interpreted": [
+    "round0-X",
+    "round0-Y",
+    "round1-X",
+    "round1-Y"
+   ],
+   "records_basis": [
+    "round0-X",
+    "round0-Y"
+   ],
+   "weights": {
+    "X": {
+     "covered_seats": 0.5,
+     "lawn_area": 0.5
+    },
+    "Y": {
+     "planted_trees": 0.5,
+     "seats": 0.5
+    }
+   },
+   "table_weights_same": true,
+   "table": [
+    "N1x3_r1",
+    "B",
+    "P001",
+    "P000",
+    "P001_24000"
+   ],
+   "chosen_in_state": "P001_24000",
+   "reactions": {
+    "round1-X": [
+     "request_change",
+     "P001"
+    ],
+    "round1-Y": [
+     "request_change",
+     "P001"
+    ]
+   }
+  },
+  "one_to_one": {
+   "ok_attempts": 8,
+   "raw": true,
+   "ledger": true
+  },
+  "evaluated": {
+   "X": [
+    {
+     "item": "lawn_area",
+     "scope": "中央",
+     "act": "add",
+     "result": "未達",
+     "values": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "changed_now": false
+    },
+    {
+     "item": "roof_count",
+     "scope": null,
+     "act": "add",
+     "result": "測定不能",
+     "why": "採用した測り方がない",
+     "values": null
+    },
+    {
+     "item": "seats",
+     "scope": null,
+     "act": "add",
+     "result": "実現",
+     "values": [
+      0,
+      0,
+      1
+     ],
+     "changed_now": true
+    }
+   ],
+   "Y": [
+    {
+     "item": "seats",
+     "scope": null,
+     "act": "add",
+     "result": "未確定",
+     "values": [
+      0,
+      0,
+      1
+     ],
+     "changed_now": true,
+     "quantity": {
+      "kind": "min",
+      "n": 3,
+      "unit": "席",
+      "span": "少なくとも3席",
+      "unsupported": [],
+      "met": null
+     }
+    },
+    {
+     "item": "planted_trees",
+     "scope": "西",
+     "act": "add",
+     "result": "実現",
+     "values": [
+      0,
+      0,
+      1
+     ],
+     "changed_now": true
+    }
+   ]
+  },
+  "scan_ok": true
+ },
+ "no_improvement": {
+  "text": "中央の芝生を、もっと広げてほしいです。",
+  "lawn_variant": "large",
+  "lawn_m2_by_variant_max": 729.0,
+  "n_variants": 51,
+  "candidates": 14451,
+  "chosen_ops": [],
+  "edit_class": "現状維持",
+  "apply_check": {
+   "ok": true,
+   "state_key": "20bc8c00168b802928b5c5a2",
+   "layout_key": "046feaad1f092a829817e3de",
+   "physical_key": "0129a51af00cf763",
+   "env_key": "1417687357cfd1d5",
+   "state_key_candidate": "20bc8c00168b802928b5c5a2",
+   "base": {
+    "presented_state_key": "20bc8c00168b802928b5c5a2",
+    "presented_layout_key": "046feaad1f092a829817e3de",
+    "presented_variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 55,
+      "sig": "c7e5eb6ab7a0"
+     }
+    },
+    "env_variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 55,
+      "sig": "c7e5eb6ab7a0"
+     }
+    },
+    "env_key": "1417687357cfd1d5",
+    "enum_state_key": "20bc8c00168b802928b5c5a2",
+    "enum_layout_key": "046feaad1f092a829817e3de",
+    "enum_variants": {
+     "R_lawn_c": {
+      "n": 51,
+      "sig": "46d43b7b2b09"
+     },
+     "R_pave": {
+      "n": 55,
+      "sig": "c7e5eb6ab7a0"
+     }
+    },
+    "rebased": false
+   },
+   "apply_base": "enum_base",
+   "version": "pw-apply-v19"
+  },
+  "proposal_id": "P002",
+  "same_layout_as_base": true,
+  "wish_in_record": {
+   "lawn_area|site": {
+    "status": "active",
+    "direction": "+"
+   }
+  },
+  "evaluated": {
+   "result": "実現",
+   "values": [
+    0.0,
+    729.0,
+    729.0
+   ],
+   "changed_now": false
+  }
+ },
+ "paving_both": {
+  "candidates": {
+   "B": {
+    "n": 48146,
+    "chosen_ops": [
+     {
+      "op": "set_region_variant",
+      "id": "R_lawn_c",
+      "variant": "none"
+     },
+     {
+      "op": "set_region_variant",
+      "id": "R_pave",
+      "variant": "pv_g27x27_WW"
+     }
+    ]
+   }
+  },
+  "next": "P005",
+  "shapes_valid_with_the_current_lawn": [
+   "none"
+  ],
+  "both_and_current_lawn_kept": [],
+  "toilet_south_m2": {
+   "pv_g13x21_WE": [
+    20.4,
+    100.1
+   ],
+   "pv_g13x21_CE": [
+    4.5,
+    100.1
+   ],
+   "pv_g13x27_WW": [
+    20.4,
+    178.1
+   ],
+   "pv_g13x27_CW": [
+    4.5,
+    178.1
+   ],
+   "pv_g21x21_WE": [
+    20.4,
+    161.7
+   ],
+   "pv_g21x21_CE": [
+    14.2,
+    161.7
+   ],
+   "pv_g21x21_EE": [
+    6.5,
+    161.7
+   ],
+   "pv_g21x27_WW": [
+    20.4,
+    287.7
+   ],
+   "pv_g21x27_CW": [
+    14.2,
+    287.7
+   ],
+   "pv_g21x27_EW": [
+    6.5,
+    287.7
+   ],
+   "pv_g27x21_WE": [
+    20.4,
+    207.9
+   ],
+   "pv_g27x27_WW": [
+    20.4,
+    369.9
+   ]
+  },
+  "toilet_band_m2_by_surround_shape": 67.4,
+  "round_next": "P005",
+  "paving_before": {
+   "トイレ": 0.0,
+   "南": 75.0
+  },
+  "paving_after": {
+   "トイレ": 20.4,
+   "南": 369.9
+  },
+  "shapes_satisfying_both": [
+   "pv_g13x21_WE",
+   "pv_g13x21_CE",
+   "pv_g13x27_WW",
+   "pv_g13x27_CW",
+   "pv_g21x21_WE",
+   "pv_g21x21_CE",
+   "pv_g21x21_EE",
+   "pv_g21x27_WW",
+   "pv_g21x27_CW",
+   "pv_g21x27_EW",
+   "pv_g27x21_WE",
+   "pv_g27x27_WW"
+  ]
+ },
+ "real_ledger_unchanged": true,
+ "loaded_versions": {
+  "python-backend/analysis/spatial_step2_pw_v25.py": "7ec441be88b9f769",
+  "python-backend/plaza_backend/__init__.py": "a041b47d1eb7fd87",
+  "python-backend/plaza_backend/config.py": "531909b1d642067d",
+  "python-backend/plaza_backend/consensus/__init__.py": "74c6f6c79ef7539f",
+  "python-backend/plaza_backend/consensus/parse_ja.py": "4edcb4d3bd72bf6e",
+  "python-backend/plaza_backend/consensus/relations2.py": "39e725809026a8a1",
+  "python-backend/plaza_backend/consensus_pub/__init__.py": "37aa186340263491",
+  "python-backend/plaza_backend/consensus_pub/boundary.py": "fd038d1f9cd712f0",
+  "python-backend/plaza_backend/consensus_pub/llm_io.py": "42f94d69cd54e3da",
+  "python-backend/plaza_backend/consensus_pub/schema.py": "d18e525f1965f08b",
+  "python-backend/plaza_backend/consensus_w/__init__.py": "9eb3fa0a1093236c",
+  "python-backend/plaza_backend/consensus_w/candidates.py": "8f9ce795aa7a6197",
+  "python-backend/plaza_backend/consensus_w/evaluate_w.py": "4e5b545ccae4e90d",
+  "python-backend/plaza_backend/consensus_w/evidence.py": "d6ab2478f0a8fb90",
+  "python-backend/plaza_backend/consensus_w/scene_w.py": "02184b8c5d3bbdfc",
+  "python-backend/plaza_backend/consensus_w/scenes_pw.py": "8d265032773d730f",
+  "python-backend/plaza_backend/consensus_w/select.py": "b7c44e83dab8439a",
+  "python-backend/plaza_backend/consensus_w/weights.py": "fd2b7afad2853f16",
+  "python-backend/plaza_backend/consensus_w/wishset.py": "b137a5df5d06b623",
+  "python-backend/plaza_backend/consensus_w1/__init__.py": "3911a4dcbe14970c",
+  "python-backend/plaza_backend/consensus_w1/llm_extract.py": "504617c81fea9067",
+  "python-backend/plaza_backend/consensus_w1/r1_score.py": "4807de6651531698",
+  "python-backend/plaza_backend/consensus_w1/sufficiency.py": "f0e48572bb94437a",
+  "python-backend/plaza_backend/consensus_w10/__init__.py": "8b37605adafc60e7",
+  "python-backend/plaza_backend/consensus_w10/conditions10.py": "c95e8676945cc326",
+  "python-backend/plaza_backend/consensus_w10/fulltext10.py": "84c1fd99111c6f86",
+  "python-backend/plaza_backend/consensus_w10/interpret10.py": "ce375c78a6d1128d",
+  "python-backend/plaza_backend/consensus_w10/move10.py": "2f9d0e4d887b6824",
+  "python-backend/plaza_backend/consensus_w10/pipeline10.py": "87837f3d8e921d3b",
+  "python-backend/plaza_backend/consensus_w10/records10.py": "3177fd06de85f53c",
+  "python-backend/plaza_backend/consensus_w10/rules10.py": "5a9bb3843ffada6e",
+  "python-backend/plaza_backend/consensus_w10/select10.py": "0142e373bf1cf4f9",
+  "python-backend/plaza_backend/consensus_w10/surface10.py": "d3abb3f41d75f6b1",
+  "python-backend/plaza_backend/consensus_w11/__init__.py": "a3974a5feae0b874",
+  "python-backend/plaza_backend/consensus_w11/conditions11.py": "bd57ad913a0d7774",
+  "python-backend/plaza_backend/consensus_w11/env11.py": "6e656b5d614f2db3",
+  "python-backend/plaza_backend/consensus_w11/interpret11.py": "f6260d41e2e2af3a",
+  "python-backend/plaza_backend/consensus_w11/paths11.py": "b9c6eae29ce820c3",
+  "python-backend/plaza_backend/consensus_w11/records11.py": "d4de62469dafa623",
+  "python-backend/plaza_backend/consensus_w11/rules11.py": "c0126ae3f8f5eb5d",
+  "python-backend/plaza_backend/consensus_w12/__init__.py": "592eb246d34d3609",
+  "python-backend/plaza_backend/consensus_w12/conditions12.py": "a0c817f65b1ad19b",
+  "python-backend/plaza_backend/consensus_w12/config12.py": "8e7b4b8f092e31f4",
+  "python-backend/plaza_backend/consensus_w12/evaluator12.py": "6e37f1d8795b4145",
+  "python-backend/plaza_backend/consensus_w12/fh12.py": "fed5ec4f441ea9fb",
+  "python-backend/plaza_backend/consensus_w12/interpret12.py": "f60270644ef7ed93",
+  "python-backend/plaza_backend/consensus_w12/objects12.py": "de6b1325a06b08d3",
+  "python-backend/plaza_backend/consensus_w12/permissions12.py": "24502024288577fd",
+  "python-backend/plaza_backend/consensus_w12/records12.py": "7db8ed93d66da594",
+  "python-backend/plaza_backend/consensus_w12/rules12.py": "fbe8544ff84365d5",
+  "python-backend/plaza_backend/consensus_w13/__init__.py": "c94e3a40af4666da",
+  "python-backend/plaza_backend/consensus_w13/conditions13.py": "3c1493bbf2900ea3",
+  "python-backend/plaza_backend/consensus_w13/env13.py": "4dae9dffb6fadb0c",
+  "python-backend/plaza_backend/consensus_w13/evaluate13.py": "5881e219f36f3169",
+  "python-backend/plaza_backend/consensus_w13/fh13.py": "5232f5b93060a18f",
+  "python-backend/plaza_backend/consensus_w13/fhops13.py": "e2d408f94bf6c63f",
+  "python-backend/plaza_backend/consensus_w13/geometry13.py": "f68b7d99c217918f",
+  "python-backend/plaza_backend/consensus_w13/interpret13.py": "ed40f5b97c90c276",
+  "python-backend/plaza_backend/consensus_w13/measures13.py": "8c4d96003ebc6e50",
+  "python-backend/plaza_backend/consensus_w13/permissions13.py": "12a87159712bb446",
+  "python-backend/plaza_backend/consensus_w13/pipeline13.py": "5e5960090c0fc794",
+  "python-backend/plaza_backend/consensus_w13/records13.py": "0764171c870fbf7d",
+  "python-backend/plaza_backend/consensus_w13/registry13.py": "4e95bd657662fa6f",
+  "python-backend/plaza_backend/consensus_w13/roles13.py": "5ac803c84f154cb9",
+  "python-backend/plaza_backend/consensus_w13/weights13.py": "b0c3c0187b8392fd",
+  "python-backend/plaza_backend/consensus_w14/__init__.py": "dbaefd3ba5bdd292",
+  "python-backend/plaza_backend/consensus_w14/apply14.py": "67227c3e23acd918",
+  "python-backend/plaza_backend/consensus_w14/evaluate14.py": "aed0fed62a133d5f",
+  "python-backend/plaza_backend/consensus_w14/interpret14.py": "bbf9d4e6349b279a",
+  "python-backend/plaza_backend/consensus_w14/iprime14.py": "10332475becb8ad6",
+  "python-backend/plaza_backend/consensus_w14/keys14.py": "8d7a61453f541258",
+  "python-backend/plaza_backend/consensus_w14/pipeline14.py": "4b77a45e970edd1e",
+  "python-backend/plaza_backend/consensus_w14/records14.py": "3533a6e243dd5373",
+  "python-backend/plaza_backend/consensus_w14/render14.py": "e08fed6e924ab87e",
+  "python-backend/plaza_backend/consensus_w14/runner14.py": "35e6a7969575a510",
+  "python-backend/plaza_backend/consensus_w15/__init__.py": "34f137ed98c5ae4e",
+  "python-backend/plaza_backend/consensus_w15/interpret15.py": "09e15185d57b9499",
+  "python-backend/plaza_backend/consensus_w15/iprime15.py": "e3bd44e9936d9445",
+  "python-backend/plaza_backend/consensus_w15/pipeline15.py": "b1ac92d314a5cf8c",
+  "python-backend/plaza_backend/consensus_w15/records15.py": "3ac6f7e67c42d265",
+  "python-backend/plaza_backend/consensus_w15/score15.py": "6620ad92d32d7dff",
+  "python-backend/plaza_backend/consensus_w15/support15.py": "0978b97fbcb5f550",
+  "python-backend/plaza_backend/consensus_w15/u10_15.py": "d8dd322640041a98",
+  "python-backend/plaza_backend/consensus_w15/units15.py": "93b05eb407e2e0a7",
+  "python-backend/plaza_backend/consensus_w16/__init__.py": "2b5b39f8edaecb0b",
+  "python-backend/plaza_backend/consensus_w16/iprime16.py": "7028d94bee4db101",
+  "python-backend/plaza_backend/consensus_w16/score16.py": "176e008778911772",
+  "python-backend/plaza_backend/consensus_w16/send16.py": "b1f74be12ca1d4f2",
+  "python-backend/plaza_backend/consensus_w17/__init__.py": "3a00e6522fa1188d",
+  "python-backend/plaza_backend/consensus_w17/score17.py": "81f09c507cbc99cd",
+  "python-backend/plaza_backend/consensus_w17/send17.py": "71c5d7d1218563bb",
+  "python-backend/plaza_backend/consensus_w18/__init__.py": "f346c75ea8ee5dae",
+  "python-backend/plaza_backend/consensus_w18/evaluate18.py": "33771bc889074ed3",
+  "python-backend/plaza_backend/consensus_w18/interpret18.py": "8a6d41ed03f42913",
+  "python-backend/plaza_backend/consensus_w18/iprime18.py": "39e6393140d511f8",
+  "python-backend/plaza_backend/consensus_w18/pipeline18.py": "feb9de0dd550f4ab",
+  "python-backend/plaza_backend/consensus_w18/records18.py": "7e830f31c2a1fbfb",
+  "python-backend/plaza_backend/consensus_w18/render18.py": "84b0be069a072457",
+  "python-backend/plaza_backend/consensus_w18/runner18.py": "a10a5620e00ef6db",
+  "python-backend/plaza_backend/consensus_w18/score18.py": "9dfb8ab35aef919b",
+  "python-backend/plaza_backend/consensus_w19/__init__.py": "04650ae1ce4c5124",
+  "python-backend/plaza_backend/consensus_w19/apply19.py": "feb56896b890d9b6",
+  "python-backend/plaza_backend/consensus_w19/config19.py": "530cc5ab07b1c35f",
+  "python-backend/plaza_backend/consensus_w19/evaluate19.py": "13d89afa1213178c",
+  "python-backend/plaza_backend/consensus_w19/interpret19.py": "6f083165b8da09d7",
+  "python-backend/plaza_backend/consensus_w19/pipeline19.py": "a1f26f3d985ee1c5",
+  "python-backend/plaza_backend/consensus_w19/records19.py": "b37719bb7984df68",
+  "python-backend/plaza_backend/consensus_w19/runner19.py": "f18e938a3988dbab",
+  "python-backend/plaza_backend/consensus_w2/__init__.py": "f11324c98d99f905",
+  "python-backend/plaza_backend/consensus_w2/extract2.py": "ddf46354ac2ca6ca",
+  "python-backend/plaza_backend/consensus_w2/geo.py": "1b5ebd787bdd392b",
+  "python-backend/plaza_backend/consensus_w2/sakaiminami.py": "d4871667a5b434ae",
+  "python-backend/plaza_backend/consensus_w2/sakaiminami_private.py": "bb91b52b7176f1c6",
+  "python-backend/plaza_backend/consensus_w2/select2.py": "86ffc873bae9648f",
+  "python-backend/plaza_backend/consensus_w2/slots.py": "8fae844c5840d31b",
+  "python-backend/plaza_backend/consensus_w2/wishset2.py": "bc0696f35ca5f215",
+  "python-backend/plaza_backend/consensus_w20/__init__.py": "081f829da86de5e0",
+  "python-backend/plaza_backend/consensus_w20/evaluate20.py": "3474c39d888a9880",
+  "python-backend/plaza_backend/consensus_w20/persona20.py": "1104f71078b08e13",
+  "python-backend/plaza_backend/consensus_w20/pipeline20.py": "434b10cd9f0a1f36",
+  "python-backend/plaza_backend/consensus_w20/runner20.py": "cbab94197df9c568",
+  "python-backend/plaza_backend/consensus_w20/send20.py": "5be27dc7629a4af1",
+  "python-backend/plaza_backend/consensus_w20/support20.py": "23e99b4fc7393c93",
+  "python-backend/plaza_backend/consensus_w21/__init__.py": "702643525cc8dd09",
+  "python-backend/plaza_backend/consensus_w21/accept21.py": "c6e0ee0104fad00e",
+  "python-backend/plaza_backend/consensus_w21/evaluate21.py": "34791602527e4ec3",
+  "python-backend/plaza_backend/consensus_w21/fh21.py": "4fa45edc41fe77fe",
+  "python-backend/plaza_backend/consensus_w21/interpret21.py": "e70545ac44dd26fa",
+  "python-backend/plaza_backend/consensus_w21/persona21.py": "acae4d41b2f8a4e1",
+  "python-backend/plaza_backend/consensus_w21/pipeline21.py": "cf4dda9d0ac8125d",
+  "python-backend/plaza_backend/consensus_w21/send21.py": "b6c5e89186da2271",
+  "python-backend/plaza_backend/consensus_w21/support21.py": "133c01a34e9b80ed",
+  "python-backend/plaza_backend/consensus_w21/transport21.py": "ef7ca8567fab34c0",
+  "python-backend/plaza_backend/consensus_w21/zoning21.py": "267b984770bae02e",
+  "python-backend/plaza_backend/consensus_w22/__init__.py": "dafeb41cdcbc0589",
+  "python-backend/plaza_backend/consensus_w22/boundary22.py": "c34f95ba9c47fd01",
+  "python-backend/plaza_backend/consensus_w22/campaign22.py": "dc56e6d021c6b496",
+  "python-backend/plaza_backend/consensus_w22/control22.py": "2f090c2acd4082e0",
+  "python-backend/plaza_backend/consensus_w22/evaluate22.py": "5f565350978f7e4d",
+  "python-backend/plaza_backend/consensus_w22/fh22.py": "a05dfeb9ef9e1386",
+  "python-backend/plaza_backend/consensus_w22/runner22.py": "19efd3e41b73e4aa",
+  "python-backend/plaza_backend/consensus_w22/send22.py": "f59c64e6fd1c5374",
+  "python-backend/plaza_backend/consensus_w22/transport22.py": "abcb98ea5122e6d3",
+  "python-backend/plaza_backend/consensus_w23/__init__.py": "ae85f2e16294e27a",
+  "python-backend/plaza_backend/consensus_w23/boundary23.py": "e541a2f755e13ccc",
+  "python-backend/plaza_backend/consensus_w23/campaign23.py": "79ccea3813a66150",
+  "python-backend/plaza_backend/consensus_w23/control23.py": "1cf78d7f738a8bed",
+  "python-backend/plaza_backend/consensus_w23/interpret23.py": "aa5c784df1b62da5",
+  "python-backend/plaza_backend/consensus_w23/pipeline23.py": "770dac5a36dbe85d",
+  "python-backend/plaza_backend/consensus_w23/realport23.py": "315a642516a35968",
+  "python-backend/plaza_backend/consensus_w23/records23.py": "4ecfa3a3b12e9228",
+  "python-backend/plaza_backend/consensus_w23/runner23.py": "d754e5822c0eb743",
+  "python-backend/plaza_backend/consensus_w23/send23.py": "b1754af0fec7a941",
+  "python-backend/plaza_backend/consensus_w23/support23.py": "ad24332425863e6e",
+  "python-backend/plaza_backend/consensus_w23/transport23.py": "804fbc2e7a9eb00b",
+  "python-backend/plaza_backend/consensus_w24/__init__.py": "1f2ff08407389c0c",
+  "python-backend/plaza_backend/consensus_w24/campaign24.py": "663c2cd6bf8c0dc3",
+  "python-backend/plaza_backend/consensus_w24/connect24.py": "3556b786aac750fc",
+  "python-backend/plaza_backend/consensus_w24/control24.py": "8cf4e0273f8bf6d9",
+  "python-backend/plaza_backend/consensus_w24/faults24.py": "d6ccf2e9a83b666e",
+  "python-backend/plaza_backend/consensus_w24/interpret24.py": "b556b0cbe6ead756",
+  "python-backend/plaza_backend/consensus_w24/match24.py": "8619d76a2886241a",
+  "python-backend/plaza_backend/consensus_w24/pipeline24.py": "a7ded82ec76ff410",
+  "python-backend/plaza_backend/consensus_w24/realport24.py": "67302ae9ebc435fd",
+  "python-backend/plaza_backend/consensus_w24/records24.py": "2a5b6bb2f7393071",
+  "python-backend/plaza_backend/consensus_w24/runner24.py": "41f1755352172aa4",
+  "python-backend/plaza_backend/consensus_w24/savedscan24.py": "143c8e8a373ba14b",
+  "python-backend/plaza_backend/consensus_w24/send24.py": "5b4d97818218c139",
+  "python-backend/plaza_backend/consensus_w24/support24.py": "39635dd8439ac04d",
+  "python-backend/plaza_backend/consensus_w24/transport24.py": "bbea2e204c63f155",
+  "python-backend/plaza_backend/consensus_w25/__init__.py": "46b7b9a8f29e8633",
+  "python-backend/plaza_backend/consensus_w25/control25.py": "3903bbc2101945ee",
+  "python-backend/plaza_backend/consensus_w25/downstream25.py": "ef6c1a69f1790042",
+  "python-backend/plaza_backend/consensus_w25/evaluate25.py": "8a73140bf5685bf3",
+  "python-backend/plaza_backend/consensus_w25/failure25.py": "6157ed534917a9c4",
+  "python-backend/plaza_backend/consensus_w25/inputcheck25.py": "7d3c53e4f3f501fa",
+  "python-backend/plaza_backend/consensus_w25/iprime_diag25.py": "dbdfd8c8f224e041",
+  "python-backend/plaza_backend/consensus_w25/match25.py": "b4b8af1e3dac8d5a",
+  "python-backend/plaza_backend/consensus_w25/runner25.py": "1bf6fd66877ace41",
+  "python-backend/plaza_backend/consensus_w25/savedscan25.py": "5095dd854d1bc96a",
+  "python-backend/plaza_backend/consensus_w25/source25.py": "c7d6a2cf083479b0",
+  "python-backend/plaza_backend/consensus_w25/transport25.py": "4459d90283405cbb",
+  "python-backend/plaza_backend/consensus_w3/__init__.py": "8b791df6ff0d5529",
+  "python-backend/plaza_backend/consensus_w3/boundary.py": "a73061006e783e31",
+  "python-backend/plaza_backend/consensus_w3/candgen3.py": "d65d8438fdf01828",
+  "python-backend/plaza_backend/consensus_w3/env.py": "2ba3d966b8f9b01d",
+  "python-backend/plaza_backend/consensus_w3/envs.py": "1b0282986a0d8dde",
+  "python-backend/plaza_backend/consensus_w3/extract3.py": "8436cb18b1027905",
+  "python-backend/plaza_backend/consensus_w3/pipeline3.py": "4e640653fc2f9c30",
+  "python-backend/plaza_backend/consensus_w3/records3.py": "e76a556db69a82cc",
+  "python-backend/plaza_backend/consensus_w3/select3.py": "06dfb70886c9353c",
+  "python-backend/plaza_backend/consensus_w3/slots3.py": "22d5a74b47a954da",
+  "python-backend/plaza_backend/consensus_w4/__init__.py": "5ed5efe9bb405c40",
+  "python-backend/plaza_backend/consensus_w4/dialogue4.py": "fc0d72f2ccd9a4be",
+  "python-backend/plaza_backend/consensus_w4/eventlog.py": "e027cf730412b0dc",
+  "python-backend/plaza_backend/consensus_w4/extract4.py": "05b9869a37b0d75d",
+  "python-backend/plaza_backend/consensus_w4/iprime2.py": "af9642891a59a8e6",
+  "python-backend/plaza_backend/consensus_w4/pipeline4.py": "a5612fef1ecde170",
+  "python-backend/plaza_backend/consensus_w4/records4.py": "55b251f50584f56a",
+  "python-backend/plaza_backend/consensus_w4/roles.py": "d5b552213a53583d",
+  "python-backend/plaza_backend/consensus_w4/select4.py": "0244080835ca65e8",
+  "python-backend/plaza_backend/consensus_w5/__init__.py": "135b3df5ae6b7da7",
+  "python-backend/plaza_backend/consensus_w5/eventlog5.py": "e0a8f5f6f9092cd8",
+  "python-backend/plaza_backend/consensus_w5/ingest.py": "af3891f89d05c045",
+  "python-backend/plaza_backend/consensus_w5/iprime3.py": "0308674dc772ff2a",
+  "python-backend/plaza_backend/consensus_w5/pipeline5.py": "303762a827525570",
+  "python-backend/plaza_backend/consensus_w5/reactions5.py": "1ff66709a045c5bb",
+  "python-backend/plaza_backend/consensus_w5/records5.py": "7b9f1e28cf7668b9",
+  "python-backend/plaza_backend/consensus_w5/select5.py": "9d38e8c6db54c21d",
+  "python-backend/plaza_backend/consensus_w6/__init__.py": "0907db6c5ed9e211",
+  "python-backend/plaza_backend/consensus_w6/convert6.py": "e9883671a01f8fba",
+  "python-backend/plaza_backend/consensus_w6/dialogue6.py": "679787f31804e0b1",
+  "python-backend/plaza_backend/consensus_w6/persona6.py": "d73e969d688b7cb6",
+  "python-backend/plaza_backend/consensus_w6/pipeline6.py": "e23a3999b6b1426c",
+  "python-backend/plaza_backend/consensus_w6/reactions6.py": "07cec4ea62bbe90b",
+  "python-backend/plaza_backend/consensus_w6/records6.py": "4d43bfee1d6e7963",
+  "python-backend/plaza_backend/consensus_w7/__init__.py": "79ee7a4d4ecaf652",
+  "python-backend/plaza_backend/consensus_w7/context7.py": "74334407272fb18e",
+  "python-backend/plaza_backend/consensus_w7/fast7.py": "304e2dae9b11161b",
+  "python-backend/plaza_backend/consensus_w7/interpret7.py": "b81aee4c0fd1e84b",
+  "python-backend/plaza_backend/consensus_w7/move7.py": "b07c9e8baf6bb996",
+  "python-backend/plaza_backend/consensus_w7/reactions7.py": "214309465184c3a8",
+  "python-backend/plaza_backend/consensus_w7/records7.py": "c5301e0699f89a97",
+  "python-backend/plaza_backend/consensus_w7/select7.py": "37ae59e6437f3101",
+  "python-backend/plaza_backend/consensus_w9/__init__.py": "117586c6be97c608",
+  "python-backend/plaza_backend/consensus_w9/conditions9.py": "b96507aae7812efe",
+  "python-backend/plaza_backend/consensus_w9/interpret9.py": "09165f963c8b92e4",
+  "python-backend/plaza_backend/consensus_w9/meaning9.py": "f99d03306b04ce55",
+  "python-backend/plaza_backend/consensus_w9/move9.py": "0473b951e19fb570",
+  "python-backend/plaza_backend/consensus_w9/pipeline9.py": "fd370f21443065a0",
+  "python-backend/plaza_backend/consensus_w9/records9.py": "69d8d773f08a011d",
+  "python-backend/plaza_backend/consensus_w9/rules9.py": "704a7d6afd36f5ef",
+  "python-backend/plaza_backend/consensus_w9/select9.py": "e5bfac00bc3cbb58",
+  "python-backend/plaza_backend/consensus_w9/surface9.py": "f85ff8b111f8a7da",
+  "python-backend/plaza_backend/llm_client.py": "cf5fb4c3e20e0c0b",
+  "python-backend/plaza_backend/spatial/__init__.py": "da9b53cdb548737f",
+  "python-backend/plaza_backend/spatial/geom.py": "f7f5db1b8a23995c",
+  "python-backend/analysis/spatial_step2_pw.py": "12dccf2c24002f9c",
+  "python-backend/analysis/spatial_step2_pw_followup.py": "35aa2c5ffd3ea8f3",
+  "python-backend/analysis/spatial_step2_pw_r1.py": "70c0aebb848de051",
+  "python-backend/analysis/spatial_step2_pw_v13.py": "b399bb5397bf48bc",
+  "python-backend/analysis/spatial_step2_pw_v13_h2.py": "a88caff6ad588922",
+  "python-backend/analysis/spatial_step2_pw_v13_h2b.py": "8c2da6a241d79bca",
+  "python-backend/analysis/spatial_step2_pw_v14.py": "279c8738f8ca001c",
+  "python-backend/analysis/spatial_step2_pw_v14_b.py": "50cc5e50cd01d37f",
+  "python-backend/analysis/spatial_step2_pw_v14_c.py": "0a985da976b70e28",
+  "python-backend/analysis/spatial_step2_pw_v15.py": "bb46107091a3e666",
+  "python-backend/analysis/spatial_step2_pw_v15_c.py": "7d67bec82a39d238",
+  "python-backend/analysis/spatial_step2_pw_v15_diag.py": "ce221ade299fcf31",
+  "python-backend/analysis/spatial_step2_pw_v16_diag.py": "2401b08a157896a1",
+  "python-backend/analysis/spatial_step2_pw_v17.py": "0f21d9696d1412c4",
+  "python-backend/analysis/spatial_step2_pw_v17_diag.py": "ec283b98779b6b3a",
+  "python-backend/analysis/spatial_step2_pw_v18.py": "1b511ccf14e062ab",
+  "python-backend/analysis/spatial_step2_pw_v18_a.py": "70c79cb4fd0d8d03",
+  "python-backend/analysis/spatial_step2_pw_v18_cs.py": "636554cd6eb16cd5",
+  "python-backend/analysis/spatial_step2_pw_v18_run.py": "470c72475a6ecb86",
+  "python-backend/analysis/spatial_step2_pw_v18_sem.py": "9111e7a95c192925",
+  "python-backend/analysis/spatial_step2_pw_v19.py": "008f4577ae7e6a0a",
+  "python-backend/analysis/spatial_step2_pw_v19_cf.py": "50041e8a7aa5d746",
+  "python-backend/analysis/spatial_step2_pw_v19_cs.py": "a146ef98f3512358",
+  "python-backend/analysis/spatial_step2_pw_v19_run.py": "cb465a1d38a95d56",
+  "python-backend/analysis/spatial_step2_pw_v2.py": "952c0507bdc8c75b",
+  "python-backend/analysis/spatial_step2_pw_v20.py": "6115d1635a7d5a58",
+  "python-backend/analysis/spatial_step2_pw_v20_dlg.py": "fec9ccc2fdfd7208",
+  "python-backend/analysis/spatial_step2_pw_v20_env.py": "9c2a6fe1ce9db8ad",
+  "python-backend/analysis/spatial_step2_pw_v20_trace.py": "127dfa7d6aabe222",
+  "python-backend/analysis/spatial_step2_pw_v20_turns.py": "2812c1a474f74984",
+  "python-backend/analysis/spatial_step2_pw_v21.py": "eccda131328aa581",
+  "python-backend/analysis/spatial_step2_pw_v21_env.py": "c375e2322b7148b7",
+  "python-backend/analysis/spatial_step2_pw_v21_focus.py": "a9d32d2786e537c5",
+  "python-backend/analysis/spatial_step2_pw_v21_persona.py": "12c80759a78e7827",
+  "python-backend/analysis/spatial_step2_pw_v21_send.py": "c6712786474593ae",
+  "python-backend/analysis/spatial_step2_pw_v22.py": "92079fa0c1dcdeb7",
+  "python-backend/analysis/spatial_step2_pw_v22_ref.py": "eba12291d489dc63",
+  "python-backend/analysis/spatial_step2_pw_v22_sim.py": "08e7619c9d252b72",
+  "python-backend/analysis/spatial_step2_pw_v22_trace.py": "85b29da20f2e4173",
+  "python-backend/analysis/spatial_step2_pw_v23.py": "d87dad6f8552939a",
+  "python-backend/analysis/spatial_step2_pw_v23_exec.py": "448e7c9ee2e1e0d7",
+  "python-backend/analysis/spatial_step2_pw_v23_sim.py": "49d718dc83b8a040",
+  "python-backend/analysis/spatial_step2_pw_v24.py": "1be328411beeae79",
+  "python-backend/analysis/spatial_step2_pw_v24_sim.py": "0adfd26ba084ad30",
+  "python-backend/analysis/spatial_step2_pw_v25_integ.py": "777d8d8ceacf9936",
+  "python-backend/analysis/spatial_step2_pw_v25_refs.py": "4facfaedfc3464fb",
+  "python-backend/analysis/spatial_step2_pw_v25_sim.py": "3d7f167800e169dd",
+  "python-backend/analysis/spatial_step2_pw_v3.py": "e16c26d214f549d0",
+  "python-backend/analysis/spatial_step2_pw_v4.py": "4483ebdff9aba0c3",
+  "python-backend/analysis/spatial_step2_pw_v5.py": "1662d08395e39921",
+  "python-backend/analysis/spatial_step2_pw_v5_cases.py": "c78c96fad3acb766",
+  "python-backend/analysis/spatial_step2_pw_v6_r2.py": "8f0991847eef83b9"
+ }
+}

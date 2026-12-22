@@ -1,0 +1,93 @@
+{
+ "request": "【4】",
+ "prereg": "prereg_v26.json の units.V26-3_paving",
+ "bases": [
+  "P000（初期）",
+  "P004",
+  "P007"
+ ],
+ "shapes": "R_pave の登録済みの形の全て（なしを含む）",
+ "lawn": {
+  "fixed": "芝生の形を基準案のまま",
+  "changed": "登録済みのほかの芝生の形（なし以外）のどれか",
+  "removed": "芝生なし"
+ },
+ "definitions": {
+  "south_cover": "登録済みの形 south_path の矩形（x 0.5〜25.5・z 0〜3 m）のうち舗装の割合。通路そのものの正解ではなく代理",
+  "toilet": "トイレの建物の外形から 3.0 m 以内（評価側の既存の設定）",
+  "usable": "支援側の surf_paved と同じ（幅 6 m・障害物の余地・最大の連結部分）",
+  "route": "舗装の面だけを幅 1.5 m で歩いた接続"
+ },
+ "thresholds": {
+  "south_kept": "south_cover が基準案から減らない（−0.001 以内）",
+  "south_added": "south_cover が 0.05 以上増える",
+  "toilet_added": "toilet_m2 が 1 ㎡ 以上増える"
+ },
+ "local_controls": {
+  "none": "全ての値が 0",
+  "south_path": "south_cover が 0.99 以上・トイレの周り 0・usable 0・total は 0 より大",
+  "toilet_surround": "トイレの周りが 0 より大・south_cover 0",
+  "center_plaza": "usable が 0 より大・south_cover 0・トイレの周り 0"
+ },
+ "validity": "geometry_violations（公開の幾何の検査。芝生と舗装の重なり、物との重なり、敷地の外など）が空。編集は、変えた領域の数（1 案 2 操作以内）",
+ "criteria": [
+  "P1 6 つの測定が別々の欄で出て、total ≧ free ≧ usable が全ての形で成り立つ",
+  "P2 定義は条件に固定（この欄）",
+  "P3 局所対照 4 つが定義どおり",
+  "P4 存在・有効・達成を分けて数える",
+  "P5 南側の維持とトイレ周辺の追加の同時達成の有無と、理由の特定",
+  "P6 最小限の拡張案と再検証の範囲（結果書に記載。実装しない）"
+ ],
+ "unit": "V26-3_paving",
+ "recorded_at": "2026-12-22T23:27:36+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v26/protocol/conditions/V26-3_paving.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v26.py": "bc9b4b1e8e26e6d3",
+   "python-backend/analysis/spatial_step2_pw_v26_lib.py": "5c584ecb11784f80",
+   "python-backend/analysis/spatial_step2_pw_v26_paving.py": "5447455a270c3b0e",
+   "python-backend/plaza_backend/consensus_w26/__init__.py": "4353482f37f54263",
+   "python-backend/plaza_backend/consensus_w26/downstream26.py": "b13ecb6e22b14c3a",
+   "python-backend/plaza_backend/consensus_w26/interpret26.py": "9cb6e5309d9e5e7d",
+   "python-backend/plaza_backend/consensus_w26/paving26.py": "6d7b70bf78b8e25f",
+   "python-backend/plaza_backend/consensus_w26/pipeline26.py": "36477f2eead3de0c",
+   "python-backend/plaza_backend/consensus_w26/places26.py": "c3d2b5fe6a74ab46",
+   "python-backend/plaza_backend/consensus_w26/trace26.py": "73a2324315c36984"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v26.py": "bc9b4b1e8e26e6d3",
+   "spatial_step2_pw_v26_lib.py": "5c584ecb11784f80",
+   "spatial_step2_pw_v26_paving.py": "5447455a270c3b0e",
+   "__init__.py": "4353482f37f54263",
+   "downstream26.py": "b13ecb6e22b14c3a",
+   "interpret26.py": "9cb6e5309d9e5e7d",
+   "paving26.py": "6d7b70bf78b8e25f",
+   "pipeline26.py": "36477f2eead3de0c",
+   "places26.py": "c3d2b5fe6a74ab46",
+   "trace26.py": "73a2324315c36984"
+  },
+  "prereg": "944e9bbf5cef633b",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c",
+  "impl26": "d56d58a24d47bd70"
+ }
+}

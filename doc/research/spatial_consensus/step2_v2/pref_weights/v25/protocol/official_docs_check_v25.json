@@ -1,0 +1,35 @@
+{
+ "kind": "official_docs_check_v25",
+ "checked_on": "2026-12-22（この依頼の開始後）",
+ "how": "公開の公式資料のページを読んだ。研究の情報は送っていない。トークンを数える API は使っていない。Chat Completions の参照の最後の約 48,000 字は、要約だけで本文を読んでいない",
+ "pages": [
+  "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+  "https://developers.openai.com/api/docs/pricing",
+  "https://developers.openai.com/api/docs/guides/prompt-caching",
+  "https://developers.openai.com/api/docs/guides/reasoning",
+  "https://developers.openai.com/api/reference/resources/chat"
+ ],
+ "model": {
+  "listed": true,
+  "deprecation_notice": false,
+  "chat_completions": true,
+  "context": 1050000,
+  "max_input": 922000,
+  "max_output": 128000,
+  "reasoning_effort": "none は受け付けない。low がこのモデルで使えるという明記は見つからない（v24 の実送信では low で応答が返った）"
+ },
+ "json_output": "response_format=json_object は Chat Completions の参照に載っている（旧い JSON mode）。このモデルでの対応の明記は見つからない（v24 の実送信では正しい JSON が返った）",
+ "price_per_1M_usd_standard_short_context": {
+  "input": 2.0,
+  "cached_read": 0.1,
+  "cache_write_30m": 2.5,
+  "cache_write_12h": 5.0,
+  "output": 10.0,
+  "applies_up_to_input_tokens": 272000
+ },
+ "processing_tiers": "service_tier の既定は auto（プロジェクトの設定しだい）。default を明示すると標準の処理・標準の料金。応答の service_tier は実際の区分。batch は半額、fast は 2 倍、ultrafast は 3 倍",
+ "regional_uplift": "2026-03-05 以後の公開モデルは、地域の処理先で 10%、FedRAMP で 10% の加算（Private Inference は 40%。試験提供で、使っていない）。このアカウント・モデルに当たるかは資料では分からない → 予約・精算の単価に 10% を入れる",
+ "prompt_caching": "既定で有効。1,024 トークン以上の共通の先頭が対象。保持は既定 30 分（12 時間は Responses API の指定）。書込みは入力の 1.25 倍（30 分）、読出しは 0.05 倍。書込みは入力の料金に足すのではなく置き換わる。この実行では指定しない → 予約・精算は、全ての入力を 30 分の書込みの単価で数える",
+ "reasoning_tokens": "出力として課金され、max_completion_tokens に含まれる。上限に達すると finish_reason は length で、見える出力が空になりうる。資料は、推論と出力のために 25,000 トークン以上の余裕を勧めている。今回の 4,000 は依頼で決まった値で、変えない",
+ "this_run": "要求に service_tier=default を明示し、応答の区分を保存する。default でない・入っていない時は設定の異常として止め、3 倍までの最大額を留保する"
+}

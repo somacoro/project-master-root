@@ -1,0 +1,110 @@
+{
+ "request": "【3】",
+ "original": "protocol/conditions/V26-2_recv.json と v2/v2_recv.json（1 回目。C2・C5 は不合格のまま残す）",
+ "why": [
+  "C5: 対照 lawn_enough と、対応表の sufficiency・tolerance の行は、I′ の仕様が認めない期間（persistent）を入れていた。仕様の検査で退けられたのは正しい動作で、対照の入力の誤り",
+  "C2: 根拠の内容の比較に、旧い通し番号の欄 iprime_evidence_id を含めていた。前の根拠を直接の事象に替えると、後の根拠の番号が 1 つずれる。内容の変化ではない",
+  "C4: 重みの合計の判定の幅（1e-6）が、保存値の丸め（小数 6 桁の 1/3 × 3 = 0.999999）より狭かった",
+  "C8: 未対応として原文のまま記録する根拠（道路沿い）を、範囲が落ちた根拠に数えていた",
+  "維持だけの確認: ほかの根拠を外した試験では、発話の全文を読む既存の規則（rule_fulltext）が新しい木の希望を補う。維持の項目そのものの重みで判定する",
+  "追跡の表: 採点の水準の行の範囲名（西）とイベントの鍵（geo:西）を結べず、下限として評価された根拠を『保留』と表示していた（trace26 の誤り。記録・採点・選択には影響しない）。V26-1 の表も作り直す"
+ ],
+ "changed": {
+  "forms": [
+   [
+    "sufficiency",
+    "sufficiency",
+    null,
+    "until_changed"
+   ],
+   [
+    "tolerance",
+    "tolerance",
+    "-",
+    "until_changed"
+   ],
+   [
+    "tolerance_this_turn",
+    "tolerance",
+    "-",
+    "this_turn"
+   ]
+  ],
+  "control": "lawn_enough",
+  "persistence": "until_changed",
+  "excluded_field": "iprime_evidence_id"
+ },
+ "unchanged": "規則・実装（consensus_w26 の interpret26・places26・pipeline26・downstream26）・対象の根拠の表・ほかの対照は変えていない",
+ "criteria": [
+  "B1 十分・減らす・維持・こだわらない・取り下げの 5 対照が期待どおりで、互いに区別される",
+  "B2 規則ごとに、内容の変わった根拠が事前の対象と一致",
+  "B3 1 回目に対象の外と数えた差は、iprime_evidence_id の欄だけの違い",
+  "B4 十分・許容の行を正しい期間で通した対応表の全ての組に、例外なく結果が付く",
+  "B5 場所を分けても重み・比較・水準が増えず、重みの合計が丸めの幅（5e-6）で 1",
+  "B6 修正後の 23 根拠の全てにイベントがあり、範囲が落ちた根拠は 0（未対応の根拠は、原文の場所の語がイベントに残ることを別に確かめる）",
+  "B7 維持だけの根拠の項目に、規則なしで正の重みが付き、規則ありで付かず、下回らない水準は残る（事前登録の条件）",
+  "B8 水準のある根拠の全てで、追跡の表の下限の欄が埋まる"
+ ],
+ "unit": "V26-2b_recheck",
+ "recorded_at": "2026-12-22T23:45:30+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v26/protocol/conditions/V26-2b_recheck.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v26.py": "ec3a219deeaa39a2",
+   "python-backend/analysis/spatial_step2_pw_v26_lib.py": "14ca375145308c6c",
+   "python-backend/analysis/spatial_step2_pw_v26_recv.py": "2003a301b3f3bab0",
+   "python-backend/analysis/spatial_step2_pw_v26_recv2.py": "478a78adb8caed27",
+   "python-backend/analysis/spatial_step2_pw_v26_trace.py": "3eff9d73044bfb42",
+   "python-backend/plaza_backend/consensus_w26/__init__.py": "4353482f37f54263",
+   "python-backend/plaza_backend/consensus_w26/cases26.py": "1d1ed1cfaecf104e",
+   "python-backend/plaza_backend/consensus_w26/downstream26.py": "b13ecb6e22b14c3a",
+   "python-backend/plaza_backend/consensus_w26/evaluate26.py": "1a18cf2c84518dbb",
+   "python-backend/plaza_backend/consensus_w26/interpret26.py": "9cb6e5309d9e5e7d",
+   "python-backend/plaza_backend/consensus_w26/paving26.py": "6d7b70bf78b8e25f",
+   "python-backend/plaza_backend/consensus_w26/pipeline26.py": "36477f2eead3de0c",
+   "python-backend/plaza_backend/consensus_w26/places26.py": "49489429018db809",
+   "python-backend/plaza_backend/consensus_w26/support26.py": "38675cc24dc70129",
+   "python-backend/plaza_backend/consensus_w26/trace26.py": "d0523899e5a62c42"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v26.py": "ec3a219deeaa39a2",
+   "spatial_step2_pw_v26_lib.py": "14ca375145308c6c",
+   "spatial_step2_pw_v26_recv.py": "2003a301b3f3bab0",
+   "spatial_step2_pw_v26_recv2.py": "478a78adb8caed27",
+   "spatial_step2_pw_v26_trace.py": "3eff9d73044bfb42",
+   "__init__.py": "4353482f37f54263",
+   "cases26.py": "1d1ed1cfaecf104e",
+   "downstream26.py": "b13ecb6e22b14c3a",
+   "evaluate26.py": "1a18cf2c84518dbb",
+   "interpret26.py": "9cb6e5309d9e5e7d",
+   "paving26.py": "6d7b70bf78b8e25f",
+   "pipeline26.py": "36477f2eead3de0c",
+   "places26.py": "49489429018db809",
+   "support26.py": "38675cc24dc70129",
+   "trace26.py": "d0523899e5a62c42"
+  },
+  "prereg": "944e9bbf5cef633b",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c",
+  "impl26": "fdf495c63dbb1216"
+ }
+}

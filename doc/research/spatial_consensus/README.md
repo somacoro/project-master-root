@@ -1,6 +1,6 @@
 # 個人別の空間的希望による共有配置形成研究
 
-**2026-12-22　v24 で、実送信の接続確認が成立し、予備実験を 1 回行った。FH の対話は 10 案まで進み、合意なしで終わった。方式 B は、解釈器 I′ の出力の打切りで、案を出す前に技術的な未完了で止まった。方式の比較はできていない。I′ の出力上限と、やり直しの形は利用者の判断待ち。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v24 結果](step2_v2/pref_weights/v24/results_v24_2026-12-22.md)
+**2026-12-23　v26 の無送信診断を[再照合](step2_v2/pref_weights/v26/results_v26_2026-12-22.md#v26-review)。既知の 5 発話を追跡し、受け側の修正前後で 3 条件の第一候補は同じ。初発は自動下限と編集上限により、未達最小の候補間で各人の満足度に差がなかった。統合版 B の自然対話・FH との対比較は未完了。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v26 結果](step2_v2/pref_weights/v26/results_v26_2026-12-22.md)
 
 ## 目的と採用済み条件
 
@@ -9,9 +9,25 @@
 - **[研究課題と貢献の候補](../../thesis_draft/sc_ch1_background_rq.md#rq-after-pw-v5)**　RQ1 は発話から区別できる希望・優先関係・条件、中心の RQ2 は選好更新がどの候補条件で編集に届き誰の希望がどう変わるか、RQ3 は他者を踏まえた再提案・譲歩と受容の過程を問う。情報境界と監査、人物別記録、発話から物理量・反応までの追跡、重みと配置選択の対応を貢献候補とする。著者・指導教員の確認前。
 - **[U10](decisions_and_open_questions.md#management-20261206) は採用済み**。本人役は自分の理想図を持つ。理想図・未発話の関係・真の許容条件は各本人役と評価側に限り、支援側は公開環境・配置・発話・反応を使う。[入力境界と実行前条件](step2_v1/comparison_plan_and_api_estimate.md#information-boundary)を参照。規則の採用、個々の実装、実送信時の確認を区別する。
 
+- [著者の問題意識と検討案（12/22）](notes/author_questions_2026-12-22.txt)は対話を AI が整理した参考メモ。逐語録、教授の指示、採用決定、実装依頼としては扱わない。
+
 ## 現在地（証拠の強さを分離）
 
 - **既存の比較**　[段階B](step2_v2/stage_b/results_2026-12-08.md) は全履歴 LLM 方式 FH と初期の人物別空間制約方式 RG の主比較。[旧版の R2 と統制診断](experiments.md)で扱った対話、固定履歴の選び直し、人工例は、それぞれ条件・分母が異なる。後続のベイズ更新 B と FH の本比較には数えない。
+
+<a id="resume-pw-v26"></a>
+
+- **v26（12/22、無送信・0 米ドル）**　[SC2PW-V26](experiments.md#sc2pw-v26)。
+  - 「芝生にこだわらない」「東西の木のそば」「トイレの周り」「そのまま残す」などの脱落・取り違えを、受け側だけの別版で直した。I′ の指示文は同じ（[結果§3](step2_v2/pref_weights/v26/results_v26_2026-12-22.md#v26-recv)）。
+  - 基準案・改善できる最上位の候補・選択案を比べ、反映されない理由を分けた（[§6](step2_v2/pref_weights/v26/results_v26_2026-12-22.md#v26-cases)）。
+  - [終了後の補足](step2_v2/pref_weights/v26/results_v26_2026-12-22.md#v26-review)で、下限と効用の重なり、対象の場所で測定が捉えない例、検査範囲を訂正した。開発設定は未採用。
+
+<a id="resume-pw-v25"></a>
+
+- **v25（12/22、I′ だけの実送信 5 試行・0.1242 米ドル）**　[SC2PW-V25](experiments.md#sc2pw-v25)。
+  - 打切りと通信失敗の区別、案の ID と配置を分けた照合、公開希望の読み直し、舗装の表示案、送信前の入力の検査を別版で作り、無送信で確かめた（[結果§2](step2_v2/pref_weights/v25/results_v25_2026-12-22.md#v25-failure)〜[§6](step2_v2/pref_weights/v25/results_v25_2026-12-22.md#v25-integ)）。
+  - 初回試行で 5 件とも成立。[事後分類と再照合](step2_v2/pref_weights/v25/results_v25_2026-12-22.md#v25-review)では、引用に残るステージの位置指定と採点用の関係、南半域の舗装面積と元通路の維持を区別した。
+  - B の自然対話へは、受け側を直すまで進まない提案である。評価の 3 層の案と、対話の見積りを置いた（[§9](step2_v2/pref_weights/v25/results_v25_2026-12-22.md#v25-design)）。v24 の Q6 の不合格と事後整理 8/9 は変えていない。開発設定は未採用。
 
 <a id="resume-pw-v24"></a>
 
@@ -88,7 +104,9 @@
 ## 次の再開点
 
 1. **執筆を並行**　[提出用原稿の現在地と研究側の分担](../../thesis_draft/README.md#submission-20261221)に沿い、12/25 の一次提出（7〜8 割の草稿）は既存成果で進める。
-2. **[v24 後の実施判断](research_plan.md#after-v24)**　I′ の出力上限と、予備実験のやり直しの形は利用者の判断待ち（[結果§9.1](step2_v2/pref_weights/v24/results_v24_2026-12-22.md#v24-remaining)）。v17・v23・v24 の承認は使用済み。本比較は別判断。
+2. **[v26 後の進め方案](research_plan.md#after-v26)**　v19 の未照合範囲を優先し、v26 の順位の再確認と実対話前の修正を分ける。いずれも未着手。v17・v23・v24・v25 の送信承認は使用済み。
+   - [v25 後の進め方案](research_plan.md#after-v25)の 2 と、3 の測定の確認は v26 で[実施](research_plan.md#pw-v26-done)した。
+   - [v24 後の進め方案](research_plan.md#after-v24)の 2 と、3 の診断は v25 で[実施](research_plan.md#pw-v25-done)した。
    - [v23 後の進め方案](research_plan.md#after-v23)の 2 と、3 の接続確認は v24 で[実施](research_plan.md#pw-v24-done)した。3 の予備 2 対話は FH だけ完了。
    - [v22 後の進め方案](research_plan.md#after-v22)の 2・3 は v23 で[実施](research_plan.md#pw-v23-done)した。4 は接続確認の停止で未完了。
 3. **v21 後の進め方案の記録**　[進め方案](research_plan.md#after-v21)の 2（無送信確認）は v22 で[実施](research_plan.md#pw-v22-done)した。
