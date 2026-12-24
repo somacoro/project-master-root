@@ -1,0 +1,1152 @@
+{
+ "request": "■2・3",
+ "prereg": "prereg_v28.json の selection_rule.local_controls・receiver_fixes",
+ "rule_cases": {
+  "R1a 必須表現（必ず）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "新しい木は必ず植えてほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "新しい木は必ず植えてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "planted_trees",
+     "site",
+     1,
+     "explicit_necessity"
+    ]
+   ],
+   "expected_wishes": [
+    "planted_trees"
+   ],
+   "note": null
+  },
+  "R1b 必須表現（欠かせない）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "屋根は欠かせません。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "屋根は欠かせません"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "explicit_necessity"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count"
+   ],
+   "note": null
+  },
+  "R1c 必須でない（必ずしも）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "必ずしも屋根は必要ないです。",
+     [
+      [
+       "not_required",
+       "roof_count",
+       "必ずしも屋根は必要ない"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [],
+   "expected_wishes": [],
+   "note": null
+  },
+  "R1d 強い言い方だけ（どうしても）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "どうしても屋根がほしいです。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "どうしても屋根がほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "auto_existence"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count"
+   ],
+   "note": "曖昧として記録"
+  },
+  "R1e 必須の語が別の文": {
+   "turns": [
+    [
+     "X",
+     0,
+     "屋根を増やしたいです。これは絶対です。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "屋根を増やしたい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "auto_existence"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count"
+   ],
+   "note": "曖昧として記録"
+  },
+  "R1f 二つの項目の並び": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机と屋根は必ず置いてほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机と屋根は必ず置いてほしい"
+      ],
+      [
+       "wish",
+       "roof_count",
+       "机と屋根は必ず置いてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "explicit_necessity"
+    ],
+    [
+     "table_count",
+     "site",
+     1,
+     "explicit_necessity"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count",
+    "table_count"
+   ],
+   "note": null
+  },
+  "R1g 片方の項目だけに掛かる": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机を増やして屋根は必ず置いてほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机を増やして"
+      ],
+      [
+       "wish",
+       "roof_count",
+       "屋根は必ず置いてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "explicit_necessity"
+    ],
+    [
+     "table_count",
+     "site",
+     1,
+     "auto_existence"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count",
+    "table_count"
+   ],
+   "note": "机の側は曖昧として記録"
+  },
+  "R1h 他者の希望への言及": {
+   "turns": [
+    [
+     "X",
+     0,
+     "Yさんが屋根は必要と言っていたので、私も屋根を置きたいです。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "屋根を置きたい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "auto_existence"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count"
+   ],
+   "note": "曖昧として記録"
+  },
+  "R2a 数量だけの希望（2 台）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机を2台置いてほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机を2台置いてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "table_count",
+     "site",
+     2,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "table_count"
+   ],
+   "note": null
+  },
+  "R2b 数量だけの希望（値 1）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "木を1本植えてほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "木を1本植えてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "planted_trees",
+     "site",
+     1,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "planted_trees"
+   ],
+   "note": null
+  },
+  "R2c 数量のない一般の希望（値 1）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "新しい木を植えてほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "新しい木を植えてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "planted_trees",
+     "site",
+     1,
+     "auto_existence"
+    ]
+   ],
+   "expected_wishes": [
+    "planted_trees"
+   ],
+   "note": null
+  },
+  "R3a 最低台数（机）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机は少なくとも2台ほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机は少なくとも2台ほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "table_count",
+     "site",
+     2,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "table_count"
+   ],
+   "note": null
+  },
+  "R3b 最低台数（ベンチ）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "ベンチは少なくとも5台ほしいです。",
+     [
+      [
+       "wish",
+       "bench_count",
+       "ベンチは少なくとも5台ほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "bench_count",
+     "site",
+     5,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [],
+   "note": "重みは作らない"
+  },
+  "R4 維持": {
+   "turns": [
+    [
+     "X",
+     0,
+     "今ある木は残してほしいです。",
+     [
+      [
+       "wish",
+       "trees_preserved",
+       "今ある木は残してほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "trees_preserved",
+     "site",
+     "base",
+     "maintain"
+    ]
+   ],
+   "expected_wishes": [],
+   "note": null
+  },
+  "R5a 単発操作": {
+   "turns": [
+    [
+     "X",
+     0,
+     "今回は木を1本追加してください。",
+     [
+      [
+       "op_request",
+       "planted_trees",
+       "今回は木を1本追加して"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [],
+   "expected_wishes": [],
+   "note": "op_goal 1 件"
+  },
+  "R5b 単発操作（必ず）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "今回は必ず木を1本追加してください。",
+     [
+      [
+       "op_request",
+       "planted_trees",
+       "今回は必ず木を1本追加して"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [],
+   "expected_wishes": [],
+   "note": "op_goal 1 件"
+  },
+  "R6a 明示条件の後の一般の再述": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机は少なくとも2台ほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机は少なくとも2台ほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "机も増やしたいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机も増やしたい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "table_count",
+     "site",
+     2,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "table_count"
+   ],
+   "note": "自動の側は覆われた記録"
+  },
+  "R6b 必須の後の一般の再述": {
+   "turns": [
+    [
+     "X",
+     0,
+     "屋根は必ず置いてほしいです。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "屋根は必ず置いてほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "屋根がほしいです。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "屋根がほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "explicit_necessity"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count"
+   ],
+   "note": null
+  },
+  "R6c 明示条件の後の必須の再述": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机は少なくとも2台ほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机は少なくとも2台ほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "机は必ずほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机は必ずほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "table_count",
+     "site",
+     1,
+     "explicit_necessity"
+    ],
+    [
+     "table_count",
+     "site",
+     2,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "table_count"
+   ],
+   "note": "弱い言い直しで先の条件を下げない"
+  },
+  "R6d 別人の再述": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机は少なくとも2台ほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机は少なくとも2台ほしい"
+      ]
+     ]
+    ],
+    [
+     "Y",
+     1,
+     "机も増やしたいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机も増やしたい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "table_count",
+     "site",
+     2,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "table_count"
+   ],
+   "note": null
+  },
+  "R7a 訂正（数量）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机は少なくとも2台ほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机は少なくとも2台ほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "やっぱり机は1台でいいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "やっぱり机は1台でいい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "table_count",
+     "site",
+     1,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "table_count"
+   ],
+   "note": null
+  },
+  "R7b 撤回": {
+   "turns": [
+    [
+     "X",
+     0,
+     "机は少なくとも2台ほしいです。",
+     [
+      [
+       "wish",
+       "table_count",
+       "机は少なくとも2台ほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "机の希望は取り下げます。",
+     [
+      [
+       "withdrawal",
+       "table_count",
+       "机の希望は取り下げます"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [],
+   "expected_wishes": [],
+   "note": null
+  },
+  "R7c 撤回（自動の下限）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "屋根がほしいです。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "屋根がほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "屋根の希望は取り下げます。",
+     [
+      [
+       "withdrawal",
+       "roof_count",
+       "屋根の希望は取り下げます"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [],
+   "expected_wishes": [],
+   "note": null
+  },
+  "R7d 撤回（ベンチの台数）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "ベンチは少なくとも5台ほしいです。",
+     [
+      [
+       "wish",
+       "bench_count",
+       "ベンチは少なくとも5台ほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "ベンチの希望は取り下げます。",
+     [
+      [
+       "withdrawal",
+       "seats",
+       "ベンチの希望は取り下げます"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [],
+   "expected_wishes": [],
+   "note": null
+  },
+  "R8a 明示が先・自動が後（同じ値）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "木を1本植えてほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "木を1本植えてほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "木がほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "木がほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "planted_trees",
+     "site",
+     1,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "planted_trees"
+   ],
+   "note": null
+  },
+  "R8b 自動が先・明示が後（同じ値）": {
+   "turns": [
+    [
+     "X",
+     0,
+     "木がほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "木がほしい"
+      ]
+     ]
+    ],
+    [
+     "X",
+     1,
+     "木を1本植えてほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "木を1本植えてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "planted_trees",
+     "site",
+     1,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "planted_trees"
+   ],
+   "note": null
+  },
+  "R8c 同じ発話の中": {
+   "turns": [
+    [
+     "X",
+     0,
+     "木がほしいです。木は1本植えてほしいです。",
+     [
+      [
+       "wish",
+       "planted_trees",
+       "木がほしい"
+      ],
+      [
+       "wish",
+       "planted_trees",
+       "木は1本植えてほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "planted_trees",
+     "site",
+     1,
+     "explicit_quantity"
+    ]
+   ],
+   "expected_wishes": [
+    "planted_trees"
+   ],
+   "note": null
+  },
+  "R9 自動の下限の項目の重み": {
+   "turns": [
+    [
+     "X",
+     0,
+     "屋根と机がほしいです。",
+     [
+      [
+       "wish",
+       "roof_count",
+       "屋根と机がほしい"
+      ],
+      [
+       "wish",
+       "table_count",
+       "屋根と机がほしい"
+      ]
+     ]
+    ]
+   ],
+   "expected_levels": [
+    [
+     "roof_count",
+     "site",
+     1,
+     "auto_existence"
+    ],
+    [
+     "table_count",
+     "site",
+     1,
+     "auto_existence"
+    ]
+   ],
+   "expected_wishes": [
+    "roof_count",
+    "table_count"
+   ],
+   "note": "二つとも重みが正"
+  }
+ },
+ "bench": {
+  "最低": {
+   "text": "ベンチは少なくとも5台ほしい",
+   "expected": [
+    [
+     "min",
+     5
+    ]
+   ]
+  },
+  "合計（条件の語なし）": {
+   "text": "ベンチは合計5台ほしい",
+   "expected": [
+    [
+     "min",
+     5
+    ]
+   ]
+  },
+  "上限": {
+   "text": "ベンチは5台までにしてほしい",
+   "expected": [
+    [
+     "max",
+     5
+    ]
+   ]
+  },
+  "ちょうど": {
+   "text": "ベンチはちょうど5台ほしい",
+   "expected": [
+    [
+     "max",
+     5
+    ],
+    [
+     "min",
+     5
+    ]
+   ]
+  },
+  "増分": {
+   "text": "ベンチをあと2台増やしてほしい",
+   "expected": [
+    [
+     "min",
+     "base+2"
+    ]
+   ]
+  },
+  "南側の最低": {
+   "text": "南側にベンチが少なくとも2台ほしい",
+   "expected": [
+    [
+     "min",
+     2
+    ]
+   ]
+  },
+  "維持": {
+   "text": "ベンチは今の数のままがいい",
+   "expected": [
+    [
+     "min",
+     "base"
+    ]
+   ]
+  },
+  "数だけ（追加か合計か不明）": {
+   "text": "ベンチを3台ほしい",
+   "expected": []
+  },
+  "東西に 2 台ずつ": {
+   "text": "東西にベンチを2台ずつほしい",
+   "expected": []
+  }
+ },
+ "partial": {
+  "P1 独立した希望": {
+   "text": "屋根がほしいです。机を増やしたいです。",
+   "evidence": [
+    [
+     "wish",
+     "roof_count",
+     "屋根がほしい"
+    ],
+    [
+     "wish",
+     "table_count",
+     "机を撤去したい"
+    ]
+   ],
+   "expected_outcome": "partially_rejected",
+   "expected_wishes": [
+    "roof_count"
+   ],
+   "expected_held": []
+  },
+  "P2 条件付き受容が退けられた時の受容": {
+   "text": "この案でいいです。ただし屋根がほしいです。",
+   "evidence": [
+    [
+     "acceptance",
+     null,
+     "この案でいい"
+    ],
+    [
+     "conditional_acceptance",
+     null,
+     "ただし屋根がほしい"
+    ]
+   ],
+   "expected_outcome": "partially_rejected",
+   "expected_wishes": [],
+   "expected_held": [
+    1
+   ]
+  },
+  "P3 譲歩が退けられた時の同じ箇所の希望": {
+   "text": "木は減ってもいいので机を増やしたいです。",
+   "evidence": [
+    [
+     "conditional_concession",
+     null,
+     "木は減ってもいいので机を増やしたい"
+    ],
+    [
+     "wish",
+     "table_count",
+     "机を増やしたい"
+    ]
+   ],
+   "expected_outcome": "partially_rejected",
+   "expected_wishes": [],
+   "expected_held": [
+    2
+   ]
+  },
+  "P4 撤回が退けられても、別の節の希望は使う": {
+   "text": "机はもういりません。屋根がほしいです。",
+   "evidence": [
+    [
+     "withdrawal",
+     "table_count",
+     "机はもういりません"
+    ],
+    [
+     "wish",
+     "roof_count",
+     "屋根がほしい"
+    ]
+   ],
+   "expected_outcome": "partially_rejected",
+   "expected_wishes": [
+    "roof_count"
+   ],
+   "expected_held": []
+  },
+  "P5 全て退けられた": {
+   "text": "屋根がほしいです。",
+   "evidence": [
+    [
+     "wish",
+     "roof_count",
+     "東屋がほしい"
+    ]
+   ],
+   "expected_outcome": "all_rejected",
+   "expected_wishes": null,
+   "expected_held": []
+  },
+  "P6 正常な空": {
+   "text": "こんにちは。",
+   "evidence": [],
+   "expected_outcome": "normal_empty",
+   "expected_wishes": [],
+   "expected_held": []
+  },
+  "P7 意味上の未対応だけ": {
+   "text": "噴水がほしいです。",
+   "evidence": [
+    [
+     "unsupported",
+     null,
+     "噴水がほしい"
+    ]
+   ],
+   "expected_outcome": "all_unsupported",
+   "expected_wishes": [],
+   "expected_held": []
+  }
+ },
+ "sweep": "公開語彙の全項目 × 許容・単独の重視・非必須（有効期間 3 通り）× 先の希望なし・あり: 例外 0、希望・水準・上限・重みを新しく作らない、先の希望と先の水準が残る、非必須の有効期間が根拠の値",
+ "explicit_settings": [
+  "interpret28 の rules26・rules28",
+  "score28 の selection_rule",
+  "run_support28 の rules26・rules28・selection_rule",
+  "make_support28 の候補集合・応答の由来・方式・規則"
+ ],
+ "ranking": {
+  "S1": "『新しい木は必ず』と『新しい木を植えてほしい』で、①の未達数は同じ・②の未達数は必須の側だけが数える",
+  "S2": "ベンチの最低台数が、配置のベンチの数で判定される",
+  "S3": "項目 11 個で method_not_applicable（no_hypothesis）が記録され、配置を作らない"
+ },
+ "criteria": [
+  "K1 由来と記録の対照が全て期待どおり",
+  "K2 曖昧と注記した対照に、曖昧の理由が残る",
+  "K3 ベンチの台数の対照が期待どおり",
+  "K4 部分棄却の対照が期待どおり（区分・使った希望・保留）",
+  "K5 全項目の走査で例外 0・不要な希望と水準 0・先の記録の保持",
+  "K6 設定を省くと例外になる",
+  "K7 順位の対照 S1〜S3"
+ ],
+ "not_claimed": "人工の短い発話での機構の確認。実 LLM の抽出の正しさや、配置の良し悪しは示さない",
+ "unit": "V28-1_rule",
+ "recorded_at": "2026-12-23T10:20:42+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v28/protocol/conditions/V28-1_rule.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v28.py": "82577440b152a090",
+   "python-backend/analysis/spatial_step2_pw_v28_lib.py": "0e95036af173f373",
+   "python-backend/analysis/spatial_step2_pw_v28_rule.py": "daae335ab3a6c478"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v28.py": "82577440b152a090",
+   "spatial_step2_pw_v28_lib.py": "0e95036af173f373",
+   "spatial_step2_pw_v28_rule.py": "daae335ab3a6c478"
+  },
+  "prereg": "fbdfdf37740a4f19",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c",
+  "impl26": "fdf495c63dbb1216",
+  "impl28": "64ec9703173ebfab"
+ }
+}

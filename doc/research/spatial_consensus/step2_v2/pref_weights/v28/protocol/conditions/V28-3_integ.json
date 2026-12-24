@@ -1,0 +1,295 @@
+{
+ "request": "■4",
+ "prereg": "prereg_v28.json の integration（G1〜G12）",
+ "jobs": {
+  "A1・A2・R・N・K・Z": "実際の支援処理（CS2・v26 と v28 の受け側の規則・選択規則②・B だけ）",
+  "F": "実の命令。支援処理は、予備と本比較の最初の組が実物、残りは代用",
+  "T": "代用の支援処理。T1_fh_invalid_twice: 最初の対話だけ技術的に未完了。残りの 3 対話は完遂／T2_opening_fails: 最初の組の両方式が未完了。次の組は完遂／T3_unknown_once: その対話だけ終わり、留保 1 件で残りを続ける／T4_unknown_and_429: 留保 2 件で停止。後続は始めない／T5_internal: 内部例外で停止／T6_unit_cap: 単位の費用の上限で停止／T7_boundary_fh: 公開の場面の説明に私的資料の文が入る対照。他の人の本文を送る前に停止／T8_boundary_before_owner: 他の人の私的資料の文が、本人の公開より前に発話へ入る対照。FH の本文を送る前に停止／T9_two_no_layout: 配置のない試行が 2 回続いて終了／T10_max_attempts: 最大の試行の後、最後の反応を取って終了／T11_iprime_fails_after_accept: 双方の受容は観測済み。処理は技術的に未完了／T12_silent_retry_once: 空の応答は 1 回だけ再送して続ける／T13_prior_over: 前の単位の使用額と単位の上限の合計が全体の上限を超え、始めない／T14_foreign_row: 起点の後に別の実行の行があり、始めない／T15_no_approval: 承認記録がなく、始めない／T16_old_request: 別の依頼に基づく承認で、始めない／T17_other_version: 別の実行版の承認で、始めない／T18_model: 出力の上限が承認と違い、始めない",
+  "D": "送信の許可・承認記録のない起動"
+ },
+ "script": {
+  "rep": {
+   "X": [
+    {
+     "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "今回は中央の芝生より屋根の下の席を優先してほしいです。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "さっきの、屋根の下の席を優先という話は取り消します。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "この案でよいです。できれば屋根の下の席も増えるとうれしいです。",
+     "reaction": "accept"
+    }
+   ],
+   "Y": [
+    {
+     "text": "席は少なくとも3席はほしいです。西側に新しく木を植えたいです。",
+     "reaction": null
+    },
+    {
+     "text": "Xさんの屋根の下の席の希望もわかるので、座れる場所は屋根の下に置く形でもよいです",
+     "reaction": "request_change"
+    },
+    {
+     "text": "もう少し席を増やしてほしいです。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ]
+  },
+  "react": {
+   "X": [
+    {
+     "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "席がもう少し増えるなら、この案でよいです。",
+     "reaction": "conditional_accept"
+    },
+    {
+     "text": null,
+     "reaction": "hold"
+    },
+    {
+     "text": "この案でよいです。できれば屋根の下の席も増えるとうれしいです。",
+     "reaction": "accept"
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ],
+   "Y": [
+    {
+     "text": "座れる場所を増やしてほしいです。西側に新しく木を植えたいです。",
+     "reaction": null
+    },
+    {
+     "text": "決めかねています。もう少し考えたいです。",
+     "reaction": "hold"
+    },
+    {
+     "text": null,
+     "reaction": null
+    },
+    {
+     "text": "この案でよいですが、もう少し席がほしいです。",
+     "reaction": "accept"
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ]
+  },
+  "short": {
+   "X": [
+    {
+     "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ],
+   "Y": [
+    {
+     "text": "座れる場所を増やしてほしいです。西側に新しく木を植えたいです。",
+     "reaction": null
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ]
+  },
+  "three": {
+   "X": [
+    {
+     "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "中央の芝生はこのまま残してほしいです。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ],
+   "Y": [
+    {
+     "text": "座れる場所を増やしてほしいです。西側に新しく木を植えたいです。",
+     "reaction": null
+    },
+    {
+     "text": "もう少し席を増やしてほしいです。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ]
+  },
+  "never": {
+   "X": [
+    {
+     "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "中央の芝生はこのまま残してほしいです。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "屋根の下の席をもう少し考えてほしいです。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "中央の芝生はこのまま残してほしいです。",
+     "reaction": "request_change"
+    }
+   ],
+   "Y": [
+    {
+     "text": "座れる場所を増やしてほしいです。西側に新しく木を植えたいです。",
+     "reaction": null
+    },
+    {
+     "text": "もう少し席を増やしてほしいです。",
+     "reaction": "request_change"
+    },
+    {
+     "text": "決めかねています。もう少し考えたいです。",
+     "reaction": "hold"
+    },
+    {
+     "text": "もう少し席を増やしてほしいです。",
+     "reaction": "request_change"
+    }
+   ]
+  },
+  "keep_only": {
+   "X": [
+    {
+     "text": "中央に広い芝生がほしいです。屋根の下で座れる場所もほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ],
+   "Y": [
+    {
+     "text": "今ある木は残してほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ]
+  },
+  "no_wish": {
+   "X": [
+    {
+     "text": "今ある木は残してほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ],
+   "Y": [
+    {
+     "text": "特に希望はありません。",
+     "reaction": null
+    },
+    {
+     "text": "この案でよいです。",
+     "reaction": "accept"
+    }
+   ]
+  },
+  "many": {
+   "X": [
+    {
+     "text": "いろいろほしいです。",
+     "reaction": null
+    },
+    {
+     "text": "屋根の下の席をもう少し考えてほしいです。",
+     "reaction": "request_change"
+    }
+   ],
+   "Y": [
+    {
+     "text": "座れる場所を増やしてほしいです。西側に新しく木を植えたいです。",
+     "reaction": null
+    },
+    {
+     "text": "もう少し席を増やしてほしいです。",
+     "reaction": "request_change"
+    }
+   ]
+  }
+ },
+ "difference_from_real": "保存先・台帳・承認記録の置き場、送信口（127.0.0.1 か関数）、応答（台本と模擬）。送信禁止は解かない。人工の対話なので、方式の優劣・実 LLM の挙動は見ない",
+ "criteria_from_prereg": "G1〜G12 をそのまま使う",
+ "injected": "A2 の方式 B の第 2 案は、候補を基準案だけに絞る注入で『変更なし』を作る。独立評価は、この 1 試行だけを候補集合の不一致として見つけるはずなので、見つけたことを確かめ、ほかの全試行に不一致がないことを求める",
+ "gate": "未解決の問題が一つでもあれば実送信に進まない",
+ "unit": "V28-3_integ",
+ "recorded_at": "2026-12-23T11:35:31+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v28/protocol/conditions/V28-3_integ.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v28.py": "82577440b152a090",
+   "python-backend/analysis/spatial_step2_pw_v28_integ.py": "cca3ef3920c1ec53",
+   "python-backend/analysis/spatial_step2_pw_v28_sim.py": "63bdaa0c1f7152e1"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v28.py": "82577440b152a090",
+   "spatial_step2_pw_v28_integ.py": "cca3ef3920c1ec53",
+   "spatial_step2_pw_v28_sim.py": "63bdaa0c1f7152e1"
+  },
+  "prereg": "fbdfdf37740a4f19",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c",
+  "impl26": "fdf495c63dbb1216",
+  "impl28": "750214191bd67444"
+ }
+}

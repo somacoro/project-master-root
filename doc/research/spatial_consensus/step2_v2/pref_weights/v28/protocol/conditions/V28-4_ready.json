@@ -1,0 +1,76 @@
+{
+ "request": "■1・5・6",
+ "purpose": "実送信の前の確認を 1 つの記録にまとめる。1 つでも満たさなければ承認記録を作らず、送信しない",
+ "start_conditions": {
+  "S1": "V28-1〜V28-3 が全ての基準を満たして終わっている",
+  "S2": "V28-1〜V28-3 の記録の実装（consensus_w28・組み立て・入口）が今の実装と同じ（V28-1 との差は、評価側だけの evaluate28.py の追加だけ）",
+  "S3": "使う部品の単体テストが全て通る",
+  "S4": "当日の公式資料の確認があり、予約・精算の単価が、最も高い入力（30 分の書込み）と出力に 10% を足した値以上。処理区分は default を明示し、違えば 3 倍までを留保して止める",
+  "S5": "上限・論理呼び出し・試行・モデル・推論・出力の上限・費用の規則が、依頼【6】と同じ（単位の合計が全体の上限と同じで、残額を移さない）",
+  "S6": "予備と本比較の合計の見込額が 30 米ドル未満で、各単位の上限以下。1 送信の予約の最大が上限の中で確保できる",
+  "S7": "実台帳の行数・累計額・ハッシュが開始時と同じ",
+  "S8": "実行 ID が実台帳・保存先・旧い承認と重ならない",
+  "S9": "2 回組み立てた設計のハッシュが同じ",
+  "S10": "予定（場面・方式・順序・反復）が事前条件と同じ。CS2・最大 10 試行・配置なし 2 回・選択規則 2・v26 と v28 の受け側の規則・舗装の表示案 A・研究用の図 1 枚と公開の配置図 1 枚。渡す材料に研究者が決めた必須条件・優先順位・譲歩幅がない",
+  "S11": "U10 の事前の走査: v28 の保存物とコードに、評価側の識別値・私的資料の文が 0 件",
+  "S12": "今回の実行 ID の承認記録がまだない",
+  "S13": "送る画像の大きさが、入力の上界の根拠にした大きさ以下で、上界が公式資料の全ての換算規則の値以上",
+  "S14": "評価の仕様が固定され、設計の identity に入っている",
+  "S15": "実送信の入口から、後で読み込まれうるモジュールに、送信禁止の値を書くものがない",
+  "S16": "全ての本文の入力の上界が 272,000 トークン（割増の境目）より小さい"
+ },
+ "evaluation_spec": "protocol/evaluation_spec_v28.json",
+ "estimate_rule": {
+  "expected": "本文の文字の部分のバイト数 × 過去の実応答の比の最大（画像を含む）× 単価 2.75 米ドル/100 万＋出力の見込み × 11 米ドル/100 万。10 提案試行まで続く対話を代用の支援処理で作って数える。§7.6 の見込みと比べて高い方を使う",
+  "reserve": "送信のたびに（文のバイト数＋固定分＋画像 26,000/枚）× 2.75＋出力の上限 × 11 を予約し、規則 A で単位と全体の上限を確かめる",
+  "stop": "合計の見込みが 30 米ドル以上、または単位の上限を超えれば送信しない"
+ },
+ "not_claimed": "上限の中で全ての試行が終わることは保証しない",
+ "unit": "V28-4_ready",
+ "recorded_at": "2026-12-23T11:57:55+09:00",
+ "sources": {
+  "snapshot": "doc/research/spatial_consensus/step2_v2/pref_weights/v28/protocol/conditions/V28-4_ready.sources.json.gz",
+  "sha16": {
+   "python-backend/analysis/spatial_step2_pw_v28.py": "82577440b152a090",
+   "python-backend/analysis/spatial_step2_pw_v28_end.py": "13eec4e85ef42954",
+   "python-backend/analysis/spatial_step2_pw_v28_eval.py": "8518bfc3714d61a5",
+   "python-backend/analysis/spatial_step2_pw_v28_integ.py": "cca3ef3920c1ec53",
+   "python-backend/analysis/spatial_step2_pw_v28_ready.py": "b6357837a1dc0b01",
+   "python-backend/analysis/spatial_step2_pw_v28_real.py": "8f130def38c15872",
+   "python-backend/analysis/spatial_step2_pw_v28_sim.py": "63bdaa0c1f7152e1"
+  }
+ },
+ "version_key_at_fix": {
+  "impl21": "23817464b09bae7c",
+  "impl20": "048049f66c82f5b9",
+  "impl19": "2662090a87128878",
+  "impl18": "8ecbe6af6dc25309",
+  "impl17": "7f69cde81072109f",
+  "impl16": "c60919cdbbfe84c0",
+  "impl15": "a80e0cdc9c0c20a1",
+  "impl14": "ae2649fe2bfd4ade",
+  "impl13": "e0000f0f49c6af0d",
+  "deps": {
+   "consensus_w12": "b6bf3ce2cae746a0",
+   "consensus_w10": "02a079a1c5903b6c",
+   "consensus_w5": "a338a6da6d6ab136",
+   "consensus_pub": "be798c592ebe4448"
+  },
+  "analysis": {
+   "spatial_step2_pw_v28.py": "82577440b152a090",
+   "spatial_step2_pw_v28_end.py": "13eec4e85ef42954",
+   "spatial_step2_pw_v28_eval.py": "8518bfc3714d61a5",
+   "spatial_step2_pw_v28_integ.py": "cca3ef3920c1ec53",
+   "spatial_step2_pw_v28_ready.py": "b6357837a1dc0b01",
+   "spatial_step2_pw_v28_real.py": "8f130def38c15872",
+   "spatial_step2_pw_v28_sim.py": "63bdaa0c1f7152e1"
+  },
+  "prereg": "fbdfdf37740a4f19",
+  "impl22": "a58d3bad795c10d8",
+  "impl23": "88a5dbd26ff96e2d",
+  "impl24": "3647f53db4adae0e",
+  "impl25": "efb02c3117b1001c",
+  "impl26": "fdf495c63dbb1216",
+  "impl28": "750214191bd67444"
+ }
+}

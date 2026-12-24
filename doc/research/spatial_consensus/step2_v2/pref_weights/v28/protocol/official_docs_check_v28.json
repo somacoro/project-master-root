@@ -1,0 +1,16 @@
+{
+ "kind": "official_docs_check_v28",
+ "checked_on": "2026-12-23（この依頼の開始後）",
+ "how": "公開の公式資料の 7 ページを読んだ（全て読めた）。推論・キャッシュの資料の後ろの方は、本文でなく要約だけを読んだ。研究の情報は送っていない。トークンを数える API は使っていない",
+ "pages": ["https://developers.openai.com/api/docs/models/gpt-6.2-sol", "https://developers.openai.com/api/docs/pricing", "https://developers.openai.com/api/docs/guides/images-vision", "https://developers.openai.com/api/docs/guides/prompt-caching", "https://developers.openai.com/api/docs/guides/reasoning", "https://developers.openai.com/api/docs/guides/priority-processing", "https://developers.openai.com/api/docs/guides/fast-mode"],
+ "model": {"listed": true, "status": "Latest", "deprecation_notice": false, "chat_completions": true, "image_input": true, "context": 1050000, "max_input": 922000, "max_output": 128000, "reasoning_effort": "none は受け付けない。low がこのモデルで使えるという明記は見つからない（v24・v25 の実送信では low で応答が返った）"},
+ "price_per_1M_usd_standard_short_context": {"input": 2.0, "cached_read": 0.1, "cache_write_30m": 2.5, "cache_write_12h": 5.0, "output": 10.0, "applies_up_to_input_tokens": 272000},
+ "price_over_272K": "入力・キャッシュは 2 倍、出力は 1.5 倍（要求の全体）。今回の入力の上界は 272K より小さい",
+ "processing_tiers": "標準に対し、fast・priority は 2 倍、ultrafast は 3 倍（2027-03-01 から 6 倍）、batch は半額。flex はこのモデルにない。この実行では service_tier=default を明示し、応答の区分を保存する。default でない・入っていない時は設定の異常として止め、3 倍までの最大額を留保する",
+ "regional_uplift": "2026-03-05 以後の公開モデルは、地域の処理先で 10%、FedRAMP で 10% の加算。このアカウント・モデルに当たるかは資料では分からない → 予約・精算の単価に 10% を入れる",
+ "prompt_caching": "既定で有効。1,024 トークン以上の共通の先頭が対象。書込みは入力の 1.25 倍（30 分）、読出しは 0.05 倍 → 予約・精算は、全ての入力を 30 分の書込みの単価で数える",
+ "reasoning_tokens": "出力として課金され、出力の上限に数えられる。資料は 25,000 トークン以上の余裕を勧めている。今回の上限（1,000・4,000・1,500）は依頼で決まった値で、変えない",
+ "images": "gpt-6.2-sol は、画像の換算表（パッチの倍率・タイル）のどちらにも載っていない。載っている全ての換算規則（最大はタイル式の 2833＋5667×枚数）を 819×819 に当てた最大 25,501 を上回る 26,000 を 1 枚の上界にする（前回と同じ）。実際の使用量が上界を超えたら停止する",
+ "same_as_v25_check": true,
+ "not_stated": ["gpt-6.2-sol の画像の換算の式", "effort=low の対応の明記", "モデルの公開日（地域加算の対象か）"]
+}

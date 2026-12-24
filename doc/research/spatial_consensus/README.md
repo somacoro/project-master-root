@@ -1,12 +1,12 @@
 # 個人別の空間的希望による共有配置形成研究
 
-**2026-12-23　v26 の無送信診断を[再照合](step2_v2/pref_weights/v26/results_v26_2026-12-22.md#v26-review)。既知の 5 発話を追跡し、受け側の修正前後で 3 条件の第一候補は同じ。初発は自動下限と編集上限により、未達最小の候補間で各人の満足度に差がなかった。統合版 B の自然対話・FH との対比較は未完了。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [v26 結果](step2_v2/pref_weights/v26/results_v26_2026-12-22.md)
+**2026-12-24　[v28](#resume-pw-v28) で、B の技術予備 1 対話と FH・B の本比較 8 対話を実施し、独立評価まで終えた。双方が同じ案を受け入れた対話は 0 件、重みの更新も 0 件だった。規則は未採用。研究開発はここで区切り、次の版は著者の指示を待つ。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [比較計画](step2_v1/comparison_plan_and_api_estimate.md#pw-v28-design)
 
 ## 目的と採用済み条件
 
 複数人の公開発話から空間的な希望を人物別に把握・更新し、本人と他者の希望を考慮した共有配置の生成・編集を支援する。
 
-- **[研究課題と貢献の候補](../../thesis_draft/sc_ch1_background_rq.md#rq-after-pw-v5)**　RQ1 は発話から区別できる希望・優先関係・条件、中心の RQ2 は選好更新がどの候補条件で編集に届き誰の希望がどう変わるか、RQ3 は他者を踏まえた再提案・譲歩と受容の過程を問う。情報境界と監査、人物別記録、発話から物理量・反応までの追跡、重みと配置選択の対応を貢献候補とする。著者・指導教員の確認前。
+- **[研究課題と貢献の整理](../../thesis_draft/sc_ch1_background_rq.md#rq-after-pw-v5)**　RQ1 は発話から区別できる希望・優先関係・条件、中心の RQ2 は選好更新がどの候補条件で編集に届き誰の希望がどう変わるか、RQ3 は他者を踏まえた再提案・譲歩と受容の過程を問う。人物別の希望と優先関係を共有案の生成・評価・選択に結び付ける手法と、選択差が生じる条件・各人への影響の分析を中心とする。情報境界の監査と発話・配置・反応の対応記録はその検証を支える。[著者は現行 RQ と貢献の主軸を維持](decisions_and_open_questions.md#pw-v28-author)。指導教員による今回の実施条件の確認は未了。
 - **[U10](decisions_and_open_questions.md#management-20261206) は採用済み**。本人役は自分の理想図を持つ。理想図・未発話の関係・真の許容条件は各本人役と評価側に限り、支援側は公開環境・配置・発話・反応を使う。[入力境界と実行前条件](step2_v1/comparison_plan_and_api_estimate.md#information-boundary)を参照。規則の採用、個々の実装、実送信時の確認を区別する。
 
 - [著者の問題意識と検討案（12/22）](notes/author_questions_2026-12-22.txt)は対話を AI が整理した参考メモ。逐語録、教授の指示、採用決定、実装依頼としては扱わない。
@@ -14,6 +14,21 @@
 ## 現在地（証拠の強さを分離）
 
 - **既存の比較**　[段階B](step2_v2/stage_b/results_2026-12-08.md) は全履歴 LLM 方式 FH と初期の人物別空間制約方式 RG の主比較。[旧版の R2 と統制診断](experiments.md)で扱った対話、固定履歴の選び直し、人工例は、それぞれ条件・分母が異なる。後続のベイズ更新 B と FH の本比較には数えない。
+
+<a id="resume-pw-v28"></a>
+
+- **v28（12/23〜24、実送信 319 件・9.2011 米ドル、探索的な比較）**　[SC2PW-V28](experiments.md#sc2pw-v28)。
+  - 自動の存在下限だけを順位から外す選択規則②と、受け側の局所修正を入れた版で、B の予備 1 対話と、FH・B 各 4 対話（1 班 × 3 班、1 班 × 5 班を各 2 反復）を完遂した（[結果§0](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-summary)）。
+  - 双方の受容は 0/8。Y の受容は FH 3/4、B 1/4。優先関係の表明は 0 件で、B の重みは 40 回とも等しかった（[§8](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-focus)）。
+  - 1 班 × 5 班の B は、条件 1 つの読み取りの違いで第 1 案が芝生と舗装に分かれ、維持の条件が相手の希望をふさいだ（[§8.2](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-first)・[§8.3](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-lock)）。
+  - 必須の修正と研究の限界の区分は [§13](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-limits)、著者の判断が要る点は [§14](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-open)。
+
+<a id="resume-pw-v27"></a>
+
+- **v27（12/23、無送信・0 米ドル、事後分析）**　[SC2PW-V27](experiments.md#sc2pw-v27)。
+  - v19 の残り 9 区画・27 表を、評価側の注釈と以前の選択結果を読めないプロセスで再計算し、候補別の採点表と三方式の第一候補が保存値と一致した（[結果§2](step2_v2/pref_weights/v27/results_v27_2026-12-23.md#v27-noanno)）。
+  - v26 の 3 条件で、自動の存在下限だけを未達数から外した場合の第一候補を、保存結果から決めた。替わるのは初発だけ（[§3](step2_v2/pref_weights/v27/results_v27_2026-12-23.md#v27-floor)）。
+  - 選択の規則は変えていない。B の実対話の前に残る事項は [§6](step2_v2/pref_weights/v27/results_v27_2026-12-23.md#v27-remaining)。
 
 <a id="resume-pw-v26"></a>
 
@@ -103,8 +118,8 @@
 <a id="resume-next"></a>
 ## 次の再開点
 
-1. **執筆を並行**　[提出用原稿の現在地と研究側の分担](../../thesis_draft/README.md#submission-20261221)に沿い、12/25 の一次提出（7〜8 割の草稿）は既存成果で進める。
-2. **[v26 後の進め方案](research_plan.md#after-v26)**　v19 の未照合範囲を優先し、v26 の順位の再確認と実対話前の修正を分ける。いずれも未着手。v17・v23・v24・v25 の送信承認は使用済み。
+1. **執筆と並行**　[07-r3 の確認と 07-r4 への申し送り](../../thesis_draft/README.md#submission-20261221)。12/25 の一次提出は新しい対話の完了に依存しない。
+2. **次の研究作業**　[v28 の終了記録](research_plan.md#pw-v28-done)。次の版は著者の指示を待つ。先に[判断が要る点](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-open)を決める。v28 の送信承認は使い切りで、残額も流用しない。
    - [v25 後の進め方案](research_plan.md#after-v25)の 2 と、3 の測定の確認は v26 で[実施](research_plan.md#pw-v26-done)した。
    - [v24 後の進め方案](research_plan.md#after-v24)の 2 と、3 の診断は v25 で[実施](research_plan.md#pw-v25-done)した。
    - [v23 後の進め方案](research_plan.md#after-v23)の 2 と、3 の接続確認は v24 で[実施](research_plan.md#pw-v24-done)した。3 の予備 2 対話は FH だけ完了。
