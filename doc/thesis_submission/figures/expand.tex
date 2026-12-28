@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.944mm,y=.944mm,font=\small]
+\foreach \k/\name in {0/{第2巡の案},1/{移動と2台追加},2/{置き場を拡張}}{
+\begin{scope}[shift={({48*\k},0)}]
+\node[ink] at (21,46) {\bfseries\name};
+\input{figures/plaza_base}
+\fill[ink] (32.84,3.41) rectangle (35.90,4.69);
+\fill[ink] (3.70,2.94) rectangle (4.98,6.00);
+\ifcase\k
+ \fill[ochre] (.47,.26) rectangle (3.53,1.54);
+ \draw[ochre] (2,.9) circle (2.52);
+\or
+ \fill[ochre] (6.61,29.88) rectangle (7.89,32.94);
+ \fill[ink] (19.73,4.13) rectangle (22.79,5.41);
+ \fill[ink] (22.64,2.92) rectangle (25.70,4.20);
+ \draw[ink,line width=.6pt,rounded corners=1mm] (18.7,2.0) rectangle (26.8,6.4);
+\or
+ \fill[ochre] (6.61,9.97) rectangle (7.89,13.03);
+ \fill[ink] (6.70,2.94) rectangle (7.98,6.00);
+ \draw[ink,line width=.6pt,rounded corners=1mm] (2.7,2.0) rectangle (8.98,6.94);
+\fi
+\node[ink] at (21,-5.6) {\ifcase\k 全9席，最大3席\or 全15席，最大6席\or 全12席，最大6席\fi};
+\end{scope}}
+\end{tikzpicture}
+\caption{反復2のBayesで提示した第2巡の案（左）と，三条件を満たす未提示の再評価案（中央，右）．移動対象は茶色，南側で6席を構成するベンチの対は枠で示す．中央図では2台とも新設し，右図では既存の1台の隣に1台を新設する．}
+\label{fig:expand}
+\end{figure}

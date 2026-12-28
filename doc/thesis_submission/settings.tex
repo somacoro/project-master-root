@@ -1,0 +1,46 @@
+\setlength{\paperwidth}{210mm}\setlength{\paperheight}{297mm}
+\usepackage{otf}
+\usepackage[dvipdfmx]{graphicx,xcolor}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,patterns}
+\usepackage{url}
+\usepackage[dvipdfmx]{pdfpages}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\makeatletter
+% 扉の旧表記は配布クラスを変更せずここで上書きする。
+\def\mkt@supervisor{指導教員}
+\def\mkt@department{京都大学大学院情報学研究科\\修士課程\@department}
+\makeatother
+\definecolor{ink}{HTML}{213A4C}
+\definecolor{teal}{HTML}{006861}
+\definecolor{ochre}{HTML}{9F4717}
+\definecolor{water}{HTML}{E4F1F0}
+\definecolor{warm}{HTML}{FAEEE4}
+\definecolor{mist}{HTML}{EFF3F5}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\widecaption}[1]{\caption{#1}}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.75}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.85}
+\emergencystretch=1zw
+\raggedbottom
+% 境南の配置図の共通の部品
+\input{figures/openmacros}
+% 技術付録の番号と頁の体裁（\Appendix の直後に使う）
+\makeatletter
+\newcommand{\TechTocOn}{\let\saved@l@subsection\l@subsection
+  \def\l@subsection{\@dottedtocline{2}{1.5em}{4.6zw}}}
+\newcommand{\TechTocOff}{\let\l@subsection\saved@l@subsection}
+\newcommand{\TechnicalAppendixStyle}{%
+  \addtocontents{toc}{\protect\TechTocOn}%
+  \def\thepage{付-\number\app@page}%
+  \def\thesubsection{付録\Alph{subsection}}%
+  \@addtoreset{figure}{subsection}\@addtoreset{table}{subsection}\@addtoreset{equation}{subsection}%
+  \def\thefigure{\Alph{subsection}.\arabic{figure}}%
+  \def\thetable{\Alph{subsection}.\arabic{table}}%
+  \def\theequation{\Alph{subsection}.\arabic{equation}}}
+\makeatother

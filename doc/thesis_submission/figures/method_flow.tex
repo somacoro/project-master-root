@@ -1,0 +1,31 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw=ink,fill=mist,rounded corners=2pt,align=center,inner sep=3pt,minimum height=11mm,text width=3.5cm},
+ human/.style={box,draw=teal,fill=water},
+ choose/.style={box,draw=ochre,fill=warm},
+ link/.style={-{Stealth[length=2mm]},line width=.6pt,draw=ink},
+ lab/.style={font=\scriptsize,ink!85,align=center},font=\footnotesize,text=ink]
+ \node[human,text width=12.6cm,minimum height=9mm] (say) at (4.55,0) {二人の公開発話（最初の希望と，示した案への反応）};
+ \node[human,text width=12.6cm,minimum height=9mm] (read) at (4.55,-1.5) {言語モデルによる解釈と人物別の記録（\ref{sec:method-record}節）};
+ \node[box] (wish) at (0,-3.35) {\textbf{(1) 希望の水準}\\増やす・維持・一部維持\\目標量・許容};
+ \node[box] (comp) at (4.55,-3.35) {\textbf{(2) 項目間の比較}\\例「芝生より座席を\\優先する」};
+ \node[box] (redo) at (9.1,-3.35) {\textbf{(3) 再要求の判定}\\以前の希望，案での量，\\候補と規則で照合};
+ \node[box] (sat) at (0,-5.55) {人物別の満足度$s_{p,k}$\\（\ref{sec:method-utility}節）};
+ \node[box] (bayes) at (4.55,-5.55) {ベイズ更新による\\重み$\widehat{w}_{p,k}$（\ref{sec:method-weight}節）};
+ \node[box] (corr) at (9.1,-5.55) {再要求の補正$r_{p,k}$\\（\ref{sec:method-weight}節）};
+ \node[choose,text width=8.05cm] (util) at (2.275,-7.6) {$\widehat{w}_{p,k}$と$r_{p,k}$から補正後の重み$\widetilde{w}_{p,k}$を計算（式\eqref{eq:update-weight}）\\各人の効用$U_p=\sum_k\widetilde{w}_{p,k}s_{p,k}$を候補ごとに計算\\二人の不満を集約（\ref{sec:method-choice}節）};
+ \node[box] (cand) at (9.1,-7.6) {直前の案に編集を加え\\候補を列挙（\ref{sec:method-candidates}節）};
+ \node[choose,text width=8.05cm] (pick) at (2.275,-9.35) {必須の条件，名指しされた操作の順に先に比べ，\\次に集約値と編集ペナルティの和が最も小さい案を選ぶ};
+ \node[human] (show) at (9.1,-9.35) {共有案を二人に提示し，\\反応を受け取る};
+ \draw[link] (say)--(read);
+ \draw[link] (read.south-|wish)--(wish); \draw[link] (read.south-|comp)--(comp); \draw[link] (read.south-|redo)--(redo);
+ \draw[link] (wish)--(sat); \draw[link] (comp)--(bayes); \draw[link] (redo)--(corr);
+ \draw[link] (corr.south) -- ++(0,-.3) -| ($(util.north)+(3.5,0)$);
+ \draw[link] (sat)--(sat|-util.north); \draw[link] (bayes)--(bayes|-util.north);
+ \draw[link] (cand)--(util); \draw[link] (util)--(pick); \draw[link] (pick)--(show);
+ \draw[link] (show.east) -- ++(.45,0) |- (say.east);
+\end{tikzpicture}
+\caption{提案方式で次の案を決める処理．$p$は人物，$k$は評価項目を表す．(1)は満足度を，(2)はベイズ更新による重みを定める．(3)はベイズ更新の証拠にはせず，更新後の重みの補正に使う．候補の列挙には各人の希望を使わない．}
+\label{fig:method-flow}
+\end{figure}

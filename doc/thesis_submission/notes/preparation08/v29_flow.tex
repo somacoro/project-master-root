@@ -1,0 +1,29 @@
+% ★結果待ちの構成案★　処理図．図4.1の「人物別の記録を更新」の中を詳しく示す．
+% 紙面を節約するため，標準の構成では使わない（apply.py の flow を付けたときだけ入る）．
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw=ink,fill=mist,rounded corners=2pt,align=center,inner sep=3pt,minimum height=10mm,text width=3.5cm},
+ human/.style={box,draw=teal,fill=water},choose/.style={box,draw=ochre,fill=warm},
+ link/.style={-{Stealth[length=2mm]},line width=.6pt,draw=ink},font=\footnotesize,text=ink]
+ \node[human,text width=3.2cm] (say) at (0,0) {第$i$案を見た発話\\「一部は芝生を残しつつ，中央に舗装を」};
+ \node[human,text width=3.2cm] (read) at (0,-2.0) {何をどこに望むか\\どこまで／何と比べて};
+ \node[box] (cond) at (4.75,1.45) {必須と明示された条件\\名指しした物体の操作};
+ \node[box] (sat) at (4.75,-.25) {人物別の満足度\\目標量・維持・上限など};
+ \node[box] (cmp) at (4.75,-1.95) {比較から求めた重み$b$\\（ベイズ更新）};
+ \node[box] (re) at (4.75,-3.65) {満たされない希望の再要求\\補正$r$，係数$\lambda$};
+ \node[choose,text width=2.8cm] (rank) at (9.35,1.45) {必須を満たし，操作の\\未達数が最小の候補};
+ \node[choose,text width=2.8cm] (util) at (9.35,-1.1) {人物別効用\\$U_p=\sum_k \widetilde{w}_{p,k}s_{p,k}$};
+ \node[choose,text width=2.8cm] (show) at (9.35,-3.65) {第$i+1$案を選び\\二人に示す};
+ \draw[link] (say)--(read);
+ \foreach \n in {cond,sat,cmp,re}{\draw[link] (read.east) -- ++(.38,0) |- (\n.west);}
+ \draw[link] (cond)--(rank);
+ \draw[link] (sat.east) -- ++(.3,0) |- ([yshift=2mm]util.west);
+ \draw[link] (cmp.east) -- ++(.3,0) |- ([yshift=-2mm]util.west);
+ \draw[link] (re)--(cmp);
+ \draw[link] (rank)--(util); \draw[link] (util)--(show);
+ \draw[link] (show.south) -- ++(0,-.35) -| ([xshift=-4mm]say.west) -- (say.west);
+\end{tikzpicture}
+\caption{提示案への反応を次案に用いる処理．先に比べるのは必須の条件と名指しした操作に限り，維持や数量の希望は満足度で，再要求は重みの補正で扱う．}
+\label{fig:update-flow}
+\end{figure}

@@ -1,0 +1,32 @@
+% 保存案の平面座標を使用。記号寸法は視認性のため拡大。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.21mm,y=1.21mm,font=\small]
+\foreach \k/\name in {0/{直前案（6席）},1/{案$y$（9席）},2/{案$x$（12席）}}{
+ \begin{scope}[shift={({36*\k},0)}]
+ \node[ink] at (16,30) {\bfseries\name};
+ \filldraw[fill=mist,draw=ink,line width=.55pt] (0,0)--(32,0)--(32,14)--(20,14)--(20,26)--(0,26)--cycle;
+ \filldraw[fill=water,draw=teal!60] (3,1.5) rectangle (30,12.5);
+ \draw[ink!75,densely dotted,line width=.55pt] (16,0)--(16,26);
+ \node[teal] at (9,7) {芝生};
+ \fill[ink!42] (1.5,20) rectangle (6.5,24.5);
+ \foreach \a/\b in {1.2/4,1.2/10,1.2/16,18.5/17,18.5/23,30.8/3,30.8/11,12/.9,22/.9,10/24.8}{
+ \filldraw[fill=teal!38,draw=teal] (\a,\b) circle (.78);}
+ \fill[ink] (28.55,12.56) rectangle (31.45,13.64);
+ \ifnum\k=1
+ \draw[ochre,densely dashed] (12.55,19.46) rectangle (15.45,20.54);
+ \draw[-{Stealth[length=1.9mm]},ochre,line width=.75pt] (14,19) .. controls (13,10) and (20,5) .. (29.5,1.8);
+ \else
+ \fill[ink] (12.55,19.46) rectangle (15.45,20.54);
+ \fi
+ \ifnum\k>0
+ \fill[ochre] (15.71,15.55) rectangle (16.79,18.45);
+ \fill[ochre] (28.55,.36) rectangle (31.45,1.44);
+ \fi
+ \node[ink] at (16,-3.6) {\ifcase\k ベンチ2台\or 1台追加，1台移動\or 2台追加\fi};
+ \end{scope}}
+\draw[ink,-{Stealth}] (29,18) -- (29,23) node[above]{北};
+\end{tikzpicture}
+\caption{L字型の広場で選ばれた二案．丸は樹木，灰色の区画は売店，細長い長方形はベンチを表す．縦の点線より中心が右にあるベンチを東側と数える．茶色は追加先と移動先を示す．案$y$では破線の位置から南東へ移す．案$x$では元の1台も残る．記号の大きさは説明用である．}
+\label{fig:lsite}
+\end{figure}

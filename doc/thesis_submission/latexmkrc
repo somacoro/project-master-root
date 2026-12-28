@@ -1,0 +1,13 @@
+use Cwd qw(abs_path);
+my $dist = abs_path('../kuisthesis');
+# 配布された latexmkrc と同じ pLaTeX / pBibTeX / dvipdfmx 経路
+$ENV{'TEXINPUTS'} = "./:${dist}:".($ENV{'TEXINPUTS'} // '');
+$ENV{'BSTINPUTS'} = "./:${dist}:".($ENV{'BSTINPUTS'} // '');
+$latex = 'platex -kanji=utf8 -file-line-error -halt-on-error -interaction=nonstopmode %O %S';
+$bibtex = 'pbibtex -kanji=utf8 %O %B';
+$dvipdf = 'dvipdfmx -p a4 %O -o %D %S';
+$pdf_mode = 3;
+$out_dir = 'build';
+$max_repeat = 6;
+$bibtex_fudge = 1;
+

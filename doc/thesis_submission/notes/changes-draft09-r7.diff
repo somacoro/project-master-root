@@ -1,0 +1,87 @@
+diff -ruN a/chapters/01_intro.tex b/chapters/01_intro.tex
+--- a/chapters/01_intro.tex	2026-12-25 19:25:47
++++ b/chapters/01_intro.tex	2026-12-25 20:25:02
+@@ -16,7 +16,7 @@
+ 
+ \subsection{研究目的と研究課題}
+ 
+-本研究の目的は，異なる利用目的を持つ複数人が一つの共有配置を形づくる，空間的な合意形成の過程を支援することである．本論文では，複数人の最小の場合として，LLMで二人の利用者を模擬した対話を対象とする．二人の利用目的と望む配置は，上記のワークショップの第1・3・4班の配置案と，同じ敷地を基にAIで作成した一つの合成案から構成した（\ref{sec:design-dialogue}節）．実在の広場で起こり得る利用の競合を扱うが，市民の発言や対立を再現したものではない．次の三つを研究課題とする．
++本研究の目的は，異なる利用目的を持つ複数人が一つの共有配置を形づくる，空間的な合意形成の過程を支援することである．本論文では，複数人の最小の場合として，LLMで二人の利用者を模擬した対話を対象とする．二人の利用目的と望む配置は，上記のワークショップの第1・3・4班の配置案と，同じ敷地を基にAIで作成した一つの合成案から構成した（\ref{sec:design-dialogue}節）．次の三つを研究課題とする．
+ 
+ \begin{description}
+ \item[RQ1] 自然言語から，誰のどのような空間的希望，優先関係，十分とする水準，操作の要求，訂正，譲歩を把握できるか．
+@@ -26,6 +26,6 @@
+ 
+ 例えば，誰が空き地より席数を優先するかを捉え（RQ1），その反映で席数や空き地がどう変わるかを調べ（RQ2），希望が案に入らない理由をたどる（RQ3）．
+ 
+-本論文の貢献は三つある．第一に，発話から読み取った希望の水準と項目間の比較，示した案や候補と照合して判定した再要求を，人物別の満足度と重みに反映し，編集候補から共有案を選ぶ方法（提案方式）を提案する．第二に，解釈と候補を固定した比較により，優先関係が選択を左右する条件と，誰のどの希望が改善し，保たれ，損なわれたかを示す．第三に，二人の対話と，その記録を使った選び直しから，希望の反映がどこで止まるかを明らかにし，規則を改めたときの変化と残る限界を示す．提案方式を対話で用いたのは最後の二つの対話のみで，比較に用いた基本方式より優れるかは確かめていない．
++本論文の貢献は三つある．第一に，発話から読み取った希望の水準と項目間の比較，示した案や候補と照合して判定した再要求を，人物別の満足度と重みに反映し，編集候補から共有案を選ぶ方法（提案方式）を提案する．第二に，解釈と候補を固定した比較により，優先関係が選択を左右する条件と，誰のどの希望が改善し，保たれ，損なわれたかを示す．第三に，二人の対話と，その記録を使った選び直しから，希望の反映がどこで止まるかを明らかにし，規則を改めたときの変化と残る限界を示す．提案方式については，保存した対話履歴を用いた候補の選び直しと，新たな二つの対話により検証した．
+ 
+ \ref{ch:related}で関連研究，\ref{ch:problem}で予備検討，\ref{ch:method}で手法，\ref{ch:design}と\ref{ch:results}で実験，\ref{ch:discussion}で考察，\ref{ch:conclusion}で結論を述べる．
+diff -ruN a/chapters/04_method.tex b/chapters/04_method.tex
+--- a/chapters/04_method.tex	2026-12-25 20:07:21
++++ b/chapters/04_method.tex	2026-12-25 20:28:15
+@@ -247,7 +247,7 @@
+ 
+ 基本方式にも数量のない増加を評価する効用があり，提案方式にも必須の条件が残るので，条件で絞る方式と効用で比べる方式の対比ではない．主な違いは維持や目標量の扱いにある（表\ref{tab:method-rules}）．対話実験2の基本方式では，「今の芝生は残したい」を現在の面積を下回らない条件に数えた．このため，舗装のために芝生を少しでも減らす候補は，得失によらず，条件をより多く満たす候補の後に並ぶ．$H$が24席のL字型広場で9席を十分とした人の満足度も，9席で$9/24$にとどまる．提案方式は，前者を満足度の低下とし，後者を1とする．
+ 
+-未達数には，L字型広場の比較と対話実験1では，次の選択だけに使う操作の目標（席の追加，合計の台数，今の席数の維持など）を数えた．L字型広場で優先関係を含む14発話には，この目標がない．人工履歴で数えたのは，「屋根の下で座れる場所がほしい」のような数量のない希望に支援側が補った，1席以上という下限だけである．対話実験2では，補った下限を除き，操作の目標に加えて，本人が述べた数量，必須，維持の希望を，後の巡でも数えた．
++未達数には，L字型広場の比較と対話実験1では，次の選択だけに使う操作の目標（席の追加，合計の台数，今の席数の維持など）を数えた．L字型広場で優先関係を含む14発話には，この目標がない．人工履歴で数えたのは，「屋根の下で座れる場所がほしい」のような数量のない希望に支援側が補った，1席以上という下限だけである．対話実験2では，補った下限を除き，本人が述べた数量，必須，維持の希望は後の巡でも，操作の目標は次の選択に限って数えた．
+ 
+ EWはどの項目にも$1/K$を割り当て，Bayesは式\eqref{eq:method-mean}の期待重みを用いる．RSは，比較に整合するすべての順位付けの集合$\mathcal{R}$で順位和重み\cite{llamazaresRS}を平均する．
+ \begin{equation}
+diff -ruN a/frontmatter/abstract_en.tex b/frontmatter/abstract_en.tex
+--- a/frontmatter/abstract_en.tex	2026-12-25 20:08:17
++++ b/frontmatter/abstract_en.tex	2026-12-25 20:29:08
+@@ -1,5 +1,5 @@
+ \begin{eabstract}
+-One person wants to keep a lawn in the middle of a plaza for relaxing. Another wants a wide paved area for events. Keeping the lawn limits events, and widening the pavement leaves less room to rest. Turning words into concrete layouts would let people see whose wishes are met and at what cost.
++One person wants to keep a plaza's central lawn for relaxing; another wants wide paving for events. These wishes compete for space. Turning words into layouts would let people see whose wishes are met and at what cost.
+ 
+ This thesis aims to support spatial consensus building, in which people with different purposes shape one shared layout. For the smallest case of two people, we propose a method that infers and updates each person's spatial preferences from dialogue to select edits. We examine when a wish reaches the layout and what stops it, simulating both users with large language models (LLMs).
+ 
+@@ -9,11 +9,11 @@
+ 
+ We then fixed interpretations and candidates to see how priorities change the choice. In a small L-shaped plaza, equal and Bayesian weights chose different layouts for eight of 36 utterances (14 stated a priority). In six that prioritized total seating, Bayesian weights gave the speaker three more seats than equal weights but cost the other 39\,m$^2$ of event space. In two that prioritized seats near eastern trees, those were unchanged, but the total seating the other wanted rose. In a plaza modeled on a real park with far more candidates, weights differed at ten of 18 points in six artificial histories, and the top choice at one. Under standard aggregation, rank sum weights matched Bayesian top choices.
+ 
+-These comparisons and the dialogues studied next used a base method that counts unmet conditions, whose scope varied by experiment, before weighing gains and losses. In six dialogues with seat and area requirements, both people endorsed a layout with more seats in one, while a request to move a bench persisted in another. In eight without requirements, four with an LLM writing layouts from the full history, no layout was accepted by both. The base method here also counted wishes to keep things, so for the pair competing over lawn and pavement, candidates violating one ranked lower whatever the gains.
++These comparisons and the dialogues studied next used a base method that counts unmet conditions, whose scope varied by experiment, before weighing gains and losses. In six dialogues with seat and area requirements, both people endorsed a layout with more seats in one, while a request to move a bench persisted in another. In eight without requirements, four with an LLM writing layouts from the full history, no layout was accepted by both. The base method here also counted wishes to keep things, so for the pair competing over lawn and paving, candidates violating one ranked lower whatever the gains.
+ 
+-We therefore revised the rules step by step into the proposed method, which treats such wishes as satisfaction, and chose again at four points for this pair. When ``keeping some of the lawn'' was read as partial retention and the satisfaction function was also changed, a layout with lawn beside pavement ranked first at one point. Estimated utility rose for the person who wanted pavement and fell for the other. This was post hoc; the users never saw it.
++We thus revised the rules into the proposed method, treating such wishes as satisfaction, and chose again at four points for this pair. Reading ``keeping some of the lawn'' as partial retention and changing the satisfaction function ranked lawn beside paving first at one. In this post hoc result, not shown to users, estimated utility rose for the one wanting paving and fell for the other.
+ 
+-In two new dialogues with the proposed method, with privately ranked wishes but no requirements, one layout gained a central lawn and a northern stage, and the other a north--south path and western tree shade, which users welcomed. The adjustment for repeated requests applied in ten of 12 selections and changed one. No comparison was extracted from the 28 utterances, so no Bayesian update occurred. In both, users asked for changes to all six layouts.
++In two new dialogues with the proposed method, only the simulated users knew their purposes, desired layouts, and ranked wishes; no amounts were required for acceptance. One layout gained a central lawn and northern stage, and the other a north--south path and western tree shade, which users welcomed. Repeated requests adjusted weights in ten of 12 selections and changed one. No comparison was extracted from 28 utterances, so no Bayesian update occurred. In both, users asked to change all six layouts; none was jointly accepted.
+ 
+-This work contributes a method that links individual preferences to traceable selection of edits; the conditions under which a priority changes the choice, and what each person gains or loses; and five stages at which a wish can stop (interpretation, candidates, measurement, conditions checked first, and the trade-off), with possible support for each. It remains untested whether most of this support works, and whether the proposed method outperforms the base one or helps people agree. Future work includes asking about sufficiency and priorities with trade-offs in view, better candidates and measures, and human studies.
++This work contributes a traceable framework that structures individual spatial preferences from multiple people's utterances and links them to evaluating and selecting edits. It also clarifies when priorities change the chosen layout and what each person gains or loses, and gives support guidelines for five stages where a wish can stop (interpretation, candidate generation, measurement, conditions checked first, and trade-offs). Future work should improve candidates, measures, and dialogues that show trade-offs to confirm satisfaction and priorities, test the proposed method's effectiveness against the base method under matched conditions, and evaluate consensus support with human participants.
+ \end{eabstract}
+diff -ruN a/frontmatter/abstract_ja.tex b/frontmatter/abstract_ja.tex
+--- a/frontmatter/abstract_ja.tex	2026-12-25 20:06:16
++++ b/frontmatter/abstract_ja.tex	2026-12-25 20:29:08
+@@ -1,19 +1,19 @@
+ \begin{jabstract}
+ 中央に芝生を残してくつろぎたい人と，催しのために広い舗装を設けたい人が，一つの広場の配置を考えるとする．芝生を保てば催しの場所は狭くなり，舗装を広げれば休む場所が減る．使い方の異なる人の希望は，同じ場所で競合する．言葉で述べた希望が配置になり，誰の希望がどこまでかない，何と引き換えになるかを見ながら案を改められれば，話し合いによる設計を支えられる．
+ 
+-本研究の目的は，異なる利用目的を持つ複数人が一つの共有配置を形づくる，空間的な合意形成の過程を支援することである．最小の場合として二人を対象とし，自然言語の対話から人物別の空間選好を推定・更新し，編集候補の評価と選択に結び付ける方法を提案する．また，希望が案に反映される条件と，反映を妨げるものを調べた．二人の利用者は大規模言語モデル（LLM）で模擬した．
++本研究の目的は，異なる利用目的を持つ複数人が一つの共有配置を形づくる，空間的な合意形成の過程を支援することである．最小の場合である二人の自然言語対話から人物別の空間選好を推定・更新し，編集候補の評価と選択に結び付ける方法を提案する．希望が案に反映される条件と，反映を妨げるものも調べた．二人の利用者（本人役）は大規模言語モデル（LLM）で模擬した．
+ 
+-提案方式では，席数や面積などの項目ごとに，希望の充足度合いを表す満足度と，その項目の重要度を表す重みを，人物別に定める．両者の積の合計を，その人の候補の効用とする．発話の情報は三つに分けて反映する．(1)どこまで増やすか，保つかという希望の水準は，測定値を満足度に換算する関数を定める．(2)「芝生より座席を優先する」のような項目間の比較は，重みをベイズ更新する根拠とする．(3)案を見た後の再要求は，以前の希望，示した案での量，改善できる候補の有無と照合して規則で判定し，更新後の重みを補正する．候補は，現在の配置にベンチの追加や移動，芝生や舗装の変形などを加えて列挙する．必須の条件を満たし，名指しされた物体の操作を最も多くかなえる候補から，二人の不満の集約値と，編集数に比例する編集ペナルティの和が最小の案を選ぶ．
++提案方式では，席数や面積などの項目ごとに，希望の充足度合いを表す満足度と，その項目の重要度を表す重みを，人物別に定める．両者の積の合計を，その人の候補の効用とする．発話の情報は三つに分けて反映する．(1)どこまで増やすか，保つかという希望の水準は，測定値を満足度に換算する関数を定める．(2)「芝生より座席を優先する」のような項目間の比較は，重みをベイズ更新する根拠とする．(3)案を見た後の再要求は，以前の希望，示した案での量，改善できる候補の有無と照合して規則で判定し，更新後の重みを補正する．候補は，現在の配置にベンチの追加や移動，芝生や舗装の変形などを加えて列挙する．必須の条件を満たし，名指しの操作を最も多くかなえる候補から，二人の不満の集約値と，編集数に比例する編集ペナルティの和が最小の案を選ぶ．
+ 
+-まず，発話から希望と優先関係を読み取れるかを，開発に用いたLLMが作成した50発話の作例で調べた．「全部で4台」と「加えて4台」のように，似た表現の間で意味を意図的に変えたものである．事前に許容範囲を含めて定めた解釈と，主評価では50発話すべて，確認反復では47発話が一致した．
++まず，開発に用いたLLMが「全部で4台」と「加えて4台」など似た表現で意味を変えて作った50発話で，希望と優先関係の読み取りを調べた．主評価では全50発話，確認反復では47発話が，事前に許容した解釈と一致した．
+ 
+ 次に，優先の反映が選択をどう変えるかを，解釈と候補を固定し，規模の異なる二つの広場で調べた．小規模なL字型の人工広場では，36発話（うち優先関係を含む14発話）のうち8発話で，等重みとベイズ更新の選ぶ案が異なった．等重みの案に比べ，総座席数を優先した6発話では席が3席多く，相手の望む催しの面積が39\,m$^2$狭かった．東の木の近くの席を優先した2発話では，その席は同数で，相手の望む総座席数が多かった．優先の反映が本人の利益になるとは限らない．実在の公園を近似した候補数の多い広場では，二人分の人工履歴6本，計18時点中10時点で重みが異なり，うち1時点で第一候補が変わった．標準の集約条件では，順位和重みの第一候補もベイズ更新と一致した．
+ 
+-続いて，二人の対話で希望の反映を妨げるものを調べた．この対話と前段の比較には，発話から得た条件（範囲は実験により異なる）の未達数を，得失より先に比べる基本方式を用いた．受け入れに必要な席数や面積を与えた6対話では，席を増やした案に二人が賛成した例と，ベンチの移動を求め続けた例があった．必要条件を与えない8対話（うち4対話はLLMが全履歴から次の案を作る別の方式）では，二人とも受け入れた案はなかった．この8対話の基本方式は維持の希望も条件に数えたため，中央で芝生と舗装が競合した組では，相手の「残したい」という希望を満たさない候補が，得失によらず後に並んだ．
++続いて，対話で希望の反映を妨げるものを調べた．この対話と前段の比較には，発話から得た条件（範囲は実験により異なる）の未達数を，得失より先に比べる基本方式を用いた．受け入れに必要な席数や面積を与えた6対話では，席を増やした案に二人が賛成した例と，ベンチの移動を求め続けた例があった．必要条件を与えない8対話（うち4対話はLLMが全履歴から次の案を作る別の方式）では，二人がそろって受け入れた案はなかった．この8対話の基本方式は維持の希望も条件に数えたため，中央で芝生と舗装が競合した組では，相手の「残したい」という希望を満たさない候補が，得失によらず後に並んだ．
+ 
+ そこで，維持や目標量を満足度に含める提案方式へ規則を段階的に改め，この組の4時点で選び直した．「一部は芝生を残しつつ」を一部の維持と解釈し，満足度の関数も改めると，1時点で，芝生と舗装を並べる案が第一候補になった．推定した効用は，舗装を望む人で上がり，芝生を保ちたい人で下がった．これは事後の分析であり，この案は対話では示していない．
+ 
+-必要条件を与えず，希望の順位だけを本人役に与えた提案方式の新しい2対話では，一方で中央の芝生と北側のステージが，もう一方で南北の通路と西の木陰が案に入り，肯定された．再要求の補正は12回の選択中10回で働き，1回で選択を変えた．28発話から抽出された項目間の比較は0件で，ベイズ更新は行われなかった．二人は，どちらの対話でも6案すべてに変更を求めた．
++提案方式による新たな2対話では，本人役だけに，利用目的と望む配置の図に加えて希望の順位を示し，受容に必要な数量条件は設けなかった．一方の対話で中央の芝生と北側のステージが，他方で南北の通路と西の木陰が案に入り，肯定された．再要求の補正は12回の選択中10回で働き，1回で選択を変えた．28発話から抽出された項目間の比較は0件，ベイズ更新は0回だった．どちらの対話でも，二人は6案すべてに変更を求め，双方の受容には至らなかった．
+ 
+-本研究の貢献は三つある．第一に，人物別の選好を編集候補の選択に結び付け，選択の理由をたどれる方法を提案した．第二に，優先の反映が選択を変える条件と，本人と相手の得失を示した．第三に，希望の反映が止まる段階を，読み取り，候補，測り方，先に比べる条件，得失の比較の五つに分け，段階ごとに考えられる支援を整理した．支援の多くは効果を検証しておらず，提案方式が基本方式より優れるかも確かめていない．案の得失を示して十分さや優先を尋ねる方法，候補と測り方の改善，人間の参加者による検証が今後の課題である．
++本研究の貢献は，複数人の発話から個人別の空間選好を構造化し，編集候補の評価と選択に結び付ける追跡可能な枠組みを提案した点にある．また，優先関係の反映が配置の選択を変える条件と，その際の本人と他者の得失を明らかにし，希望の反映が止まる五つの段階（発話の解釈，候補生成，測定，先に比べる条件，得失の比較）に応じた支援指針を示した．今後は，案の得失を示して希望の充足度や優先関係を確認する対話手続きと候補生成・測定方法を改善し，条件をそろえた基本方式との比較を通じて提案方式の有効性を検証する必要がある．さらに，人間の参加者による合意形成支援の評価も今後の課題である．
+ \end{jabstract}

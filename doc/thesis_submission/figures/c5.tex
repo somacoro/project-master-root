@@ -1,0 +1,49 @@
+% 人工履歴 C5，第1巡，基本集合。置き場・面積の根拠は notes/review03-figure.md。
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.712mm,y=.712mm,font=\small,
+  existing/.style={draw=teal!80,fill=teal!29,line width=.35pt},
+  canopy/.style={draw=ochre,fill=warm,line width=.8pt}]
+\foreach \k/\name in {0/{基準案},1/{EWの案},2/{BayesとRSの案},3/{未選択案}}{
+  \begin{scope}[shift={({46.8*\k},0)}]
+  \node[ink,inner sep=0pt] at (21.25,47) {\bfseries\name};
+  \filldraw[fill=mist,draw=ink,line width=.5pt]
+    (0,0)--(36.31,0)--(36.31,6.89)--(42.5,18.06)--(42.5,41.5)--(7.18,41.5)--(0,34.08)--cycle;
+  \ifnum\k=2
+    \filldraw[fill=water,draw=teal] (8,7) rectangle (35,34);
+  \else
+    \filldraw[fill=water,draw=teal] (11,10) rectangle (32,31);
+  \fi
+  \node[teal,align=center,inner sep=0pt] at (21.5,20.5)
+    {芝生\\[-.15em]\ifnum\k=2 727.5\else 441\fi\,m$^2$};
+  \fill[ink!35] (9.13,40.39)--(16.17,40.39)--(16.89,36.02)--(12.28,34.32)--(10.1,34.81)--(8.88,39.17)--cycle;
+  \foreach \a/\b in {3.06/35.53,20.53/39.17,25.63/40.15,27.09/37.23,30.97/39.9,30/36.5,38.5/40.87,38.64/31.26,38.5/22.67,37.28/13.35,6.21/7.86,5/31.41,2.09/4.47,6.46/2.04,10.83/4.47,11.8/1.55,21.26/2.52,25.87/3.98,24.17/1.31,29.51/3.5,32.91/6.89,34.37/1.8,1.84/29.22,2.33/25.83,1.36/22.43,2.09/17.57,3.3/15.15,1.36/12.48,8.16/40.39}{
+    \filldraw[existing] (\a,\b) circle (.83);}
+  \fill[ink] (4.56,33.73) rectangle (6.06,37.33);
+  \fill[ink] (18.73,36.17) rectangle (22.33,37.67);
+  \ifnum\k=1
+    \foreach \a/\b in {7/13,9/35}{
+      \fill[ochre] (\a,\b) ++(0,1.8)--++(1.8,-1.8)--++(-1.8,-1.8)--++(-1.8,1.8)--cycle;}
+  \fi
+  \ifnum\k=2
+    \fill[ochre] (17,4.8)--(18.8,3)--(17,1.2)--(15.2,3)--cycle;
+  \fi
+  \ifnum\k=3
+    \filldraw[canopy] (5,20) rectangle (10,25);
+    \fill[ink] (6.06,20.63) rectangle (7.56,24.23);
+  \fi
+  \node[ink,inner sep=0pt,align=center] at (21.25,-7.2)
+    {計\ifnum\k=3 9\else 6\fi 席\\[-.15em]屋根下\ifnum\k=3 3\else 0\fi 席};
+  \end{scope}}
+\filldraw[existing] (30,-18.2) circle (.83);
+\node[ink,right] at (32,-18.2) {既存の木};
+\fill[ochre] (65,-16.4)--(66.8,-18.2)--(65,-20)--(63.2,-18.2)--cycle;
+\node[ink,right] at (67,-18.2) {新植の木};
+\fill[ink] (98.2,-18.95) rectangle (101.8,-17.45);
+\node[ink,right] at (102,-18.2) {ベンチ};
+\filldraw[canopy] (128,-20.7) rectangle (133,-15.7);
+\node[ink,right] at (133.5,-18.2) {屋根の範囲};
+\end{tikzpicture}
+\caption{履歴5の第1巡における基準案と基本集合の三案．右端は事後に抽出した案．全案とも本人役には未提示．上が北，灰色は既設の施設，芝生の数値は利用可能な面積を示す．樹木とベンチは拡大した．}
+\label{fig:c5}
+\end{figure}

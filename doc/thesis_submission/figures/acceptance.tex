@@ -1,0 +1,20 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.82mm,y=.82mm,font=\footnotesize]
+\foreach \k/\name in {0/{(a) EW・第3巡},1/{(b) Bayes・第5巡},2/{(c) Bayes・第6巡}}{
+\begin{scope}[shift={({55*\k},0)}]
+\node[ink] at (21,45.5) {\bfseries\name};
+\input{figures/plaza_base}
+\ifnum\k=0
+ \openbench{34.37/4.05/0,3.61/12.48/90,25.87/6.23/0}\opennew{4.34/17.57/90,18/.9/0}
+\else
+ \openbench{34.37/4.05/0,4.34/4.47/90,25.87/6.23/0,36.866/9.75/61,21.26/4.77/0,29.51/5.75/0,4.34/17.57/90,24.17/3.56/0}
+ \fill[ochre] (.47,.26) rectangle (3.53,1.54);\draw[ochre,densely dashed,line width=.7pt] (2,.9) circle (2.52);
+\fi
+\ifnum\k=2 \opennew{18/.9/0}\fi
+\node[ink] at (21,-5) {\ifcase\k\relax 9席から15席へ\or 27席．破線の移動を要求\or 30席．破線は動かず1台追加\fi};
+\end{scope}}
+\end{tikzpicture}
+\caption{対話実験1で提示した配置．(a)は反復1，(b)と(c)は反復2の対話である．上が北で，実線で囲んだベンチは直前の案から追加したもの，破線で囲んだベンチはG4が移動を求めたものである．保存した座標から説明用に描き直した．}
+\label{fig:acceptance}
+\end{figure}

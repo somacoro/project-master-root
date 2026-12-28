@@ -1,0 +1,69 @@
+--- a/chapters/01_intro.tex
++++ b/chapters/01_intro.tex
+@@ -24,6 +24,6 @@
+ 
+ 中心に置くのはRQ2である．例えば「空き地の広さより席数を優先したい」と誰が述べたかを捉える（RQ1）．その優先を考慮した場合としない場合で，同じ候補から選ぶ案が変わるか，席が増えるか，相手の望む空き地がどれだけ残るかを調べる（RQ2）．相手が既に満たしていた条件を保つことと，二人の重点をともに改善することは区別する．さらに，案を見た二人が何を受け入れ，何を改めて求めたかを調べる（RQ3）．
+ 
+-本論文の貢献は二つある．第一に，広場の編集候補を生成し，発話から人物別に記録した希望と，優先関係に基づいて更新した重要度を用いて，各候補を評価し共有案を選ぶ方法を提案する．第二に，実現可能な候補の有無，候補の順位，人物間の評価の集約，選択案での各人の得失をたどり，選好の更新が配置の変更や本人の望む改善につながる条件を分析する．
++本論文の貢献は二つある．第一に，発話から人物別に記録した希望と優先関係を，広場の編集案の選択に結び付ける方法を提案する．優先関係に応じて重要度を更新し，生成した編集候補ごとに各人の効用を求め，二人の評価を集約して共有案を選ぶ．第二に，希望を満たす候補の有無と順位をたどり，優先関係が選択を左右する条件を分析する．特に，案が変わったとき，誰のどの希望が改善し，何が保たれ，何が損なわれたかを明らかにする．
+ 
+ \ref{ch:related}で関連研究を整理し，\ref{ch:problem}の予備検討を踏まえて\ref{ch:method}で手法を示す．\ref{ch:design}と\ref{ch:results}では，大規模言語モデル（Large Language Model，以下LLM）による発話の解釈を固定した比較と，人工履歴による探索的な統制比較を扱う．これらの比較では案を提示せず，案への反応は別にLLMが利用者役を務める対話で調べる．\ref{ch:discussion}で合意に向けた調整への示唆と限界を考察し，\ref{ch:conclusion}で結論を述べる．
+--- a/chapters/02_related.tex
++++ b/chapters/02_related.tex
+@@ -52,7 +52,9 @@
+ 
+ 提案を見た人の反応を次案に生かす手続きとして，Tesslerら\cite{tessler}は参加者の意見から共通点を表す文を生成し，批評を受けて修正した．空間設計では，言葉で示した折衷案を配置に移す段階がある．例えばHanら\cite{han}のオフィス設計課題では，幸福度と生産性をそれぞれ重視する二人に仮想エージェントが机の交換などを提案し，家具の操作は参加者が行った．Teoら\cite{teo}も，仮想空間での顔情報の提示位置を調べるため，同じ家具を置きたい人と置きたくない人が交互に配置を変える課題を用いた．
+ 
+-Zhouら\cite{zhouPlanning}の都市計画支援では，住民役のエージェントが議論し，計画者役が土地利用案を修正する．住民役ごとに，特に必要とする土地利用の種類のうち500\,m未満の距離にある割合で満足度を測る．本研究では一つの広場を対象に，発話で優先された項目が個々の編集候補の順位を変え，選択を経て席数や面積にどう表れるかを追う．対話では，相手のために移動を提案したか，実際にベンチが移動したか，提示された配置に相手がどう応じたかを区別する．
++Zhouら\cite{zhouPlanning}の都市計画支援では，住民役のエージェントが議論し，計画者役が土地利用案を修正する．住民役ごとに，特に必要とする土地利用の種類のうち500\,m未満の距離にある割合で満足度を測る．
++
++発話から推定した選好をこうした共同設計に用いるとき，案が変わっただけでは，発言した人の希望が改善したかは分からない．例えば，木の近くの席を優先して案を選び直しても，各項目を等しく重み付けした案と比べ，その席数は変わらず，相手が求める総座席数だけが増えることがある．そこで本研究では，発話の解釈と編集候補を固定して重み付けを変え，個人別効用，集約後の順位，選択案の席数や面積を対応付ける．これにより，誰の優先関係を反映して案が変わり，誰のどの希望が改善したかを調べる．対話では，相手のために移動を提案したか，実際にベンチが移動したか，相手がどう応じたかを区別する．
+ 
+ 言語モデルが本人役を務める場合には，反応の解釈に限界がある．
+ Seshadriら\cite{seshadri}は，小売サービスの課題で利用者役を言語モデルが務める場合と人間が務める場合を比較し，対応するエージェントの成功率に差が生じることを報告した．
+--- a/chapters/results_dialogue.tex
++++ b/chapters/results_dialogue.tex
+@@ -1,10 +1,12 @@
+ \subsection{本人役との対話における修正の提案と受容}\label{sec:res-dialogue}
+ 
+-境南の6対話で得た126発話（反復ごとに共有した初発6件と提示後の反応120件）のうち，事後のAI照合で優先が読み取られたのは6発話である．3件はG3の初発で，例えば反復1の「芝生でなくてもかまいません」は催しの空間の確保を芝生より優先すると読める．システムは芝生を必須としないことだけを記録した．残る3件では，反復2のBでG4が増設より特定のベンチの移動を優先した．個々のベンチの移動は重みを与える項目に含まれない．
++境南の6対話の126発話（共有した初発6件と反応120件）中，事後のAI照合で優先が読めたのは6件だった．3件はG3の初発で，反復1の「芝生でなくてもかまいません」は催しの空間を優先すると読めるが，芝生が必須でないことだけを記録した．残る3件では反復2のBでG4が増設よりベンチの移動を優先した．個別の移動は効用の項目に含まれない．特定の物体を指す依頼は12発話で保留された．
+ 
+-この6発話を含む全126発話で，重みの更新に使える項目間の比較は記録されなかった．終了時に効用に含めた項目は，G3では全対話で座席，G4では3対話が芝生，3対話が芝生と座席であった．特定の物体を指す依頼は12発話で保留され，木の近くの席の数量には単位の検証を通らない例もあった．
++重み更新に使える項目間の比較は1件も記録されなかった．三方式とも，G3の効用に用いた項目は全60巡で座席数のみだった．G4では芝生面積のみが31巡，芝生面積と座席数が29巡だった．
+ 
+-各巡の履歴を固定すると，全60巡でAとBの重みが等しく，A，B，Eの選択も一致した．候補は各巡736～15,736件で，件数の上限で打ち切った巡はなかった．同じ初発から別々に対話したAとBで提示配置が一致したのは，各10案中，反復1で10案，反復2で1案，反復3で2案であった．いずれも第1案への応答から発話が異なり，その後の配置の差を重み付けには帰せない．
++G3は初発で東西の木の近くに各3席以上を求めた．単位「席」を「座席数」だけに認めたため，この希望は抽出後の検証で除外された．後に維持の希望として記録した例でも，維持に対する満足度は未定義だった．全6対話の最終案はこの私的条件を満たしたが，木の近くの席はどの巡でも効用に含まれず，表\ref{tab:method-scales}の上限69席は使われなかった．
++
++履歴を固定すると全60巡で三方式の重みと選択が一致した．候補は各巡736～15,736件で打切りはなかった．同じ初発で別々に対話したAとBの提示配置は，各10案中，反復1で10案，反復2で1案，反復3で2案が一致した．第1案への応答から発話が異なり，配置の差を重み付けには帰せない．
+ 
+ \newpage
+ 反復1の初発でG3は広場全体で12席以上を求め，G4は中央の芝生を望んだ．G3は「南側にも、集まって座り、おしゃべりできる場所があるといいですね」と述べ，G4は「周りの木々を眺めながらぐるっと散歩できる広場にしたいです」と伝えた．
+--- a/frontmatter/abstract_en.tex
++++ b/frontmatter/abstract_en.tex
+@@ -5,12 +5,12 @@
+ 
+ A large language model extracts requests, comparisons, and reactions to proposals. The system records these separately for each speaker and updates the weights of their objectives by Bayesian inference from pairwise comparisons. It generates candidates by moving or adding benches or reshaping the lawn. For each layout, it converts seat counts and areas in the requested locations into satisfaction scores. Their weighted sum gives each person's utility. Among feasible layouts with the fewest unmet conditions, the system minimizes the sum of mean dissatisfaction, a smooth approximation of maximum dissatisfaction, and editing costs.
+ 
+-We tested interpretation separately from layout selection and dialogue. Using AI, we constructed pairs of contrasting utterances and specified acceptable readings in advance. The model matched these expectations for all 50 new examples in the main evaluation and 47 on repetition. The readings differed over how long an indirectly expressed priority should apply.
++We tested whether the model could distinguish the intended meanings of paired examples. We used AI to construct the pairs and specify acceptable readings in advance. The model matched an allowed reading for all 50 new utterances in the main evaluation and 47 on repetition. One ambiguity concerned how long an indirectly expressed priority should apply.
+ 
+ \newpage
+ We applied 36 utterances separately to one L-shaped plaza layout. A post hoc comparison held the interpretations and 340 candidates fixed. Of 14 utterances expressing a priority, eight led to gains on that priority over the previous layout under each method. Requiring no decline on any of the other person's measures reduced the count to six for equal weights and zero for both Bayesian and rank-based weights.
+ 
+-Equal and Bayesian weights yielded different choices for eight of 36 utterances, always between the same two layouts. For six utterances prioritizing total seating, Bayesian weighting added three seats at the cost of 39\,m$^2$ of event space for the other person. For two prioritizing seats near trees in the east, both layouts offered nine such seats. Bayesian choices matched rank-based choices with the smooth maximum and equal-weight choices with the exact maximum.
++Equal and Bayesian weights gave different choices for eight of 36 utterances, always between the same two layouts. For six utterances prioritizing total seating, Bayesian weighting added three seats at the cost of 39\,m$^2$ of event space for the other person. For two prioritizing seats near trees in the east, both layouts offered nine such seats. Bayesian choices matched rank-based choices at the original setting ($\tau=0.05$) and equal-weight choices with the exact maximum.
+ 
+ An exploratory comparison used six artificial histories with fixed interpretations. We tested two candidate sets at the same 18 time points. Bayesian weights differed from equal weights at ten points in each set. Candidate pairs reversed order at all ten, but the top choice changed at just one. A post hoc analysis found five points with two identifiable priorities. Only the point where the choice changed allowed both to improve. All methods favored gains from planting trees or expanding the lawn over a layout that preserved the lawn and increased both sheltered and total seating. We found 11 opportunities for one person to gain on their priority while preserving the other's previously satisfied conditions. All methods realized the same eight in both sets.
+ 
+--- a/frontmatter/abstract_ja.tex
++++ b/frontmatter/abstract_ja.tex
+@@ -10,7 +10,7 @@
+ \newpage
+ L字型広場の同じ配置に36発話を一つずつ適用し，保存した解釈と340候補を固定して，等重み，ベイズ更新，順位重みを事後に比較した．優先関係のある14発話のうち，直前案より本人の重点項目が改善したのは三方式とも8発話であった．相手の全項目も維持できたのは等重みで6発話，ベイズ更新と順位重みで各0発話だった．
+ 
+-等重みとベイズ更新で選択が異なったのは36発話中8発話で，いずれも同じ二案の間であった．総座席数を優先した6発話では，ベイズ更新で等重みより3席増えたが，相手の望むイベント面積が39\,m$^2$減った．東側の木の近くの席を優先した2発話では，その席数は両案とも9席であった．ベイズ更新の選択は，最大不満の近似を使うと順位重みと，厳密な最大値を使うと等重みと一致した．
++等重みとベイズ更新で選択が異なったのは36発話中8発話で，いずれも同じ二案の間であった．総座席数を優先した6発話では，ベイズ更新で等重みより3席増えたが，相手の望むイベント面積が39\,m$^2$減った．東側の木の近くの席を優先した2発話では，その席数は両案とも9席であった．最大不満を近似した元の設定（$\tau=0.05$）では，ベイズ更新と順位重みが全36発話で同じ案を選んだ．厳密な最大値を使うとベイズ更新と等重みの選択が全件で一致した．
+ 
+ 二人の発話と解釈を固定した人工履歴6本を用い，二つの候補集合で同じ18時点を調べる探索的な統制比較を行った．どちらの集合でも，等重みとベイズ更新で重みが異なる10時点すべてで候補対の順位が逆転したが，第一候補が異なったのは同じ1時点であった．双方の重点を特定できた5時点を事後に調べると，同時に改善できる候補があったのもこの時点だけだった．基準案の芝生を保ち，屋根下の席と総座席数をともに増やせる案があったが，三方式とも芝生の拡大や新植による効用の増加を高く評価し，この案を選ばなかった．一方，各時点の一人を単位に，本人の重点を改善しつつ相手が既に満たした条件を保てる11人時点を調べると，いずれの集合でも三方式が同じ8人時点で両立案を選んだ．
+ 

@@ -1,0 +1,199 @@
+diff -ruN -x n a/chapters/01_intro.tex b/chapters/01_intro.tex
+--- a/chapters/01_intro.tex	2026-12-24 14:14:28
++++ b/chapters/01_intro.tex	2026-12-24 14:23:55
+@@ -26,6 +26,6 @@
+ 
+ 例えば「空き地の広さより席数を優先したい」と誰が述べたかを捉える（RQ1）．その優先を考慮するか否かで，同じ候補から選ぶ案が変わるか，席が増えるか，相手の望む空き地がどれだけ残るかを調べる（RQ2）．さらに，案をやり取りする中で，どの希望が入り，どの希望が何度述べても入らないのか，その理由を選択の過程からたどる（RQ3）．理由が分かれば，編集の範囲を広げるのか，何と引き換えなら受け入れるかを尋ねるのかを選べる．
+ 
+-本論文の貢献は三つある．第一に，発話から人物別に取り出した希望の水準，項目間の比較，提示案への再要求を，満足度，重要度，一時的な補正に反映して共有案を選ぶ方法を提案する．第二に，解釈と候補を固定した比較により，優先関係が選択を左右する条件と，誰のどの希望が改善し，保たれ，損なわれたかを示す．第三に，言語モデルが演じる二人の対話と，その記録を使った選び直しから，希望の反映がどこで止まるかを明らかにし，規則を改めたときの変化と残る限界を示す．提案する方法は，対話で見つかった問題を受けて改めたもので，二つの対話で試した段階にあり，以前の規則に対する優位性は主張しない．
++本論文の貢献は三つある．第一に，発話から人物別に取り出した希望の水準，項目間の比較，提示案への再要求を，満足度，重要度，重要度の補正に反映して共有案を選ぶ方法を提案する．第二に，解釈と候補を固定した比較により，優先関係が選択を左右する条件と，誰のどの希望が改善し，保たれ，損なわれたかを示す．第三に，言語モデルが演じる二人の対話と，その記録を使った選び直しから，希望の反映がどこで止まるかを明らかにし，規則を改めたときの変化と残る限界を示す．提案する方法は，対話で見つかった問題を受けて改めたもので，二つの対話で試した段階にあり，以前の規則に対する優位性は主張しない．
+ 
+ \ref{ch:related}で関連研究，\ref{ch:problem}で予備検討，\ref{ch:method}で手法，\ref{ch:design}と\ref{ch:results}で実験，\ref{ch:discussion}で考察，\ref{ch:conclusion}で結論を述べる．
+diff -ruN -x n a/chapters/02_related.tex b/chapters/02_related.tex
+--- a/chapters/02_related.tex	2026-12-24 14:17:42
++++ b/chapters/02_related.tex	2026-12-24 14:23:55
+@@ -18,7 +18,7 @@
+ 
+ 提示された案への反応から重みを調整する方法もある．Reillyら\cite{reilly}の商品推薦では，利用者が複数の属性の変更をまとめた要求を選ぶと，選ばれた商品に合わせて望ましい属性値を改め，以前の値との差に応じて各属性の重みを変える．ただし，同じ要求が繰り返されても，その項目を以前より重視するようになったとは限らない．Litmanら\cite{litman}は，音声対話システムの誤りを直そうとする利用者の発話を分析し，元の発話の単純な繰返し，省略，言い換えなどに分類した．配置の相談でも，案に反映されなかった希望を言い直すことがある．
+ 
+-そこで本研究では，「芝生より座席を優先する」のように二つの項目を比べた発話だけを，重みのベイズ更新の根拠とする．要求の繰返しは優先の証拠とみなさず，案を見た後も満たされない希望に限った一時的な補正として別に扱う（\ref{sec:method-weight}節）．「中央が空くなら，今回は端の席でよい」を「端の席を好む」と記録すると，条件が変わった後も端への移動を高く評価してしまう．このため，今回の案への反応と，後の案にも引き継ぐ希望や優先関係を分ける．検証にはRibeiroらのCheckList\cite{checklist}と同様に，入力表現の一部を変えたときに変わるべき情報と保つべき情報を定める．
++そこで本研究では，「芝生より座席を優先する」のように二つの項目を比べた発話だけを，重みのベイズ更新の根拠とする．要求の繰返しは優先の証拠とみなさず，案を見た後も満たされない希望に限った重みの補正として別に扱う（\ref{sec:method-weight}節）．「中央が空くなら，今回は端の席でよい」を「端の席を好む」と記録すると，条件が変わった後も端への移動を高く評価してしまう．このため，今回の案への反応と，後の案にも引き継ぐ希望や優先関係を分ける．検証にはRibeiroらのCheckList\cite{checklist}と同様に，入力表現の一部を変えたときに変わるべき情報と保つべき情報を定める．
+ 
+ \subsection{優先関係の推定と複数人の効用の集約}
+ 
+diff -ruN -x n a/chapters/04_method.tex b/chapters/04_method.tex
+--- a/chapters/04_method.tex	2026-12-24 14:15:54
++++ b/chapters/04_method.tex	2026-12-24 14:24:04
+@@ -5,7 +5,7 @@
+ 
+ \subsection{全体の構成と対話の流れ}\label{sec:method-overview}
+ 
+-広場と候補は二人に共通だが，何をどこで測り，どこまであれば十分で，何を優先するかは人によって異なる．図\ref{fig:method-flow}のように，公開された発話から三種類の情報を人物別に取り出し，それぞれ別の役割を持たせる．希望の水準は，配置の測定値を満足度に換算する関数を定める．項目間の比較は，どの希望を重く見るかを表す重みをベイズ更新する．提示案を見た後の再要求は，まだ満たされていない希望の重みを一時的に高める．
++広場と候補は二人に共通だが，何をどこで測り，どこまであれば十分で，何を優先するかは人によって異なる．図\ref{fig:method-flow}のように，公開された発話から三種類の情報を人物別に取り出し，それぞれ別の役割を持たせる．希望の水準は，配置の測定値を満足度に換算する関数を定める．項目間の比較は，どの希望を重く見るかを表す重みをベイズ更新する．提示案を見た後の再要求は，満たされなかった希望の重みを，その根拠が有効な間だけ高める．
+ 
+ \input{figures/method_flow}
+ 
+@@ -130,12 +130,12 @@
+ \end{equation}
+ となる．
+ 
+-比較を述べなくても，案を見て「やはり南側に席がほしい」と繰り返す人はいる．これは，その希望を他より重視する表れかもしれないが，前の要求が案に反映されなかったための言い直しでもあり得る．そこで改訂方式では，再要求を比較の証拠としてベイズ更新に加えず，次の案を選ぶときだけ働く補正として扱う．条件を満たす項目で$r_{p,k}=1$，それ以外で$r_{p,k}=0$とし，
++比較を述べなくても，案を見て「やはり南側に席がほしい」と繰り返す人はいる．これは，その希望を他より重視する表れかもしれないが，前の要求が案に反映されなかったための言い直しでもあり得る．そこで改訂方式では，再要求を比較の証拠としてベイズ更新に加えず，重みの補正として別に扱う．補正は，案を選ぶたびに，その時点で有効な根拠から計算し直す．有効な根拠のある項目で$r_{p,k}=1$，それ以外で$r_{p,k}=0$とし，
+ \begin{equation}
+  \widetilde{w}_{p,k}=\frac{\widehat{w}_{p,k}(1+\lambda r_{p,k})}{\sum_{j\in\mathcal{K}_p}\widehat{w}_{p,j}(1+\lambda r_{p,j})},\qquad \lambda=0.25
+  \label{eq:update-weight}
+ \end{equation}
+-を式\eqref{eq:method-utility}に使う．補正するのは，次の四つをすべて公開情報で確かめられた場合に限る．
++を式\eqref{eq:method-utility}に使う．補正の根拠とするのは，それまでに示したいずれかの案について，次の四つをすべて公開情報で確かめられた再要求に限る．
+ \begin{enumerate}
+ \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+ \item 案を選ぶ前に，本人がその希望を述べていた．
+@@ -143,6 +143,10 @@
+ \item その案での量が，0である，前の案から増えていない，目標量に届いていない，または本人が不足を明言した，のいずれかに当たる．
+ \item その案を選んだときの候補に，必須の条件を守りながらその量をさらに増やせるものがあった．
+ \end{enumerate}
++比較として記録した語句は，重ねて数えない．
++
++根拠は一度の選択で消えず，失効するまで後の選択でも使う．失効するのは，本人が後の発話で，同じ項目と場所について肯定するか，維持（一部の維持を含む），減少，上限を述べるか，希望を取り下げたときである．目標量のある希望では，本人が量を改めるか，直前の案が目標量に届いたときにも失効する．今回限りの操作として述べた再要求は，直後の選択だけで使う．したがって，本人が再び触れなくても補正は続き得る．数量のない増加の希望では，案の中で量が増えただけでは失効しない．
++
+ 何度繰り返しても倍率は1.25を超えない．四項目の重みが等しいとき一項目だけを補正すると，その重みは$5/17\simeq0.294$，ほかは$4/17\simeq0.235$となる．補正によって，本人の述べた比較の順が並ぶか覆るときは，下位の項目の補正を外す．補正後の値は優先関係の推定値ではなく，$\lambda$も試行のために定めた．
+ 
+ \subsection{編集候補の生成と制約}\label{sec:method-candidates}
+diff -ruN -x n a/chapters/05_design.tex b/chapters/05_design.tex
+--- a/chapters/05_design.tex	2026-12-24 14:14:16
++++ b/chapters/05_design.tex	2026-12-24 14:23:55
+@@ -112,7 +112,7 @@
+ \begin{description}
+ \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+ \item[従来の規則] 対話で用いた規則．計241,469候補の評価と順位が保存値と一致することを確かめた．
+-\item[条件の整理] 維持，数量，物体を名指ししない操作を未達数から外し，元の尺度$H$のまま満足度に入れる．一部の維持は，この段階から残るかどうかで評価する．評価する項目が増えて1項目当たりの重みが下がるので，複数の変更を含む．
++\item[条件の整理] 維持，数量，物体を名指ししない操作を未達数から外し，元の尺度$H$のまま満足度に入れる．一部の維持は，この段階から残るかどうかで評価する．評価する項目の構成と，それに伴う重みの配分も同時に変わるため，維持を先に比べなくしたことだけの効果は，この段階からは分けられない．
+ \item[満足度の変更] 同じ項目と重みのまま，満足度を式\eqref{eq:method-satisfaction}に替える．
+ \item[再要求の補正] 式\eqref{eq:update-weight}の補正だけを加える．これで改訂方式となる．
+ \end{description}
+diff -ruN -x n a/chapters/07_discussion.tex b/chapters/07_discussion.tex
+--- a/chapters/07_discussion.tex	2026-12-24 14:11:47
++++ b/chapters/07_discussion.tex	2026-12-24 14:25:16
+@@ -26,7 +26,7 @@
+ 
+ 重みを変えて選択が変わり得るのは，第5段階まで届いた希望だけである．未達数が最小の候補が一つに絞られれば重みは働かず，複数残っても，各人の満足度が候補間で同じなら優劣は変わらない．対話実験3では，再要求の補正が12回中10回で働いたが，選択を変えたのは1回だった．残った要求の多くは，候補がないか，応じても測定値が変わらないものだった．繰り返された要求を重く扱うだけでは，こうした要求には応えられない．
+ 
+-改訂方式は第4段階を改め，維持の希望を得失の比較に含めた．保存した履歴では，それだけで争点の希望が入った時点はなく，芝生と舗装を並べる案が選ばれたのは，一部の維持という読み取りと満足度の式も改めた1時点だけであった．止まる段階が第4から第5に移ると，何を失うかを比べた結果として選ばれなかったと説明できる．従来方式では，相手がどこまで譲れるかを問う前に候補の順位が下がっていた．
++改訂方式は第4段階を改め，維持の希望を得失の比較に含めた．選び直しでは，この変更を含む条件の整理の段階で争点の希望が入った時点はなかった．ただし，項目の構成と重みの配分も同時に変わっており，維持を先に比べなくしたことだけの効果は分けられない．芝生と舗装を並べる案が選ばれたのは，一部の維持という読み取りと満足度の式も改めた1時点だけだった．止まる段階が第4から第5に移ると，何を失うかを比べた結果として選ばれなかったと説明できる．従来方式では，どこまで譲れるかを問う前に順位が下がった．
+ 
+ 第5段階での重みの働きは，L字型の広場で確かめられる．ある人の二項目の満足度を$s_1,s_2$とし，第1項目の重みを$\Delta w$だけ上げて第2項目を同じだけ下げると，二案$x,y$の効用差の変化は
+ \begin{equation}
+@@ -43,7 +43,7 @@
+ 
+ 対話で繰り返し問題になったのは，優先関係よりも，希望の水準と場所の解釈であった．
+ 
+-「残したい」は，減らしてよい量を伝えない．現在の面積の維持と読めば，相手の希望のために芝生を譲る案は不利になる．一部の維持と読めば，351\,m$^2$の芝生は満足度1となるが，それで足りると本人が述べたわけではない．どちらの読み方でも，残す量を支援側が決めてしまう．選び直しで得た芝生と舗装の案は，「この広さなら受け入れられるか」を本人に尋ねる材料として使うのがよい．維持の扱いを変えたことの利益も一様ではなかった．現在の量を基準にすると減少の影響が大きく表れ，舗装を守りたい人がいる反復2では，芝生を設ける案がかえって選ばれにくくなった．
++「残したい」は，減らしてよい量を伝えない．現在の面積の維持と読めば，相手の希望のために芝生を譲る案は不利になる．一部の維持と読めば，351\,m$^2$の芝生は満足度1となるが，それで足りると本人が述べたわけではない．どちらの読み方でも，残す量を支援側が決めてしまう．選び直しで得た芝生と舗装の案は，「この広さなら受け入れられるか」を本人に尋ねる材料として使うのがよい．維持の満足度の式を変えたことの利益も一様ではなかった．現在の量を基準にすると減少の影響が大きく表れ，舗装を守りたい人がいる反復2では，芝生を設ける案がかえって選ばれにくくなった．
+ 
+ 「いいですね」は，十分になったことを伝えない．対話実験1では，12席以上という条件を満たし，二人が賛成した後も30席まで増えた．対話実験3でも，二人が木のそばの席を肯定した後に，求められていないベンチが2台加わった．数量のない増加の希望では上限まで満足度が上がり続けるため，残った要求に応じる編集よりも，ベンチを足す編集が選ばれた．満足したので増やさなくてよいのか，まだ増やしてほしいのかを確かめる必要がある．肯定を十分とみなす規則も考えられるが，丁寧な受け答えを満足と取り違えるおそれがあり，どう読むかは決めていない．
+ 
+diff -ruN -x n a/chapters/08_conclusion.tex b/chapters/08_conclusion.tex
+--- a/chapters/08_conclusion.tex	2026-12-24 14:16:09
++++ b/chapters/08_conclusion.tex	2026-12-24 14:23:55
+@@ -1,6 +1,6 @@
+ \section{結論}\label{ch:conclusion}
+ 
+-利用目的や理想の配置が異なる二人が，対話を通じて広場の配置を形づくる過程を支援する方法を提案した．発話から，どこまで望むか，何を優先するか，案を見て何を求め直したかを人物別に取り出し，満足度，ベイズ更新による重要度，一時的な補正に反映して，編集候補から共有案を選ぶ．
++利用目的や理想の配置が異なる二人が，対話を通じて広場の配置を形づくる過程を支援する方法を提案した．発話から，どこまで望むか，何を優先するか，案を見て何を求め直したかを人物別に取り出し，満足度，ベイズ更新による重要度，その補正に反映して，編集候補から共有案を選ぶ．
+ 
+ 作例では，許容と不満の組合せなど間接的な表明からも優先関係を取り出せたが，三つの対話実験では更新に使える比較が抽出されず，ベイズ更新は働かなかった．解釈と候補を固定すると，等重みとベイズ更新の選択は，L字型広場の36発話中8発話，人工履歴の18時点中1時点で異なった．総座席数を優先した6発話では3席増え，相手の望むイベント面積が39\,m$^2$減った．東の木の近くの席を優先した2発話では，相手の望む総座席数だけが増えた．元の設定では順位重みも同じ案を選び，ベイズ更新に固有の優位性は示されなかった．
+ 
+diff -ruN -x n a/chapters/results_dialogue.tex b/chapters/results_dialogue.tex
+--- a/chapters/results_dialogue.tex	2026-12-24 14:02:54
++++ b/chapters/results_dialogue.tex	2026-12-24 14:24:45
+@@ -59,4 +59,4 @@
+ 
+ \textbf{解釈と測り方のずれ．}反復1の第7案に対し，Yは「一部は芝生を残しつつ」舗装を求めたが，記録では芝生を現在の727.5\,m$^2$以上に保つ条件となった．また，Xが求めた南側の通路だけを舗装する候補は毎回あったが，幅6\,m未満の面は測定に含めないため，満足度は上がらなかった．第1班と第3班の組の反復2では，「南側」を敷地の南半分としたため，第6案で西の縁の南寄りに組ができると測定上はYの希望が達成された．Yは第10案にも「南側にはまだテーブルがない」と述べた．
+ 
+-同じ初発から始めた反復1のFHは，第4案で273\,m$^2$の芝生と351\,m$^2$の舗装を並べ，Yは「この案で受け入れます」と答えた．Xは芝生を評価しつつ，南側の通路とトイレの周りの舗装を求め続けた．中央を分け合う配置は，二人の希望の一つの折り合い方として対話の中で実際に示されている．従来方式のBでは，中央に舗装を設ける候補が第2案以降は毎回ありながら，維持の条件を満たさないために順位が下がった．維持の扱いを改めると選択が変わるかを，次に調べる．
++同じ初発から始めた反復1のFHは，第4案で273\,m$^2$の芝生と351\,m$^2$の舗装を並べ，Yは「この案で受け入れます」と答えた．Xは芝生を評価しつつ，南側の通路とトイレの周りの舗装を求め続けた．中央を分け合う配置は，二人の希望の一つの折り合い方として対話の中で実際に示されている．従来方式のBでは，中央に舗装を設ける候補が第2案以降は毎回ありながら，維持の条件を満たさないために順位が下がった．維持を含む規則を改めると選択が変わるかを，次に調べる．
+diff -ruN -x n a/chapters/results_revised.tex b/chapters/results_revised.tex
+--- a/chapters/results_revised.tex	2026-12-24 14:16:34
++++ b/chapters/results_revised.tex	2026-12-24 14:23:55
+@@ -1,6 +1,6 @@
+ \subsection{満足度と維持の扱いを改めた選び直し}\label{sec:res-update}
+ 
+-対話実験2の4時点で，従来の規則から改訂方式へ段階的に規則を替えて選び直した（表\ref{tab:update-choice}）．維持の希望を未達数から外すだけでは，対立する相手の希望を入れる案は第一候補にならなかった．改善する候補の順位は大きく動いたが，効用の比較で上回れなかった．芝生と舗装を並べる案が選ばれたのは，4時点のうち反復1の第8案だけである．
++対話実験2の4時点で，従来の規則から改訂方式へ段階的に規則を替えて選び直した（表\ref{tab:update-choice}）．維持などの希望を未達数から満足度に移した条件の整理の段階では，どの時点でも，対立する相手の希望を入れる案は第一候補にならなかった．改善する候補の順位は大きく動いたが，効用の比較で上回れなかった．ただし，この段階では評価する項目の構成と重みの配分も変わっており，維持を先に比べなくしたことだけの効果は分けられない（\ref{sec:design-replay}節）．芝生と舗装を並べる案が選ばれたのは，4時点のうち反復1の第8案だけである．
+ 
+ \begin{table}[tbp]
+ \centering
+@@ -67,7 +67,7 @@
+ 
+ \textbf{他の時点．}反復2の第8案では，芝生を求めるXと舗装を保ちたいYの立場が入れ替わる．直した解釈では，条件の整理の段階で芝生を設ける候補が9位まで上がり，選択案との評価の差は0.0005に縮まったが，満足度の式を改めると順位は279位に下がった．現在の量を分母とする維持の式では，同じ面積を減らしたときの減点が大きくなり，Yの求める舗装を減らす案が不利になったためである．満足度の式の変更は，どちらの希望にも一様に有利に働くわけではない．
+ 
+-反復1の第2案では，条件の整理だけで，木1本とテーブル1台の案からテーブル2台の案に替わった．Yの求めるテーブルは増えたが，Xの求める西側の新しい木は1本から0本になった．各段階の選択案を，改訂方式の尺度と重みで従来の規則の選択案と比べると，4時点のいずれでも，二人の推定した効用がともに上がった例はなかった（付録E）．
++反復1の第2案では，条件の整理の段階で，木1本とテーブル1台の案からテーブル2台の案に替わった．Yの求めるテーブルは増えたが，Xの求める西側の新しい木は1本から0本になった．各段階の選択案を，改訂方式の尺度と重みで従来の規則の選択案と比べると，4時点のいずれでも，二人の推定した効用がともに上がった例はなかった（付録E）．
+ 
+ 再要求の補正では，4時点とも重みが変わった．例えば反復1の第8案で，直した解釈でのYの中央の舗装の重みは0.200から0.227になった．しかし，第一候補はどの時点でも変わらなかった．この4時点には比較の記録がなく，ベイズ更新による重みは等しい．
+ 
+@@ -101,7 +101,7 @@
+ 
+ 通路と広い舗装を両方含む候補は，通路の要求が出た後の5回とも0件だった．舗装の形は一つしか選べないためである．第3案を選ぶときには，芝生351\,m$^2$と舗装348.25\,m$^2$を並べる案が2位にあり，選択案との評価差は0.0100だった．通路が一度できると，広場を舗装する候補は通路を失う．芝生と広い舗装を並べる候補の順位は，第4案以降，4,959位，8,596位，13,671位と下がった．
+ 
+-\textbf{再要求の補正が選択を変えた場面．}Xは第1案から第3案までの反応で，西の新しい木と東の既存の木のそばにベンチを置くよう繰り返した．第4・5案は敷地の西半分にベンチを2台ずつ足した．その後のXの反応に東の席への言及はないが，まだ実現していないため，補正の根拠として残っていた．第6案を選ぶとき，補正がなければ116候補が同点で首位に並び，そのうち101件は西側に2台，15件は西側と東側に1台ずつ置くものだった．同点時の規則では西側の2台が選ばれる（図\ref{fig:dialogue-five}b）．補正を加えると，Xの「東の木のそばの席」などの重みが高まり，東側に2台置く案が単独で首位となった（同図c）．補正は複数の項目に同時にかかるため，この項目だけの寄与は分けられない．
++\textbf{再要求の補正が選択を変えた場面．}Xは第1案から第3案までの反応で，西の新しい木と東の既存の木のそばにベンチを置くよう繰り返した．第4・5案は敷地の西半分にベンチを2台ずつ足した．その後のXの反応に東の席への言及はない．しかし，それを肯定する発話や取り下げる発話もなかったため，第1案から第3案への反応から得た根拠は有効なまま残り，第6案の選択でも補正に使われた（\ref{sec:method-weight}節）．第6案を選ぶとき，補正がなければ116候補が同点で首位に並び，そのうち101件は西側に2台，15件は西側と東側に1台ずつ置くものだった．同点時の規則では西側の2台が選ばれる（図\ref{fig:dialogue-five}b）．補正を加えると，Xの「東の木のそばの席」などの重みが高まり，東側に2台置く案が単独で首位となった（同図c）．補正は複数の項目に同時にかかるため，この項目だけの寄与は分けられない．
+ 
+ \input{figures/dialogue_five}
+ 
+diff -ruN -x n a/figures/method_flow.tex b/figures/method_flow.tex
+--- a/figures/method_flow.tex	2026-12-24 14:10:04
++++ b/figures/method_flow.tex	2026-12-24 14:23:55
+@@ -13,7 +13,7 @@
+  \node[box] (redo) at (9.1,-3.35) {\textbf{案を見た後の再要求}\\前の案で満たされず\\述べ直した希望};
+  \node[box] (sat) at (0,-5.55) {人物別の満足度$s_{p,k}$\\（\ref{sec:method-utility}節）};
+  \node[box] (bayes) at (4.55,-5.55) {ベイズ更新による\\重み$\widehat{w}_{p,k}$（\ref{sec:method-weight}節）};
+- \node[box] (corr) at (9.1,-5.55) {一時的な補正$r_{p,k}$\\（\ref{sec:method-weight}節）};
++ \node[box] (corr) at (9.1,-5.55) {再要求の補正$r_{p,k}$\\（\ref{sec:method-weight}節）};
+  \node[choose,text width=8.05cm] (util) at (2.275,-7.6) {各人の効用$U_p=\sum_k\widetilde{w}_{p,k}s_{p,k}$を候補ごとに計算\\二人の不満を集約（\ref{sec:method-choice}節）};
+  \node[box] (cand) at (9.1,-7.6) {直前の案に編集を加え\\候補を列挙（\ref{sec:method-candidates}節）};
+  \node[choose,text width=8.05cm] (pick) at (2.275,-9.35) {必須の条件と名指しした操作を先に比べ，\\残った候補から集約値の最も小さい案を選ぶ};
+@@ -26,6 +26,6 @@
+  \draw[link] (cand)--(util); \draw[link] (util)--(pick); \draw[link] (pick)--(show);
+  \draw[link] (show.east) -- ++(.45,0) |- (say.east);
+ \end{tikzpicture}
+-\caption{改訂方式で次案を決める処理．発話から取り出した希望の水準は満足度に，項目間の比較は重みに，提示案への再要求は重みの一時的な補正に使う．候補の列挙には各人の希望を使わない．}
++\caption{改訂方式で次案を決める処理．発話から取り出した希望の水準は満足度に，項目間の比較は重みに，提示案への再要求は重みの補正に使う．候補の列挙には各人の希望を使わない．}
+ \label{fig:method-flow}
+ \end{figure}
+diff -ruN -x n a/frontmatter/abstract_en.tex b/frontmatter/abstract_en.tex
+--- a/frontmatter/abstract_en.tex	2026-12-24 14:15:54
++++ b/frontmatter/abstract_en.tex	2026-12-24 14:24:04
+@@ -3,11 +3,11 @@
+ 
+ This thesis asks how well a single plaza layout can reflect the wishes of two people who envision different uses for the space. To help them shape a shared layout, we propose a method that infers individual preferences from dialogue and presents concrete layouts. We examine when a wish reaches the layout and what prevents it.
+ 
+-A large language model extracts three kinds of information for each speaker. How far something should be increased or kept defines a function that converts seat counts and areas into satisfaction. Comparisons such as ``seats matter more than lawn'' update the weights of objectives by Bayesian inference. Requests repeated after seeing a proposal that did not meet them raise the corresponding weights temporarily. The system lists layouts reachable by moving or adding objects or reshaping the lawn and pavement. Among those meeting mandatory conditions, it selects the one that minimizes the sum of mean dissatisfaction, a smooth approximation of maximum dissatisfaction, and editing costs. The method revises earlier rules whose failures we observed in dialogue. Only the reselection and the last two dialogues below use the revised rules.
++A large language model extracts three kinds of information for each speaker. How far something should be increased or kept defines a function that converts seat counts and areas into satisfaction. Comparisons such as ``seats matter more than lawn'' update the weights of objectives by Bayesian inference. Requests repeated after seeing a proposal that did not meet them trigger a separate increase in the corresponding weights. The system lists layouts reachable by moving or adding objects or reshaping the lawn and pavement. Among those meeting mandatory conditions, it selects the one that minimizes the sum of mean dissatisfaction, a smooth approximation of maximum dissatisfaction, and editing costs. The method revises earlier rules whose failures we observed in dialogue. Only the reselection and the last two dialogues below use the revised rules.
+ 
+ On 50 new AI-written utterances, the model matched the reading specified in advance for all 50 in the main evaluation and 47 on repetition. We then held interpretations and candidate layouts fixed and compared equal, Bayesian, and rank-based weights. In an L-shaped plaza, equal and Bayesian weights gave different choices for eight of 36 utterances. In six, the speaker prioritized total seating and gained three seats, while the other person lost 39\,m$^2$ of event space. In two, the speaker prioritized seats near trees in the east. Those seats did not increase, and the other person gained seats instead. Across 18 time points in six artificial histories, the weights differed at ten, but the top choice changed at only one. Bayesian and rank-based weights selected the same layouts at the original setting, showing no advantage specific to Bayesian updating.
+ 
+-Next, language models played two users under three conditions. In six dialogues, the users were given the seat counts and areas they needed. In one, both endorsed a layout that added seats without losing lawn. In another, a request to move a bench persisted. In eight dialogues without such requirements, no layout was accepted by both. The earlier rules ranked down any layout that failed to keep what the other person wanted to keep. Available layouts with pavement or lawn in the center were therefore passed over.
++Next, language models played two users under three conditions. In six dialogues, the users were given the seat counts and areas they needed. In one, both endorsed a layout that added seats without losing lawn. In another, a request to move a bench persisted. In eight dialogues without such requirements, no layout was accepted by both. Layouts with pavement or lawn in the center were available, but the earlier rules ranked them down before weighing trade-offs if they failed to keep what the other person wanted to keep.
+ 
+ We selected four time points from these dialogues and chose again under rules revised step by step. When we read ``keeping some of the lawn'' as partial retention and also changed the satisfaction function, a layout with 351\,m$^2$ of lawn beside 348.25\,m$^2$ of pavement ranked first at one of them. Estimated utility rose for the person who wanted pavement and fell for the one who wanted to keep the lawn. This analysis was post hoc, and the users never saw the layout.
+ 
+diff -ruN -x n a/frontmatter/abstract_ja.tex b/frontmatter/abstract_ja.tex
+--- a/frontmatter/abstract_ja.tex	2026-12-24 14:15:09
++++ b/frontmatter/abstract_ja.tex	2026-12-24 14:23:55
+@@ -3,13 +3,13 @@
+ 
+ 本研究では，利用目的や理想の配置が異なる二人が対話するとき，それぞれの希望を一つの広場の配置にどこまで反映できるかを問う．二人が案を見ながら共有の配置を形づくる過程を支援するため，自然言語対話から個人別の空間選好を推定し，具体的な配置案を提示する方法を提案する．その上で，希望が案に反映される条件と，反映を妨げるものを調べた．
+ 
+-提案手法では，大規模言語モデルを用いて発話から三種類の情報を人物別に取り出す．どこまで増やすか，保つかという希望の水準は，席数や面積を満足度に換算する関数を定める．「芝生より座席を優先する」のような項目間の比較は，重みに関する観測とみなし，ベイズ推定によって重要度を更新する．案を見た後に満たされないまま述べ直された希望は，その重みを一時的に高める．一方，現在の配置から，ベンチの追加や移動，芝生や舗装の形の変更によって得られる候補を列挙する．必須の条件を満たす候補について，満足度と重みから各人の効用を計算し，二人の不満の平均と最大値の近似に編集費用を加えた値が最も小さい案を選ぶ．この方法は，以前の規則を用いた対話で見つかった問題を受けて改めたものである．以下の結果のうち，改めた規則によるのは，履歴からの選び直しと最後の2対話である．
++提案手法では，大規模言語モデルを用いて発話から三種類の情報を人物別に取り出す．どこまで増やすか，保つかという希望の水準は，席数や面積を満足度に換算する関数を定める．「芝生より座席を優先する」のような項目間の比較は，重みに関する観測とみなし，ベイズ推定によって重要度を更新する．案を見た後に満たされないまま述べ直された希望は，その重みを補正して高める．一方，現在の配置から，ベンチの追加や移動，芝生や舗装の形の変更によって得られる候補を列挙する．必須の条件を満たす候補について，満足度と重みから各人の効用を計算し，二人の不満の平均と最大値の近似に編集費用を加えた値が最も小さい案を選ぶ．この方法は，以前の規則を用いた対話で見つかった問題を受けて改めたものである．以下の結果のうち，改めた規則によるのは，履歴からの選び直しと最後の2対話である．
+ 
+ まず，AIで作成した新規50発話で，表現の違いに応じた解釈ができるかを調べた．事前に定めた解釈と一致したのは，主評価で50発話，同じ入力での確認反復で47発話であった．
+ 
+ 次に，発話の解釈と配置の候補を固定し，等重み，ベイズ更新，順位重みによる選択を比較した．L字型の広場の36発話では，等重みとベイズ更新で8発話の選択が異なった．総座席数を優先した6発話では席が3席増え，相手の望むイベント面積が39\,m$^2$減った．東の木の近くの席を優先した2発話では，その席は増えず，相手の望む総座席数が増えた．二人分の人工履歴6本の18時点では，10時点で重みが異なったが，第一候補が変わったのは1時点だけであった．元の設定ではベイズ更新と順位重みは同じ案を選び，ベイズ更新に固有の優位性は示されなかった．
+ 
+-さらに，大規模言語モデルが演じる二人の対話を三つの条件で調べた．受け入れに必要な席数や面積を与えた6対話では，芝生を保ったまま席を増やした案に二人が賛成した例と，ベンチの移動を求め続けた例があった．必要条件を与えない8対話では，二人がそろって受け入れた案はなかった．以前の規則では，相手の「残したい」という希望を守れない候補の順位を先に下げたため，中央に舗装や芝生を設ける候補がありながら選ばれなかった．
++さらに，大規模言語モデルが演じる二人の対話を三つの条件で調べた．受け入れに必要な席数や面積を与えた6対話では，芝生を保ったまま席を増やした案に二人が賛成した例と，ベンチの移動を求め続けた例があった．必要条件を与えない8対話では，二人がそろって受け入れた案はなかった．以前の規則では，中央に舗装や芝生を設ける候補があっても，相手の「残したい」という希望を守れなければ，得失を比べる前に順位が下がった．
+ 
+ この対話の履歴から4時点を取り出し，規則を段階的に改めて選び直した．「一部は芝生を残しつつ」を一部の維持と解釈し，満足度の式も改めると，1時点で，芝生351\,m$^2$と舗装348.25\,m$^2$を並べる案が第一候補になった．推定した効用は，舗装を望む人で上がり，芝生を保ちたい人で下がった．これは事後の分析であり，選び直した案は本人役に示していない．
+ 

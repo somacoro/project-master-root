@@ -1,0 +1,40 @@
+% 差し替え原稿案の図．座標は runs/nd28-main-20261223a/states/N1x5_{r1,r2}_{FH,B}_state.json の最後の有効案．
+\begin{figure}[tbp]
+\centering
+\newcommand{\openbase}{%
+\filldraw[fill=mist,draw=ink] (0,0)--(36.31,0)--(36.31,6.89)--(42.5,18.06)--(42.5,41.5)--(7.18,41.5)--(0,34.08)--cycle;
+\fill[ink!40] (9.13,40.39)--(16.17,40.39)--(16.89,36.02)--(12.28,34.32)--(10.1,34.81)--(8.88,39.17)--cycle;
+\foreach \a/\b in {3.06/35.53,20.53/39.17,25.63/40.15,27.09/37.23,30.97/39.9,30/36.5,38.5/40.87,38.64/31.26,38.5/22.67,37.28/13.35,6.21/7.86,5/31.41,2.09/4.47,6.46/2.04,10.83/4.47,11.8/1.55,21.26/2.52,25.87/3.98,24.17/1.31,29.51/3.5,32.91/6.89,34.37/1.8,1.84/29.22,2.33/25.83,1.36/22.43,2.09/17.57,3.3/15.15,1.36/12.48,8.16/40.39}{
+\filldraw[draw=teal,fill=teal!35] (\a,\b) circle (.79);}}
+\newcommand{\openlawn}[4]{\filldraw[fill=water,draw=teal!65] (#1,#2) rectangle (#3,#4);}
+\newcommand{\openpave}[4]{\fill[warm] (#1,#2) rectangle (#3,#4);\draw[ochre!80,pattern=north east lines,pattern color=ochre!35] (#1,#2) rectangle (#3,#4);}
+\newcommand{\openbench}[1]{\foreach \a/\b/\rot in {#1}{\begin{scope}[shift={(\a,\b)},rotate=\rot]\fill[ink] (-1.53,-.64) rectangle (1.53,.64);\end{scope}}}
+\newcommand{\opentable}[1]{\foreach \a/\b/\rot in {#1}{\begin{scope}[shift={(\a,\b)},rotate=\rot]\fill[ochre] (-.9,-.65) rectangle (.9,.65);\end{scope}}}
+\newcommand{\opentree}[1]{\foreach \a/\b in {#1}{\filldraw[draw=ochre,line width=.7pt,fill=teal!35] (\a,\b) circle (.95);}}
+\begin{tikzpicture}[x=.735mm,y=.735mm,font=\footnotesize]
+\begin{scope}
+\node[ink] at (21,45.5) {\bfseries 反復1・FH};\openbase\openlawn{8}{10}{21}{31}\openpave{22}{7}{35}{34}
+\openbench{3.61/22.43/90}\opentree{7/21}
+\node[teal] at (14.5,20.5) {芝生};\node[ochre] at (28.5,20.5) {\colorbox{warm}{舗装}};
+\end{scope}
+\begin{scope}[shift={(47.5,0)}]
+\node[ink] at (21,45.5) {\bfseries 反復1・B};\openbase\openlawn{8}{7}{35}{34}
+\openbench{3.61/12.48/90,6.81/22.43/90,34.37/4.05/0,18/.9/0,24.17/3.56/0,18.26/4.77/0,4.58/25.83/90,20.53/36.92/0,5.31/35.53/90,4.09/29.22/90}
+\opentable{8.16/36.54/0,5.21/12.48/90,6.91/35.53/90}\opentree{17/3,7/13,7/25}
+\node[teal] at (21.5,20.5) {芝生};
+\end{scope}
+\begin{scope}[shift={(95,0)}]
+\node[ink] at (21,45.5) {\bfseries 反復2・FH};\openbase\openlawn{8}{7}{21}{34}\openpave{22}{7}{35}{34}
+\openbench{3.61/22.43/90}\opentree{7/13}
+\node[teal] at (14.5,20.5) {芝生};\node[ochre] at (28.5,20.5) {\colorbox{warm}{舗装}};
+\end{scope}
+\begin{scope}[shift={(142.5,0)}]
+\node[ink] at (21,45.5) {\bfseries 反復2・B};\openbase\openpave{8}{7}{35}{34}
+\openbench{4.58/25.83/90,25.87/6.23/0,4.34/17.57/90,7.29/29.22/90,20.53/36.92/0,24.17/3.56/0,21.26/4.77/0,34.37/4.05/0,36.25/22.67/90,29.51/5.75/0}
+\opentable{5.94/4.47/90,6.91/35.53/90,5.94/17.57/90}\opentree{7/27,7/17,19/35}
+\node[ochre] at (21.5,20.5) {\colorbox{warm}{舗装}};
+\end{scope}
+\end{tikzpicture}
+\caption{第1班の役と第5班の役の対話で最後に示した有効案．上が北で，緑は芝生，斜線は舗装，黒はベンチ，茶色の四角はテーブル，茶色で縁取った円は新しい木である．各反復のFHとBは同じ初発から始めた．}
+\label{fig:open-layouts}
+\end{figure}

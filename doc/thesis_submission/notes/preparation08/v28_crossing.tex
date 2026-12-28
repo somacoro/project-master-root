@@ -1,0 +1,20 @@
+% 差し替え原稿案の図．値は table_reading_v28.json の best_total - chosen_total．
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=9.5mm,y=120mm,font=\footnotesize]
+\foreach \v in {-.05,.05,.10,.15,.20}{\draw[ink!20] (1.5,\v)--(10.5,\v);}
+\foreach \v/\t in {-.05/{$-0.05$},0/{$0$},.05/{$0.05$},.10/{$0.10$},.15/{$0.15$},.20/{$0.20$}}{\node[left,ink] at (1.5,\v) {\t};}
+\draw[ink,line width=.7pt] (1.5,0)--(10.5,0);
+\draw[ink] (1.5,.22)--(1.5,-.05);
+\foreach \n in {2,...,10}{\node[below,ink] at (\n,-.05) {\n};}
+\node[ink,below] at (6,-.078) {提案の番号};
+\draw[ink,line width=.9pt] plot[mark=*,mark size=1.6pt] coordinates {(2,0.2086) (3,0.1722) (4,0.1107) (5,0.0247) (6,0.0064) (7,-0.0164) (8,-0.0215) (9,-0.0256) (10,-0.0287)};
+\draw[ochre,dashed,line width=.9pt] plot[mark=*,mark size=1.6pt,mark options={solid}] coordinates {(2,0.1418) (3,0.0688) (4,0.0996) (5,-0.0071) (6,-0.0108) (7,-0.0095) (8,-0.0004) (9,-0.0127) (10,-0.0297)};
+\node[right,ink,fill=white,inner sep=1pt] at (3.15,.186) {反復1：舗装を増やす候補};
+\node[right,ochre,fill=white,inner sep=1pt] at (4.35,.105) {反復2：芝生を設ける候補};
+\node[left,ink] at (10.5,.022) {選択案の方が評価が高い};
+\node[right,ink] at (2.0,-.028) {候補の方が評価が高い};
+\end{tikzpicture}
+\caption{相手の希望を改善する最上位候補と選択案の，集約値と編集費用の和の差．負の値は，順位付けの条件を除けば候補の方が選択案より高く評価されることを表す．}
+\label{fig:open-crossing}
+\end{figure}

@@ -1,0 +1,110 @@
+--- draft04/metadata.tex
++++ draft04-r1/metadata.tex
+@@ -1,13 +1,14 @@
+-% 著者・所属の出典は notes/sources.md。年月を提出前に更新する。
++% 著者・所属は notes/sources.md、年月は notes/review04-r1.md を参照。
++% 一次提出日は2026年12月25日。扉には年月までを表示する。
+ \newcommand{\TitleFirst}{複数人の自然言語対話に基づく}
+ \newcommand{\TitleSecond}{個人別の選好推定と広場の配置設計支援}
+ \newcommand{\JapaneseTitle}{\TitleFirst\\\TitleSecond}
+ \newcommand{\AdvisorName}{伊藤 孝行 教授}
+ \newcommand{\CourseName}{社会情報学コース}
+ \newcommand{\JapaneseName}{渡邊 聡磨}
+-\newcommand{\EntranceMonth}{要確認}
+-\newcommand{\GraduationMonth}{要確認}
+-\newcommand{\SubmissionMonth}{要確認}
++\newcommand{\EntranceMonth}{2025年（月は要確認）}
++\newcommand{\GraduationMonth}{2027年（月は要確認）}
++\newcommand{\SubmissionMonth}{2026年12月}
+ \jtitle[\JapaneseTitle]{\JapaneseTitle}
+ \etitle{Inferring Individual Preferences from Dialogue\\for Collaborative Plaza Layout Design}
+ \jauthor{\JapaneseName}
+--- draft04/chapters/02_related.tex
++++ draft04-r1/chapters/02_related.tex
+@@ -62,20 +62,19 @@
+ 複数の論点を扱う自動交渉では，論点ごとに選択肢の望ましさを数値化し，各論点の重みを掛けて足した値を，その人にとっての提案の効用とする方法が用いられる．
+ HindriksとTykhonov\cite{hindriks}は，交渉相手の効用を表す複数の仮説を用意し，相手から提案が届くごとに，それぞれの仮説が正しい確率をベイズ則に従って更新した．
+ 
+-Konishiら\cite{konishiACL}は，この相手モデリングに発話から得られる情報を加えた．
+-言語モデルを用いて，発話が一つの論点に言及するか，二つの論点を比較するか，あるいは論点内の選択肢について同様の言及や比較をするかを区別し，対象に対する態度を取り出す．
+-各仮説の下で，数値で表した提案と発話のそれぞれがどの程度生じやすいかを尤度で表し，両方の尤度を用いて仮説の確率を更新する．
+-このうち，本研究が利用するのは，発話中の二つの論点の比較を重みの推定に結び付ける考え方である．
+-共有案は支援側が選ぶため，その案を本人からの提案とみなして重みを更新すれば，支援側自身の選択を本人の選好の証拠にしてしまう．
++Konishiら\cite{konishiACL}は，この相手モデリングに発話から得た選好情報を加えた．
++LLMを用いて，発話の対象が論点か論点内の選択肢か，単独の対象への言及か二つの対象の比較かを区別し，対象に対する態度を取り出す．
++同論文の式(5)では，選好の仮説を与えたとき，数値で表された提案と発話から得た情報が条件付きで独立であると仮定し，両者の尤度を掛け合わせて仮説の確率を更新する．
++本研究の共有案は支援側が選ぶ．その案を本人からの提案とみなすと，支援側自身の選択を本人の選好の証拠にしてしまう．そこで，重みの更新には本人の発話から得た項目間の比較だけを用いる．
+ 
+-Konishiらの式(4)は一つの論点を好むと表明する場合の尤度を示す．二つの論点の比較に関しては，小西の修士論文\cite{konishiThesis}の表5に，二つの論点のうち一方を重視するという発話に対し，両者の重みの和に占める当該論点の重みの比を尤度とする例が示されている．
+-これは，Luce\cite{luce}が選択公理から導いた選択確率の二者択一の場合と同じ数式の形をとる．
+-本研究でこの形を用いるのは，一度の比較から重みの値を一つに決めず，比較の向きと合う仮説ほど確率を大きくするためである．
+-重みの比と実際の発話頻度の対応は，この数式を採用する上での仮定である．
++例えば「座席数を重視する」だけでは，何と比べて重視するかは分からない．「芝生の広さより座席数を重視する」なら，比較する二つの項目と優先の向きが分かる．
++Konishiら\cite{konishiACL}の式(4)は，一つの論点を好むという情報の尤度を，全論点の重みの和に占める当該論点の重みの比で表す．同式に続いて，比較にも重みなどの相対比を用いると述べている．
++二項間の比較にLuceの選択モデル\cite{luce}を当てはめると，分母は比較した二項目の重みの和となる．この選択確率を，優先関係を表す発話から得た情報の尤度とみなすことは，選好推定上の仮定である．
+ 
+-一方，小西\cite{konishiThesis}の式(9)のように，論点の順位から一定の規則で重みを配分することもできる．
+-この場合，順位が同じであれば，最上位と次点の差がどれほど大きいかにかかわらず，両者に割り当てる重みの差は一定となる．本研究では，この配分を各順位に適用し，発話と整合する順位が複数ある場合に平均をとる方式を比較対象とする．
+-小西は，五つの論点のうち最上位に配分できる重みが$5/15$に限られ，実際にはそれ以上の配点を持つ論点の評価を過小に推定した例を報告している．
++Konishiら\cite{konishiACL}は，付録B.2で述べているように，五つの論点の全順列に対応する120通りの重みの仮説を用いた．
++順位付けを仮説として用いるには，各順位にどれだけの重みを与えるかを決める必要がある．一つの方法が順位和重み（rank sum weights）\cite{llamazaresRS}である．五つの項目なら，上位から$5,4,3,2,1$を割り当て，合計の15で割る．この配分では最上位の重みは$5/15$，次点との差は$1/15$に固定される．
++本研究では，二項比較の尤度を定める際に小西の修士論文\cite{konishiThesis}の表5を，順位ごとの重みを定める際に同論文の式(9)を参照した．
++
+ 一般に，選択肢の順序に整合する評価関数は一意に定まるとは限らない．
+ Grecoら\cite{greco}は，複数の基準で評価する代替案の比較から，その比較と整合する加法的価値関数の集合を求め，どの関数でも成立する順序と，一部の関数で成立する順序を区別した．
+ 同研究が入力とした代替案同士の比較と，本研究で扱う評価項目同士の比較は対象が異なる．
+--- draft04/chapters/04_method.tex
++++ draft04-r1/chapters/04_method.tex
+@@ -55,11 +55,11 @@
+ 
+ L字型の広場での抽出実験では，こうした一時的な比較が同じ巡で繰り返されると，重複して計算に入る規則であった．本人役との対話では，同じ巡の同方向の比較を一つにまとめ，継続する比較とも重複させない．また，同じ巡に変更を明示して一時的な比較を逆転させた場合は，新しい向きだけを採用する．
+ 
+-比較だけでは重みの差も未比較の項目の順位も定まらない．そこで小西の研究\cite{konishiThesis,konishiACL}を参考に，複数の仮説を保持して比較のたびにその確からしさを更新する．本人が述べた比較を根拠とし，システム自身が選んだ案は証拠に加えない．
++比較だけでは重みの差も未比較の項目の順位も定まらない．そこで，Konishiら\cite{konishiACL}による発話を用いたベイズ更新を参考に，重みについて複数の仮説を保持する．本研究では本人が述べた項目間の比較だけを更新の根拠とし，システム自身が選んだ案は証拠に加えない．
+ 
+ ベイズ更新（B）では人物の添字を省き，仮説$h$での重みを$w_k(h)$と書く．各成分が0.1刻みの正数で和が1の格子点を$\mathcal{H}_K$に集め，格子点が存在する場合の事前確率を$q_0(h)=1/|\mathcal{H}_K|$とする．10単位を$K$項目に正整数で分けるため，仮説数は$\binom{9}{K-1}$である．$K=2$で9個，$K=5,6$で最多の126個となり，$K=10$では等重みしかなく，$K\geq11$では仮説が存在しない．これは刻みと正値制約に由来する．
+ 
+-有効な比較の$i$番目が$C\succ D$のとき，Luceの選択モデル\cite{luce}と同じ比の形を持つ尤度\cite{konishiThesis}を次式で定める．
++有効な比較の$i$番目が$C\succ D$のとき，Luceの選択モデル\cite{luce}で選択肢を$C,D$に限り，各項目の重みを選択の尺度値として，尤度を次式で定める．
+ \begin{equation}
+  L_i(h)=\frac{w_C(h)}{w_C(h)+w_D(h)} .
+  \label{eq:method-likelihood}
+@@ -86,7 +86,7 @@
+ \end{equation}
+ となり，$\widehat{w}_D=11/30\simeq0.367$となる．この数値は仮説と尤度の置き方から求めた推定値であり，本人が重視の強さを数値で回答したわけではない．
+ 
+-比較対象の一つである等重み（A）では，どの項目にも$1/K$を割り当てる．もう一つの順位重み（E）では，比較に整合するすべての順位の集合を$\mathcal{R}$とする．順位付け$\pi$における項目$k$の順位$r_\pi(k)$を1位から数え，順位に沿って線形に減少する重み\cite{konishiThesis}を与えて平均する．
++等重み（A）ではどの項目にも$1/K$を割り当てる．順位重み（E）では，比較に整合するすべての順位付けの集合を$\mathcal{R}$とし，順位付け$\pi$での項目$k$の順位$r_\pi(k)$を1位から数える．各順位付けに順位和重み\cite{llamazaresRS}を適用する．本研究では，得られた重みを項目ごとに$\mathcal{R}$全体で単純平均する．
+ \begin{equation}
+  \widehat{w}_k^{\mathrm{E}}=
+  \frac{1}{|\mathcal{R}|}\sum_{\pi\in\mathcal{R}}
+--- draft04/references.bib
++++ draft04-r1/references.bib
+@@ -90,6 +90,7 @@
+   title = {Preference Estimation via Opponent Modeling in Multi-Agent Negotiation},
+   booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+   pages = {28049--28058},
++  doi = {10.18653/v1/2026.findings-acl.1398},
+   year = {2026}
+ }
+ 
+@@ -109,7 +110,19 @@
+   volume = {3},
+   number = {12},
+   pages = {8077},
++  doi = {10.4249/scholarpedia.8077},
+   year = {2008}
++}
++
++@article{llamazaresRS,
++  author = {Bonifacio Llamazares},
++  title = {Ranking voting systems and surrogate weights: Explicit formulas for centroid weights},
++  journal = {European Journal of Operational Research},
++  volume = {317},
++  number = {3},
++  pages = {967--976},
++  doi = {10.1016/j.ejor.2024.04.021},
++  year = {2024}
+ }
+ 
+ @article{greco,

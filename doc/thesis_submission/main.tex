@@ -1,0 +1,33 @@
+% 和文修士論文。大学配布の原本は ../kuisthesis に置く。
+\documentclass[master,withinsec]{kuisthesis}
+\input{settings}
+\input{metadata}
+\usepackage[dvipdfmx,hidelinks,hypertexnames=false,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\usepackage{pxjahyper}
+\hypersetup{pdftitle={\TitleFirst\TitleSecond},pdfauthor={\JapaneseName}}
+\begin{document}
+\input{frontmatter/cover}
+\maketitle
+\input{frontmatter/abstract_ja}
+\input{frontmatter/abstract_en}
+\tableofcontents
+\input{chapters/01_intro}
+\input{chapters/02_related}
+\input{chapters/03_problem}
+\input{chapters/04_method}
+\addtocontents{toc}{\protect\newpage}
+\input{chapters/05_design}
+\input{chapters/06_results}
+\input{chapters/07_discussion}
+\input{chapters/08_conclusion}
+\input{acknowledgments}
+\bibliographystyle{kuisunsrt}
+\bibliography{references}
+\clearpage
+\ifdefined\WithoutTechnical\else
+  \input{appendices/technical}
+\fi
+\ifdefined\ReadingCopy\else
+  \input{appendices/reports}
+\fi
+\end{document}
