@@ -1,0 +1,236 @@
+{
+ "note": "人工の発話と人工の応答を v29 の本体（変更なし）に通した。実 LLM の抽出精度の確認ではない",
+ "cases": {
+  "P1 当巡の優先が、今回だけの依頼の項目を含む": {
+   "turns": {
+    "round0-X": "中央は広い芝生にしてほしいです。",
+    "round1-X": "今回は芝生よりも机を優先して、机を置いてほしいです。"
+   },
+   "items": [
+    "lawn_area",
+    "table_count"
+   ],
+   "K": 2,
+   "n_hyp": 9,
+   "comparisons_passed": [
+    {
+     "ev_id": "X:e003",
+     "preferred": "table_count",
+     "over": "lawn_area",
+     "situational": true
+    }
+   ],
+   "applied": [
+    "X:e003"
+   ],
+   "set_aside": [],
+   "b": {
+    "lawn_area": 0.3666666667,
+    "table_count": 0.6333333333
+   },
+   "relief_if": [],
+   "concessions": []
+  },
+  "P1b 対照: 机の希望が継続の時": {
+   "turns": {
+    "round0-X": "中央は広い芝生にしてほしいです。",
+    "round1-X": "今回は芝生よりも机を優先して、机を置いてほしいです。"
+   },
+   "items": [
+    "lawn_area",
+    "table_count"
+   ],
+   "K": 2,
+   "n_hyp": 9,
+   "comparisons_passed": [
+    {
+     "ev_id": "X:e004",
+     "preferred": "table_count",
+     "over": "lawn_area",
+     "situational": true
+    }
+   ],
+   "applied": [
+    "X:e004"
+   ],
+   "set_aside": [],
+   "b": {
+    "lawn_area": 0.3666666667,
+    "table_count": 0.6333333333
+   },
+   "relief_if": [],
+   "concessions": []
+  },
+  "P1c 対照: 継続の比較で、机は今回だけの依頼": {
+   "turns": {
+    "round0-X": "中央は広い芝生にしてほしいです。",
+    "round1-X": "芝生よりも机を重視したいです。机を置いてほしいです。"
+   },
+   "items": [
+    "lawn_area",
+    "table_count"
+   ],
+   "K": 2,
+   "n_hyp": 9,
+   "comparisons_passed": [
+    {
+     "ev_id": "X:e003",
+     "preferred": "table_count",
+     "over": "lawn_area",
+     "situational": null
+    }
+   ],
+   "applied": [
+    "X:e003"
+   ],
+   "set_aside": [],
+   "b": {
+    "lawn_area": 0.3666666667,
+    "table_count": 0.6333333333
+   },
+   "relief_if": [],
+   "concessions": []
+  },
+  "P2 譲歩の後に、維持を言い直す": {
+   "turns": {
+    "round0-X": "中央は広い芝生にしてほしいです。",
+    "round1-X": "芝生はこのまま残したいです。",
+    "round2-X": "席が増えるなら芝生は少し減ってもいいです。",
+    "round3-X": "やっぱり芝生はこのまま残したいです。"
+   },
+   "items": [
+    "lawn_area"
+   ],
+   "K": 1,
+   "n_hyp": 1,
+   "comparisons_passed": [],
+   "applied": [],
+   "set_aside": [],
+   "b": {
+    "lawn_area": 1.0
+   },
+   "relief_if": [
+    [
+     "lawn_area",
+     "maintain",
+     [
+      {
+       "preferred": "seats",
+       "ev_id": "X:e004",
+       "utterance_id": "round2-X"
+      }
+     ]
+    ]
+   ],
+   "concessions": [
+    {
+     "person": "X",
+     "decrease_of": "lawn_area",
+     "preferred": "seats",
+     "ref_proposal_id": "P002",
+     "valid": "conditional",
+     "ev_id": "X:e004",
+     "utterance_id": "round2-X",
+     "span": "席が増えるなら芝生は少し減ってもいい",
+     "active": true
+    }
+   ]
+  },
+  "P3 比較の相手が評価項目にない": {
+   "turns": {
+    "round0-X": "中央は催しに使えるよう広く空けたいです。芝生よりも催しの広さを重視したいです。"
+   },
+   "items": [
+    "event_area"
+   ],
+   "K": 1,
+   "n_hyp": 1,
+   "comparisons_passed": [
+    {
+     "ev_id": "X:e002",
+     "preferred": "event_area",
+     "over": "lawn_area",
+     "situational": null
+    }
+   ],
+   "applied": [],
+   "set_aside": [
+    "X:e002"
+   ],
+   "b": {
+    "event_area": 1.0
+   },
+   "relief_if": [],
+   "concessions": []
+  },
+  "P4 同じ意味の比較を、別の項目名で 2 巡に言う": {
+   "turns": {
+    "round0-X": "中央は広い芝生にしてほしいです。木のそばに席がほしいです。芝生よりも木のそばの席を重視したいです。",
+    "round1-X": "新しい木のそばに席がほしいです。芝生よりも木のそばの席を重視したいです。"
+   },
+   "items": [
+    "lawn_area",
+    "rest_seats",
+    "seats_near_planted"
+   ],
+   "K": 3,
+   "n_hyp": 36,
+   "comparisons_passed": [
+    {
+     "ev_id": "X:e003",
+     "preferred": "rest_seats",
+     "over": "lawn_area",
+     "situational": null
+    },
+    {
+     "ev_id": "X:e005",
+     "preferred": "seats_near_planted",
+     "over": "lawn_area",
+     "situational": null
+    }
+   ],
+   "applied": [
+    "X:e003",
+    "X:e005"
+   ],
+   "set_aside": [],
+   "b": {
+    "lawn_area": 0.2027937149,
+    "rest_seats": 0.3986031425,
+    "seats_near_planted": 0.3986031425
+   },
+   "relief_if": [],
+   "concessions": []
+  },
+  "P5 同じ項目名の反復": {
+   "turns": {
+    "round0-X": "中央は広い芝生にしてほしいです。席がほしいです。芝生よりも席を重視したいです。",
+    "round1-X": "やはり芝生よりも席を重視したいです。"
+   },
+   "items": [
+    "lawn_area",
+    "seats"
+   ],
+   "K": 2,
+   "n_hyp": 9,
+   "comparisons_passed": [
+    {
+     "ev_id": "X:e003",
+     "preferred": "seats",
+     "over": "lawn_area",
+     "situational": null
+    }
+   ],
+   "applied": [
+    "X:e003"
+   ],
+   "set_aside": [],
+   "b": {
+    "lawn_area": 0.3666666667,
+    "seats": 0.6333333333
+   },
+   "relief_if": [],
+   "concessions": []
+  }
+ }
+}

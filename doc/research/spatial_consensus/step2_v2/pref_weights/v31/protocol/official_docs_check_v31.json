@@ -1,0 +1,56 @@
+{
+ "version": "pw-dev-v31",
+ "checked_at": "2026-12-24T16:31:24+09:00",
+ "how": "公開の公式資料 6 ページを、当日に読み取り用の補助エージェントで読んだ（全て読めた。長いページの一部は抜き出した要約）。質問には公開のモデル名だけを書き、研究の情報は送っていない",
+ "pages": [
+  "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+  "https://developers.openai.com/api/docs/pricing",
+  "https://developers.openai.com/api/docs/guides/reasoning",
+  "https://developers.openai.com/api/docs/guides/prompt-caching",
+  "https://developers.openai.com/api/docs/guides/images-vision",
+  "https://developers.openai.com/api/docs/guides/priority-processing"
+ ],
+ "model": {
+  "listed": true,
+  "shutdown_or_deprecation": "記載なし",
+  "snapshots": "記載なし（gpt-6.2-sol だけ）",
+  "chat_completions": "対応",
+  "image_input": "対応",
+  "context": 1050000,
+  "max_input": 922000,
+  "max_output": 128000
+ },
+ "price_usd_per_1m": {
+  "input": 2.0,
+  "cached_input": 0.1,
+  "cache_write_30m": 2.5,
+  "cache_write_12h": 5.0,
+  "output": 10.0,
+  "long_context_over_272k": {
+   "input": 4.0,
+   "output": 15.0
+  },
+  "regional_processing_surcharge": "10%（2026-03-05 以後に出たモデル。このモデルの発売日は料金の資料にない。予約額では対象とみなす）"
+ },
+ "reservation_price": {
+  "input": 2.75,
+  "output": 11.0,
+  "basis": "キャッシュ書込み 2.50×1.1、出力 10×1.1。v29 と同じ"
+ },
+ "reasoning": {
+  "none": "拒否される",
+  "supported_values": "このモデルの一覧は記載なし（v29 で low・medium の要求が成立した実績がある）",
+  "billing": "推論トークンは出力として課金。上限に達すると、見える応答なしで課金されうる",
+  "official_reserve": "推論と出力に 25,000 トークン以上を取ることを勧めている。I′ の上限 8,000 はこれより小さい（v29 の I′ 28 件の最大出力は size_case を参照。空の応答は 0）"
+ },
+ "caching": "既定で自動。1,024 トークン以上の接頭部。書込みは入力の 1.25 倍（30 分）。読み取りは 0.05 倍。出力の作り方は変わらない。見込みでは割引を当てにしない",
+ "image": "gpt-6.2-sol は換算表にない。v24 の上界（1 枚 26,000 トークン・676 パッチまで）を続ける。本人役の画像は 819×819 が 2 枚、detail high",
+ "service_tier": "応答に、処理に使われた区分が入る。要求で省くと、プロジェクトの設定で Fast（2 倍）になりうる。要求に default を明示し、応答の区分が default でなければ止める（v29 と同じ）",
+ "limits_for_reference": "標準の最低段で 5,000 要求/分・1,000,000 トークン/分",
+ "changes_since_v29_check": "料金・上限・推論の扱いに変更なし（同じ日の午前の確認と同じ値）",
+ "decision": {
+  "P": "low・出力上限 1,000（v29 と同じ）",
+  "I": "medium・出力上限 8,000（v29 と同じ）",
+  "why": "依頼■2 のとおり、設定は v29 と同じにする"
+ }
+}

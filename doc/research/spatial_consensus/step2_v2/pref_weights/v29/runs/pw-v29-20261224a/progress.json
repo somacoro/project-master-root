@@ -1,0 +1,257 @@
+{
+ "run_id": "pw-v29-20261224a",
+ "units": {
+  "1_cause": {
+   "title": "第 1 段階: 4 時点の選択の原因",
+   "status": "done",
+   "history": [
+    {
+     "at": "2026-12-24T10:32:23+09:00",
+     "status": "in_progress",
+     "note": "4 時点の測定と原因の分類。反復 1 の P002・P008 と反復 2 の P002 は D0 の再現を確認済み",
+     "files": [
+      "v2/measure/"
+     ]
+    },
+    {
+     "at": "2026-12-24T10:46:11+09:00",
+     "status": "in_progress",
+     "note": "4 時点とも D0（v28 の採点・順位・重み・条件）を全候補 241,469 件で再現。原因の分類は replay の D0.focus に入る",
+     "files": [
+      "v2/measure/"
+     ]
+    },
+    {
+     "at": "2026-12-24T11:22:16+09:00",
+     "status": "done",
+     "note": "16 時点の測定と 4 時点の原因の分類が完了。D0 は 241,469 候補で全て一致",
+     "files": [
+      "v2/measure/",
+      "v3/"
+     ]
+    }
+   ],
+   "resume": "python analysis/spatial_step2_pw_v29_measure.py all（保存済みの時点は飛ばす）"
+  },
+  "2_impl": {
+   "title": "第 2 段階: 実装と固定作例",
+   "status": "done",
+   "history": [
+    {
+     "at": "2026-12-24T10:32:23+09:00",
+     "status": "in_progress",
+     "note": "consensus_w29 と固定作例 47＋12 件。実経路と再生の一致は確認中",
+     "files": [
+      "../../../../../../../python-backend/plaza_backend/consensus_w29/",
+      "../../../../../../../python-backend/tests/test_spatial_step2_pw_w29*.py"
+     ]
+    },
+    {
+     "at": "2026-12-24T10:39:43+09:00",
+     "status": "in_progress",
+     "note": "consensus_w29 と固定作例 47＋12 件。実経路と再生の一致を反復 1 の第 2 案で確認。偽通信 T・F・D は期待どおり、A・R・H・Z・S は実行中",
+     "files": [
+      "python-backend/plaza_backend/consensus_w29/",
+      "python-backend/tests/test_spatial_step2_pw_w29.py",
+      "python-backend/tests/test_spatial_step2_pw_w29_recv.py"
+     ]
+    },
+    {
+     "at": "2026-12-24T10:56:46+09:00",
+     "status": "done",
+     "note": "固定作例 47＋13 件、実対話の経路と再生の一致、偽通信の通し確認まで合格",
+     "files": [
+      "python-backend/plaza_backend/consensus_w29/"
+     ]
+    }
+   ],
+   "resume": "python -m unittest tests.test_spatial_step2_pw_w29 tests.test_spatial_step2_pw_w29_recv"
+  },
+  "3_replay": {
+   "title": "無送信の比較 D0〜D3・T1〜T4・一次提出用の速報",
+   "status": "done",
+   "history": [
+    {
+     "at": "2026-12-24T10:32:23+09:00",
+     "status": "in_progress",
+     "note": "反復 1 の P002 だけ計算済み。残りは測定待ち",
+     "files": [
+      "v3/replay_r1_P002.json"
+     ]
+    },
+    {
+     "at": "2026-12-24T10:39:43+09:00",
+     "status": "in_progress",
+     "note": "両反復の第 2 案を計算済み。負けた理由の内訳も保存。第 8 案は途中の時点（P003〜P007）の測定待ち",
+     "files": [
+      "v3/replay_r1_P002.json",
+      "v3/replay_r2_P002.json",
+      "v3/loss_r1_P002.json",
+      "v3/loss_r2_P002.json"
+     ]
+    },
+    {
+     "at": "2026-12-24T10:46:11+09:00",
+     "status": "in_progress",
+     "note": "D1・D2 は 4 時点とも計算できることを確認。D3 は途中の時点（P003〜P007）の測定待ち",
+     "files": [
+      "v3/replay_r1_P002.json",
+      "v3/replay_r2_P002.json"
+     ]
+    },
+    {
+     "at": "2026-12-24T11:22:16+09:00",
+     "status": "done",
+     "note": "D0〜D3 の比較を 4 時点・9 通りで完了。T1〜T4 成立、説明できない不一致 0。別に書いた計算とも一致。速報 1 を保存",
+     "files": [
+      "v3/summary_v29.json",
+      "v3/tables_v29.md",
+      "../../flash_first_submission_v29_2026-12-24.md",
+      "figures/picks_r1_P008_MC.rerun1.png"
+     ]
+    }
+   ],
+   "resume": "python analysis/spatial_step2_pw_v29_summary.py"
+  },
+  "4_ready": {
+   "title": "第 3 段階の準備: 偽通信の統合確認・再見積り・開始条件",
+   "status": "done",
+   "history": [
+    {
+     "at": "2026-12-24T10:32:23+09:00",
+     "status": "in_progress",
+     "note": "偽通信の T・F・D は通過。実の支援処理を通す S・Z・H・A・R と、開始条件の一覧が残る",
+     "files": []
+    },
+    {
+     "at": "2026-12-24T10:46:11+09:00",
+     "status": "in_progress",
+     "note": "統合確認で、必須を満たす候補がない時の受け渡しの不備を見つけて直した（追加の記録 A5・A6）。全 8 項目をやり直し中",
+     "files": [
+      "python-backend/plaza_backend/consensus_w29/support29.py",
+      "protocol/posthoc_additions_v29.json"
+     ]
+    },
+    {
+     "at": "2026-12-24T10:56:46+09:00",
+     "status": "in_progress",
+     "note": "偽通信の統合確認 19 項目が全て合格（v4_integ.rerun1）。最初の判定は I14 の判定式の書き間違いで不合格（v4_integ、A7）。残りは送信前確認 ready（T1〜T4 のまとめの後）",
+     "files": [
+      "v4/v4_integ.json",
+      "v4/v4_integ.rerun1.json",
+      "python-backend/analysis/spatial_step2_pw_v29_ready.py"
+     ]
+    },
+    {
+     "at": "2026-12-24T11:22:16+09:00",
+     "status": "done",
+     "note": "送信前確認 S1〜S14 が全て合格（v4_ready.json）。見込み 1 対話 1.39 米ドル",
+     "files": [
+      "v4/v4_ready.json"
+     ]
+    }
+   ],
+   "resume": "python analysis/spatial_step2_pw_v29_real.py design d5"
+  },
+  "5_d5": {
+   "title": "実対話 1 班×5 班と速報",
+   "status": "done",
+   "history": [
+    {
+     "at": "2026-12-24T11:22:52+09:00",
+     "status": "in_progress",
+     "note": "承認記録を作り、1 班×5 班の実対話 nd29-d5-20261224a を 11:22 台に開始",
+     "files": [
+      "../../protocol/approvals/approval_d5_nd29-d5-20261224a.json"
+     ]
+    },
+    {
+     "at": "2026-12-24T11:43:28+09:00",
+     "status": "in_progress",
+     "note": "1 班×5 班の実対話が終了（6 案・最終反応まで。双方受容なし）。会計の照合は 10 項目とも合格、0.7506 米ドル。読み合わせと評価を実施中",
+     "files": [
+      "../nd29-d5-20261224a/",
+      "v5/"
+     ]
+    },
+    {
+     "at": "2026-12-24T11:57:06+09:00",
+     "status": "done",
+     "note": "1 班×5 班の実対話・会計・読み合わせ・評価・速報 2 が完了。双方受容なし、0.7506 米ドル。移行判定は 1 回目不合格（評価ファイルの置き場所）、直して合格（v5_d5.rerun1.json）",
+     "files": [
+      "../../flash_d5_v29_2026-12-24.md",
+      "v5/v5_d5.rerun1.json"
+     ]
+    }
+   ],
+   "resume": "python analysis/spatial_step2_pw_v29_real.py design d3"
+  },
+  "6_d3": {
+   "title": "実対話 1 班×3 班（条件が成立した時だけ）",
+   "status": "done",
+   "history": [
+    {
+     "at": "2026-12-24T11:57:23+09:00",
+     "status": "in_progress",
+     "note": "1 班×3 班の実対話を開始",
+     "files": [
+      "../nd29-d3-20261224a/"
+     ]
+    },
+    {
+     "at": "2026-12-24T12:21:00+09:00",
+     "status": "in_progress",
+     "note": "実送信 28 件・0.74134225 米ドル、会計照合は全項目合格。読み合わせ 14 件と、残った要求の候補の集計を保存。双方の希望の両立の計算（P005・P006）が残る",
+     "files": [
+      "runs/nd29-d3-20261224a/",
+      "v5/account_d3.json",
+      "v6/gaps_N1x3_v29.json",
+      "v6/gaps_N1x5_v29.json",
+      "figures/sequence_N1x3_v29.png",
+      "figures/quantities_N1x3_v29.png"
+     ]
+    },
+    {
+     "at": "2026-12-24T12:28:00+09:00",
+     "status": "done",
+     "note": "1 班×3 班の対話を完遂（28 件・0.74134225 米ドル、6 案、受容 0）。会計照合・読み合わせ・候補の集計・双方の希望の両立の計算を保存",
+     "files": [
+      "runs/nd29-d3-20261224a/",
+      "v5/account_d3.json",
+      "v6/gaps_N1x3_v29.json",
+      "figures/sequence_N1x3_v29.png",
+      "evaluator_only/eval29/nd29-d3-20261224a/"
+     ]
+    }
+   ],
+   "resume": "PLAZA_API_DISABLED=1 python analysis/spatial_step2_pw_v29_after.py account d3"
+  },
+  "7_docs": {
+   "title": "結果書・図・終了時の照合・正本の更新",
+   "status": "done",
+   "history": [
+    {
+     "at": "2026-12-24T12:28:00+09:00",
+     "status": "done",
+     "note": "結果書・研究管理文書・研究用原稿の短い追記・終了時の照合（12 項目合格）まで終えた。次は著者の判断待ち（結果書 §8）。実送信の承認は使い切り。コミットはしていない",
+     "files": [
+      "results_v29_2026-12-24.md",
+      "verification/endcheck_v29.rerun2.json",
+      "protocol/posthoc_additions_v29.json"
+     ]
+    },
+    {
+     "at": "2026-12-24T13:24:19+09:00",
+     "status": "done",
+     "note": "著者の判断（12/24）を反映。v29 はここで区切り、採用は保留、空間編集と測定・評価の制約は研究の限界とする。比較の抽出 0 件と再要求の補正、第 1 希望の測定上の達成と十分さ・目的・受容の区別を文書に明記した。計算・送信・再検証はしていない",
+     "files": [
+      "results_v29_2026-12-24.md",
+      "flash_d5_v29_2026-12-24.md",
+      "flash_first_submission_v29_2026-12-24.md"
+     ]
+    }
+   ],
+   "resume": "次の作業は著者の指示の後"
+  }
+ }
+}

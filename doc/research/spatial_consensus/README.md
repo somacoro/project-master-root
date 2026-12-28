@@ -1,6 +1,10 @@
 # 個人別の空間的希望による共有配置形成研究
 
-**2026-12-24　[v28](#resume-pw-v28) で、B の技術予備 1 対話と FH・B の本比較 8 対話を実施し、独立評価まで終えた。双方が同じ案を受け入れた対話は 0 件、重みの更新も 0 件だった。規則は未採用。研究開発はここで区切り、次の版は著者の指示を待つ。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [比較計画](step2_v1/comparison_plan_and_api_estimate.md#pw-v28-design)
+**2026-12-24　[v29](#resume-pw-v29) で、人物別の満足度・「残したい」の扱い・再要求の補正を直し、保存履歴の比較と、改善版 B の自然対話 2 本を終えた。どちらも合意に至らず、ベイズ更新は 0 回だった。規則は未採用。[v30](#resume-pw-v30) の無送信の事後診断で既存方式の開発を区切った。[著者方針](decisions_and_open_questions.md#pw-v30-author)により v29・v30 の正式採用は保留。**
+
+**同日　[v31](#resume-pw-v31)（優先関係を伝えやすい教示での限定的な追加の観察）は、著者の承認を得て 2 対話を終えた。比較の表明は 28 発話中 2 件で、どちらも最後の反応だったため、重みの更新と配置への影響は 0 回。合意は 0 件。規則は未採用。**
+
+**同日　[v28](#resume-pw-v28) で、B の技術予備 1 対話と FH・B の本比較 8 対話を実施し、独立評価まで終えた。双方が同じ案を受け入れた対話は 0 件、重みの更新も 0 件だった。規則は未採用。**　[次の再開点](#resume-next) ｜ [タスク表](research_plan.md#tasks) ｜ [比較計画](step2_v1/comparison_plan_and_api_estimate.md#pw-v28-design)
 
 ## 目的と採用済み条件
 
@@ -14,6 +18,29 @@
 ## 現在地（証拠の強さを分離）
 
 - **既存の比較**　[段階B](step2_v2/stage_b/results_2026-12-08.md) は全履歴 LLM 方式 FH と初期の人物別空間制約方式 RG の主比較。[旧版の R2 と統制診断](experiments.md)で扱った対話、固定履歴の選び直し、人工例は、それぞれ条件・分母が異なる。後続のベイズ更新 B と FH の本比較には数えない。
+
+<a id="resume-pw-v31"></a>
+
+- **v31（12/24、2 対話を完了。研究 API 56 回・1.4916 米ドル。未採用）**　[SC2PW-V31](experiments.md#sc2pw-v31)。
+  - v29 の改訂方式 B のまま、本人役の優先表明に関する教示だけを変える。1 班×5 班・1 班×3 班を各 1 対話、最大 6 提案（[方法](step2_v2/pref_weights/v31/results_v31_2026-12-24.md#v31-method)）。
+  - 比較の表明は 2 件で、抽出は 2 件とも正しかったが、次の選択がなく使われていない。12 選択で比較の有無による差は 0（[要点](step2_v2/pref_weights/v31/results_v31_2026-12-24.md#v31-summary)）。
+  - 残った要求は、舗装の形・机の位置・測り方の制約によるもので、v29 と同じ（[結果§9.5](step2_v2/pref_weights/v31/results_v31_2026-12-24.md#v31-why)）。追加の対話・開発はしない。
+
+<a id="resume-pw-v30"></a>
+
+- **v30（12/24、研究 API 0 回。項目間の優先の取得と重みへの反映の診断）**　[SC2PW-V30](experiments.md#sc2pw-v30)。
+  - v29 の比較抽出 0/28 に対し、開発担当 AI の事後点検で明確な取りこぼしを特定できなかった。別解あり 18 発話。抽出精度は未検証（[結果§2](step2_v2/pref_weights/v30/results_v30_2026-12-24.md#v30-stage1)）。
+  - 保存した 12 選択で再要求補正ありの仮想比較を 1 対ずつ加えると、第一候補が変わったのは 7/616 通り。優先項目の満足度が上がったのはそのうち 3 通り（[結果§4・§5](step2_v2/pref_weights/v30/results_v30_2026-12-24.md#v30-control)）。
+  - 譲歩の失効と、比較の適用・保留の記録を別版で直した。人工の応答での確認までで、実行経路にはつないでいない（[結果§3](step2_v2/pref_weights/v30/results_v30_2026-12-24.md#v30-stage2)）。
+
+<a id="resume-pw-v29"></a>
+
+- **v29（12/24、実送信 56 件・1.4919 米ドル。保存履歴の事後診断と、短い自然対話 2 本）**　[SC2PW-V29](experiments.md#sc2pw-v29)。
+  - 維持などを効用に移して項目構成と順位規則を変えた D1 では、保存した 4 時点とも争点の希望は配置に入らなかった。満足度の式も替え、発話を部分維持と読んだ 1 時点だけで、芝生と舗装を並べる案が第 1 位になった（[結果§3](step2_v2/pref_weights/v29/results_v29_2026-12-24.md#v29-stage2)）。
+  - 1 班 × 5 班、1 班 × 3 班の自然対話は、どちらも 6 案で合意に至らなかった。最後まで残った要求の多くは、作れる配置の種類か測る項目の外にあり、重みでは解けない（[結果§6](step2_v2/pref_weights/v29/results_v29_2026-12-24.md#v29-why)）。
+  - ベイズ更新は 0 回（直接・間接の比較の抽出が 0 件）。これとは別の、再要求の補正が選ぶ案を変えたのは 12 回中 1 回。
+  - [著者の判断（12/24）](decisions_and_open_questions.md#pw-v29-author): 正式な採用は保留。空間編集と測定・評価の制約は直さず研究の限界とする。第 2・第 3 段階の両方を一次提出の掲載候補とし、v29 はここで区切る。
+  - 必須の修正と研究の限界の区分は [§7](step2_v2/pref_weights/v29/results_v29_2026-12-24.md#v29-limits)、著者の判断が要る点は [§8](step2_v2/pref_weights/v29/results_v29_2026-12-24.md#v29-open)。
 
 <a id="resume-pw-v28"></a>
 
@@ -118,8 +145,8 @@
 <a id="resume-next"></a>
 ## 次の再開点
 
-1. **執筆と並行**　[07-r3 の確認と 07-r4 への申し送り](../../thesis_draft/README.md#submission-20261221)。12/25 の一次提出は新しい対話の完了に依存しない。
-2. **次の研究作業**　[v28 の終了記録](research_plan.md#pw-v28-done)。次の版は著者の指示を待つ。先に[判断が要る点](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-open)を決める。v28 の送信承認は使い切りで、残額も流用しない。
+1. **執筆と並行**　[一次提出用 09-r2 と最終稿への申し送り](../../thesis_draft/README.md#submission-20261221)。12/25 の一次提出は新しい対話の完了に依存しない。
+2. **次の研究作業**　v31 は[終了](research_plan.md#pw-v31-done)し、続きの実験はない。最終稿への[反映候補](step2_v2/pref_weights/v31/results_v31_2026-12-24.md#v31-thesis)の採否が残る。[v30 の終了記録](research_plan.md#pw-v30-done)・[次の判断の材料](step2_v2/pref_weights/v30/results_v30_2026-12-24.md#v30-next)、[v29 の終了記録](research_plan.md#pw-v29-done)。追加対話案は[現行の扱い](research_plan.md#pw-v30-done)を参照。[著者の判断](decisions_and_open_questions.md#pw-v29-author)により v29 は区切り、改善方式の採用は保留（残る[判断が要る点](step2_v2/pref_weights/v29/results_v29_2026-12-24.md#v29-open)、[v28 の判断が要る点](step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-open)の 1・2 は v29 で試し、採否は未決）。v28・v29 の送信承認は使い切りで、残額も流用しない。
    - [v25 後の進め方案](research_plan.md#after-v25)の 2 と、3 の測定の確認は v26 で[実施](research_plan.md#pw-v26-done)した。
    - [v24 後の進め方案](research_plan.md#after-v24)の 2 と、3 の診断は v25 で[実施](research_plan.md#pw-v25-done)した。
    - [v23 後の進め方案](research_plan.md#after-v23)の 2 と、3 の接続確認は v24 で[実施](research_plan.md#pw-v24-done)した。3 の予備 2 対話は FH だけ完了。

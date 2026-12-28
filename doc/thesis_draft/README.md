@@ -1,9 +1,9 @@
 # 修士論文の構成・執筆管理
 
 <a id="submission-20261221"></a>
-## 一次提出用の執筆（2026-12-23 確認）
+## 一次提出用の執筆（2026-12-24 確認）
 
-- **日程・範囲**　[12/22 の日程訂正](../research/spatial_consensus/decisions_and_open_questions.md#deadline-20261222)により、12/25 に 7〜8 割の草稿を一次提出する。提出用は [07-r3](../thesis_submission/notes/review07-r3.md)（本文 53 ページ）まで確認。07-r4 の局所修正は提出稿担当。新しい実験の完了は提出の前提にしない。
+- **日程・範囲**　[12/22 の日程訂正](../research/spatial_consensus/decisions_and_open_questions.md#deadline-20261222)により、12/25 に 7〜8 割の草稿を一次提出する。提出用は [09-r2](../thesis_submission/releases/source-draft09-r2/) を維持。第 6 章 §6.1・第 7〜8 章の比較抽出とベイズ更新の記述を照合した。新しい実験の完了は提出の前提にしない。
 - **大学からの条件として今回共有された内容**　日本語本文は図表・参考文献込みで標準 50 ページ（45〜55）。上限超過には指導教員の特別な許可が必要。表紙、扉、和文梗概 2 ページ、英文梗概 2 ページ、目次、本文、付録の順。**これまでの研究経過報告書（指導教員・アドバイザのコメント）の写しを付録に必ず添付**。開発記録の付録 A〜C とは別に扱う。公式 LaTeX または Word テンプレートを強く推奨。他のツールでも指定の手引に従う。
 - **出典の範囲**　大学通知の原本は未照合。`doc/kuisthesis/README` は `guide.*`・`eguide.*` を LaTeX 入力例とし、情報学研究科の大学院生向けに書かれたものではないと注記する。本年度の所属課程の通知・適用様式は提出用原稿で照合する。先輩 3 人の一次稿・最終稿は構成の参考に限る。
 - **編集の分担**　Claude Code はこのディレクトリの研究用原稿と根拠を更新する。提出稿は著者と執筆専用チャットが別ディレクトリで管理し、取り込んだ研究版のコミットまたはハッシュ、節・図表と原結果への対応を残して必要な差分だけ反映する。提出用の `doc/kuisthesis/` は研究作業で編集・削除・コミットしない。
@@ -15,6 +15,10 @@
 - **第4〜7章**　[感度と適用範囲](../research/spatial_consensus/step2_v2/pref_weights/review_sensitivity_2026-12-22.md)に沿い、境南の木近傍 69 席は L 字型（24 席）や v19 の方式差を説明しないこと、単一比較で B と E を識別しにくいことを明記。表6.8 の 36 は共通入力 21 と再計算 15。表6.3 の重点改善かつ他者全項目維持（A 6/14、B・E 0/14）と、v19 の他者の既充足条件の維持・二人の重点同時改善を区別する。v17 の 40/42 と事後内訳 6/6・34/36 は開発例を含み、独立した人手評価ではない。
 - **最終稿での選択肢**　旧 R2 の画像入力・停止判定、各実験の操作目標の有無と候補範囲を既存の実験表・付録にまとめる。初期 FH 対 RG、旧 R2、v24 の不完了、v26 の保存応答診断を一続きの方式比較として扱わない。v26 は[未達数を先に比べる例](../research/spatial_consensus/step2_v2/pref_weights/v26/results_v26_2026-12-22.md#v26-review)に限って採否を検討する。
 ## 研究用原稿の更新
+
+2026-12-24 追記（pw-dev-v30）　最終稿の候補。v29 の保存履歴比較と実対話を主に、第 6 章には抽出 0 件の事後点検、第 7 章には[仮想比較による第 3 案の選択差](../research/spatial_consensus/step2_v2/pref_weights/v30/results_v30_2026-12-24.md#v30-c2)と本人・相手への影響を補う。仮想案への反応は未観測。第 8 章では[主張の範囲](../research/spatial_consensus/step2_v2/pref_weights/v30/results_v30_2026-12-24.md#v30-thesis)を守る。本文未反映。
+
+2026-12-24 更新（pw-dev-v29）　[開発版 v29 の方法・結果書](../research/spatial_consensus/step2_v2/pref_weights/v29/results_v29_2026-12-24.md)（満足度と再要求の補正の改善、自然対話 2 本）から、第4章§4.11 に 1 段落、第5章に§5.7.25、第6章§6.3 に 1 項目を足した。著者確認前。[反映の範囲](#v29-thesis-note)。
 
 2026-12-24 更新（pw-dev-v28）　[開発版 v28 の方法・結果書](../research/spatial_consensus/step2_v2/pref_weights/v28/results_v28_2026-12-23.md)（統合版の予備と FH・B の本比較）から、第4章§4.11 に規則②の 1 段落、第5章に§5.7.24、第6章§6.3 に 1 項目を足した。著者確認前。
 
@@ -134,8 +138,16 @@
 
 **12/19 v10 の反映（著者確認前）**　[開発版 v10 の結果](../research/spatial_consensus/step2_v2/pref_weights/v10/results_v10_2026-12-19.md)を、第4章§4.11（別条件の定義、式(4.13)、表4.8 の 2 行）、第5章§5.7.7（表5.36〜5.39、図5.16・5.17。表5.1 に 1 行）、第6章§6.2（選択差の原因）と§6.6.3、第7章§7.1・§7.2・§7.4・§7.5 に、未採用・保存履歴の上の診断として書いた。中間確認で指摘された取得の分母、移動先の行、候補の内訳（その他 2,210）、増設だけの最上位と実提示案の順位の区別、P002 の両立可能性の訂正を反映した。統合版の比較・選び直した案での対話は未実施。 第5章§5.7.7 と第6章§6.2 に、[南側への追加と席数の違い](../research/spatial_consensus/step2_v2/pref_weights/v10/results_v10_2026-12-19.md#v10-p002-south)を追記した。
 
+<a id="v29-thesis-note"></a>
+**12/24 v29 の反映（著者確認前）**　[掲載候補と、使えない主張](../research/spatial_consensus/step2_v2/pref_weights/v29/results_v29_2026-12-24.md#v29-thesis)。研究用原稿の第4章§4.11、第5章§5.7.25、第6章§6.3 に、照合済みの範囲だけを短く足した。提出用原稿（`doc/thesis_submission/`・`doc/kuisthesis/`）と発表資料は変えていない。
+
+- **著者の判断（12/24）**　第 2 段階の保存履歴の比較と、第 3 段階の自然対話の両方を、一次提出の掲載候補とする。改善方式の採用は保留。空間編集と測定・評価の制約は研究の限界として書く。書く時の 2 つの区別は[決定記録](../research/spatial_consensus/decisions_and_open_questions.md#pw-v29-author)。
+- **一次提出稿との関係**　12/25 の一次提出は既存の成果で成立する。載せる場合の文案・図・数値と、修論作成チャットへの申し送りは[速報 1](../research/spatial_consensus/step2_v2/pref_weights/v29/flash_first_submission_v29_2026-12-24.md)にまとめた。
+- **使える範囲（案）**　規則を段階的に替えた時の選択の違い（v28 の結果を見た後の事後診断）、改善版で 2 組の対話を 6 案ずつ動かせたこと、希望が配置に反映されなかった要因を候補・測定・満足度の式・読み取りに分けたこと。改善版の優位、優先順位の推定、合意への効果の根拠には使えない。
+- **数値の原結果**　[`v3/summary_v29.json`](../research/spatial_consensus/step2_v2/pref_weights/v29/runs/pw-v29-20261224a/v3/summary_v29.json)・[`v5/account_d5.json`](../research/spatial_consensus/step2_v2/pref_weights/v29/runs/pw-v29-20261224a/v5/account_d5.json)・[`v5/account_d3.json`](../research/spatial_consensus/step2_v2/pref_weights/v29/runs/pw-v29-20261224a/v5/account_d3.json)・[`v6/`](../research/spatial_consensus/step2_v2/pref_weights/v29/runs/pw-v29-20261224a/v6/)。
+
 <a id="v28-thesis-note"></a>
-**12/24 v28 の反映（著者確認前）**　[掲載候補と、主張する・しないの区分](../research/spatial_consensus/step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-thesis)。研究用原稿の第4章§4.11、第5章§5.7.24、第6章§6.3 に、照合済みの範囲だけを短く足した。提出用原稿（`doc/thesis_submission/`・`doc/kuisthesis/`）と発表資料は変えていない。
+**12/24 v28 の反映（著者確認前）**　[本比較 1 班 × 3 班・B 反復 1 の南側の交流の場と西側の面積維持の事後照合](sc_ch5_evaluation_method.md#v28-south-r1-review)を §5.7.24 に補足。　[掲載候補と、主張する・しないの区分](../research/spatial_consensus/step2_v2/pref_weights/v28/results_v28_2026-12-23.md#v28-thesis)。研究用原稿の第4章§4.11、第5章§5.7.24、第6章§6.3 に、照合済みの範囲だけを短く足した。提出用原稿（`doc/thesis_submission/`・`doc/kuisthesis/`）と発表資料は変えていない。
 
 - **一次提出稿との関係**　12/25 の一次提出は既存の成果で成立する。v28 の節は独立していて、外せば v27 の稿に戻る。
 - **使える範囲（案）**　方式によって配置と反応が違った事例、条件 1 つの読みで第 1 案が入れ替わった 1 手の計算、自然対話で優先の表明が 0 件だったこと。方式の優劣、重み更新の効果の根拠には使えない。

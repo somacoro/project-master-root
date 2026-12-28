@@ -1,0 +1,58 @@
+{
+ "version": "pw-dev-v29",
+ "checked_at": "2026-12-24T10:19:08+09:00",
+ "how": "公開の公式資料 6 ページを読んだ（全て読めた）。推論・キャッシュの資料の後ろの方は要約だけ。研究の情報は送っていない",
+ "pages": [
+  "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+  "https://developers.openai.com/api/docs/pricing",
+  "https://developers.openai.com/api/docs/guides/reasoning",
+  "https://developers.openai.com/api/docs/guides/prompt-caching",
+  "https://developers.openai.com/api/docs/guides/images-vision",
+  "https://developers.openai.com/api/docs/guides/priority-processing"
+ ],
+ "price_usd_per_1m": {
+  "input": 2.0,
+  "cached_input": 0.1,
+  "cache_write_30m": 2.5,
+  "output": 10.0,
+  "long_context_over_272k": {
+   "input": 4.0,
+   "output": 15.0
+  },
+  "regional_processing_surcharge": "10%（2026-03-05 以後に出たモデル。このモデルが対象かは資料にない。予約額では対象とみなす）"
+ },
+ "reservation_price": {
+  "input": 2.75,
+  "output": 11.0,
+  "basis": "キャッシュ書込み 2.50×1.1、出力 10×1.1。v28 と同じ"
+ },
+ "image": "gpt-6.2-sol は換算表にない。v24 の上界（1 枚 26,000 トークン・676 パッチまで）を続ける",
+ "service_tier": "要求に default を明示し、応答の区分が default でなければ止める（v24 と同じ）",
+ "limits": {
+  "context": 1050000,
+  "max_output": 128000
+ },
+ "reasoning": {
+  "none": "拒否される",
+  "supported_values": "モデルの資料に一覧はない（none の拒否だけが明記。公式の例に effort=medium の要求がある）",
+  "billing": "推論トークンは出力として課金。上限に達すると、見える応答なしで課金されうる",
+  "official_reserve": "推論と出力に 25,000 トークン以上を取ることを勧めている。推論は数百〜数万トークン"
+ },
+ "decision_I_effort": {
+  "value": "medium",
+  "fixed_before_send": true,
+  "candidates": [
+   "high（優先）",
+   "medium"
+  ],
+  "why": [
+   "承認された最大出力は 8,000。公式の推奨（25,000 以上）より小さく、high では推論だけで上限に達し、空の応答になるおそれが大きい",
+   "空の応答が 2 試行続くと、その対話は技術失敗で終わり、差し替えない。追加の実抽出診断・接続確認は承認の対象外なので、事前に確かめられない",
+   "この研究の台帳では、low でも上限（1,000・1,200）を推論だけで使い切った応答が 13 件ある（v2.6・v2B・pw-r2・nd24）。medium・high の実績はない",
+   "時間と費用は選択の理由ではない（どちらも上限に収まる見込み）"
+  ],
+  "applies_to": "両対話で同じ。途中で変えない",
+  "limit": "medium でも上限に達しうる。抽出の精度が high より低い・高いとは言えない（比べていない）"
+ },
+ "P_effort": "low（最大出力 1,000）"
+}
